@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Crusade Britain</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0d14">
+<title>Crusade Britain</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0d14"><meta name="mobile-web-app-capable" content="yes">
 <style>
+*{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100dvh;position:fixed;inset:0;overscroll-behavior:none;overflow:hidden;background:#0a0d14;font-family:Georgia,serif;color:#eee;touch-action:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 /* Diablo Immortal HUD */
@@ -30,6 +31,10 @@ html,body{margin:0;height:100dvh;position:fixed;inset:0;overscroll-behavior:none
 #skPot small{position:absolute;bottom:-4px;right:-2px;background:#000;border-radius:50%;width:18px;height:18px;font-size:11px;display:flex;align-items:center;justify-content:center}
 #dlg{position:fixed;top:14%;max-height:32dvh;overflow:auto;left:50%;transform:translateX(-50%);width:min(620px,88vw);z-index:8;background:rgba(8,6,4,.9);border:1px solid #b08d3e;padding:14px 18px;font-size:16px;line-height:1.55;display:none}
 #dlg b{color:#ffd35c}
+#preload{position:fixed;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 78%,rgba(255,140,40,.28),#04050a 72%);text-align:center}
+#preload h1{font-size:min(11vw,62px);letter-spacing:5px;color:#ffd35c;margin:0;text-shadow:0 0 36px rgba(255,140,40,.8)}
+#loadBarWrap{width:min(420px,80vw);height:14px;border:2px solid #b08d3e;margin-top:22px}#loadBar{height:100%;width:0;background:linear-gradient(90deg,#ff8a3c,#ffd35c)}
+#loadTxt{margin-top:10px;color:#cfe8ff;letter-spacing:2px;font-size:13px}
 #menu{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 78%,rgba(140,80,255,.25),rgba(4,5,10,.95) 70%);text-align:center;padding:20px}
 #menu h1{font-size:min(11vw,62px);letter-spacing:5px;margin:0;color:#ffd35c;text-shadow:0 0 36px rgba(255,140,40,.7)}
 #menu p{max-width:560px;line-height:1.65}
@@ -53,8 +58,9 @@ body.fs #joy{bottom:calc(26px + env(safe-area-inset-bottom))}body.fs .skills{bot
 <div class="skill" id="skPot">🧪<small id="potN">3</small></div>
 <div class="skill" id="sk1">✦</div><div class="skill" id="sk2">☀</div>
 <div class="skill" id="sk3">⚡</div><div class="skill" id="skAtk">⚔</div></div>
-<div id="menu"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.<br>v38 — rebuilt from scratch, storyline kept.<br>Joystick to move. Big button to attack. Skills arc around it.</p>
-<button id="start">TAP TO PLAY FULLSCREEN</button></div>
+<div id="preload"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.</p><div id="loadBarWrap"><div id="loadBar"></div></div><div id="loadTxt">RAISING THE BEACONS…</div></div>
+<div id="menu" style="display:none"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.<br>v39 — rebuilt from scratch, storyline kept.<br>Joystick to move. Big button to attack. Skills arc around it.</p>
+<button id="start">▶ PLAY</button><button id="howBtn" style="margin-top:12px;font-family:Georgia;font-size:16px;padding:10px 26px;background:transparent;color:#cfe8ff;border:1px solid #cfe8ff">HOW TO PLAY</button><p id="how" style="display:none">Joystick moves. Big button attacks. Skills arc around it: violet pulse, gold sunburst, blue lightning. Potion heals. Slay each zone, follow the quest tracker, light the Great Beacon.</p><p style="opacity:.75;font-size:13px">Designed by Neil · Built with Monty</p></div>
 <script>
 "use strict";
 const cv=document.getElementById('c'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
@@ -208,6 +214,20 @@ function frame(now){
  addEventListener('touchend',()=>{if(started)goFull()},{capture:true,passive:true});
 })();
 
+
+/* preload sequence -> load menu */
+(function(){let pct=0;const msgs=['RAISING THE BEACONS…','MUSTERING THE CRUSADE…','SHARPENING SWORDS…','BRITAIN AWAITS'];
+ const iv=setInterval(()=>{pct=Math.min(100,pct+4+Math.random()*7);
+  $('loadBar').style.width=pct+'%';$('loadTxt').textContent=msgs[Math.min(3,pct/28|0)]+' '+Math.floor(pct)+'%';
+  if(pct>=100){clearInterval(iv);setTimeout(()=>{$('preload').style.display='none';$('menu').style.display='flex'},350)}},90);
+ $('howBtn').onclick=()=>{const h=$('how');h.style.display=h.style.display==='none'?'block':'none'};
+ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
+ let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
+  const b=document.createElement('button');b.textContent='⬇ INSTALL APP — FULLSCREEN, NO GOOGLE BAR';
+  b.style.cssText='margin-top:12px;font-family:Georgia;font-size:16px;padding:12px 26px;background:rgba(255,211,92,.15);color:#ffd35c;border:2px solid #ffd35c';
+  b.onclick=async()=>{b.remove();deferredInstall.prompt()};$('menu').appendChild(b)});
+})();
+
 requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);
  const[hx,hy]=iso(hero.x,hero.y);cam.x+=(hx-cam.x)*.14;cam.y+=(hy-cam.y)*.14;
  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#232b3d');sky.addColorStop(1,'#14161f');
@@ -272,6 +292,20 @@ requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;upd
  /* retry on every gesture until fullscreen engages (v50 fix) */
  addEventListener('pointerdown',()=>{if(started)goFull()},{capture:true});
  addEventListener('touchend',()=>{if(started)goFull()},{capture:true,passive:true});
+})();
+
+
+/* preload sequence -> load menu */
+(function(){let pct=0;const msgs=['RAISING THE BEACONS…','MUSTERING THE CRUSADE…','SHARPENING SWORDS…','BRITAIN AWAITS'];
+ const iv=setInterval(()=>{pct=Math.min(100,pct+4+Math.random()*7);
+  $('loadBar').style.width=pct+'%';$('loadTxt').textContent=msgs[Math.min(3,pct/28|0)]+' '+Math.floor(pct)+'%';
+  if(pct>=100){clearInterval(iv);setTimeout(()=>{$('preload').style.display='none';$('menu').style.display='flex'},350)}},90);
+ $('howBtn').onclick=()=>{const h=$('how');h.style.display=h.style.display==='none'?'block':'none'};
+ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
+ let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
+  const b=document.createElement('button');b.textContent='⬇ INSTALL APP — FULLSCREEN, NO GOOGLE BAR';
+  b.style.cssText='margin-top:12px;font-family:Georgia;font-size:16px;padding:12px 26px;background:rgba(255,211,92,.15);color:#ffd35c;border:2px solid #ffd35c';
+  b.onclick=async()=>{b.remove();deferredInstall.prompt()};$('menu').appendChild(b)});
 })();
 
 requestAnimationFrame(frame);
