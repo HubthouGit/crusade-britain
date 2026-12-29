@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Crusade Britain</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a0d14"><meta name="mobile-web-app-capable" content="yes">
+<title>Crusade Britain</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#0a0d14"><meta name="mobile-web-app-capable" content="yes">
 <style>
 *{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100dvh;position:fixed;inset:0;overscroll-behavior:none;overflow:hidden;background:#0a0d14;font-family:Georgia,serif;color:#eee;touch-action:none}
@@ -32,7 +32,7 @@ html,body{margin:0;height:100dvh;position:fixed;inset:0;overscroll-behavior:none
 #dlg{position:fixed;top:14%;max-height:32dvh;overflow:auto;left:50%;transform:translateX(-50%);width:min(620px,88vw);z-index:8;background:rgba(8,6,4,.9);border:1px solid #b08d3e;padding:14px 18px;font-size:16px;line-height:1.55;display:none}
 #dlg b{color:#ffd35c}
 #preload{position:fixed;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 78%,rgba(255,140,40,.28),#04050a 72%);text-align:center}
-#preload h1{font-size:min(11vw,62px);letter-spacing:5px;color:#ffd35c;margin:0;text-shadow:0 0 36px rgba(255,140,40,.8)}
+#preload h1{font-size:min(11vw,62px);letter-spacing:5px;color:#ffd35c;margin:0}
 #loadBarWrap{width:min(420px,80vw);height:14px;border:2px solid #b08d3e;margin-top:22px}#loadBar{height:100%;width:0;background:linear-gradient(90deg,#ff8a3c,#ffd35c)}
 #loadTxt{margin-top:10px;color:#cfe8ff;letter-spacing:2px;font-size:13px}
 #menu{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 78%,rgba(140,80,255,.25),rgba(4,5,10,.95) 70%);text-align:center;padding:20px}
@@ -59,8 +59,8 @@ body.fs #joy{bottom:calc(26px + env(safe-area-inset-bottom))}body.fs .skills{bot
 <div class="skill" id="sk1">✦</div><div class="skill" id="sk2">☀</div>
 <div class="skill" id="sk3">⚡</div><div class="skill" id="skAtk">⚔</div></div>
 <div id="preload"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.</p><div id="loadBarWrap"><div id="loadBar"></div></div><div id="loadTxt">RAISING THE BEACONS…</div></div>
-<div id="menu" style="display:none"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.<br>v39 — rebuilt from scratch, storyline kept.<br>Joystick to move. Big button to attack. Skills arc around it.</p>
-<button id="start">▶ PLAY</button><button id="howBtn" style="margin-top:12px;font-family:Georgia;font-size:16px;padding:10px 26px;background:transparent;color:#cfe8ff;border:1px solid #cfe8ff">HOW TO PLAY</button><p id="how" style="display:none">Joystick moves. Big button attacks. Skills arc around it: violet pulse, gold sunburst, blue lightning. Potion heals. Slay each zone, follow the quest tracker, light the Great Beacon.</p><p style="opacity:.75;font-size:13px">Designed by Neil · Built with Monty</p></div>
+<div id="menu" style="display:none"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.<br>v40 — rebuilt from scratch, storyline kept.<br>Joystick to move. Big button to attack. Skills arc around it.</p>
+<button id="start">▶ PLAY</button><button id="howBtn" style="margin-top:12px;font-family:Georgia;font-size:16px;padding:10px 26px;background:transparent;color:#cfe8ff;border:1px solid #cfe8ff">HOW TO PLAY</button><p id="how" style="display:none">Joystick moves. Big button attacks. Skills arc around it. Potion heals. Slay each zone, light the Great Beacon.</p><p style="opacity:.75;font-size:13px">Designed by Neil · Built with Monty</p></div>
 <script>
 "use strict";
 const cv=document.getElementById('c'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
@@ -141,9 +141,55 @@ function potion(){if(hero.potions>0&&hero.hp<hero.maxHp){hero.potions--;hero.hp=
 $('skAtk').onclick=attack;$('sk1').onclick=skill1;$('sk2').onclick=skill2;$('sk3').onclick=skill3;$('skPot').onclick=potion;
 
 function goFull(){const el=document.documentElement;
- if(!document.fullscreenElement){try{const r=el.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){
-  try{el.webkitRequestFullscreen()}catch(e2){}}}
+ const req=el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen;
+ if(req&&!document.fullscreenElement){try{const r=req.call(el,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{try{req.call(el)}catch(e){}})}catch(e){try{req.call(el)}catch(e2){}}}
  try{screen.orientation.lock('landscape')}catch(e){}}
+document.addEventListener('pointerdown',()=>{if(started&&!document.fullscreenElement)goFull()});
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fs',!!document.fullscreenElement);$('fsBtn').style.display=document.fullscreenElement?'none':'block';resize()});
+$('fsBtn').onclick=goFull;
+document.addEventListener('contextmenu',e=>e.preventDefault());
+
+$('start').onclick=()=>{started=true;$('menu').style.display='none';
+ goFull();setDepth(0)};
+function blocked(x,y){return houses.some(hs=>x>hs.x-.3&&x<hs.x+hs.w+.3&&y>hs.y-.3&&y<hs.y+hs.h+.3)}
+function move(ent,dx,dy,dt,sp){const nx=Math.max(2,Math.min(WORLD-2,ent.x+dx*sp*dt));
+ const ny=Math.max(2,Math.min(WORLD-2,ent.y+dy*sp*dt));
+ if(!blocked(nx,ent.y))ent.x=nx;if(!blocked(ent.x,ny))ent.y=ny}
+let cam={x:0,y:0},last=performance.now();
+function update(dt){if(!started)return;time+=dt;
+ hero.atkCd-=dt;hero.swing=Math.max(0,hero.swing-dt);hero.mp=Math.min(hero.maxMp,hero.mp+dt*4);
+ let dx=0,dy=0;
+ if(Math.hypot(joy.x,joy.y)>.14){dx=joy.x+joy.y;dy=joy.y-joy.x}
+ if(keys.w||keys.arrowup){dx-=1;dy-=1}if(keys.s||keys.arrowdown){dx+=1;dy+=1}
+ if(keys.a||keys.arrowleft){dx-=1;dy+=1}if(keys.d||keys.arrowright){dx+=1;dy-=1}
+ if(dx||dy){const m=Math.hypot(dx,dy);move(hero,dx/m,dy/m,dt,6.2);hero.walk+=dt*11;hero.face=dx-dy>=0?1:-1}
+ enemies=enemies.filter(e=>e.hp>0);
+ enemies.forEach(en=>{en.flash=Math.max(0,en.flash-dt);en.atk-=dt;
+  const d=Math.hypot(hero.x-en.x,hero.y-en.y);
+  if(d<13&&d>1.15){move(en,(hero.x-en.x)/d,(hero.y-en.y)/d,dt,en.kind==='boss'?2.4:3.1);en.walk+=dt*9}
+  else if(d<=1.15&&en.atk<=0){en.atk=1.05;const dmg=en.kind==='boss'?18:8+depth;hero.hp-=dmg;
+   floaters.push({x:hero.x,y:hero.y,t:'-'+dmg,c:'#ff8a7a',life:.8});
+   if(hero.hp<=0){hero.hp=hero.maxHp;hero.x=26;hero.y=26;
+    showDlg([['DOT DOVER','"Up you get, love. The fire isn\'t done with you."']])}}});
+ loot=loot.filter(l=>{if(Math.hypot(l.x-hero.x,l.y-hero.y)<1){
+   if(l.kind==='gold'){hero.gold+=l.amt;floaters.push({x:hero.x,y:hero.y,t:'+'+l.amt+' Gold',c:'#ffd35c',life:1.1})}
+   else{hero.dmg+=1;floaters.push({x:hero.x,y:hero.y,t:'◆ Beacon Gem +1 dmg',c:'#c99aff',life:1.3})}
+   return false}return true});
+ particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt});particles=particles.filter(p=>p.life>0);
+ rings.forEach(r=>{r.r+=dt*10;r.life-=dt});rings=rings.filter(r=>r.life>0);
+ floaters.forEach(f=>f.life-=dt);floaters=floaters.filter(f=>f.life>0);
+ if(started&&!enemies.length&&depth<DEPTHS.length-1&&$('dlg').style.display!=='block')setDepth(depth+1);
+ $('hpFill').style.width=(hero.hp/hero.maxHp*100)+'%';
+ $('hpTxt').textContent=Math.ceil(hero.hp)+' / '+hero.maxHp;
+ $('mpFill').style.width=(hero.mp/hero.maxMp*100)+'%';
+ $('potN').textContent=hero.potions;
+ $('gold').innerHTML='◉ '+hero.gold+' gold<br>⚔ dmg '+hero.dmg;
+ /* minimap */
+ const mc=$('map').getContext('2d');mc.fillStyle='#232833';mc.fillRect(0,0,132,104);
+ mc.fillStyle='#3d4658';for(let i=0;i<14;i++)mc.fillRect((i*37)%120,(i*53)%92,14,10);
+ enemies.forEach(e=>{mc.fillStyle='#e33';mc.fillRect(e.x/WORLD*132-2,e.y/WORLD*104-2,4,4)});
+ mc.fillStyle='#fff';mc.beginPath();mc.arc(hero.x/WORLD*132,hero.y/WORLD*104,4,0,7);mc.fill();
+}
 function figure(x,y,coat,skin,walk,face,scale=1,flash=0,swing=0,wings=false){
  const[sx,sy]=iso(x,y),px=sx-cam.x+W/2,py=sy-cam.y+H/2;
  const bob=Math.abs(Math.sin(walk))*4*scale,s=scale;
@@ -192,43 +238,7 @@ function drawHouse(hs){const pts=[[hs.x,hs.y],[hs.x+hs.w,hs.y],[hs.x+hs.w,hs.y+h
  ctx.fillStyle='#241a12';ctx.fillRect(dx-8,dy-30,16,30);
  ctx.fillStyle='#c9a24a';ctx.fillRect(dx+3,dy-16,3,3)}
 
-function frame(now){
-/* ===== Vortex Surf v50/v51 fullscreen fix, same as Vortex Surf ===== */
-(function(){
- const style=document.createElement('style');
- style.textContent='#launch-gate{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(28,16,10,.55),rgba(4,2,10,.94));color:#fff;text-align:center;padding:24px;cursor:pointer}#launch-gate .lg-title{font:900 clamp(28px,7vw,54px) Georgia,serif;letter-spacing:.14em;color:#ffd35c;text-shadow:0 0 24px rgba(255,140,40,.5)}#launch-gate .lg-sub{font:700 clamp(13px,3vw,17px) Georgia,serif;letter-spacing:.22em;color:#cfe8ff}#launch-gate .lg-btn{margin-top:8px;border-radius:999px;padding:14px 28px;font:900 15px Georgia,serif;letter-spacing:.1em;background:linear-gradient(180deg,#ffe9b0,#f5b942);color:#201404;border:0}';
- document.head.appendChild(style);
- const gate=document.createElement('div');gate.id='launch-gate';
- gate.innerHTML='<div class="lg-title">CRUSADE BRITAIN</div><div class="lg-sub">TAP TO LAUNCH FULLSCREEN</div><button class="lg-btn" type="button">⛶ LAUNCH</button>';
- document.body.appendChild(gate);
- function launch(e){if(e)e.stopPropagation();
-  const el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
-  if(req){try{const pr=req.call(el);if(pr&&pr.catch)pr.catch(()=>{})}catch(err){}}
-  if(screen.orientation&&screen.orientation.lock)
-   setTimeout(()=>{try{const l=screen.orientation.lock('landscape');if(l&&l.catch)l.catch(()=>{})}catch(err){}},350);
-  gate.remove()}
- gate.addEventListener('pointerdown',launch);gate.addEventListener('click',launch);
- addEventListener('keydown',function k(){launch();removeEventListener('keydown',k)});
- /* retry on every gesture until fullscreen engages (v50 fix) */
- addEventListener('pointerdown',()=>{if(started)goFull()},{capture:true});
- addEventListener('touchend',()=>{if(started)goFull()},{capture:true,passive:true});
-})();
-
-
-/* preload sequence -> load menu */
-(function(){let pct=0;const msgs=['RAISING THE BEACONS…','MUSTERING THE CRUSADE…','SHARPENING SWORDS…','BRITAIN AWAITS'];
- const iv=setInterval(()=>{pct=Math.min(100,pct+4+Math.random()*7);
-  $('loadBar').style.width=pct+'%';$('loadTxt').textContent=msgs[Math.min(3,pct/28|0)]+' '+Math.floor(pct)+'%';
-  if(pct>=100){clearInterval(iv);setTimeout(()=>{$('preload').style.display='none';$('menu').style.display='flex'},350)}},90);
- $('howBtn').onclick=()=>{const h=$('how');h.style.display=h.style.display==='none'?'block':'none'};
- if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
- let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
-  const b=document.createElement('button');b.textContent='⬇ INSTALL APP — FULLSCREEN, NO GOOGLE BAR';
-  b.style.cssText='margin-top:12px;font-family:Georgia;font-size:16px;padding:12px 26px;background:rgba(255,211,92,.15);color:#ffd35c;border:2px solid #ffd35c';
-  b.onclick=async()=>{b.remove();deferredInstall.prompt()};$('menu').appendChild(b)});
-})();
-
-requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);
  const[hx,hy]=iso(hero.x,hero.y);cam.x+=(hx-cam.x)*.14;cam.y+=(hy-cam.y)*.14;
  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#232b3d');sky.addColorStop(1,'#14161f');
  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);if(!started)return;
@@ -272,41 +282,27 @@ requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;upd
  const g=ctx.createRadialGradient(W/2,H/2,120,W/2,H/2,Math.max(W,H)*.68);
  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+requestAnimationFrame(frame);
 
-/* ===== Vortex Surf v50/v51 fullscreen fix, same as Vortex Surf ===== */
+/* Vortex Surf fullscreen gate + preload + install */
 (function(){
- const style=document.createElement('style');
- style.textContent='#launch-gate{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(28,16,10,.55),rgba(4,2,10,.94));color:#fff;text-align:center;padding:24px;cursor:pointer}#launch-gate .lg-title{font:900 clamp(28px,7vw,54px) Georgia,serif;letter-spacing:.14em;color:#ffd35c;text-shadow:0 0 24px rgba(255,140,40,.5)}#launch-gate .lg-sub{font:700 clamp(13px,3vw,17px) Georgia,serif;letter-spacing:.22em;color:#cfe8ff}#launch-gate .lg-btn{margin-top:8px;border-radius:999px;padding:14px 28px;font:900 15px Georgia,serif;letter-spacing:.1em;background:linear-gradient(180deg,#ffe9b0,#f5b942);color:#201404;border:0}';
- document.head.appendChild(style);
  const gate=document.createElement('div');gate.id='launch-gate';
- gate.innerHTML='<div class="lg-title">CRUSADE BRITAIN</div><div class="lg-sub">TAP TO LAUNCH FULLSCREEN</div><button class="lg-btn" type="button">⛶ LAUNCH</button>';
+ gate.style.cssText='position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(28,16,10,.55),rgba(4,2,10,.94));color:#fff;text-align:center;padding:24px;cursor:pointer';
+ gate.innerHTML='<div style="font:900 clamp(28px,7vw,54px) Georgia,serif;letter-spacing:.14em;color:#ffd35c">CRUSADE BRITAIN</div><div style="font:700 clamp(13px,3vw,17px) Georgia,serif;letter-spacing:.22em;color:#cfe8ff">TAP TO LAUNCH FULLSCREEN</div><button type="button" style="border-radius:999px;padding:14px 28px;font:900 15px Georgia,serif;background:linear-gradient(180deg,#ffe9b0,#f5b942);color:#201404;border:0">⛶ LAUNCH</button>';
  document.body.appendChild(gate);
- function launch(e){if(e)e.stopPropagation();
-  const el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
-  if(req){try{const pr=req.call(el);if(pr&&pr.catch)pr.catch(()=>{})}catch(err){}}
-  if(screen.orientation&&screen.orientation.lock)
-   setTimeout(()=>{try{const l=screen.orientation.lock('landscape');if(l&&l.catch)l.catch(()=>{})}catch(err){}},350);
-  gate.remove()}
- gate.addEventListener('pointerdown',launch);gate.addEventListener('click',launch);
- addEventListener('keydown',function k(){launch();removeEventListener('keydown',k)});
- /* retry on every gesture until fullscreen engages (v50 fix) */
+ function launch(e){if(e)e.stopPropagation();goFull();gate.remove()}
+ gate.addEventListener('pointerdown',launch);
  addEventListener('pointerdown',()=>{if(started)goFull()},{capture:true});
  addEventListener('touchend',()=>{if(started)goFull()},{capture:true,passive:true});
-})();
-
-
-/* preload sequence -> load menu */
-(function(){let pct=0;const msgs=['RAISING THE BEACONS…','MUSTERING THE CRUSADE…','SHARPENING SWORDS…','BRITAIN AWAITS'];
- const iv=setInterval(()=>{pct=Math.min(100,pct+4+Math.random()*7);
+ let pct=0;const msgs=['RAISING THE BEACONS…','MUSTERING THE CRUSADE…','SHARPENING SWORDS…','BRITAIN AWAITS'];
+ const iv=setInterval(()=>{pct=Math.min(100,pct+5+Math.random()*8);
   $('loadBar').style.width=pct+'%';$('loadTxt').textContent=msgs[Math.min(3,pct/28|0)]+' '+Math.floor(pct)+'%';
-  if(pct>=100){clearInterval(iv);setTimeout(()=>{$('preload').style.display='none';$('menu').style.display='flex'},350)}},90);
+  if(pct>=100){clearInterval(iv);setTimeout(()=>{$('preload').style.display='none';$('menu').style.display='flex'},300)}},90);
  $('howBtn').onclick=()=>{const h=$('how');h.style.display=h.style.display==='none'?'block':'none'};
- if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
- let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
+ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+ let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
   const b=document.createElement('button');b.textContent='⬇ INSTALL APP — FULLSCREEN, NO GOOGLE BAR';
   b.style.cssText='margin-top:12px;font-family:Georgia;font-size:16px;padding:12px 26px;background:rgba(255,211,92,.15);color:#ffd35c;border:2px solid #ffd35c';
-  b.onclick=async()=>{b.remove();deferredInstall.prompt()};$('menu').appendChild(b)});
+  b.onclick=()=>{b.remove();deferred.prompt()};$('menu').appendChild(b)});
 })();
-
-requestAnimationFrame(frame);
 </script></body></html>
