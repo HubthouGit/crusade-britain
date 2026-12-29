@@ -58,8 +58,8 @@ body.fs #joy{bottom:calc(26px + env(safe-area-inset-bottom))}body.fs .skills{bot
 <div class="skill" id="skPot">🧪<small id="potN">3</small></div>
 <div class="skill" id="sk1">✦</div><div class="skill" id="sk2">☀</div>
 <div class="skill" id="sk3">⚡</div><div class="skill" id="skAtk">⚔</div></div>
-<div id="preload"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.</p><div id="loadBarWrap"><div id="loadBar"></div></div><div id="loadTxt">RAISING THE BEACONS…</div></div>
-<div id="menu" style="display:none"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.<br>v41 — rebuilt from scratch, storyline kept.<br>Joystick to move. Big button to attack. Skills arc around it.</p>
+<div id="preload"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.</p><div id="loadBarWrap"><div id="loadBar"></div></div><div id="report" style="max-width:min(640px,88vw);min-height:120px;margin-top:18px;font-family:monospace;font-size:clamp(13px,2.4vw,18px);line-height:1.7;color:#d8e6f5;text-align:left;white-space:pre-wrap"></div><div id="loadTxt">RAISING THE BEACONS…</div><p style="opacity:.55;font-size:12px">tap to skip</p></div>
+<div id="menu" style="display:none"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.<br>v42 — rebuilt from scratch, storyline kept.<br>Joystick to move. Big button to attack. Skills arc around it.</p>
 <button id="start">▶ PLAY</button><button id="howBtn" style="margin-top:12px;font-family:Georgia;font-size:16px;padding:10px 26px;background:transparent;color:#cfe8ff;border:1px solid #cfe8ff">HOW TO PLAY</button><p id="how" style="display:none">Joystick moves. Big button attacks. Skills arc around it. Potion heals. Slay each zone, light the Great Beacon.</p><p style="opacity:.75;font-size:13px">Designed by Neil · Built with Monty</p></div>
 <script>
 "use strict";
@@ -289,12 +289,17 @@ requestAnimationFrame(frame);
  addEventListener('pointerdown',()=>{if(started)goFull()},{capture:true});
  addEventListener('touchend',()=>{if(started)goFull()},{capture:true,passive:true});
  let pct=0;const msgs=['RAISING THE BEACONS…','MUSTERING THE CRUSADE…','SHARPENING SWORDS…','BRITAIN AWAITS'];
+ const report="FORM 27-B — FINAL ENTRY\nSUBJECT: THE BEACONS OF BRITAIN\nSTATUS: EXTINGUISHED. ALL OF THEM.\nACTION TAKEN: FILED, STAMPED, FORGOTTEN.\n\n…except one entry refuses to close.\nOne house on the south coast still keeps a light.\n\nDO NOT INVESTIGATE. DO NOT ANSWER THE KNOCK.";
  const t0=Date.now();$('preload').style.opacity='0';requestAnimationFrame(()=>$('preload').style.opacity='1');
- const iv=setInterval(()=>{pct=Math.min(100,(Date.now()-t0)/50);
+ let done=false;function finish(){if(done)return;done=true;clearInterval(iv);$('preload').style.opacity='0';
+  setTimeout(()=>{$('preload').style.display='none';$('menu').style.display='flex'},1250)}
+ const iv=setInterval(()=>{const el=Date.now()-t0;pct=Math.min(100,el/150);
+  const chars=Math.floor(report.length*Math.min(1,el/12500));
+  $('report').textContent=report.slice(0,chars)+(chars<report.length?'▌':'');
   $('loadBar').style.width=pct+'%';$('loadTxt').textContent=msgs[Math.min(3,pct/28|0)]+' '+Math.floor(pct)+'%';
-  if(pct>=100){clearInterval(iv);$('preload').style.opacity='0';setTimeout(()=>{$('preload').style.display='none';$('menu').style.display='flex'},1250)}},90);
- $('preload').addEventListener('pointerdown',()=>{goFull()});
- $('howBtn').onclick=()=>{const h=$('how');h.style.display=h.style.display==='none'?'block':'none'};
+  if(el>=15000)finish()},90);
+ $('preload').addEventListener('pointerdown',()=>{goFull();if(Date.now()-t0>1500)finish()});
+  $('howBtn').onclick=()=>{const h=$('how');h.style.display=h.style.display==='none'?'block':'none'};
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
  let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
   const b=document.createElement('button');b.textContent='⬇ INSTALL APP — FULLSCREEN, NO GOOGLE BAR';
