@@ -53,7 +53,7 @@ body.fs #joy{bottom:calc(26px + env(safe-area-inset-bottom))}body.fs .skills{bot
 <div class="skill" id="skPot">🧪<small id="potN">3</small></div>
 <div class="skill" id="sk1">✦</div><div class="skill" id="sk2">☀</div>
 <div class="skill" id="sk3">⚡</div><div class="skill" id="skAtk">⚔</div></div>
-<div id="menu"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.<br>v37 — rebuilt from scratch, storyline kept.<br>Joystick to move. Big button to attack. Skills arc around it.</p>
+<div id="menu"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.<br>v38 — rebuilt from scratch, storyline kept.<br>Joystick to move. Big button to attack. Skills arc around it.</p>
 <button id="start">TAP TO PLAY FULLSCREEN</button></div>
 <script>
 "use strict";
@@ -186,7 +186,29 @@ function drawHouse(hs){const pts=[[hs.x,hs.y],[hs.x+hs.w,hs.y],[hs.x+hs.w,hs.y+h
  ctx.fillStyle='#241a12';ctx.fillRect(dx-8,dy-30,16,30);
  ctx.fillStyle='#c9a24a';ctx.fillRect(dx+3,dy-16,3,3)}
 
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);
+function frame(now){
+/* ===== Vortex Surf v50/v51 fullscreen fix, same as Vortex Surf ===== */
+(function(){
+ const style=document.createElement('style');
+ style.textContent='#launch-gate{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(28,16,10,.55),rgba(4,2,10,.94));color:#fff;text-align:center;padding:24px;cursor:pointer}#launch-gate .lg-title{font:900 clamp(28px,7vw,54px) Georgia,serif;letter-spacing:.14em;color:#ffd35c;text-shadow:0 0 24px rgba(255,140,40,.5)}#launch-gate .lg-sub{font:700 clamp(13px,3vw,17px) Georgia,serif;letter-spacing:.22em;color:#cfe8ff}#launch-gate .lg-btn{margin-top:8px;border-radius:999px;padding:14px 28px;font:900 15px Georgia,serif;letter-spacing:.1em;background:linear-gradient(180deg,#ffe9b0,#f5b942);color:#201404;border:0}';
+ document.head.appendChild(style);
+ const gate=document.createElement('div');gate.id='launch-gate';
+ gate.innerHTML='<div class="lg-title">CRUSADE BRITAIN</div><div class="lg-sub">TAP TO LAUNCH FULLSCREEN</div><button class="lg-btn" type="button">⛶ LAUNCH</button>';
+ document.body.appendChild(gate);
+ function launch(e){if(e)e.stopPropagation();
+  const el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(req){try{const pr=req.call(el);if(pr&&pr.catch)pr.catch(()=>{})}catch(err){}}
+  if(screen.orientation&&screen.orientation.lock)
+   setTimeout(()=>{try{const l=screen.orientation.lock('landscape');if(l&&l.catch)l.catch(()=>{})}catch(err){}},350);
+  gate.remove()}
+ gate.addEventListener('pointerdown',launch);gate.addEventListener('click',launch);
+ addEventListener('keydown',function k(){launch();removeEventListener('keydown',k)});
+ /* retry on every gesture until fullscreen engages (v50 fix) */
+ addEventListener('pointerdown',()=>{if(started)goFull()},{capture:true});
+ addEventListener('touchend',()=>{if(started)goFull()},{capture:true,passive:true});
+})();
+
+requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);
  const[hx,hy]=iso(hero.x,hero.y);cam.x+=(hx-cam.x)*.14;cam.y+=(hy-cam.y)*.14;
  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#232b3d');sky.addColorStop(1,'#14161f');
  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);if(!started)return;
@@ -230,5 +252,27 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  const g=ctx.createRadialGradient(W/2,H/2,120,W/2,H/2,Math.max(W,H)*.68);
  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+
+/* ===== Vortex Surf v50/v51 fullscreen fix, same as Vortex Surf ===== */
+(function(){
+ const style=document.createElement('style');
+ style.textContent='#launch-gate{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(28,16,10,.55),rgba(4,2,10,.94));color:#fff;text-align:center;padding:24px;cursor:pointer}#launch-gate .lg-title{font:900 clamp(28px,7vw,54px) Georgia,serif;letter-spacing:.14em;color:#ffd35c;text-shadow:0 0 24px rgba(255,140,40,.5)}#launch-gate .lg-sub{font:700 clamp(13px,3vw,17px) Georgia,serif;letter-spacing:.22em;color:#cfe8ff}#launch-gate .lg-btn{margin-top:8px;border-radius:999px;padding:14px 28px;font:900 15px Georgia,serif;letter-spacing:.1em;background:linear-gradient(180deg,#ffe9b0,#f5b942);color:#201404;border:0}';
+ document.head.appendChild(style);
+ const gate=document.createElement('div');gate.id='launch-gate';
+ gate.innerHTML='<div class="lg-title">CRUSADE BRITAIN</div><div class="lg-sub">TAP TO LAUNCH FULLSCREEN</div><button class="lg-btn" type="button">⛶ LAUNCH</button>';
+ document.body.appendChild(gate);
+ function launch(e){if(e)e.stopPropagation();
+  const el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(req){try{const pr=req.call(el);if(pr&&pr.catch)pr.catch(()=>{})}catch(err){}}
+  if(screen.orientation&&screen.orientation.lock)
+   setTimeout(()=>{try{const l=screen.orientation.lock('landscape');if(l&&l.catch)l.catch(()=>{})}catch(err){}},350);
+  gate.remove()}
+ gate.addEventListener('pointerdown',launch);gate.addEventListener('click',launch);
+ addEventListener('keydown',function k(){launch();removeEventListener('keydown',k)});
+ /* retry on every gesture until fullscreen engages (v50 fix) */
+ addEventListener('pointerdown',()=>{if(started)goFull()},{capture:true});
+ addEventListener('touchend',()=>{if(started)goFull()},{capture:true,passive:true});
+})();
+
 requestAnimationFrame(frame);
 </script></body></html>
