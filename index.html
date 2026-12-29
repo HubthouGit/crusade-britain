@@ -53,7 +53,7 @@ body.fs #joy{bottom:calc(26px + env(safe-area-inset-bottom))}body.fs .skills{bot
 <div class="skill" id="skPot">🧪<small id="potN">3</small></div>
 <div class="skill" id="sk1">✦</div><div class="skill" id="sk2">☀</div>
 <div class="skill" id="sk3">⚡</div><div class="skill" id="skAtk">⚔</div></div>
-<div id="menu"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.<br>v36 — rebuilt from scratch, storyline kept.<br>Joystick to move. Big button to attack. Skills arc around it.</p>
+<div id="menu"><h1>CRUSADE BRITAIN</h1><p>Britain did not fall. It was filed.<br>v37 — rebuilt from scratch, storyline kept.<br>Joystick to move. Big button to attack. Skills arc around it.</p>
 <button id="start">TAP TO PLAY FULLSCREEN</button></div>
 <script>
 "use strict";
@@ -135,55 +135,9 @@ function potion(){if(hero.potions>0&&hero.hp<hero.maxHp){hero.potions--;hero.hp=
 $('skAtk').onclick=attack;$('sk1').onclick=skill1;$('sk2').onclick=skill2;$('sk3').onclick=skill3;$('skPot').onclick=potion;
 
 function goFull(){const el=document.documentElement;
- const req=el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen;
- if(req&&!document.fullscreenElement){try{const r=req.call(el,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{try{req.call(el)}catch(e){}})}catch(e){try{req.call(el)}catch(e2){}}}
+ if(!document.fullscreenElement){try{const r=el.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){
+  try{el.webkitRequestFullscreen()}catch(e2){}}}
  try{screen.orientation.lock('landscape')}catch(e){}}
-document.addEventListener('pointerdown',()=>{if(started&&!document.fullscreenElement)goFull()});
-document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fs',!!document.fullscreenElement);$('fsBtn').style.display=document.fullscreenElement?'none':'block';resize()});
-$('fsBtn').onclick=goFull;
-document.addEventListener('contextmenu',e=>e.preventDefault());
-
-$('start').onclick=()=>{started=true;$('menu').style.display='none';
- goFull();setDepth(0)};
-function blocked(x,y){return houses.some(hs=>x>hs.x-.3&&x<hs.x+hs.w+.3&&y>hs.y-.3&&y<hs.y+hs.h+.3)}
-function move(ent,dx,dy,dt,sp){const nx=Math.max(2,Math.min(WORLD-2,ent.x+dx*sp*dt));
- const ny=Math.max(2,Math.min(WORLD-2,ent.y+dy*sp*dt));
- if(!blocked(nx,ent.y))ent.x=nx;if(!blocked(ent.x,ny))ent.y=ny}
-let cam={x:0,y:0},last=performance.now();
-function update(dt){if(!started)return;time+=dt;
- hero.atkCd-=dt;hero.swing=Math.max(0,hero.swing-dt);hero.mp=Math.min(hero.maxMp,hero.mp+dt*4);
- let dx=0,dy=0;
- if(Math.hypot(joy.x,joy.y)>.14){dx=joy.x+joy.y;dy=joy.y-joy.x}
- if(keys.w||keys.arrowup){dx-=1;dy-=1}if(keys.s||keys.arrowdown){dx+=1;dy+=1}
- if(keys.a||keys.arrowleft){dx-=1;dy+=1}if(keys.d||keys.arrowright){dx+=1;dy-=1}
- if(dx||dy){const m=Math.hypot(dx,dy);move(hero,dx/m,dy/m,dt,6.2);hero.walk+=dt*11;hero.face=dx-dy>=0?1:-1}
- enemies=enemies.filter(e=>e.hp>0);
- enemies.forEach(en=>{en.flash=Math.max(0,en.flash-dt);en.atk-=dt;
-  const d=Math.hypot(hero.x-en.x,hero.y-en.y);
-  if(d<13&&d>1.15){move(en,(hero.x-en.x)/d,(hero.y-en.y)/d,dt,en.kind==='boss'?2.4:3.1);en.walk+=dt*9}
-  else if(d<=1.15&&en.atk<=0){en.atk=1.05;const dmg=en.kind==='boss'?18:8+depth;hero.hp-=dmg;
-   floaters.push({x:hero.x,y:hero.y,t:'-'+dmg,c:'#ff8a7a',life:.8});
-   if(hero.hp<=0){hero.hp=hero.maxHp;hero.x=26;hero.y=26;
-    showDlg([['DOT DOVER','"Up you get, love. The fire isn\'t done with you."']])}}});
- loot=loot.filter(l=>{if(Math.hypot(l.x-hero.x,l.y-hero.y)<1){
-   if(l.kind==='gold'){hero.gold+=l.amt;floaters.push({x:hero.x,y:hero.y,t:'+'+l.amt+' Gold',c:'#ffd35c',life:1.1})}
-   else{hero.dmg+=1;floaters.push({x:hero.x,y:hero.y,t:'◆ Beacon Gem +1 dmg',c:'#c99aff',life:1.3})}
-   return false}return true});
- particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt});particles=particles.filter(p=>p.life>0);
- rings.forEach(r=>{r.r+=dt*10;r.life-=dt});rings=rings.filter(r=>r.life>0);
- floaters.forEach(f=>f.life-=dt);floaters=floaters.filter(f=>f.life>0);
- if(started&&!enemies.length&&depth<DEPTHS.length-1&&$('dlg').style.display!=='block')setDepth(depth+1);
- $('hpFill').style.width=(hero.hp/hero.maxHp*100)+'%';
- $('hpTxt').textContent=Math.ceil(hero.hp)+' / '+hero.maxHp;
- $('mpFill').style.width=(hero.mp/hero.maxMp*100)+'%';
- $('potN').textContent=hero.potions;
- $('gold').innerHTML='◉ '+hero.gold+' gold<br>⚔ dmg '+hero.dmg;
- /* minimap */
- const mc=$('map').getContext('2d');mc.fillStyle='#232833';mc.fillRect(0,0,132,104);
- mc.fillStyle='#3d4658';for(let i=0;i<14;i++)mc.fillRect((i*37)%120,(i*53)%92,14,10);
- enemies.forEach(e=>{mc.fillStyle='#e33';mc.fillRect(e.x/WORLD*132-2,e.y/WORLD*104-2,4,4)});
- mc.fillStyle='#fff';mc.beginPath();mc.arc(hero.x/WORLD*132,hero.y/WORLD*104,4,0,7);mc.fill();
-}
 function figure(x,y,coat,skin,walk,face,scale=1,flash=0,swing=0,wings=false){
  const[sx,sy]=iso(x,y),px=sx-cam.x+W/2,py=sy-cam.y+H/2;
  const bob=Math.abs(Math.sin(walk))*4*scale,s=scale;
