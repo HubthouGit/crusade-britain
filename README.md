@@ -104,3 +104,5 @@ Hard rules for everyone: £0 only, canon locked, silence fairness
 invariant (`RULES.md`), never overwrite a build, licence-check before
 downloading anything, headless tests are smoke tests — Neil's Samsung
 A07 phone verdict is the gate for feel/performance.
+
+> **Allocation rev6 (Neil, 2026-12-30): RESET — Shared Pool 100%; Nox/Claude/ChatGPT/Gemini/Grok quota claim max 20% each. See docs/ALLOCATION_REV6_SHARED_POOL.md. Latest local v68 SharedPool, live v59.**

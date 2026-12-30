@@ -194,3 +194,5 @@ Silence invariant held. Neil A07 verdict + hosting approval pending.
 - 2026-12-30 rev4: Neil moved Grok's share/jobs to ChatGPT (Grok 15→0, ChatGPT 10→25, total 100). G1/G2 reassigned to ChatGPT. Latest local v64 ChatGPTAllocation (unhosted), live v59. ChatGPT start CHATGPT_START_HERE.txt.
 - 2026-12-30: ChatGPT G2 Enemy Voice merged, latest local v66 EnemyVoice (unhosted), live v59, test-v66 17 PASS. Allocation rev5: pool 20 split equally Claude/ChatGPT/Gemini/Grok +5 each => Nox/team 35, Claude 25, ChatGPT 30, Gemini 5, Grok 5, pool 0, total 100. G3 Helper Voice assigned ChatGPT.
 - 2026-12-30: CB Developer built v67 HUDTidy, **BUILT** locally on v66. CB Tester: PASS WITH RISKS. Upload **AWAITING NEIL**; live remains v59.
+
+- 2026-12-30 rev6 Shared Pool reset (100%, quota 20%/AI); latest local v68 SharedPool unhosted, live v59. Grok planned v68 renumbers v69+.

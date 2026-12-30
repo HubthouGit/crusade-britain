@@ -16,8 +16,8 @@ the next AI — human or machine — can carry on without guessing.
 6. `BUILD_LINEAGE.md` — which version is current, which lines are retired.
 7. `TODO.md` + `WORK_ALLOCATION.md` + `allocation.json` — prioritised next
    work, decisions only Neil can make, and cross-AI lanes/claims
-   (FRONT/MIDDLE/END). Percentages are rev 5 (pool 0%, fully allocated; Neil, 2026-12-30):
-   any named AI may propose moving shares between named AIs in
+   (FRONT/MIDDLE/END). Rev 6 Shared Pool (100%, quota claim max 20% per AI; Neil, 2026-12-30):
+   any named AI claims chunks from the pool, logged in
    `allocation.json`, save it with a filled
    `ALLOCATION_RETURN_TEMPLATE.md`, and send both back via Neil to Nox —
    see WORK_ALLOCATION.md § "OPEN ADJUSTABLE POOL" for floors/caps.

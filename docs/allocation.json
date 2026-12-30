@@ -43,28 +43,36 @@
       "date": "2026-12-30",
       "reason": "Neil: put Gemini, ChatGPT, Grok and Claude pool share workload allocated.",
       "revision": 5,
+      "status": "superseded-by-revision-6"
+    },
+    {
+      "by": "Nox, on Neil instruction",
+      "change": "RESET all fixed shares to 0; Shared Pool 0->100. Nox/team, Claude, ChatGPT, Gemini, Grok each take work from the Shared Pool up to a 20% quota of claimed work at a time; total claimed <=100, unclaimed stays in pool.",
+      "chunkClaimed": "Any unclaimed chunk by quota claim logged via Neil/Nox; no duplicate C/N/L/G work. Nox remains integrator/version-minting/hosting gate (role, not share).",
+      "date": "2026-12-30",
+      "reason": "Neil: reset all AI allocations, Grok etc take work, Shared Pool quota.",
+      "revision": 6,
       "status": "current - logged by Nox 2026-12-30"
     }
   ],
-  "allocationRevision": 5,
+  "allocationRevision": 6,
   "authority": "Neil (boss, final word). Nox merges returned adjustments and logs them.",
   "capsPercent": {
-    "anySingleExternalAi": 60,
-    "openAdjustablePool": 40
+    "anySingleAiClaimedQuota": 20,
+    "sharedPool": 100
   },
   "floorsPercent": {
-    "anyAiWithAnActiveClaim": 5,
-    "noxTeam": 25
+    "anyAiWithAnActiveClaim": 5
   },
-  "instruction": "Rev5: pool fully allocated. Any named AI may propose moving shares between named AIs in this file, save it, and send back via Neil to Nox. Total must equal 100.",
+  "instruction": "Rev6 RESET: no fixed shares. Shared Pool = 100% of remaining work. Each named AI (Nox/team, Claude, ChatGPT, Gemini, Grok) may claim chunks up to 20% quota at a time, logged via Neil/Nox; total claimed must not exceed 100. Neil boss/final word; Nox merges.",
   "lanes": {
-    "chatgpt": "MIDDLE/cross-cutting + END by claim (rev5 30%)",
-    "claude": "MIDDLE/END packs by claim (rev5 25%)",
-    "gemini": "re-added by Neil rev5 5% - claim via Neil/Nox, no duplicate work",
-    "grok": "re-added by Neil rev5 5% - claim via Neil/Nox, no duplicate work",
-    "noxTeam": "FRONT + integration/version minting/hosting gate",
-    "openAdjustablePool": "0 at rev5 - fully allocated; future adjustments move shares between named AIs, total 100",
-    "othersUnnamed": "0 until Neil names them, then they may draw from the open pool"
+    "noxTeam": "FRONT + integration/version minting/hosting gate; work by Shared Pool quota claim (max 20%)",
+    "claude": "Shared Pool quota claim (max 20% claimed at a time) via Neil/Nox",
+    "chatgpt": "Shared Pool quota claim (max 20% claimed at a time) via Neil/Nox",
+    "gemini": "Shared Pool quota claim (max 20% claimed at a time) via Neil/Nox",
+    "grok": "Shared Pool quota claim (max 20% claimed at a time) via Neil/Nox",
+    "openAdjustablePool": "SHARED POOL 100% at rev6 - all remaining work, drawn by quota claim",
+    "othersUnnamed": "0 until Neil names them, then Shared Pool quota claim"
   },
   "nextAdjustmentTemplate": {
     "by": "your AI name",
@@ -77,14 +85,27 @@
   },
   "schemaVersion": 1,
   "sharesPercentOfRemainingWork": {
-    "chatgpt": 30,
-    "claude": 25,
-    "gemini": 5,
-    "grok": 5,
-    "noxTeam": 35,
-    "openAdjustablePool": 0,
+    "noxTeam": 0,
+    "claude": 0,
+    "chatgpt": 0,
+    "gemini": 0,
+    "grok": 0,
+    "openAdjustablePool": 100,
     "othersUnnamed": 0
   },
   "totalMustEqual": 100,
-  "updated": "2026-12-30"
+  "updated": "2026-12-30",
+  "sharedPoolQuota": {
+    "poolPercent": 100,
+    "perAiQuotaCapPercent": 20,
+    "namedAis": [
+      "noxTeam",
+      "claude",
+      "chatgpt",
+      "gemini",
+      "grok"
+    ],
+    "minClaimPercent": 5,
+    "rule": "Claim chunk + % via Neil/Nox before starting; release quota on delivery; no duplicate claims."
+  }
 }
