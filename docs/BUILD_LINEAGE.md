@@ -1,0 +1,48 @@
+# BUILD_LINEAGE.md — which version is which (don't build on a dead line)
+
+Last updated: 2026-12-30. Full diary: PROJECT.md. Topic history:
+`~/memory/topics/crusade-britain.md` (Nox-side; not in repo).
+
+## Current line (build on this)
+
+Neil's uploaded **NoobsTech v15** (`~/workspace/user/files/crusade-britain-v15.html`,
+adopted 2026-12-30, untouched) → each version a new file in `slice/`,
+base untouched:
+
+| Ver | File | What it added | Hosted? |
+|---|---|---|---|
+| v16 | Crusade_Britain_v16_OneStreetProof.html | Painted-sprite Zone 1 proof, A/B vs v15 | Was live, replaced |
+| v17 | Crusade_Britain_v17_Mechanics.html | Silence fairness rework (RULES.md) | No |
+| — | Crusade_Britain_EngineProof.html | Raw WebGL2 engine proof → Three.js chosen | No |
+| v18 | Crusade_Britain_v18_ThreeJS.html | Real 3D Zone 1, liberation, 4 modern classes | No |
+| v19 | Crusade_Britain_v19_Quests.html | Dot's Bell → Form 27B → The Queue, artefacts, day/night | No |
+| v20 | Crusade_Britain_v20_SandboxLite.html | Destructibles, barricades, house repairs, stations | **LIVE** (90–100 FPS on Neil's A07) |
+| v21 | Crusade_Britain_v21_GraphicsExtreme.html | Procedural PBR atlas, rounded figures, audio graft | No |
+| v22 | Crusade_Britain_v22_WideStreets.html | True-width streets/pavements, central hero camera, HUD declutter, phone shell, minimap | No |
+| v23 | Crusade_Britain_v23_BeaconPhone.html | Handset-look phone, modern vehicles, NPC Talk Screen | No |
+| v24 | Crusade_Britain_v24_Graft.html | Helper AI, HUD icons, Hybrid Signal Beacon proof, AI stack | No |
+| v25 | Crusade_Britain_v25_Animation.html | Baked animation library (17 clips), gait assignments | No |
+| v26 | Crusade_Britain_v26_Framework.html | Stronghold instance, puzzles, trust/chalk, shop interior, physics ph.1, tiers, CC0 proof swap | No — phone verdict pending |
+
+Live: https://hubthougit.github.io/crusade-britain/ = v20 + manifest/SW/icon
+injected in hosted copy only. **Hosting v21+ needs Neil's approval each time.**
+
+## Retired lines (reference only — do not extend)
+
+- `Crusade_Britain_Slice_v1–v24.html`, `Crusade_Britain_3D_v25–v28.html`,
+  `Crusade_Britain_Dungeon_v29–v31.html`, and the v32–v43 Diablo-style line
+  (2026-12-29): superseded when Neil adopted uploaded v15. Storyline,
+  lessons (fullscreen/grey-bar, phone testing) carried over; code did not.
+- Godot route: parked by Neil until a full working HTML version exists.
+  Engine verdicts: Three.js now; Godot web disqualified for single-file
+  proof (WASM size/multi-file); native later only if Neil reopens it.
+- Adobe/Mixamo: skipped by Neil. Mesh2Motion + 100STYLE + ACCAD/CMU +
+  procedural instead (MOCAP_ALTERNATIVES.md). Don't reintroduce Adobe as a
+  dependency.
+
+## Naming (see AGENTS.md)
+
+`slice/Crusade_Britain_vNN_Name.html` · `slice/vNN-topic-overlay.js` ·
+`slice/test-vNN.mjs` · `slice/shot-vNN-viewport-what.png` ·
+version specs `VNN_TOPIC.md` in repo root. Never reuse a version number
+across lines again — the 2026-12-29 collisions are why this file exists.
