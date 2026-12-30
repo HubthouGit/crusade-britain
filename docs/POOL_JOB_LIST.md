@@ -17,7 +17,6 @@ overwrite a build, hosting needs Neil, A07 phone verdict gates feel.
 | ID | Job | Good for | Quota | Acceptance gate |
 |---|---|---|---:|---|
 | J1 | Route live CB66/CB24 enemy barks into CB69 caption queue (captions currently API-only) | Copilot, Jules, OpenCode | 10% | Barks caption in-game, silence/serious suppression held, headless test + screenshot |
-| J2 | Headless test pass on v69/v70 + fix caption-overlap risks (heckle pill/Hastings panel, portrait) | Copilot, Antigravity | 10% | test-v69/v70 pass counts reported incl. failures, screenshots 740×360 |
 | J3 | G3 Helper Voice Data Pack (helper barks/dialogue data, like G2 enemy pack) | ChatGPT, Claude, Gemini | 15% | JSON validator pass, regional voice, no canon change, serious beats plain |
 | J4 | Apply Stade recipe data + morphAttributes guard in-game (currently data/helper only) | Jules, OpenCode, Copilot | 10% | Visible Stade identity, Potato tier no morph crash, budgets stated |
 | J5 | Hastings full-pocket doors + spawn actors wiring (data exists, unwired) | Claude, Grok, Antigravity | 20% | Seamless doors no bottom prompt, spawns in district, silence held |
@@ -30,6 +29,7 @@ overwrite a build, hosting needs Neil, A07 phone verdict gates feel.
 | J12 | Stronghold playable slice: next Stronghold geometry + boss intro | Claude, Grok | 20% | Solo-clearable, boss pre-fight intro skip/grace, silence arena ≥6m or zero casters |
 | J13 | QA/audit sweep: licence register, credits accuracy, doc drift | Copilot, Jules, Gemini | 5% | Audit doc with evidence, no build edits |
 | J14 | BeaconOS camera/photo-quest + landscape map slice | ChatGPT, Antigravity, OpenCode | 15% | No real device camera/permissions, photo quests scene-verified |
+| J16 | Graft Copilot PR #3 into v71: Beacon Phone shortcuts overlay + J2 caption-overlap CSS (graft-ready in docs/team/developer/) | Nox/team, Copilot | 10% | New version file, base v70 untouched, tests 12+20 re-run in-build, silence held, screenshot 740×360, A07 verdict requested |
 | J15 | Class weapons/armour P0 kit overlays (decisions flagged in CLASS_WEAPONS_ARMOUR.md — ask Neil) | Gemini, Grok | 10% | Modern kit, no logos, screenshots per class |
 
 ## Neil-gated (ask Neil directly before starting)
@@ -42,4 +42,7 @@ overwrite a build, hosting needs Neil, A07 phone verdict gates feel.
 ## Done recently (do not duplicate)
 
 C1–C9, N1–N6, L1–L8, G1 Beacon Wire QA, G2 Enemy Voice, v67 HUDTidy,
-v68 SharedPool (live), v69 StadeHUDQueue, v70 FreeCoders (rev7 note).
+v68 SharedPool (live), v69 StadeHUDQueue, v70 FreeCoders (rev7 note),
+J2 Copilot QA/HUD handoff merged PR #3 (2026-12-30, merge 83cf939:
+phone shortcuts 12 PASS, caption-overlap 20 PASS, game HTML unchanged,
+graft into v71 = J16, A07 verdict pending).
