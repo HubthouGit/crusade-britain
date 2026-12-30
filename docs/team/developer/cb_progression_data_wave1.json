@@ -1,0 +1,3211 @@
+{
+  "schema": "cb-progression-data-wave1",
+  "label": "proposal, canon locked",
+  "status": "Open Neil decision; balance values are untuned starting points",
+  "baseBuild": {
+    "path": "/workspace/cb-repo/game/Crusade_Britain_v67_HUDTidy.html",
+    "sha256": "84b3f09dcf9e91b53389eb6bbfa037467d15a14541b35660e6e6aa8fdf81d119"
+  },
+  "costGbp": 0,
+  "canonLocked": true,
+  "silenceInvariant": {
+    "hpLossDuringSilence": 0,
+    "movementSlow": false,
+    "alwaysAvailable": [
+      "main",
+      "skill1",
+      "movement",
+      "potion"
+    ],
+    "lockedSkills": [
+      "skill2",
+      "skill3"
+    ],
+    "lockSeconds": 2.0,
+    "telegraphSeconds": 0.9,
+    "telegraphRadius": 2.0,
+    "graceSeconds": 3.0,
+    "stacking": false,
+    "potionCleanses": true,
+    "nothingRequiresSkills2or3": true,
+    "progressionMayModifySilence": false
+  },
+  "levelCapOptions": [
+    {
+      "id": "A",
+      "name": "Shorter campaign cap",
+      "levelCap": 30,
+      "branchPicksAt": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "recommended": false,
+      "pacingEndLevels": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30
+      ],
+      "xpFormula": "round(60 * level^1.2)",
+      "pros": "Fewer levels and less balancing work for a phone-first campaign.",
+      "cons": "Changes Neil's approved cap of 40 and removes two picks; only six ranks fit, so two abilities would stop at rank 1.",
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content.",
+      "totalXpToCap": 46693
+    },
+    {
+      "id": "B",
+      "name": "Approved cap",
+      "levelCap": 40,
+      "branchPicksAt": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40
+      ],
+      "recommended": true,
+      "pacingEndLevels": [
+        3,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40
+      ],
+      "xpFormula": "round(60 * level^1.2)",
+      "pros": "Keeps Neil's 2026-12-30 approval; eight picks give every main weapon and skill a choice and one upgrade.",
+      "cons": "Most of the campaign beyond Zone 1 is not built yet, so later pacing is a design target.",
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content.",
+      "totalXpToCap": 88755
+    },
+    {
+      "id": "C",
+      "name": "Longer cap",
+      "levelCap": 50,
+      "branchPicksAt": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "recommended": false,
+      "pacingEndLevels": [
+        3,
+        8,
+        13,
+        18,
+        23,
+        28,
+        33,
+        38,
+        43,
+        50
+      ],
+      "xpFormula": "round(60 * level^1.2)",
+      "pros": "Leaves levels for the ninth county and post-game.",
+      "cons": "Changes the approved cap; reaching 50 on the main path stretches all eight counties, or the last levels need extra content. Adds ten levels to balance.",
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content.",
+      "totalXpToCap": 145825
+    }
+  ],
+  "levels": {
+    "startLevel": 1,
+    "cap": 40,
+    "xpToNext": {
+      "expression": "round(60 * level^1.2)",
+      "coefficient": 60,
+      "exponent": 1.2,
+      "rounding": "half away from zero (Math.round for positive values)"
+    },
+    "multiLevel": "loop while XP meets threshold and level < cap",
+    "atCap": {
+      "discardExcessXp": true,
+      "convertExcessXp": false,
+      "otherRewardsUnchanged": true,
+      "prestige": false
+    },
+    "onWipe": {
+      "xpLoss": 0,
+      "goldLoss": 0
+    },
+    "stats": {
+      "maxHpScalePerLevel": 0.04,
+      "maxHpFormula": "round(class base HP * (1 + 0.04 * (level - 1)))",
+      "actionScalePerLevel": 0.03,
+      "actionScaleAppliesTo": [
+        "main damage",
+        "skill damage",
+        "Patch Up healing",
+        "potion healing",
+        "Beacon Barrier"
+      ],
+      "formula": "base class value * (1 + 0.03 * (level - 1)); retains flat randomness 0–7 in n_()",
+      "levelUpHealing": "max(60, round(0.20 * new maximum HP)), clamped to maximum HP",
+      "preserveExistingEdgeUpgrade": true,
+      "edgeUpgrade": {
+        "gold": 0,
+        "scrap": 12,
+        "flatDamage": 3,
+        "appliesTo": "main weapon for all four classes, including RIVET GUN"
+      },
+      "levelGatesContent": false
+    },
+    "killXp": {
+      "shambler": {
+        "minimum": 12,
+        "fractionOfCurrentLevelXp": 0.015
+      },
+      "heckler": {
+        "minimum": 16,
+        "fractionOfCurrentLevelXp": 0.02
+      },
+      "official": {
+        "minimum": 40,
+        "fractionOfCurrentLevelXp": 0.05
+      },
+      "otherDefault": {
+        "minimum": 12,
+        "fractionOfCurrentLevelXp": 0.015
+      },
+      "formula": "max(minimum, round(fractionOfCurrentLevelXp * xpToNext(level))); 0 at cap",
+      "compliantTargetsGiveXp": false
+    },
+    "repeatRewards": {
+      "strongholdRepeatXp": 0,
+      "note": "Existing repeat rewards unchanged; no repeat-run XP is required."
+    },
+    "table": [
+      {
+        "level": 1,
+        "xpToNext": 60,
+        "cumulativeXp": 0,
+        "v67XpToNext": 60,
+        "cb50XpToNext": 100,
+        "actionScale": 1.0,
+        "bonusMaxHp": {
+          "crusader": 0,
+          "mage": 0,
+          "scout": 0,
+          "warden": 0
+        },
+        "pick": null
+      },
+      {
+        "level": 2,
+        "xpToNext": 138,
+        "cumulativeXp": 60,
+        "v67XpToNext": 120,
+        "cb50XpToNext": 255,
+        "actionScale": 1.03,
+        "bonusMaxHp": {
+          "crusader": 7,
+          "mage": 4,
+          "scout": 5,
+          "warden": 6
+        },
+        "pick": null
+      },
+      {
+        "level": 3,
+        "xpToNext": 224,
+        "cumulativeXp": 198,
+        "v67XpToNext": 180,
+        "cb50XpToNext": 441,
+        "actionScale": 1.06,
+        "bonusMaxHp": {
+          "crusader": 14,
+          "mage": 9,
+          "scout": 10,
+          "warden": 12
+        },
+        "pick": null
+      },
+      {
+        "level": 4,
+        "xpToNext": 317,
+        "cumulativeXp": 422,
+        "v67XpToNext": 240,
+        "cb50XpToNext": 650,
+        "actionScale": 1.09,
+        "bonusMaxHp": {
+          "crusader": 22,
+          "mage": 13,
+          "scout": 16,
+          "warden": 18
+        },
+        "pick": null
+      },
+      {
+        "level": 5,
+        "xpToNext": 414,
+        "cumulativeXp": 739,
+        "v67XpToNext": 300,
+        "cb50XpToNext": 878,
+        "actionScale": 1.12,
+        "bonusMaxHp": {
+          "crusader": 29,
+          "mage": 18,
+          "scout": 21,
+          "warden": 24
+        },
+        "pick": 1
+      },
+      {
+        "level": 6,
+        "xpToNext": 515,
+        "cumulativeXp": 1153,
+        "v67XpToNext": 360,
+        "cb50XpToNext": 1123,
+        "actionScale": 1.15,
+        "bonusMaxHp": {
+          "crusader": 36,
+          "mage": 22,
+          "scout": 26,
+          "warden": 30
+        },
+        "pick": null
+      },
+      {
+        "level": 7,
+        "xpToNext": 620,
+        "cumulativeXp": 1668,
+        "v67XpToNext": 420,
+        "cb50XpToNext": 1383,
+        "actionScale": 1.18,
+        "bonusMaxHp": {
+          "crusader": 43,
+          "mage": 26,
+          "scout": 31,
+          "warden": 36
+        },
+        "pick": null
+      },
+      {
+        "level": 8,
+        "xpToNext": 728,
+        "cumulativeXp": 2288,
+        "v67XpToNext": 480,
+        "cb50XpToNext": 1656,
+        "actionScale": 1.21,
+        "bonusMaxHp": {
+          "crusader": 50,
+          "mage": 31,
+          "scout": 36,
+          "warden": 42
+        },
+        "pick": null
+      },
+      {
+        "level": 9,
+        "xpToNext": 838,
+        "cumulativeXp": 3016,
+        "v67XpToNext": 540,
+        "cb50XpToNext": 1942,
+        "actionScale": 1.24,
+        "bonusMaxHp": {
+          "crusader": 58,
+          "mage": 35,
+          "scout": 42,
+          "warden": 48
+        },
+        "pick": null
+      },
+      {
+        "level": 10,
+        "xpToNext": 951,
+        "cumulativeXp": 3854,
+        "v67XpToNext": 600,
+        "cb50XpToNext": 2239,
+        "actionScale": 1.27,
+        "bonusMaxHp": {
+          "crusader": 65,
+          "mage": 40,
+          "scout": 47,
+          "warden": 54
+        },
+        "pick": 2
+      },
+      {
+        "level": 11,
+        "xpToNext": 1066,
+        "cumulativeXp": 4805,
+        "v67XpToNext": 660,
+        "cb50XpToNext": 2546,
+        "actionScale": 1.3,
+        "bonusMaxHp": {
+          "crusader": 72,
+          "mage": 44,
+          "scout": 52,
+          "warden": 60
+        },
+        "pick": null
+      },
+      {
+        "level": 12,
+        "xpToNext": 1184,
+        "cumulativeXp": 5871,
+        "v67XpToNext": 720,
+        "cb50XpToNext": 2863,
+        "actionScale": 1.33,
+        "bonusMaxHp": {
+          "crusader": 79,
+          "mage": 48,
+          "scout": 57,
+          "warden": 66
+        },
+        "pick": null
+      },
+      {
+        "level": 13,
+        "xpToNext": 1303,
+        "cumulativeXp": 7055,
+        "v67XpToNext": 780,
+        "cb50XpToNext": 3190,
+        "actionScale": 1.36,
+        "bonusMaxHp": {
+          "crusader": 86,
+          "mage": 53,
+          "scout": 62,
+          "warden": 72
+        },
+        "pick": null
+      },
+      {
+        "level": 14,
+        "xpToNext": 1424,
+        "cumulativeXp": 8358,
+        "v67XpToNext": 840,
+        "cb50XpToNext": 3526,
+        "actionScale": 1.39,
+        "bonusMaxHp": {
+          "crusader": 94,
+          "mage": 57,
+          "scout": 68,
+          "warden": 78
+        },
+        "pick": null
+      },
+      {
+        "level": 15,
+        "xpToNext": 1547,
+        "cumulativeXp": 9782,
+        "v67XpToNext": 900,
+        "cb50XpToNext": 3870,
+        "actionScale": 1.42,
+        "bonusMaxHp": {
+          "crusader": 101,
+          "mage": 62,
+          "scout": 73,
+          "warden": 84
+        },
+        "pick": 3
+      },
+      {
+        "level": 16,
+        "xpToNext": 1671,
+        "cumulativeXp": 11329,
+        "v67XpToNext": 960,
+        "cb50XpToNext": 4222,
+        "actionScale": 1.45,
+        "bonusMaxHp": {
+          "crusader": 108,
+          "mage": 66,
+          "scout": 78,
+          "warden": 90
+        },
+        "pick": null
+      },
+      {
+        "level": 17,
+        "xpToNext": 1798,
+        "cumulativeXp": 13000,
+        "v67XpToNext": 1020,
+        "cb50XpToNext": 4583,
+        "actionScale": 1.48,
+        "bonusMaxHp": {
+          "crusader": 115,
+          "mage": 70,
+          "scout": 83,
+          "warden": 96
+        },
+        "pick": null
+      },
+      {
+        "level": 18,
+        "xpToNext": 1925,
+        "cumulativeXp": 14798,
+        "v67XpToNext": 1080,
+        "cb50XpToNext": 4950,
+        "actionScale": 1.51,
+        "bonusMaxHp": {
+          "crusader": 122,
+          "mage": 75,
+          "scout": 88,
+          "warden": 102
+        },
+        "pick": null
+      },
+      {
+        "level": 19,
+        "xpToNext": 2054,
+        "cumulativeXp": 16723,
+        "v67XpToNext": 1140,
+        "cb50XpToNext": 5325,
+        "actionScale": 1.54,
+        "bonusMaxHp": {
+          "crusader": 130,
+          "mage": 79,
+          "scout": 94,
+          "warden": 108
+        },
+        "pick": null
+      },
+      {
+        "level": 20,
+        "xpToNext": 2185,
+        "cumulativeXp": 18777,
+        "v67XpToNext": 1200,
+        "cb50XpToNext": 5707,
+        "actionScale": 1.57,
+        "bonusMaxHp": {
+          "crusader": 137,
+          "mage": 84,
+          "scout": 99,
+          "warden": 114
+        },
+        "pick": 4
+      },
+      {
+        "level": 21,
+        "xpToNext": 2316,
+        "cumulativeXp": 20962,
+        "v67XpToNext": 1260,
+        "cb50XpToNext": 6095,
+        "actionScale": 1.6,
+        "bonusMaxHp": {
+          "crusader": 144,
+          "mage": 88,
+          "scout": 104,
+          "warden": 120
+        },
+        "pick": null
+      },
+      {
+        "level": 22,
+        "xpToNext": 2449,
+        "cumulativeXp": 23278,
+        "v67XpToNext": 1320,
+        "cb50XpToNext": 6490,
+        "actionScale": 1.63,
+        "bonusMaxHp": {
+          "crusader": 151,
+          "mage": 92,
+          "scout": 109,
+          "warden": 126
+        },
+        "pick": null
+      },
+      {
+        "level": 23,
+        "xpToNext": 2584,
+        "cumulativeXp": 25727,
+        "v67XpToNext": 1380,
+        "cb50XpToNext": 6892,
+        "actionScale": 1.66,
+        "bonusMaxHp": {
+          "crusader": 158,
+          "mage": 97,
+          "scout": 114,
+          "warden": 132
+        },
+        "pick": null
+      },
+      {
+        "level": 24,
+        "xpToNext": 2719,
+        "cumulativeXp": 28311,
+        "v67XpToNext": 1440,
+        "cb50XpToNext": 7299,
+        "actionScale": 1.69,
+        "bonusMaxHp": {
+          "crusader": 166,
+          "mage": 101,
+          "scout": 120,
+          "warden": 138
+        },
+        "pick": null
+      },
+      {
+        "level": 25,
+        "xpToNext": 2855,
+        "cumulativeXp": 31030,
+        "v67XpToNext": 1500,
+        "cb50XpToNext": 7713,
+        "actionScale": 1.72,
+        "bonusMaxHp": {
+          "crusader": 173,
+          "mage": 106,
+          "scout": 125,
+          "warden": 144
+        },
+        "pick": 5
+      },
+      {
+        "level": 26,
+        "xpToNext": 2993,
+        "cumulativeXp": 33885,
+        "v67XpToNext": 1560,
+        "cb50XpToNext": 8132,
+        "actionScale": 1.75,
+        "bonusMaxHp": {
+          "crusader": 180,
+          "mage": 110,
+          "scout": 130,
+          "warden": 150
+        },
+        "pick": null
+      },
+      {
+        "level": 27,
+        "xpToNext": 3132,
+        "cumulativeXp": 36878,
+        "v67XpToNext": 1620,
+        "cb50XpToNext": 8557,
+        "actionScale": 1.78,
+        "bonusMaxHp": {
+          "crusader": 187,
+          "mage": 114,
+          "scout": 135,
+          "warden": 156
+        },
+        "pick": null
+      },
+      {
+        "level": 28,
+        "xpToNext": 3271,
+        "cumulativeXp": 40010,
+        "v67XpToNext": 1680,
+        "cb50XpToNext": 8988,
+        "actionScale": 1.81,
+        "bonusMaxHp": {
+          "crusader": 194,
+          "mage": 119,
+          "scout": 140,
+          "warden": 162
+        },
+        "pick": null
+      },
+      {
+        "level": 29,
+        "xpToNext": 3412,
+        "cumulativeXp": 43281,
+        "v67XpToNext": 1740,
+        "cb50XpToNext": 9424,
+        "actionScale": 1.84,
+        "bonusMaxHp": {
+          "crusader": 202,
+          "mage": 123,
+          "scout": 146,
+          "warden": 168
+        },
+        "pick": null
+      },
+      {
+        "level": 30,
+        "xpToNext": 3554,
+        "cumulativeXp": 46693,
+        "v67XpToNext": 1800,
+        "cb50XpToNext": 9865,
+        "actionScale": 1.87,
+        "bonusMaxHp": {
+          "crusader": 209,
+          "mage": 128,
+          "scout": 151,
+          "warden": 174
+        },
+        "pick": 6
+      },
+      {
+        "level": 31,
+        "xpToNext": 3696,
+        "cumulativeXp": 50247,
+        "v67XpToNext": 1860,
+        "cb50XpToNext": 10312,
+        "actionScale": 1.9,
+        "bonusMaxHp": {
+          "crusader": 216,
+          "mage": 132,
+          "scout": 156,
+          "warden": 180
+        },
+        "pick": null
+      },
+      {
+        "level": 32,
+        "xpToNext": 3840,
+        "cumulativeXp": 53943,
+        "v67XpToNext": 1920,
+        "cb50XpToNext": 10763,
+        "actionScale": 1.93,
+        "bonusMaxHp": {
+          "crusader": 223,
+          "mage": 136,
+          "scout": 161,
+          "warden": 186
+        },
+        "pick": null
+      },
+      {
+        "level": 33,
+        "xpToNext": 3984,
+        "cumulativeXp": 57783,
+        "v67XpToNext": 1980,
+        "cb50XpToNext": 11220,
+        "actionScale": 1.96,
+        "bonusMaxHp": {
+          "crusader": 230,
+          "mage": 141,
+          "scout": 166,
+          "warden": 192
+        },
+        "pick": null
+      },
+      {
+        "level": 34,
+        "xpToNext": 4130,
+        "cumulativeXp": 61767,
+        "v67XpToNext": 2040,
+        "cb50XpToNext": 11681,
+        "actionScale": 1.99,
+        "bonusMaxHp": {
+          "crusader": 238,
+          "mage": 145,
+          "scout": 172,
+          "warden": 198
+        },
+        "pick": null
+      },
+      {
+        "level": 35,
+        "xpToNext": 4276,
+        "cumulativeXp": 65897,
+        "v67XpToNext": 2100,
+        "cb50XpToNext": 12148,
+        "actionScale": 2.02,
+        "bonusMaxHp": {
+          "crusader": 245,
+          "mage": 150,
+          "scout": 177,
+          "warden": 204
+        },
+        "pick": 7
+      },
+      {
+        "level": 36,
+        "xpToNext": 4423,
+        "cumulativeXp": 70173,
+        "v67XpToNext": 2160,
+        "cb50XpToNext": 12619,
+        "actionScale": 2.05,
+        "bonusMaxHp": {
+          "crusader": 252,
+          "mage": 154,
+          "scout": 182,
+          "warden": 210
+        },
+        "pick": null
+      },
+      {
+        "level": 37,
+        "xpToNext": 4571,
+        "cumulativeXp": 74596,
+        "v67XpToNext": 2220,
+        "cb50XpToNext": 13094,
+        "actionScale": 2.08,
+        "bonusMaxHp": {
+          "crusader": 259,
+          "mage": 158,
+          "scout": 187,
+          "warden": 216
+        },
+        "pick": null
+      },
+      {
+        "level": 38,
+        "xpToNext": 4719,
+        "cumulativeXp": 79167,
+        "v67XpToNext": 2280,
+        "cb50XpToNext": 13574,
+        "actionScale": 2.11,
+        "bonusMaxHp": {
+          "crusader": 266,
+          "mage": 163,
+          "scout": 192,
+          "warden": 222
+        },
+        "pick": null
+      },
+      {
+        "level": 39,
+        "xpToNext": 4869,
+        "cumulativeXp": 83886,
+        "v67XpToNext": 2340,
+        "cb50XpToNext": 14058,
+        "actionScale": 2.14,
+        "bonusMaxHp": {
+          "crusader": 274,
+          "mage": 167,
+          "scout": 198,
+          "warden": 228
+        },
+        "pick": null
+      },
+      {
+        "level": 40,
+        "xpToNext": null,
+        "cumulativeXp": 88755,
+        "v67XpToNext": 2400,
+        "cb50XpToNext": null,
+        "actionScale": 2.17,
+        "bonusMaxHp": {
+          "crusader": 281,
+          "mage": 172,
+          "scout": 203,
+          "warden": 234
+        },
+        "pick": 8
+      }
+    ],
+    "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+  },
+  "pacing": [
+    {
+      "id": "prologue",
+      "label": "Prologue — St Leonards: Dot's Bell → Form 27B → The Queue",
+      "strongholds": [
+        "Warrior Square Bandstand Vaults (tutorial run, optional)"
+      ],
+      "fromLevel": 1,
+      "toLevelGuaranteed": 3,
+      "guaranteedXp": 198,
+      "guaranteedGold": 180,
+      "rewards": [
+        {
+          "event": "dots_bell",
+          "xp": 49,
+          "gold": 40
+        },
+        {
+          "event": "form_27b",
+          "xp": 69,
+          "gold": 60
+        },
+        {
+          "event": "the_queue",
+          "xp": 80,
+          "gold": 80
+        }
+      ],
+      "enemyReferenceLevel": 1,
+      "enemyHpMultiplier": 1.0,
+      "enemyDamageMultiplier": 1.0,
+      "recommendedOnly": true,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "county1",
+      "label": "1st county freed — East Sussex on a normal first run",
+      "strongholds": [
+        "Hastings Town Hall — The Mayor's Filing",
+        "The Pier Head",
+        "West Hill Castle Keep",
+        "Pevensey Landing Stronghold"
+      ],
+      "fromLevel": 3,
+      "toLevelGuaranteed": 8,
+      "guaranteedXp": 2090,
+      "guaranteedGold": 120,
+      "rewards": [
+        {
+          "event": "county1:main_quests_complete",
+          "xp": 1045,
+          "gold": 60
+        },
+        {
+          "event": "county1:capstone_stronghold_first_clear",
+          "xp": 1045,
+          "gold": 60
+        }
+      ],
+      "enemyReferenceLevel": 3,
+      "enemyHpMultiplier": 1.06,
+      "enemyDamageMultiplier": 1.04,
+      "recommendedOnly": true,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "county2",
+      "label": "2nd county freed",
+      "strongholds": [
+        "Capstone Stronghold of the chosen county"
+      ],
+      "fromLevel": 8,
+      "toLevelGuaranteed": 12,
+      "guaranteedXp": 3583,
+      "guaranteedGold": 180,
+      "rewards": [
+        {
+          "event": "county2:main_quests_complete",
+          "xp": 1791,
+          "gold": 90
+        },
+        {
+          "event": "county2:capstone_stronghold_first_clear",
+          "xp": 1792,
+          "gold": 90
+        }
+      ],
+      "enemyReferenceLevel": 8,
+      "enemyHpMultiplier": 1.21,
+      "enemyDamageMultiplier": 1.14,
+      "recommendedOnly": true,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "county3",
+      "label": "3rd county freed",
+      "strongholds": [
+        "Capstone Stronghold of the chosen county"
+      ],
+      "fromLevel": 12,
+      "toLevelGuaranteed": 16,
+      "guaranteedXp": 5458,
+      "guaranteedGold": 220,
+      "rewards": [
+        {
+          "event": "county3:main_quests_complete",
+          "xp": 2729,
+          "gold": 110
+        },
+        {
+          "event": "county3:capstone_stronghold_first_clear",
+          "xp": 2729,
+          "gold": 110
+        }
+      ],
+      "enemyReferenceLevel": 12,
+      "enemyHpMultiplier": 1.33,
+      "enemyDamageMultiplier": 1.22,
+      "recommendedOnly": true,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "county4",
+      "label": "4th county freed",
+      "strongholds": [
+        "Capstone Stronghold of the chosen county"
+      ],
+      "fromLevel": 16,
+      "toLevelGuaranteed": 20,
+      "guaranteedXp": 7448,
+      "guaranteedGold": 300,
+      "rewards": [
+        {
+          "event": "county4:main_quests_complete",
+          "xp": 3724,
+          "gold": 150
+        },
+        {
+          "event": "county4:capstone_stronghold_first_clear",
+          "xp": 3724,
+          "gold": 150
+        }
+      ],
+      "enemyReferenceLevel": 16,
+      "enemyHpMultiplier": 1.45,
+      "enemyDamageMultiplier": 1.3,
+      "recommendedOnly": true,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "county5",
+      "label": "5th county freed",
+      "strongholds": [
+        "Capstone Stronghold of the chosen county"
+      ],
+      "fromLevel": 20,
+      "toLevelGuaranteed": 24,
+      "guaranteedXp": 9534,
+      "guaranteedGold": 340,
+      "rewards": [
+        {
+          "event": "county5:main_quests_complete",
+          "xp": 4767,
+          "gold": 170
+        },
+        {
+          "event": "county5:capstone_stronghold_first_clear",
+          "xp": 4767,
+          "gold": 170
+        }
+      ],
+      "enemyReferenceLevel": 20,
+      "enemyHpMultiplier": 1.57,
+      "enemyDamageMultiplier": 1.38,
+      "recommendedOnly": true,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "county6",
+      "label": "6th county freed",
+      "strongholds": [
+        "Capstone Stronghold of the chosen county"
+      ],
+      "fromLevel": 24,
+      "toLevelGuaranteed": 28,
+      "guaranteedXp": 11699,
+      "guaranteedGold": 400,
+      "rewards": [
+        {
+          "event": "county6:main_quests_complete",
+          "xp": 5849,
+          "gold": 200
+        },
+        {
+          "event": "county6:capstone_stronghold_first_clear",
+          "xp": 5850,
+          "gold": 200
+        }
+      ],
+      "enemyReferenceLevel": 24,
+      "enemyHpMultiplier": 1.69,
+      "enemyDamageMultiplier": 1.46,
+      "recommendedOnly": true,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "county7",
+      "label": "7th county freed",
+      "strongholds": [
+        "Capstone Stronghold of the chosen county"
+      ],
+      "fromLevel": 28,
+      "toLevelGuaranteed": 32,
+      "guaranteedXp": 13933,
+      "guaranteedGold": 440,
+      "rewards": [
+        {
+          "event": "county7:main_quests_complete",
+          "xp": 6966,
+          "gold": 220
+        },
+        {
+          "event": "county7:capstone_stronghold_first_clear",
+          "xp": 6967,
+          "gold": 220
+        }
+      ],
+      "enemyReferenceLevel": 28,
+      "enemyHpMultiplier": 1.81,
+      "enemyDamageMultiplier": 1.54,
+      "recommendedOnly": true,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "county8",
+      "label": "8th county freed — opens the London level band",
+      "strongholds": [
+        "Capstone Stronghold of the chosen county"
+      ],
+      "fromLevel": 32,
+      "toLevelGuaranteed": 36,
+      "guaranteedXp": 16230,
+      "guaranteedGold": 500,
+      "rewards": [
+        {
+          "event": "county8:main_quests_complete",
+          "xp": 8115,
+          "gold": 250
+        },
+        {
+          "event": "county8:capstone_stronghold_first_clear",
+          "xp": 8115,
+          "gold": 250
+        }
+      ],
+      "enemyReferenceLevel": 32,
+      "enemyHpMultiplier": 1.93,
+      "enemyDamageMultiplier": 1.62,
+      "recommendedOnly": true,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "london",
+      "label": "London",
+      "strongholds": [
+        "London Ministry of Quiet",
+        "Beneath the Great Beacon"
+      ],
+      "fromLevel": 36,
+      "toLevelGuaranteed": 40,
+      "guaranteedXp": 18582,
+      "guaranteedGold": 600,
+      "rewards": [
+        {
+          "event": "stronghold_first_clear:London Ministry of Quiet",
+          "xp": 9291,
+          "gold": 300
+        },
+        {
+          "event": "stronghold_first_clear:Beneath the Great Beacon",
+          "xp": 9291,
+          "gold": 300
+        }
+      ],
+      "enemyReferenceLevel": 36,
+      "enemyHpMultiplier": 2.05,
+      "enemyDamageMultiplier": 1.7,
+      "recommendedOnly": true,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    }
+  ],
+  "pacingRules": {
+    "order": "Campaign order: rewards follow the number of counties freed, not a fixed county sequence. First run still starts in St Leonards.",
+    "duplicateProtection": "Each campaign reward stage and each part is awarded once. Store awarded part IDs in the save.",
+    "countyFallback": "When a county is freed, award any unpaid parts of that county's campaign stage once. The capstone Stronghold award is the normal route.",
+    "extraCounties": "The 9th county, if completed before London, uses the county8 reward amounts as optional XP and gold. It does not shift London's stage. London always uses its own stage.",
+    "sideContent": "Optional; gives acceleration only. No grind gate."
+  },
+  "classes": {
+    "crusader": {
+      "name": "The Breakwater",
+      "hp": 180,
+      "mp": 50,
+      "dmg": 18,
+      "speed": 1.0,
+      "crit": 0.08,
+      "weapon": "SHIELD",
+      "skills": [
+        "Shoulder Check",
+        "NOT TONIGHT",
+        "Seawall Sweep"
+      ]
+    },
+    "mage": {
+      "name": "The Boffin",
+      "hp": 110,
+      "mp": 120,
+      "dmg": 12,
+      "speed": 0.95,
+      "crit": 0.08,
+      "weapon": "RIVET GUN",
+      "skills": [
+        "Tesla Kettle",
+        "Thermite Jam Jars",
+        "Peer Review"
+      ]
+    },
+    "scout": {
+      "name": "The Scrapper",
+      "hp": 130,
+      "mp": 70,
+      "dmg": 15,
+      "speed": 1.25,
+      "crit": 0.18,
+      "weapon": "CRICKET BAT",
+      "skills": [
+        "Slip In",
+        "Read Him",
+        "Three-Piece"
+      ]
+    },
+    "warden": {
+      "name": "The Street Medic",
+      "hp": 150,
+      "mp": 90,
+      "dmg": 13,
+      "speed": 1.0,
+      "crit": 0.08,
+      "weapon": "DEFIB",
+      "skills": [
+        "Patch Up",
+        "Beacon Barrier",
+        "Defib Overcharge"
+      ]
+    }
+  },
+  "branchRules": {
+    "branchesPerAbility": 2,
+    "maxRank": 2,
+    "rank2ReplacesRank1": true,
+    "picksBankable": true,
+    "initialPickLocation": "Beacon Phone, out of combat, not silenced; or helper station / freed Beacon under the same conditions",
+    "noContentGates": true,
+    "schedule": [
+      {
+        "pick": 1,
+        "level": 5,
+        "ability": "main",
+        "rank": 1,
+        "cost": {
+          "gold": 0,
+          "scrap": 0
+        },
+        "substituteAllowed": false,
+        "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+      },
+      {
+        "pick": 2,
+        "level": 10,
+        "ability": "skill1",
+        "rank": 1,
+        "cost": {
+          "gold": 40,
+          "scrap": 0
+        },
+        "substituteAllowed": false,
+        "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+      },
+      {
+        "pick": 3,
+        "level": 15,
+        "ability": "skill2",
+        "rank": 1,
+        "cost": {
+          "gold": 80,
+          "scrap": 0
+        },
+        "substituteAllowed": true,
+        "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it. The player may instead spend this pick on the main weapon or skill 1 substitute."
+      },
+      {
+        "pick": 4,
+        "level": 20,
+        "ability": "skill3",
+        "rank": 1,
+        "cost": {
+          "gold": 120,
+          "scrap": 0
+        },
+        "substituteAllowed": true,
+        "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it. The player may instead spend this pick on the main weapon or skill 1 substitute."
+      },
+      {
+        "pick": 5,
+        "level": 25,
+        "ability": "main",
+        "rank": 2,
+        "cost": {
+          "gold": 160,
+          "scrap": 0
+        },
+        "substituteAllowed": false,
+        "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+      },
+      {
+        "pick": 6,
+        "level": 30,
+        "ability": "skill1",
+        "rank": 2,
+        "cost": {
+          "gold": 200,
+          "scrap": 0
+        },
+        "substituteAllowed": false,
+        "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+      },
+      {
+        "pick": 7,
+        "level": 35,
+        "ability": "skill2",
+        "rank": 2,
+        "cost": {
+          "gold": 240,
+          "scrap": 0
+        },
+        "substituteAllowed": true,
+        "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it. The player may instead spend this pick on the main weapon or skill 1 substitute."
+      },
+      {
+        "pick": 8,
+        "level": 40,
+        "ability": "skill3",
+        "rank": 2,
+        "cost": {
+          "gold": 280,
+          "scrap": 0
+        },
+        "substituteAllowed": true,
+        "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it. The player may instead spend this pick on the main weapon or skill 1 substitute."
+      }
+    ],
+    "substitute": {
+      "id": "always_available_substitute",
+      "label": "Substitute for an optional skill 2–3 pick",
+      "description": "At each skill 2–3 pick, the player may instead take a substitute giving +5% main-weapon damage or +5% skill 1 damage/healing. Up to four substitutes, one for each of the four optional picks.",
+      "appliesToPicks": [
+        15,
+        20,
+        35,
+        40
+      ],
+      "choices": [
+        {
+          "id": "substitute_main",
+          "ability": "main",
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.05
+          }
+        },
+        {
+          "id": "substitute_skill1",
+          "ability": "skill1",
+          "effect": {
+            "type": "skill1_bonus",
+            "value": 0.05
+          },
+          "description": "+5% skill 1 damage, or +5% Patch Up healing for The Street Medic"
+        }
+      ],
+      "rules": "Replaces that pick entirely; the corresponding skill 2–3 does not receive a branch for that rank. If rank 1 of a skill was substituted, rank 2 of that pick must also be a substitute unless the player respecs. Same cost as the scheduled pick.",
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    "respec": {
+      "locations": [
+        "helper station",
+        "freed Beacon"
+      ],
+      "conditions": [
+        "out of combat",
+        "not silenced",
+        "not inside an active Stronghold"
+      ],
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "cooldownSeconds": 0,
+      "refund": "No currency refund is needed: previously paid picks remain paid. Respec clears choices and lets the player reassign the same earned picks immediately at no charge.",
+      "preserves": [
+        "level",
+        "XP",
+        "gold",
+        "scrap",
+        "charms",
+        "artefacts",
+        "current HP fraction"
+      ],
+      "restrictions": "Does not reset skill cooldowns or refill resources; cannot be used during silence."
+    },
+    "totalGoldForAllPicks": 1120,
+    "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+  },
+  "branches": [
+    {
+      "id": "crusader_main_a",
+      "classId": "crusader",
+      "ability": "main",
+      "action": "SHIELD",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 5,
+      "upgradeLevel": 25,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 5,
+          "cost": {
+            "gold": 0,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.15
+          },
+          "description": "+15% main-weapon damage"
+        },
+        {
+          "rank": 2,
+          "level": 25,
+          "cost": {
+            "gold": 160,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.25
+          },
+          "description": "+25% main-weapon damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "crusader_main_b",
+      "classId": "crusader",
+      "ability": "main",
+      "action": "SHIELD",
+      "branch": "B",
+      "label": "Secondary hit",
+      "unlockLevel": 5,
+      "upgradeLevel": 25,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 5,
+          "cost": {
+            "gold": 0,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "secondary_hit",
+            "value": 0.35,
+            "radius": 1.5,
+            "maxTargets": 1,
+            "requiresLineOfSight": true
+          },
+          "description": "Successful hit also strikes 1 other active enemy within 1.5 m of the target for 35% damage"
+        },
+        {
+          "rank": 2,
+          "level": 25,
+          "cost": {
+            "gold": 160,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "secondary_hit",
+            "value": 0.5,
+            "radius": 1.5,
+            "maxTargets": 1,
+            "requiresLineOfSight": true
+          },
+          "description": "Successful hit also strikes 1 other active enemy within 1.5 m of the target for 50% damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "crusader_skill1_a",
+      "classId": "crusader",
+      "ability": "skill1",
+      "action": "Shoulder Check",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 10,
+      "upgradeLevel": 30,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 10,
+          "cost": {
+            "gold": 40,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.2
+          },
+          "description": "+20% skill 1 damage"
+        },
+        {
+          "rank": 2,
+          "level": 30,
+          "cost": {
+            "gold": 200,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.35
+          },
+          "description": "+35% skill 1 damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "crusader_skill1_b",
+      "classId": "crusader",
+      "ability": "skill1",
+      "action": "Shoulder Check",
+      "branch": "B",
+      "label": "Reach",
+      "unlockLevel": 10,
+      "upgradeLevel": 30,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 10,
+          "cost": {
+            "gold": 40,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "radius_bonus",
+            "value": 0.5
+          },
+          "description": "+0.5 m radius"
+        },
+        {
+          "rank": 2,
+          "level": 30,
+          "cost": {
+            "gold": 200,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "radius_bonus",
+            "value": 1.0
+          },
+          "description": "+1.0 m radius"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "crusader_skill2_a",
+      "classId": "crusader",
+      "ability": "skill2",
+      "action": "NOT TONIGHT",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 15,
+      "upgradeLevel": 35,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 15,
+          "cost": {
+            "gold": 80,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.2
+          },
+          "description": "+20% damage"
+        },
+        {
+          "rank": 2,
+          "level": 35,
+          "cost": {
+            "gold": 240,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.35
+          },
+          "description": "+35% damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "crusader_skill2_b",
+      "classId": "crusader",
+      "ability": "skill2",
+      "action": "NOT TONIGHT",
+      "branch": "B",
+      "label": "Cooldown",
+      "unlockLevel": 15,
+      "upgradeLevel": 35,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 15,
+          "cost": {
+            "gold": 80,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.1
+          },
+          "description": "Cooldown −10%"
+        },
+        {
+          "rank": 2,
+          "level": 35,
+          "cost": {
+            "gold": 240,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.2
+          },
+          "description": "Cooldown −20%"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "crusader_skill3_a",
+      "classId": "crusader",
+      "ability": "skill3",
+      "action": "Seawall Sweep",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 20,
+      "upgradeLevel": 40,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 20,
+          "cost": {
+            "gold": 120,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.2
+          },
+          "description": "+20% damage"
+        },
+        {
+          "rank": 2,
+          "level": 40,
+          "cost": {
+            "gold": 280,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.35
+          },
+          "description": "+35% damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "crusader_skill3_b",
+      "classId": "crusader",
+      "ability": "skill3",
+      "action": "Seawall Sweep",
+      "branch": "B",
+      "label": "Reach",
+      "unlockLevel": 20,
+      "upgradeLevel": 40,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 20,
+          "cost": {
+            "gold": 120,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "radius_bonus",
+            "value": 0.5
+          },
+          "description": "+0.5 m radius"
+        },
+        {
+          "rank": 2,
+          "level": 40,
+          "cost": {
+            "gold": 280,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "radius_bonus",
+            "value": 1.0
+          },
+          "description": "+1.0 m radius"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "mage_main_a",
+      "classId": "mage",
+      "ability": "main",
+      "action": "RIVET GUN",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 5,
+      "upgradeLevel": 25,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 5,
+          "cost": {
+            "gold": 0,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.15
+          },
+          "description": "+15% main-weapon damage"
+        },
+        {
+          "rank": 2,
+          "level": 25,
+          "cost": {
+            "gold": 160,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.25
+          },
+          "description": "+25% main-weapon damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "mage_main_b",
+      "classId": "mage",
+      "ability": "main",
+      "action": "RIVET GUN",
+      "branch": "B",
+      "label": "Secondary hit",
+      "unlockLevel": 5,
+      "upgradeLevel": 25,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 5,
+          "cost": {
+            "gold": 0,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "secondary_hit",
+            "value": 0.35,
+            "radius": 2.5,
+            "maxTargets": 1,
+            "requiresLineOfSight": true
+          },
+          "description": "Successful hit also strikes 1 other active enemy within 2.5 m of the target for 35% damage"
+        },
+        {
+          "rank": 2,
+          "level": 25,
+          "cost": {
+            "gold": 160,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "secondary_hit",
+            "value": 0.5,
+            "radius": 2.5,
+            "maxTargets": 1,
+            "requiresLineOfSight": true
+          },
+          "description": "Successful hit also strikes 1 other active enemy within 2.5 m of the target for 50% damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "mage_skill1_a",
+      "classId": "mage",
+      "ability": "skill1",
+      "action": "Tesla Kettle",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 10,
+      "upgradeLevel": 30,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 10,
+          "cost": {
+            "gold": 40,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.2
+          },
+          "description": "+20% skill 1 damage"
+        },
+        {
+          "rank": 2,
+          "level": 30,
+          "cost": {
+            "gold": 200,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.35
+          },
+          "description": "+35% skill 1 damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "mage_skill1_b",
+      "classId": "mage",
+      "ability": "skill1",
+      "action": "Tesla Kettle",
+      "branch": "B",
+      "label": "Reach",
+      "unlockLevel": 10,
+      "upgradeLevel": 30,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 10,
+          "cost": {
+            "gold": 40,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "radius_bonus",
+            "value": 0.5
+          },
+          "description": "+0.5 m radius"
+        },
+        {
+          "rank": 2,
+          "level": 30,
+          "cost": {
+            "gold": 200,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "radius_bonus",
+            "value": 1.0
+          },
+          "description": "+1.0 m radius"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "mage_skill2_a",
+      "classId": "mage",
+      "ability": "skill2",
+      "action": "Thermite Jam Jars",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 15,
+      "upgradeLevel": 35,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 15,
+          "cost": {
+            "gold": 80,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.2
+          },
+          "description": "+20% damage"
+        },
+        {
+          "rank": 2,
+          "level": 35,
+          "cost": {
+            "gold": 240,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.35
+          },
+          "description": "+35% damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "mage_skill2_b",
+      "classId": "mage",
+      "ability": "skill2",
+      "action": "Thermite Jam Jars",
+      "branch": "B",
+      "label": "Reach",
+      "unlockLevel": 15,
+      "upgradeLevel": 35,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 15,
+          "cost": {
+            "gold": 80,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "radius_bonus",
+            "value": 0.5
+          },
+          "description": "+0.5 m radius"
+        },
+        {
+          "rank": 2,
+          "level": 35,
+          "cost": {
+            "gold": 240,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "radius_bonus",
+            "value": 1.0
+          },
+          "description": "+1.0 m radius"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "mage_skill3_a",
+      "classId": "mage",
+      "ability": "skill3",
+      "action": "Peer Review",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 20,
+      "upgradeLevel": 40,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 20,
+          "cost": {
+            "gold": 120,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.2
+          },
+          "description": "+20% damage"
+        },
+        {
+          "rank": 2,
+          "level": 40,
+          "cost": {
+            "gold": 280,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.35
+          },
+          "description": "+35% damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "mage_skill3_b",
+      "classId": "mage",
+      "ability": "skill3",
+      "action": "Peer Review",
+      "branch": "B",
+      "label": "Cooldown",
+      "unlockLevel": 20,
+      "upgradeLevel": 40,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 20,
+          "cost": {
+            "gold": 120,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.1
+          },
+          "description": "Cooldown −10%"
+        },
+        {
+          "rank": 2,
+          "level": 40,
+          "cost": {
+            "gold": 280,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.2
+          },
+          "description": "Cooldown −20%"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "scout_main_a",
+      "classId": "scout",
+      "ability": "main",
+      "action": "CRICKET BAT",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 5,
+      "upgradeLevel": 25,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 5,
+          "cost": {
+            "gold": 0,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.15
+          },
+          "description": "+15% main-weapon damage"
+        },
+        {
+          "rank": 2,
+          "level": 25,
+          "cost": {
+            "gold": 160,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.25
+          },
+          "description": "+25% main-weapon damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "scout_main_b",
+      "classId": "scout",
+      "ability": "main",
+      "action": "CRICKET BAT",
+      "branch": "B",
+      "label": "Critical hits",
+      "unlockLevel": 5,
+      "upgradeLevel": 25,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 5,
+          "cost": {
+            "gold": 0,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "crit_bonus",
+            "value": 0.05
+          },
+          "description": "+5 percentage points critical chance on main-weapon hits"
+        },
+        {
+          "rank": 2,
+          "level": 25,
+          "cost": {
+            "gold": 160,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "crit_bonus",
+            "value": 0.08
+          },
+          "description": "+8 percentage points critical chance on main-weapon hits"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "scout_skill1_a",
+      "classId": "scout",
+      "ability": "skill1",
+      "action": "Slip In",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 10,
+      "upgradeLevel": 30,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 10,
+          "cost": {
+            "gold": 40,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.2
+          },
+          "description": "+20% skill 1 damage"
+        },
+        {
+          "rank": 2,
+          "level": 30,
+          "cost": {
+            "gold": 200,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.35
+          },
+          "description": "+35% skill 1 damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "scout_skill1_b",
+      "classId": "scout",
+      "ability": "skill1",
+      "action": "Slip In",
+      "branch": "B",
+      "label": "Resource return",
+      "unlockLevel": 10,
+      "upgradeLevel": 30,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 10,
+          "cost": {
+            "gold": 40,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "resource_return",
+            "value": 4
+          },
+          "description": "Successful Slip In hit restores 4 MP"
+        },
+        {
+          "rank": 2,
+          "level": 30,
+          "cost": {
+            "gold": 200,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "resource_return",
+            "value": 7
+          },
+          "description": "Successful Slip In hit restores 7 MP"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "scout_skill2_a",
+      "classId": "scout",
+      "ability": "skill2",
+      "action": "Read Him",
+      "branch": "A",
+      "label": "Duration",
+      "unlockLevel": 15,
+      "upgradeLevel": 35,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 15,
+          "cost": {
+            "gold": 80,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "duration_bonus",
+            "value": 1.0
+          },
+          "description": "Read Him duration +1.0 s (4.0 → 5.0 s)"
+        },
+        {
+          "rank": 2,
+          "level": 35,
+          "cost": {
+            "gold": 240,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "duration_bonus",
+            "value": 2.0
+          },
+          "description": "Read Him duration +2.0 s (4.0 → 6.0 s)"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "scout_skill2_b",
+      "classId": "scout",
+      "ability": "skill2",
+      "action": "Read Him",
+      "branch": "B",
+      "label": "Resource",
+      "unlockLevel": 15,
+      "upgradeLevel": 35,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 15,
+          "cost": {
+            "gold": 80,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "resource_cost_reduction",
+            "value": 4
+          },
+          "description": "Read Him costs 4 less MP (22 → 18)"
+        },
+        {
+          "rank": 2,
+          "level": 35,
+          "cost": {
+            "gold": 240,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "resource_cost_reduction",
+            "value": 7
+          },
+          "description": "Read Him costs 7 less MP (22 → 15)"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "scout_skill3_a",
+      "classId": "scout",
+      "ability": "skill3",
+      "action": "Three-Piece",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 20,
+      "upgradeLevel": 40,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 20,
+          "cost": {
+            "gold": 120,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.2
+          },
+          "description": "+20% damage"
+        },
+        {
+          "rank": 2,
+          "level": 40,
+          "cost": {
+            "gold": 280,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.35
+          },
+          "description": "+35% damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "scout_skill3_b",
+      "classId": "scout",
+      "ability": "skill3",
+      "action": "Three-Piece",
+      "branch": "B",
+      "label": "Cooldown",
+      "unlockLevel": 20,
+      "upgradeLevel": 40,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 20,
+          "cost": {
+            "gold": 120,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.1
+          },
+          "description": "Cooldown −10%"
+        },
+        {
+          "rank": 2,
+          "level": 40,
+          "cost": {
+            "gold": 280,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.2
+          },
+          "description": "Cooldown −20%"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "warden_main_a",
+      "classId": "warden",
+      "ability": "main",
+      "action": "DEFIB",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 5,
+      "upgradeLevel": 25,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 5,
+          "cost": {
+            "gold": 0,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.15
+          },
+          "description": "+15% main-weapon damage"
+        },
+        {
+          "rank": 2,
+          "level": 25,
+          "cost": {
+            "gold": 160,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.25
+          },
+          "description": "+25% main-weapon damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "warden_main_b",
+      "classId": "warden",
+      "ability": "main",
+      "action": "DEFIB",
+      "branch": "B",
+      "label": "Secondary hit",
+      "unlockLevel": 5,
+      "upgradeLevel": 25,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 5,
+          "cost": {
+            "gold": 0,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "secondary_hit",
+            "value": 0.35,
+            "radius": 1.5,
+            "maxTargets": 1,
+            "requiresLineOfSight": true
+          },
+          "description": "Successful hit also strikes 1 other active enemy within 1.5 m of the target for 35% damage"
+        },
+        {
+          "rank": 2,
+          "level": 25,
+          "cost": {
+            "gold": 160,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "secondary_hit",
+            "value": 0.5,
+            "radius": 1.5,
+            "maxTargets": 1,
+            "requiresLineOfSight": true
+          },
+          "description": "Successful hit also strikes 1 other active enemy within 1.5 m of the target for 50% damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "warden_skill1_a",
+      "classId": "warden",
+      "ability": "skill1",
+      "action": "Patch Up",
+      "branch": "A",
+      "label": "Healing",
+      "unlockLevel": 10,
+      "upgradeLevel": 30,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 10,
+          "cost": {
+            "gold": 40,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "healing_bonus",
+            "value": 0.2
+          },
+          "description": "+20% Patch Up healing"
+        },
+        {
+          "rank": 2,
+          "level": 30,
+          "cost": {
+            "gold": 200,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "healing_bonus",
+            "value": 0.35
+          },
+          "description": "+35% Patch Up healing"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "warden_skill1_b",
+      "classId": "warden",
+      "ability": "skill1",
+      "action": "Patch Up",
+      "branch": "B",
+      "label": "Cooldown",
+      "unlockLevel": 10,
+      "upgradeLevel": 30,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": true,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 10,
+          "cost": {
+            "gold": 40,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.1
+          },
+          "description": "Patch Up cooldown −10%"
+        },
+        {
+          "rank": 2,
+          "level": 30,
+          "cost": {
+            "gold": 200,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.2
+          },
+          "description": "Patch Up cooldown −20%"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "warden_skill2_a",
+      "classId": "warden",
+      "ability": "skill2",
+      "action": "Beacon Barrier",
+      "branch": "A",
+      "label": "Barrier",
+      "unlockLevel": 15,
+      "upgradeLevel": 35,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 15,
+          "cost": {
+            "gold": 80,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "barrier_bonus",
+            "value": 0.2
+          },
+          "description": "+20% Beacon Barrier strength"
+        },
+        {
+          "rank": 2,
+          "level": 35,
+          "cost": {
+            "gold": 240,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "barrier_bonus",
+            "value": 0.35
+          },
+          "description": "+35% Beacon Barrier strength"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "warden_skill2_b",
+      "classId": "warden",
+      "ability": "skill2",
+      "action": "Beacon Barrier",
+      "branch": "B",
+      "label": "Cooldown",
+      "unlockLevel": 15,
+      "upgradeLevel": 35,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 15,
+          "cost": {
+            "gold": 80,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.1
+          },
+          "description": "Cooldown −10%"
+        },
+        {
+          "rank": 2,
+          "level": 35,
+          "cost": {
+            "gold": 240,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.2
+          },
+          "description": "Cooldown −20%"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "warden_skill3_a",
+      "classId": "warden",
+      "ability": "skill3",
+      "action": "Defib Overcharge",
+      "branch": "A",
+      "label": "Damage",
+      "unlockLevel": 20,
+      "upgradeLevel": 40,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 20,
+          "cost": {
+            "gold": 120,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.2
+          },
+          "description": "+20% damage"
+        },
+        {
+          "rank": 2,
+          "level": 40,
+          "cost": {
+            "gold": 280,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "damage_bonus",
+            "value": 0.35
+          },
+          "description": "+35% damage"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    },
+    {
+      "id": "warden_skill3_b",
+      "classId": "warden",
+      "ability": "skill3",
+      "action": "Defib Overcharge",
+      "branch": "B",
+      "label": "Cooldown",
+      "unlockLevel": 20,
+      "upgradeLevel": 40,
+      "optionsMutuallyExclusive": true,
+      "availableDuringSilence": false,
+      "ranks": [
+        {
+          "rank": 1,
+          "level": 20,
+          "cost": {
+            "gold": 120,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.1
+          },
+          "description": "Cooldown −10%"
+        },
+        {
+          "rank": 2,
+          "level": 40,
+          "cost": {
+            "gold": 280,
+            "scrap": 0
+          },
+          "effect": {
+            "type": "cooldown_reduction",
+            "value": 0.2
+          },
+          "description": "Cooldown −20%"
+        }
+      ],
+      "requiresSkills2or3": false,
+      "optionalSkillUpgrade": true,
+      "silenceSafety": "Optional upgrade to a skill that remains locked for the full 2.0 s during silence. It unlocks nothing, changes no silence rule, and no quest, puzzle, boss or progression step depends on it."
+    }
+  ],
+  "charmRules": {
+    "equipmentSlots": [
+      "weapon",
+      "armour",
+      "charm"
+    ],
+    "slots": [
+      {
+        "id": "charm_1",
+        "unlockStage": "prologue",
+        "levelFallback": 3,
+        "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+      }
+    ],
+    "maxSlots": 1,
+    "duplicates": false,
+    "stacking": false,
+    "swap": {
+      "locations": [
+        "helper station",
+        "freed Beacon"
+      ],
+      "costGold": 0,
+      "conditions": [
+        "out of combat",
+        "not silenced",
+        "not inside an active Stronghold"
+      ],
+      "hpRule": "Changing maximum HP preserves current HP fraction; swapping never grants a free heal."
+    },
+    "paidLoot": false,
+    "randomDrops": false,
+    "artefactsRemainEvidence": true,
+    "guarantee": "Completing a later milestone grants all earlier unearned charm groups. Reaching a group's levelFallback also grants it, for any county order.",
+    "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+  },
+  "charms": [
+    {
+      "id": "charm_knitted_wool",
+      "name": "Knitted wool",
+      "nameSource": "docs/RESISTANCE_IDENTITY.md:107",
+      "unlockStage": "prologue",
+      "levelFallback": 3,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "+5% maximum HP",
+      "effects": {
+        "maxHp_bonus": 0.05
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_harbour_brass",
+      "name": "Harbour brass",
+      "nameSource": "docs/CLASS_WEAPONS_ARMOUR.md:210",
+      "unlockStage": "prologue",
+      "levelFallback": 3,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "+6% main-weapon damage",
+      "effects": {
+        "main_damage_bonus": 0.06
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_gaffer_tape",
+      "name": "Gaffer tape",
+      "nameSource": "docs/RESISTANCE_IDENTITY.md:107",
+      "unlockStage": "county1",
+      "levelFallback": 8,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "−5% incoming damage from ordinary attacks",
+      "effects": {
+        "damage_reduction": 0.05
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_stade_net_twine",
+      "name": "Stade net-mending twine",
+      "nameSource": "docs/CLASS_WEAPONS_ARMOUR.md:210",
+      "unlockStage": "county1",
+      "levelFallback": 8,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "+5% movement speed",
+      "effects": {
+        "move_speed_bonus": 0.05
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_oast_canvas",
+      "name": "Oast-canvas",
+      "nameSource": "docs/CLASS_WEAPONS_ARMOUR.md:210",
+      "unlockStage": "county2",
+      "levelFallback": 12,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "−10% skill 1 cooldown",
+      "effects": {
+        "skill1_cooldown_reduction": 0.1
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_canterbury_brass",
+      "name": "Canterbury brass",
+      "nameSource": "docs/CLASS_WEAPONS_ARMOUR.md:232",
+      "unlockStage": "county2",
+      "levelFallback": 12,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "+0.5 resource per second (4.0 → 4.5)",
+      "effects": {
+        "resource_regen_add": 0.5
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_dockyard_leather",
+      "name": "Dockyard leather",
+      "nameSource": "docs/CLASS_WEAPONS_ARMOUR.md:210",
+      "unlockStage": "county3",
+      "levelFallback": 16,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "+15% potion healing",
+      "effects": {
+        "potion_healing_bonus": 0.15
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_doorstep_chalk_line",
+      "name": "Doorstep chalk line",
+      "nameSource": "game Crusade_Britain_v67_HUDTidy.html:8260",
+      "unlockStage": "county3",
+      "levelFallback": 16,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "+10% gold from enemy kills",
+      "effects": {
+        "kill_gold_bonus": 0.1
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_trauma_kit",
+      "name": "Trauma kit",
+      "nameSource": "docs/CLASS_WEAPONS_ARMOUR.md:165",
+      "unlockStage": "county4",
+      "levelFallback": 20,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "−15% skill 1 resource cost, rounded to nearest resource point",
+      "effects": {
+        "skill1_resource_reduction": 0.15
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_hand_wraps",
+      "name": "Hand wraps",
+      "nameSource": "docs/CLASS_WEAPONS_ARMOUR.md:55",
+      "unlockStage": "county4",
+      "levelFallback": 20,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "+4 percentage points critical chance on main weapon and skill 1",
+      "effects": {
+        "crit_bonus": 0.04
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_dover_harbour_plate",
+      "name": "Dover harbour plate",
+      "nameSource": "docs/CLASS_WEAPONS_ARMOUR.md:229",
+      "unlockStage": "county6",
+      "levelFallback": 28,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "+9% maximum HP",
+      "effects": {
+        "maxHp_bonus": 0.09
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_gumshield_case",
+      "name": "Gumshield case",
+      "nameSource": "docs/CLASS_WEAPONS_ARMOUR.md:55",
+      "unlockStage": "county6",
+      "levelFallback": 28,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "−12% incoming damage from ordinary attacks while HP is below 35%",
+      "effects": {
+        "damage_reduction": 0.12,
+        "hpBelow": 0.35
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_wet_wool_coat",
+      "name": "Wet wool coat",
+      "nameSource": "docs/RESISTANCE_IDENTITY.md:107",
+      "unlockStage": "county8",
+      "levelFallback": 36,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "−8% incoming damage from ordinary attacks",
+      "effects": {
+        "damage_reduction": 0.08
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    },
+    {
+      "id": "charm_lit_window",
+      "name": "Lit window",
+      "nameSource": "docs/RESISTANCE_IDENTITY.md:71",
+      "unlockStage": "county8",
+      "levelFallback": 36,
+      "cost": {
+        "gold": 0,
+        "scrap": 0
+      },
+      "acquisition": "guaranteed first-clear milestone reward; also granted on reaching levelFallback",
+      "description": "+4% main-weapon damage, +4% skill 1 damage, and +4% Patch Up healing",
+      "effects": {
+        "main_damage_bonus": 0.04,
+        "skill1_damage_bonus": 0.04,
+        "skill1_healing_bonus": 0.04
+      },
+      "classes": [
+        "crusader",
+        "mage",
+        "scout",
+        "warden"
+      ],
+      "isArtefact": false,
+      "activeDuringSilence": true,
+      "interactsWithSilence": false,
+      "requiresSkills2or3": false,
+      "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+    }
+  ],
+  "stackingCaps": {
+    "damageModifiers": "additive within each action, then multiply by level action scale",
+    "cooldownReductionMax": 0.3,
+    "critMax": 0.35,
+    "readHimTemporaryCrit": "remains 0.55 while active; afterwards return to the derived non-temporary crit",
+    "movementSpeedCharmBonusMax": 0.05,
+    "combinedDamageReductionMax": 0.2,
+    "combinedDamageReductionNote": "Armour mitigation plus charm reduction, multiplicative combination, capped at 20%. Outside-silence damage only.",
+    "maxHpCharmBonusMax": 0.1,
+    "secondaryHits": "Secondary hits cannot trigger further secondary hits or resource returns.",
+    "noNegativeStats": true,
+    "rounding": "Damage remains floor() in n_(); healing and maximum HP use Math.round(); resource costs use Math.round(), minimum 1."
+  },
+  "saveSchema": {
+    "key": "cb-progression-v1",
+    "v": 1,
+    "fields": {
+      "classId": "string",
+      "level": "integer 1..40",
+      "xp": "integer >= 0",
+      "gold": "integer >= 0",
+      "potions": "integer >= 0",
+      "branches": "per-class map of pick number to choice",
+      "substituteChoices": "represented in branches",
+      "ownedCharms": "array of charm IDs",
+      "equippedCharm": "charm ID or null",
+      "awardedRewards": "array of unique reward IDs",
+      "edgeUpgrade": "boolean"
+    },
+    "migration": "Existing saves: grant proposed XP once for previously completed quests; do not repay their gold or potions; restore honed edge. Live v67 character: preserve level up to 40 and fractional progress to the next level. Recompute stats. Back up before migration."
+  },
+  "decisionsForNeil": [
+    "Confirm level cap 40 (option B, previously approved), or choose cap 30 (A) or 50 (C).",
+    "Approve the XP curve round(60 × level^1.2) and the guaranteed main-path XP and gold rewards, including replacing the three prologue quest XP values.",
+    "Approve the revised level growth: maximum HP grows by 4% of class base HP per level, and all weapon damage, skill damage, healing and barrier values grow by 3% per level, with matching enemy scaling.",
+    "Approve eight branch picks every five levels, their gold costs, and the always-available substitute for the four optional skill 2–3 picks.",
+    "Approve free respec at helper stations and freed Beacons, instead of the scrap-cost respec mentioned in CLASS_WEAPONS_ARMOUR.md.",
+    "Approve one charm slot, the 14 charm names and effects, and charm acquisition that includes a level fallback.",
+    "Approve carrying progression into both existing Stronghold combat systems, and persisting the hero's level, XP, gold and potions."
+  ],
+  "strongholdAdapter": {
+    "scaleExistingBaseValues": true,
+    "heroHp": "Stronghold base HP * street derived max HP / class base HP",
+    "slotMapping": [
+      "main",
+      "skill1",
+      "skill2",
+      "skill3"
+    ],
+    "streetMedicV26": {
+      "skill1": "heal scaled Patch Up value",
+      "skill2": "apply scaled Beacon Barrier"
+    },
+    "secondaryHit": {
+      "maxAdditionalTargets": 1
+    },
+    "radiusBonus": {
+      "rank1AdditionalTargetDamageFraction": 0.2,
+      "rank2AdditionalTargetDamageFraction": 0.35
+    },
+    "singleBoss": "No extra damage from secondary-hit or radius branches when no other target exists.",
+    "silenceSafety": "Keeps all always-available actions working during silence; does not change silence timing, damage protection or potion cleanse, and gates no content."
+  },
+  "zone1EnemyScaling": {
+    "zone": "zone1-st-leonards",
+    "hp": 1,
+    "damage": 1
+  },
+  "classSwitching": "Preserve level, XP, gold and charms. Store branch choices per class. A class without saved choices receives the same number of paid picks, unassigned. Recompute derived stats after dh()."
+}
