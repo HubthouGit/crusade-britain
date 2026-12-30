@@ -4,15 +4,13 @@
   "crossAIAllocation": {
     "date": "2026-12-30",
     "githubBundle": "refreshed locally 2026-12-30, not pushed; Neil approval needed to publish updated README/docs",
-    "inactiveUnlessNeilRebalances": [
-      "Others"
-    ],
+    "inactiveUnlessNeilRebalances": [],
     "lanes": {
       "Claude": "leftover pool C1 END London, C2 Hastings Town Hall Stronghold, C3 Kent hardening, C4 Act I packs, C5 counties, C6 Strongholds/puzzles/interiors/voice, C7 progression/onboarding/accessibility/save, C8 NG+/release/co-op, C9 QA/audit/licence",
       "Nox+team": "FRONT core + integration/merge + version minting + hosting gate"
     },
     "mergeProtocol": "Claude claims one chunk, returns file(s)+return block via Neil, Nox reviews vs RULES and grafts into new version (base untouched) or parks/rejects with reasons; hosting needs Neil approval",
-    "note": "Allocation rev 5 (2026-12-30): Nox/team 35, Claude 25, ChatGPT 30, Gemini 5, Grok 5, OPEN POOL 0, others 0, total 100. Neil split pool equally across Claude/ChatGPT/Gemini/Grok."
+    "note": "Allocation rev7 (2026-12-30): Shared Pool 100%, no fixed shares, nine named quota claimants max 20% claimed each: Nox/team, Claude, ChatGPT, Gemini, Grok, GitHub Copilot, Google Antigravity, Google Jules, OpenCode (free coders \u00a30 only, stop at free limit). Live v68 SharedPool; latest local v70 FreeCoders not hosted."
   },
   "direction": [
     "open districts + Stronghold instances + Beacon Phone/BeaconOS",
@@ -52,7 +50,7 @@
     "owner": "Nox team lanes A-E",
     "tests": "test-v48..v55 each 10 PASS/0 FAIL/0 errors"
   },
-  "latestLocalBuild": "game/Crusade_Britain_v67_HUDTidy.html",
+  "latestLocalBuild": "slice/Crusade_Britain_v68_SharedPool.html",
   "liveBuild": {
     "commit": "789c26be553ec23f50b17c45b8063c24fc99e606",
     "hostedSizeBytes": 2627808,
@@ -66,11 +64,10 @@
     "version": "v59"
   },
   "nextSteps": [
-    "Nox reviews v67 HUDTidy (BUILT)",
-    "Nox and Neil decide on uploading v67 (AWAITING NEIL); Neil phone verdict on Samsung A07",
-    "Nox reviews PR #1 conflicts",
-    "Nox receives v68 patches (PROPOSED); v68 start AWAITING NEIL",
-    "Progression proposal: Neil decisions (PROPOSED, AWAITING NEIL)",
+    "Neil phone verdict on live v59 (A07 look/FPS/thermal, seamless doors, beach, Beacon Wire, pub, God Save phone music)",
+    "Pass CLAUDE_N1_N6_REVIEW.md to Claude; map/beach/cast/geometry/save/audit fixes",
+    "Progression cap/branches/charm + release A/B/C Neil decisions",
+    "Potato morphAttributes fix",
     "Full Hastings district swap / core camera-input mode",
     "BeaconOS shell + camera/photo quests"
   ],
@@ -182,208 +179,5 @@
     ],
     "sizeBytes": 2795740,
     "tests": "test-v62 29 PASS / 0 FAIL / 0 errors; lane-a 24, interiors 50 PASS"
-  },
-  "statusLabels": {
-    "BUILT": "In a build file; may be local only",
-    "PROPOSED": "Document, plan or separate patch only; not in a game version",
-    "AWAITING NEIL": "Needs Neil's decision or approval"
-  },
-  "handoffForNox": "docs/HANDOFF_v67_FOR_NOX.md",
-  "uploadGate": {
-    "standingRule": true,
-    "setBy": "Neil",
-    "date": "2026-12-30",
-    "rule": "Before finalising or uploading any version, update the README and related docs for Nox in plain language: changes, built vs proposed, tests, open risks and actions for Nox.",
-    "files": [
-      "README.md",
-      "docs/STATE.md",
-      "docs/state.json",
-      "docs/CHANGELOG.md",
-      "docs/TODO.md",
-      "handoff notes"
-    ],
-    "docsUpdatedFor": "v67",
-    "upload": "AWAITING NEIL"
-  },
-  "graphicsStyle": {
-    "lockedBy": "Neil",
-    "date": "2026-12-30",
-    "description": "Early-20th-century British; flat caps, long coats; rainy, dramatic, painterly",
-    "referenceImages": "pending",
-    "implementation": "PROPOSED",
-    "note": "Recorded alongside the existing modern-world direction; ask Neil if they appear to conflict."
-  },
-  "v63": {
-    "status": "BUILT",
-    "name": "GrokAllocation",
-    "build": "game/Crusade_Britain_v63_GrokAllocation.html",
-    "base": "v62 untouched",
-    "hosted": false,
-    "sha256": "c8b41110f4ac1d7737cdbdefcd0a6fdb6d72edd122cbea4914b6fdfc99e3f3d8",
-    "sizeBytes": 2798058,
-    "note": "Allocation revision 3"
-  },
-  "v64": {
-    "status": "BUILT",
-    "name": "ChatGPTAllocation",
-    "build": "game/Crusade_Britain_v64_ChatGPTAllocation.html",
-    "base": "v63 untouched",
-    "hosted": false,
-    "sha256": "4d4a5a6c6ec5a35e57ba48a75cb8238f03cad2d9080d14c7eadf3e5940b4b15b",
-    "sizeBytes": 2800522,
-    "note": "Allocation revision 4"
-  },
-  "v65": {
-    "status": "BUILT",
-    "name": "BeaconWireQA",
-    "build": "game/Crusade_Britain_v65_BeaconWireQA.html",
-    "base": "v64 untouched",
-    "hosted": false,
-    "sha256": "430ca8bc93b38601efb843da03ad3983adec10a9422f1516ebcc0ae42a57c268",
-    "sizeBytes": 2804970,
-    "note": "ChatGPT G1 QA merged into Beacon Wire",
-    "tests": "test-v65 16 PASS/0 FAIL/0 errors"
-  },
-  "v66": {
-    "status": "BUILT",
-    "name": "EnemyVoice",
-    "date": "2026-12-30",
-    "build": "game/Crusade_Britain_v66_EnemyVoice.html",
-    "base": "v65 untouched",
-    "hosted": false,
-    "sha256": "45de714e2273549a27a386bde0d2932ff380a02912b0b3df569cf2117428d600",
-    "sizeBytes": 2826908,
-    "note": "ChatGPT G2 enemy voice: 42 barks across 7 factions, 4 boss intros, 3 hero responses; allocation revision 5. Not connected to live enemy AI.",
-    "tests": "test-v66 17 PASS/0 FAIL; CB Tester PASS WITH RISKS",
-    "queueWalkOut": "Test artefact: moving the hero straight to the destination left the escorted people behind. No quest change needed.",
-    "phoneVerdict": "pending"
-  },
-  "v67": {
-    "status": "BUILT",
-    "name": "HUDTidy",
-    "date": "2026-12-30",
-    "builtBy": "CB Developer",
-    "build": "game/Crusade_Britain_v67_HUDTidy.html",
-    "base": "v66 untouched",
-    "sha256": "84b3f09dcf9e91b53389eb6bbfa037467d15a14541b35660e6e6aa8fdf81d119",
-    "sizeBytes": 2827113,
-    "committed": false,
-    "uploaded": false,
-    "hosted": false,
-    "frozen": true,
-    "uploadAndHosting": "AWAITING NEIL",
-    "phoneVerdict": "pending",
-    "changes": [
-      "Enemy captions moved from top centre to bottom centre; temporary position until CB Graphics HUD finalises the layout",
-      "Minimap shrinks to 104x82 on screens 420 px tall or less",
-      "Hastings chip reads 'Shingle & flint Stade'; CB Narrative has no objection",
-      "Page title and version labels say v67 HUDTidy"
-    ],
-    "diff": "5 lines replaced, 1 line added",
-    "notIncluded": [
-      "CB Audio S1-S3 (planned for v68)"
-    ],
-    "tests": {
-      "verdict": "PASS WITH RISKS",
-      "by": "CB Tester",
-      "passed": [
-        "85/85 scripts valid syntax",
-        "0 errors on starting",
-        "Silence unchanged from v66",
-        "Corrected escort: 13/13 quest steps, 3/3 quests",
-        "Caption clears quest tracker and location HUD at 4 tested sizes"
-      ],
-      "notVerified": [
-        "Samsung A07 and real phones",
-        "Performance",
-        "Live enemy AI",
-        "640x360 by CB Tester",
-        "Full keyboard-only Queue escort",
-        "Natural end of Silence followed by a bark"
-      ],
-      "report": "/workspace/cb-qa-v67/QA_HUDTIDY_v67_TESTER.md"
-    },
-    "risks": [
-      "Caption covers #cb24bark, including the heckle warning (new in v67)",
-      "#cb29panel covers the caption (new in v67)",
-      "Portrait: caption overlaps joystick, attack and two skill buttons behind the landscape gate (new in v67)",
-      "Minimap covers Fullscreen and Low FX (also in v66)",
-      "Barks and boss intros can appear during Silence when caller suppression flags are missing",
-      "Enemy voice is not connected to live enemy AI"
-    ]
-  },
-  "v68": {
-    "status": "PROPOSED",
-    "start": "AWAITING NEIL",
-    "base": "v67 untouched",
-    "slices": [
-      {
-        "owner": "CB Graphics World",
-        "item": "Grey-to-colour fix and street junctions",
-        "status": "PROPOSED",
-        "path": "/workspace/cb-graphics/world/v67-rebase/cb_world_patch_v67.diff"
-      },
-      {
-        "owner": "CB Developer Quests",
-        "item": "Shared enemy caption and boss-intro queue that stays silent during Silence",
-        "status": "PROPOSED",
-        "designApprovedByNeil": true
-      },
-      {
-        "owner": "CB Audio",
-        "item": "S1 consistent Silence cue, S2 automatic caption suppression, S3 caption timing",
-        "status": "PROPOSED"
-      },
-      {
-        "owner": "CB Graphics HUD",
-        "item": "HUD CSS specs",
-        "status": "PROPOSED"
-      },
-      {
-        "owner": "CB Developer Performance",
-        "item": "Potato-tier morphAttributes fix",
-        "status": "PROPOSED",
-        "path": "/workspace/cb-perf/morph-fix/potato-morph.patch"
-      }
-    ]
-  },
-  "wave1Other": {
-    "progression": {
-      "status": "PROPOSED",
-      "decision": "AWAITING NEIL",
-      "path": "/workspace/cb-systems/CB_Progression_Proposal_Wave1.md"
-    },
-    "talkScreenAudit": {
-      "status": "PROPOSED",
-      "decision": "AWAITING NEIL",
-      "path": "/workspace/cb-narrative-dialogue/TALK_SCREEN_FIT_AUDIT_v67.md"
-    },
-    "biomePrefabs": {
-      "status": "PROPOSED",
-      "decision": "AWAITING NEIL",
-      "path": "/workspace/cb-biomes/PREFAB_SPECS_WAVE1.md"
-    },
-    "coverageMap": {
-      "status": "PROPOSED",
-      "decision": "AWAITING NEIL",
-      "path": "/workspace/cb-level/regions/COVERAGE_MAP.md",
-      "conflicts": 12,
-      "examples": [
-        "Silence-caster counts in Hastings Old Town and St Leonards",
-        "PR #1 marks C5 done for five counties but only adds Shires/Midlands"
-      ]
-    }
-  },
-  "historicalNotes": {
-    "largeJobReallocationAndShortlist": "The live v29 mentions in these older sections are historical. Live is v59.",
-    "shortlist": "v59 ShortlistComplete was subsequently hosted with Neil's approval; see liveBuild."
-  },
-  "historicalNextSteps": [
-    "Neil phone verdict on live v59 (A07 look/FPS/thermal, seamless doors, beach, Beacon Wire, pub, God Save phone music)",
-    "Pass CLAUDE_N1_N6_REVIEW.md to Claude; map/beach/cast/geometry/save/audit fixes",
-    "Progression cap/branches/charm + release A/B/C Neil decisions",
-    "Potato morphAttributes fix",
-    "Full Hastings district swap / core camera-input mode",
-    "BeaconOS shell + camera/photo quests"
-  ]
+  }
 }

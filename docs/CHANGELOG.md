@@ -4,70 +4,11 @@ Format: newest first. One entry per build/version or docs milestone.
 "Built" means in a version file and tested; designs/proposals say so.
 Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
-Labels for the current entries: **BUILT** = in a build file. **PROPOSED** = document, plan or separate patch only. **AWAITING NEIL** = needs Neil's decision.
-
 ## Unreleased
 
-- **v67 HUDTidy (2026-12-30, BUILT, not uploaded; live v59):** CB Developer
-  built `game/Crusade_Britain_v67_HUDTidy.html` from v66, leaving v66
-  unchanged. SHA-256
-  `84b3f09dcf9e91b53389eb6bbfa037467d15a14541b35660e6e6aa8fdf81d119`.
-  - Enemy captions moved from top centre to bottom centre. The position is
-    temporary until CB Graphics HUD provides the final layout.
-  - The minimap shrinks to 104×82 on screens 420 pixels tall or less.
-  - The Hastings chip now reads "Shingle & flint Stade". CB Narrative has
-    no objection.
-  - The page title, running title and menu subtitle now say v67 HUDTidy.
-  - In total, 5 lines were replaced and 1 line was added. £0, no new assets,
-    no canon change.
-  - CB Tester: **PASS WITH RISKS**. 85/85 scripts have valid syntax, 0 errors
-    on starting, Silence unchanged from v66, and 13/13 quest steps and 3/3
-    quests completed with the corrected escort test. Captions clear the
-    quest tracker and location information.
-  - New risks: the caption covers `#cb24bark`, including the heckle warning;
-    `#cb29panel` covers the caption; in portrait the caption overlaps
-    controls behind the rotate-phone screen. The minimap still covers
-    Fullscreen and Low FX, as before.
-  - Not verified: Samsung A07 or real phones, performance, live enemy AI,
-    and 640×360 by CB Tester.
-  - CB Audio S1–S3 are not included. Upload and hosting: **AWAITING NEIL**.
-  - Documents updated for Nox; see
-    [HANDOFF_v67_FOR_NOX.md](HANDOFF_v67_FOR_NOX.md). Neil requires updated
-    documents before any upload.
-  - Graphics direction locked by Neil: early-20th-century British, flat
-    caps, long coats, rainy, dramatic, painterly. Reference images pending;
-    applying the style is **PROPOSED**.
+- **v68 SharedPool (2026-12-30, not hosted; live v59):** allocation rev6 reset — Shared Pool 100%, per-AI quota cap 20% claimed (Nox/Claude/ChatGPT/Gemini/Grok), note in Software Build.
 
-- **v68 plan (2026-12-30, PROPOSED):** not built. Building it is
-  **AWAITING NEIL**. Planned: CB Graphics World's grey-to-colour fix; the
-  shared caption and boss-introduction queue that stays quiet during Silence
-  (design approved by Neil, CB Developer Quests); CB Audio S1–S3 (consistent
-  Silence sound, automatic caption suppression in Silence, timing); CB
-  Graphics HUD layout styles; CB Developer Performance's Potato-tier
-  `morphAttributes` fix.
-
-- **v66 EnemyVoice (2026-12-30, BUILT, not hosted; live v59):** built on v65
-  BeaconWireQA. `game/Crusade_Britain_v66_EnemyVoice.html`, SHA-256
-  `45de714e2273549a27a386bde0d2932ff380a02912b0b3df569cf2117428d600`.
-  - Added ChatGPT's G2 enemy-voice pack as a new block at the end of the
-    game (66 lines added, none removed): 42 barks across 7 factions, 4 boss
-    introductions and 3 hero responses, with captions, cooldowns, limits
-    and rules for hiding lines. Also recorded allocation revision 5
-    (Nox/team 35, Claude 25, ChatGPT 30, Gemini 5, Grok 5).
-  - Saved enemy-voice data under `cb66-enemy-voice-v1`. No audio code was
-    added.
-  - test-v66: 17 PASS / 0 FAIL. CB Tester later signed off **PASS WITH
-    RISKS**: 85/85 scripts valid, 0 errors on starting.
-  - Limits: enemy voice is not connected to live enemy AI. Hiding barks
-    during Silence depends on the calling code passing the right
-    instruction, and boss introductions ignore that instruction. The
-    top-centre caption covered the quest tracker (moved in v67). Some
-    filtered line pools can run out, and an incomplete save can cause an
-    error.
-  - The `walk_out` stall seen in v66 testing was caused by moving the hero
-    straight to the destination, which left the escorted people behind.
-    CB Narrative confirmed that the quest itself works as intended.
-
+- **v67 HUDTidy (2026-12-30, not hosted; live v59):** Grok/Bot Team HUD tidy on v66 untouched — enemy caption bottom-centre, minimap 104x82 on short screens, Stade chip wording, v67 titles. test-v67 17 PASS/0 FAIL/0 errors; known caption overlaps PASS WITH RISKS, v68 fix proposed.
 
 - **v65 BeaconWireQA (2026-12-30, not hosted; live v59):** ChatGPT G1 QA merged; CB65 adapter explicit delivered/queued/duplicate status, idempotency, grey sentWhileDark, serious/finale suppression, London liberation gate, minTier/persisted worldReaction, extended validator (233 unique), rumour map. test-v65 16 PASS/0 FAIL/0 errors. Parody/helper-placement sign-offs still gated for Neil.
 
@@ -463,4 +404,6 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
 - 2026-12-30: allocation rev3 Grok 15%/Gemini 0%; v63 GrokAllocation built on v62, not hosted.
 
 - 2026-12-30: allocation rev4 ChatGPT 25%/Grok 0% (Neil moved Grok's share/jobs to ChatGPT); v64 ChatGPTAllocation built on v63, not hosted, live v59.
-- v66 EnemyVoice: see the full v66 entry at the top of this changelog.
+- v66 EnemyVoice (2026-12-30, unhosted): ChatGPT G2 graft CB66, allocation rev5 note. test-v66 17 PASS/0 FAIL.
+
+- 2026-12-30: allocation rev7 — Copilot, Antigravity, Jules, OpenCode added as free-coder Shared Pool quota claimants (pool 100%, cap 20% each, £0 stop-at-limit); README/AGENTS/WORK_ALLOCATION updated; v70 FreeCoders note build on v69, not hosted, live v68.

@@ -11,7 +11,30 @@ versions get silently reverted. Neil is boss; Nox integrates; every AI
 leaves progress in the pack (AGENTS.md protocol).
 
 
-## OPEN ADJUSTABLE POOL — Neil, 2026-12-30 (current percentages; supersedes fixed tables below)
+## SHARED POOL QUOTA rev7 — free coders added (Neil, 2026-12-30; current, supersedes rev6 list + open-pool table below)
+
+**Chain of command (Neil, 2026-12-30): Neil is boss; Nox is second-in-command. Every other AI in the pool asks Neil directly for permission — not Nox.** Nox coordinates, reviews and merges work Neil has approved; Nox does not grant permission in Neil's place. If Neil has not said yes, it is not approved.
+
+
+Gemini ran out of usage; Neil added every free Android coding option
+to the quota. **Shared Pool 100%, no fixed shares, max 20% claimed
+at a time per AI, total claimed ≤100%.** Nine named claimants:
+Nox/team, Claude, ChatGPT, Gemini, Grok, **GitHub Copilot** (Free:
+2,000 completions/month + limited chat/agent; small fixes/QA
+in-repo), **Google Antigravity** (free weekly agent quota),
+**Google Jules** (free ~15 tasks/day; async tasks), **OpenCode**
+(open-source, free models, no account). Free tiers checked Dec
+2026 and change without warning. **£0 only: stop at the free limit,
+never pay/add a card/start a converting trial.** Claim via Neil/Nox
+before starting, one active claim, claimed files only, return block
+via Neil, Nox merges; quota grants no canon/hosting/publishing/
+spending/version-minting rights. Full text:
+`ALLOCATION_REV7_FREE_CODERS.md`; machine-readable
+`allocation.json` revision 7.
+**Open jobs: `POOL_JOB_LIST.md`** — claim one job ID at a time.
+
+
+## OPEN ADJUSTABLE POOL (history — rev1–rev5; rev6 reset, rev7 above governs) — Neil, 2026-12-30 (current percentages; supersedes fixed tables below)
 
 Neil said: with the other-AI allocations in the reading, **leave a
 percentage open so any of them can adjust it, save the file, and send it

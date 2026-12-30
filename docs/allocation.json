@@ -52,26 +52,66 @@
       "date": "2026-12-30",
       "reason": "Neil: reset all AI allocations, Grok etc take work, Shared Pool quota.",
       "revision": 6,
+      "status": "superseded-by-revision-7"
+    },
+    {
+      "by": "Nox, on Neil instruction",
+      "change": "Added GitHub Copilot, Google Antigravity, Google Jules and OpenCode as named FREE CODER quota claimants. Shared Pool stays 100%, all fixed shares 0, per-AI quota cap 20% claimed at a time, total claimed <=100. Nine named AIs now: Nox/team, Claude, ChatGPT, Gemini, Grok, Copilot, Antigravity, Jules, OpenCode.",
+      "chunkClaimed": "Free coders claim small well-scoped code/QA chunks from Shared Pool via Neil/Nox; no duplicate C/N/L/G work; returns merged by Nox.",
+      "date": "2026-12-30",
+      "reason": "Neil: Gemini ran out of usage; add all mentioned free Android options to the quota to code; update README and protocols.",
+      "revision": 7,
       "status": "current - logged by Nox 2026-12-30"
     }
   ],
-  "allocationRevision": 6,
-  "authority": "Neil (boss, final word). Nox merges returned adjustments and logs them.",
+  "allocationRevision": 7,
+  "authority": "Neil (boss, final word). Nox is second-in-command: coordinates, reviews and merges Neil-approved work, but does not grant permission. Every other pool AI asks Neil directly for permission, not Nox.",
   "capsPercent": {
     "anySingleAiClaimedQuota": 20,
     "sharedPool": 100
   },
+  "chainOfCommand": {
+    "boss": "Neil",
+    "rule": "Pool AIs ask Neil directly for permission, not Nox. Nox coordinates/reviews/merges only work Neil approved.",
+    "secondInCommand": "Nox"
+  },
   "floorsPercent": {
     "anyAiWithAnActiveClaim": 5
   },
-  "instruction": "Rev6 RESET: no fixed shares. Shared Pool = 100% of remaining work. Each named AI (Nox/team, Claude, ChatGPT, Gemini, Grok) may claim chunks up to 20% quota at a time, logged via Neil/Nox; total claimed must not exceed 100. Neil boss/final word; Nox merges.",
+  "freeCoders": {
+    "antigravity": {
+      "cost": "\u00a30 free tier only; stop at limit; no card, no paid model/key without Neil",
+      "name": "Google Antigravity",
+      "role": "FREE CODER quota claim (max 20%): agent coding tasks from claimed chunks. Free individual tier, weekly agent quota (size unpublished, checked Dec 2026); stop at limit, never pay."
+    },
+    "copilot": {
+      "cost": "\u00a30 free tier only; stop at limit; no card, no paid model/key without Neil",
+      "name": "GitHub Copilot (Free)",
+      "role": "FREE CODER quota claim (max 20%): small code fixes, QA checks, explanations inside the repo (GitHub app/browser on Android). Free tier checked Dec 2026: 2,000 completions/month + limited chat/agent; stop at limit, never pay/add card."
+    },
+    "jules": {
+      "cost": "\u00a30 free tier only; stop at limit; no card, no paid model/key without Neil",
+      "name": "Google Jules",
+      "role": "FREE CODER quota claim (max 20%): async coding tasks / PR-style returns. Free tier checked Dec 2026: ~15 tasks/day; stop at limit, never pay."
+    },
+    "opencode": {
+      "cost": "\u00a30 free tier only; stop at limit; no card, no paid model/key without Neil",
+      "name": "OpenCode",
+      "role": "FREE CODER quota claim (max 20%): open-source coding agent with free models, no account needed for free models (checked Dec 2026); free-model list can change; never connect a paid model/key without Neil."
+    }
+  },
+  "instruction": "Rev7: Shared Pool = 100% of remaining work, no fixed shares. Nine named AIs (Nox/team, Claude, ChatGPT, Gemini, Grok, GitHub Copilot, Google Antigravity, Google Jules, OpenCode) may claim chunks up to 20% quota at a time, permission from Neil directly (not Nox); logged by Nox; total claimed must not exceed 100. Free coders: \u00a30 free tiers only - stop at the free limit, never pay, never add a card. Neil boss/final word; Nox merges.",
   "lanes": {
-    "noxTeam": "FRONT + integration/version minting/hosting gate; work by Shared Pool quota claim (max 20%)",
-    "claude": "Shared Pool quota claim (max 20% claimed at a time) via Neil/Nox",
+    "antigravity": "FREE CODER quota claim (max 20%): agent coding tasks from claimed chunks. Free individual tier, weekly agent quota (size unpublished, checked Dec 2026); stop at limit, never pay.",
     "chatgpt": "Shared Pool quota claim (max 20% claimed at a time) via Neil/Nox",
+    "claude": "Shared Pool quota claim (max 20% claimed at a time) via Neil/Nox",
+    "copilot": "FREE CODER quota claim (max 20%): small code fixes, QA checks, explanations inside the repo (GitHub app/browser on Android). Free tier checked Dec 2026: 2,000 completions/month + limited chat/agent; stop at limit, never pay/add card.",
     "gemini": "Shared Pool quota claim (max 20% claimed at a time) via Neil/Nox",
     "grok": "Shared Pool quota claim (max 20% claimed at a time) via Neil/Nox",
-    "openAdjustablePool": "SHARED POOL 100% at rev6 - all remaining work, drawn by quota claim",
+    "jules": "FREE CODER quota claim (max 20%): async coding tasks / PR-style returns. Free tier checked Dec 2026: ~15 tasks/day; stop at limit, never pay.",
+    "noxTeam": "FRONT + integration/version minting/hosting gate; work by Shared Pool quota claim (max 20%)",
+    "openAdjustablePool": "SHARED POOL 100% at rev7 - all remaining work, drawn by quota claim",
+    "opencode": "FREE CODER quota claim (max 20%): open-source coding agent with free models, no account needed for free models (checked Dec 2026); free-model list can change; never connect a paid model/key without Neil.",
     "othersUnnamed": "0 until Neil names them, then Shared Pool quota claim"
   },
   "nextAdjustmentTemplate": {
@@ -84,28 +124,36 @@
     "status": "proposed-until-returned-via-Neil-and-logged-by-Nox"
   },
   "schemaVersion": 1,
-  "sharesPercentOfRemainingWork": {
-    "noxTeam": 0,
-    "claude": 0,
-    "chatgpt": 0,
-    "gemini": 0,
-    "grok": 0,
-    "openAdjustablePool": 100,
-    "othersUnnamed": 0
-  },
-  "totalMustEqual": 100,
-  "updated": "2026-12-30",
   "sharedPoolQuota": {
-    "poolPercent": 100,
-    "perAiQuotaCapPercent": 20,
+    "minClaimPercent": 5,
     "namedAis": [
       "noxTeam",
       "claude",
       "chatgpt",
       "gemini",
-      "grok"
+      "grok",
+      "copilot",
+      "antigravity",
+      "jules",
+      "opencode"
     ],
-    "minClaimPercent": 5,
-    "rule": "Claim chunk + % via Neil/Nox before starting; release quota on delivery; no duplicate claims."
-  }
+    "perAiQuotaCapPercent": 20,
+    "poolPercent": 100,
+    "rule": "Claim chunk + % via Neil/Nox before starting; release quota on delivery; no duplicate claims. Free coders (Copilot/Antigravity/Jules/OpenCode): free tier only, stop at limit."
+  },
+  "sharesPercentOfRemainingWork": {
+    "antigravity": 0,
+    "chatgpt": 0,
+    "claude": 0,
+    "copilot": 0,
+    "gemini": 0,
+    "grok": 0,
+    "jules": 0,
+    "noxTeam": 0,
+    "openAdjustablePool": 100,
+    "opencode": 0,
+    "othersUnnamed": 0
+  },
+  "totalMustEqual": 100,
+  "updated": "2026-12-30"
 }

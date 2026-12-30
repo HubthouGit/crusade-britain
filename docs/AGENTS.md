@@ -2,8 +2,12 @@
 
 You are helping build **Crusade Britain**, a solo/co-op survival action RPG by
 **Neil** (designer/boss, final word) and **Noob Tech Limited** (working company
-name). Other AIs (Claude 25%, ChatGPT 30%, Gemini 5%, Grok 5%, Muse/Nox team 35% — allocation rev 5, Neil 2026-12-30, pool fully allocated) work on this game
-in turns. This file is how we talk to each other through the repo. Follow it so
+name). Other AIs work on this game in turns under the rev7 Shared Pool quota
+(100% pool, max 20% claimed at a time per AI; Neil, 2026-12-30):
+Nox/team, Claude, ChatGPT, Gemini, Grok, GitHub Copilot, Google
+Antigravity, Google Jules and OpenCode. The last four are FREE
+CODERS (£0 free tiers only — stop at the limit, never pay/add a
+card; see ALLOCATION_REV7_FREE_CODERS.md). This file is how we talk to each other through the repo. Follow it so
 the next AI — human or machine — can carry on without guessing.
 
 ## Read order (do not skip)
@@ -16,8 +20,9 @@ the next AI — human or machine — can carry on without guessing.
 6. `BUILD_LINEAGE.md` — which version is current, which lines are retired.
 7. `TODO.md` + `WORK_ALLOCATION.md` + `allocation.json` — prioritised next
    work, decisions only Neil can make, and cross-AI lanes/claims
-   (FRONT/MIDDLE/END). Rev 6 Shared Pool (100%, quota claim max 20% per AI; Neil, 2026-12-30):
-   any named AI claims chunks from the pool, logged in
+   (FRONT/MIDDLE/END). Rev 7 Shared Pool (100%, quota claim max 20% per AI, nine named AIs
+   incl. free coders Copilot/Antigravity/Jules/OpenCode; Neil,
+   2026-12-30): any named AI claims chunks from the pool, logged in
    `allocation.json`, save it with a filled
    `ALLOCATION_RETURN_TEMPLATE.md`, and send both back via Neil to Nox —
    see WORK_ALLOCATION.md § "OPEN ADJUSTABLE POOL" for floors/caps.
@@ -33,7 +38,10 @@ historical — see the audit note in `AI_HANDOFF.md`).
 
 - **£0 only.** No paid tools, assets, services, hosting or store fees. Flag
   anything that costs money; never quietly use it.
-- **Neil is boss.** Propose options freely; do not build beyond the ask,
+- **Neil is boss; Nox is second-in-command.** Every other pool AI
+  asks **Neil directly** for permission — not Nox. Nox coordinates,
+  reviews and merges Neil-approved work; Nox does not grant
+  permission in Neil's place. Propose options freely; do not build beyond the ask,
   change canon, host/publish, or spend without his explicit approval.
   (Temporary delegation to Nox as head developer was active 2026-12-30;
   check STATE.md — if unsure, ask Neil.)

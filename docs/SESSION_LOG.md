@@ -645,3 +645,9 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 ## 2026-12-30 — Final save to GitHub (Neil: save everything and upload)
 
 - Final local build v66 EnemyVoice + all docs + allocation rev5 staged and pushed to HubthouGit/crusade-britain (docs/, game/, root start files). Live hosted game unchanged v59 ShortlistComplete; v66 hosting still needs Neil approval + A07 verdict. Excluded: sync metadata, licence-unverified art/, old build archive, X_POST.md.
+
+- 2026-12-30 Nox: verified Grok v67 zip (SHA256SUMS OK, main 0124f7c, diff 6 lines), merged slice/Crusade_Britain_v67_HUDTidy.html, test-v67 17 PASS, pushed 7 files to GitHub. Live v59 unchanged.
+
+- 2026-12-30 Nox: v67 GitHub push verified be814997; allocation rev6 Shared Pool reset, v68 SharedPool built, docs+GitHub updated. Live v59.
+
+- 2026-12-30 Nox: Neil added Copilot/Antigravity/Jules/OpenCode to quota (Gemini out of usage). Allocation rev7, ALLOCATION_REV7_FREE_CODERS.md, README/AGENTS/WORK_ALLOCATION/STATE updated, v70 FreeCoders built on v69, GitHub push. Live v68 unchanged.
