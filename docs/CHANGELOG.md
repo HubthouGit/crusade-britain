@@ -6,6 +6,8 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
 ## Unreleased
 
+- **J13 QA/audit sweep (2026-12-30, docs only):** Filed `docs/J13_QA_AUDIT.md` with evidence of v70 Software Build credits drift, conflicting live/latest build records, J2 merge-status drift, and untracked licence-provenance references. `allocation.json` validated at rev7 / 100%; no game build, assets, or licence data changed. Nox follow-up is required for record reconciliation and v71 credits integration.
+
 - **Neil HUD follow-up — Beacon Phone shortcuts (2026-12-30, integration patch only):** Moved the Packs, Town Hall, History+, 1066 Trail, Old Town and Old Town 3D launch actions into the Beacon Phone home grid and hid the six standalone floating launchers. `node tests/test-hud-phone-shortcuts.mjs`: 12 PASS / 0 FAIL, including all destination API actions and phone re-render; screenshot `docs/team/qa/shots/hud-phone-shortcuts-740x360.png`. Overlay is ready for Nox to graft into a newly versioned build; v70 remains untouched and nothing was hosted.
 
 - **J2 v69/v70 HUD QA (2026-12-30, local QA patch; builds unchanged):** Headless Chrome/SwiftShader confirmed the v69/v70 CB69 caption collides with the heckle pill and Hastings panel at 740×360. Added `docs/team/developer/J2_CAPTION_OVERLAP_FIX.css` to move it to the top HUD lane; verifies zero intersections, portrait hiding and Silence suppression. `node tests/test-j2-caption-overlap.mjs`: 20 PASS / 0 FAIL. Screenshots under `docs/team/qa/shots/`. The two HTML builds are not modified; Nox must graft the CSS into a new version. Samsung A07 not tested.
