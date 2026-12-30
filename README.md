@@ -4,8 +4,9 @@ Solo/co-op survival action RPG by **Neil** (boss, final word) /
 **Noob Tech Limited**. Live build: **v59 ShortlistComplete** —
 https://hubthougit.github.io/crusade-britain/ (repo
 `HubthouGit/crusade-britain`; Neil approved go-live via Grok
-2026-12-30). Latest local candidate: **v71 BeaconPhoneHUD** on
-`copilot/j16-v71-phone-graft` for Nox review; not hosted. v70 remains
+2026-12-30). Latest local candidate: **v71 BeaconPhoneHUD**, submitted as
+[PR #6](https://github.com/HubthouGit/crusade-britain/pull/6) for Nox review;
+not hosted. v70 remains
 unchanged, and Neil's A07 verdict has not been tied to v71.
 Start any session at `AGENTS.md`, then its read order: `STATE.md →
 RULES.md → CANON.md → ARCHITECTURE.md → BUILD_LINEAGE.md → TODO.md →

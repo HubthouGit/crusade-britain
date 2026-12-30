@@ -17,7 +17,7 @@ stays open. Older sections are kept where they still describe unfinished work.
       Chrome: 17 phone checks and 33 HUD/caption/Silence checks pass; v70 is
       unchanged. Screenshot: `docs/team/qa/shots/hud-phone-shortcuts-v71-740x360.png`.
 - [ ] **J16 review gate:** Nox review and Neil's Samsung A07 verdict for v71
-      remain pending; Neil's earlier A07 pass did not identify the tested build.
+      remain pending in PR #6; Neil's earlier A07 pass did not identify the tested build.
 - [ ] **Standing gate before every upload:** update README, STATE.md,
       state.json, CHANGELOG.md, TODO.md and the handoff for Nox, in plain
       language. Done for this v67 preparation; repeat if anything changes.

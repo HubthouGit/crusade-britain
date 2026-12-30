@@ -17,7 +17,7 @@ too — especially failed sessions.
   `node tests/test-j2-caption-overlap.mjs` — **33 PASS / 0 FAIL** across
   v69–v71. Refreshed `docs/team/qa/shots/hud-phone-shortcuts-v71-740x360.png`.
 - Limits / handoff: Headless browser only; Samsung A07 result not verified
-  against v71. Nox review pending. Not hosted; live remains v59.
+  against v71. Submitted as PR #6 for Nox review. Not hosted; live remains v59.
 - Lane/claim: FRONT / HUD — J16 follow-up. Integration requested: Nox review
   and integration; no hosting.
 

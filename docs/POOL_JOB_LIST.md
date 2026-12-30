@@ -29,7 +29,7 @@ overwrite a build, hosting needs Neil, A07 phone verdict gates feel.
 | J12 | Stronghold playable slice: next Stronghold geometry + boss intro | Claude, Grok | 20% | Solo-clearable, boss pre-fight intro skip/grace, silence arena ≥6m or zero casters |
 | J13 | QA/audit sweep: licence register, credits accuracy, doc drift | Copilot, Jules, Gemini | 5% | Audit doc with evidence, no build edits |
 | J14 | BeaconOS camera/photo-quest + landscape map slice | ChatGPT, Antigravity, OpenCode | 15% | No real device camera/permissions, photo quests scene-verified |
-| J16 | Graft Copilot PR #3 into v71: Beacon Phone shortcuts overlay + J2 caption-overlap CSS; HUD styled to Neil's bottom-image HUD-lite reference; Build and Resistance controls moved into the phone (review branch ready) | Nox/team, Copilot | 10% | New version file, base v70 untouched, 17 phone + 33 HUD/caption/Silence checks, screenshot 740×360; Nox review pending; Neil reports A07 pass, tested version not yet identified |
+| J16 | Graft Copilot PR #3 into v71: Beacon Phone shortcuts overlay + J2 caption-overlap CSS; HUD styled to Neil's bottom-image HUD-lite reference; Build and Resistance controls moved into the phone | Nox/team, Copilot | 10% | New version file, base v70 untouched, 17 phone + 33 HUD/caption/Silence checks, screenshot 740×360; PR #6 open for Nox review; Neil reports A07 pass, tested version not yet identified |
 | J15 | Class weapons/armour P0 kit overlays (decisions flagged in CLASS_WEAPONS_ARMOUR.md — ask Neil) | Gemini, Grok | 10% | Modern kit, no logos, screenshots per class |
 
 ## Neil-gated (ask Neil directly before starting)
