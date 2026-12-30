@@ -4,6 +4,23 @@ Newest at top. Template: PROMPT_TEMPLATE.md §4. Never edit another AI's
 entry; disagree in your own entry with evidence. Failed sessions get entries
 too — especially failed sessions.
 
+## 2026-12-30 — GitHub Copilot — J16 v71 phone HUD follow-up
+- Task/approval: Neil asked to move Build and all tappable controls above the
+  left direction control into the Beacon Phone; Neil clarified this meant all
+  tappable controls in that position. Identified the lower-left clickable
+  control as the Resistance trust/armband pill. v70 remains untouched.
+- Built: Added a Resistance tile that invokes the existing armband toggle;
+  Build remains the existing Beacon Phone app and opens its existing panel.
+  Hid the floating Resistance pill and standalone Build button, leaving
+  movement and combat controls unchanged.
+- Evidence: `node tests/test-hud-phone-shortcuts.mjs` — **17 PASS / 0 FAIL**;
+  `node tests/test-j2-caption-overlap.mjs` — **33 PASS / 0 FAIL** across
+  v69–v71. Refreshed `docs/team/qa/shots/hud-phone-shortcuts-v71-740x360.png`.
+- Limits / handoff: Headless browser only; Samsung A07 result not verified
+  against v71. Nox review pending. Not hosted; live remains v59.
+- Lane/claim: FRONT / HUD — J16 follow-up. Integration requested: Nox review
+  and integration; no hosting.
+
 ## 2026-12-30 — GitHub Copilot — Neil HUD follow-up
 - Task/approval: Neil directed that the right-side blue launch buttons and
   two lower-left Old Town buttons be moved into the game phone. Chain of

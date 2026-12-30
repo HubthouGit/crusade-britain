@@ -23,9 +23,17 @@ base untouched:
 | v24 | Crusade_Britain_v24_Graft.html | Helper AI, HUD icons, Hybrid Signal Beacon proof, AI stack | No |
 | v25 | Crusade_Britain_v25_Animation.html | Baked animation library (17 clips), gait assignments | No |
 | v26 | Crusade_Britain_v26_Framework.html | Stronghold instance, puzzles, trust/chalk, shop interior, physics ph.1, tiers, CC0 proof swap | No — phone verdict pending |
+Live: https://hubthougit.github.io/crusade-britain/ = v59 ShortlistComplete
+with manifest/SW/icon in hosted copy. **Hosting any newer build needs
+Neil's approval each time.**
 
-Live: https://hubthougit.github.io/crusade-britain/ = v20 + manifest/SW/icon
-injected in hosted copy only. **Hosting v21+ needs Neil's approval each time.**
+## Recent repository builds
+
+| Ver | File | What it added | Hosted? |
+|---|---|---|---|
+| v69 | `game/Crusade_Britain_v69_StadeHUDQueue.html` | Stade HUD queue and caption layout baseline | No |
+| v70 | `game/Crusade_Britain_v70_FreeCoders.html` | Free-coder allocation note; J16 base, untouched | No |
+| v71 | `game/Crusade_Britain_v71_BeaconPhoneHUD.html` | Beacon Phone shortcuts, Build/Resistance controls in phone, HUD-lite reference styling, J2 caption-overlap fix | No — Nox review and v71 A07 verdict pending |
 
 ## Retired lines (reference only — do not extend)
 
