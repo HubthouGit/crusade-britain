@@ -4,6 +4,60 @@ Newest at top. Template: PROMPT_TEMPLATE.md §4. Never edit another AI's
 entry; disagree in your own entry with evidence. Failed sessions get entries
 too — especially failed sessions.
 
+## 2026-12-30 — GitHub Copilot — Neil HUD follow-up
+- Task/approval: Neil directed that the right-side blue launch buttons and
+  two lower-left Old Town buttons be moved into the game phone. Chain of
+  command remains Neil (final decision) → Nox (integrator/version owner) →
+  Copilot (co-producer). This is a graft-ready overlay; no version was minted,
+  no build HTML changed, and nothing was hosted.
+- Built: `docs/team/developer/HUD_PHONE_SHORTCUTS.js` adds six shortcut tiles
+  at the start of the Beacon Phone home grid: Packs, Town Hall, History+,
+  1066 Trail, Old Town, and Old Town 3D. The six original floating launchers
+  are hidden and removed from keyboard focus. Tiles call the existing module
+  APIs and close the phone before opening the destination. Existing game-phone
+  scroll handles the longer app grid.
+- Evidence: `node tests/test-hud-phone-shortcuts.mjs` — **12 PASS / 0 FAIL**
+  in headless Chrome/SwiftShader at 740×360. Verified all six tiles render
+  before the standard apps, floating launchers stay hidden, all six existing
+  destinations open, and tiles survive phone re-render. Screenshot:
+  `docs/team/qa/shots/hud-phone-shortcuts-740x360.png`.
+- Limits / handoff: Test fixture repairs the pre-existing stray body-text
+  fragment; that source issue remains outside this task. Visual/performance
+  verdict on Neil's Samsung A07 remains pending. Nox to review/graft the
+  overlay into a new build, then Neil makes the final phone verdict.
+- Lane/claim: FRONT / HUD — Neil follow-up (2026-12-30). Integration
+  requested: Nox graft into a new version and review; no hosting requested.
+  Files touched outside claim: none.
+
+## 2026-12-30 — GitHub Copilot — J2 v69/v70 caption QA
+- Task/claim: Neil selected J2 and approved progression; claimed one 10%
+  Shared Pool quota chunk. Test v69 StadeHUDQueue and v70 FreeCoders at
+  740×360; resolve heckle pill / Hastings panel caption overlap and portrait
+  risks. Only J2 test, CSS handoff, screenshots and this handoff documentation
+  changed; build HTML was not edited or overwritten.
+- Built: `tests/test-j2-caption-overlap.mjs` (Chrome CDP + SwiftShader,
+  applies the proposed CSS in an isolated test fixture),
+  `docs/team/developer/J2_CAPTION_OVERLAP_FIX.css`, and screenshots
+  `docs/team/qa/shots/j2-v69-740x360.png` /
+  `docs/team/qa/shots/j2-v70-740x360.png`.
+- Evidence: `node tests/test-j2-caption-overlap.mjs` — **20 PASS / 0 FAIL**
+  across both versions. Each build boots with CB69, retains its silence API
+  (v70 also retains CB70), and passes landscape caption visibility, zero
+  intersection with a displayed CB24 heckle warning and populated Hastings
+  panel, portrait caption hidden while the rotate gate is visible, and
+  automatic caption suppression/clear during Silence. The pre-fix fixture
+  overlaps both elements in both versions. Patch moves CB69 caption to the
+  top HUD lane at `top:76px`, bounded to the viewport, and keeps it hidden in
+  portrait; no text/timing or Silence logic changed.
+- Limit / follow-up: The checked-in v69/v70 HTML has a pre-existing stray
+  `</body>, either inlined...` fragment that displays following source text.
+  For isolated QA only, the test fixture wraps that fragment in a comment;
+  no build correction is included. CSS is a graft-ready proposal, not yet in a
+  game build. Need Nox to graft into a newly versioned build and rerun; Neil's
+  Samsung A07 visual/performance verdict remains outstanding. Nothing hosted.
+- Lane/claim: FRONT / QA — J2 (2026-12-30). Integration requested: graft CSS
+  into a new version, review-only handoff. Files touched outside claim: none.
+
 ## 2026-12-30 — Nox team — old pubs: Rested +5, sleep, drink
 - Task/ask: Neil — old pubs give a buff (+5 all stats) and you feel
   rested when you visit; you can sleep there and drink alcohol/get drunk.
