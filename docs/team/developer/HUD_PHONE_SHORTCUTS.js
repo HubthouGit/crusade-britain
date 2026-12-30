@@ -7,15 +7,18 @@
 
   var SHORTCUTS = [
     { id: "packs", icon: "📦", label: "Packs", api: "CBPacks", method: "open" },
+    { id: "shop", icon: "🏪", label: "Shop", api: "CB26World", method: "enterShop" },
     { id: "townhall", icon: "🏛️", label: "Town Hall", api: "CB31", method: "open" },
     { id: "history", icon: "📜", label: "History+", api: "CBShortWire", method: "openHistory" },
     { id: "codex", icon: "🏰", label: "1066 Trail", api: "CB29Codex", method: "open" },
     { id: "old-town", icon: "⚓", label: "Old Town", api: "CB28", method: "open" },
-    { id: "old-town-3d", icon: "🌊", label: "Old Town 3D", api: "CB29District", method: "enter" }
+    { id: "old-town-3d", icon: "🌊", label: "Old Town 3D", api: "CB29District", method: "enter" },
+    { id: "resistance", icon: "▦", label: "Resistance", api: "CBPhoneShortcuts", method: "toggleResistance" }
   ];
   var FLOATING_IDS = [
     "cbPacksBtn", "cb31Btn", "cbShortHistBtn",
-    "cb29CodexBtn", "cb28-launch", "cb29-launch"
+    "cb29CodexBtn", "cb28-launch", "cb29-launch", "cb26door",
+    "cb26pill", "buildBtn"
   ];
   var observer = null;
 
@@ -47,6 +50,13 @@
     }
     root.CB23.close();
     api[shortcut.method]();
+    return true;
+  }
+
+  function toggleResistance() {
+    var button = root.document.getElementById("cb26pill");
+    if (!button) return false;
+    button.click();
     return true;
   }
 
@@ -97,6 +107,7 @@
   root.CBPhoneShortcuts = {
     version: "beacon-phone-shortcuts",
     shortcuts: SHORTCUTS.map(function (shortcut) { return shortcut.id; }),
+    toggleResistance: toggleResistance,
     init: init,
     refresh: injectTiles,
     state: function () {

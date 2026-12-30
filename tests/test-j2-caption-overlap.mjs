@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const builds = [
   ["v69", "game/Crusade_Britain_v69_StadeHUDQueue.html"],
-  ["v70", "game/Crusade_Britain_v70_FreeCoders.html"]
+  ["v70", "game/Crusade_Britain_v70_FreeCoders.html"],
+  ["v71", "game/Crusade_Britain_v71_BeaconPhoneHUD.html"]
 ];
 const chrome = process.env.CHROME_BIN || "google-chrome";
 const overlay = readFileSync(path.join(repoRoot, "docs/team/developer/J2_CAPTION_OVERLAP_FIX.css"), "utf8");
@@ -159,6 +160,7 @@ async function openBuild(name, relativeFile) {
 }
 
 for (const [name, relativeFile] of builds) {
+  const integrated = name === "v71";
   let page;
   try {
     page = await openBuild(name, relativeFile);
@@ -172,7 +174,11 @@ for (const [name, relativeFile] of builds) {
       `${identity.title}; CB69=${identity.hasQueue}; CB70=${identity.hasFreeCoderOverlay}`);
     check(`${name} silence API`, identity.hasSilenceGate);
     check(`${name} allocation module`,
-      name === "v70" ? identity.hasFreeCoderOverlay : !identity.hasFreeCoderOverlay);
+      name !== "v69" ? identity.hasFreeCoderOverlay : !identity.hasFreeCoderOverlay);
+    if (integrated) {
+      check("v71 HUD/CSS graft marker and silence invariant",
+        await page.evaluate(`!!window.CB71 && CB71.version === "v71-beacon-phone-hud" && CB71.assertSilence()`));
+    }
     const sourceLeak = await page.evaluate("document.body.innerText.includes('SILENCE FAIRNESS')");
     check(`${name} fixture hides source spill`, !sourceLeak);
 
@@ -191,7 +197,43 @@ for (const [name, relativeFile] of builds) {
       silence.before && silence.hidden && silence.suppressed,
       JSON.stringify(silence));
 
+    if (integrated) {
+      await page.evaluate(`document.getElementById("start")?.click()`);
+      await delay(4000);
+    }
     await page.evaluate(`document.getElementById("menu")?.style.setProperty("display", "none", "important")`);
+    if (integrated) {
+      const hudLite = JSON.parse(await page.evaluate(`(() => {
+        const objective = document.getElementById("objective");
+        const bars = document.getElementById("bars");
+        const location = document.getElementById("loc");
+        const map = document.getElementById("map22");
+        const dock = document.getElementById("dock22");
+        return JSON.stringify({
+          objective: objective.textContent,
+          objectiveLabel: getComputedStyle(objective, "::before").content,
+          objectiveDisplay: getComputedStyle(objective).display,
+          barsTop: bars.getBoundingClientRect().top,
+          locationBottom: location.getBoundingClientRect().bottom,
+          mapDisplay: getComputedStyle(map).display,
+          dockDisplay: getComputedStyle(dock).display
+        });
+      })()`));
+      check("v71 HUD-lite objective and dock render",
+        hudLite.objective.trim().length > 0 &&
+        hudLite.objectiveLabel.includes("OBJECTIVE") &&
+        hudLite.objectiveDisplay !== "none" &&
+        hudLite.barsTop < 40 &&
+        hudLite.locationBottom < 240 &&
+        hudLite.mapDisplay !== "none" &&
+        hudLite.dockDisplay !== "none",
+        JSON.stringify(hudLite));
+      const hudShot = await page.command("Page.captureScreenshot", {
+        format: "png", fromSurface: true
+      });
+      writeFileSync(path.join(screenshots, "hud-lite-v71-740x360.png"),
+        Buffer.from(hudShot.result.data, "base64"));
+    }
 
     const setup = JSON.stringify(overlay);
     const baseline = JSON.parse(await page.evaluate(`(() => {
@@ -231,12 +273,17 @@ for (const [name, relativeFile] of builds) {
 
     console.log(`BASELINE ${name}: caption/heckle=${intersects(baseline.caption, baseline.heckle)}; caption/Hastings=${intersects(baseline.caption, baseline.panel)}`);
 
-    await page.evaluate(`(() => {
-      const style = document.createElement("style");
-      style.id = "j2-caption-layout-fix";
-      style.textContent = ${setup};
-      document.head.appendChild(style);
-    })()`);
+    if (!integrated) {
+      await page.evaluate(`(() => {
+        const style = document.createElement("style");
+        style.id = "j2-caption-layout-fix";
+        style.textContent = ${setup};
+        document.head.appendChild(style);
+      })()`);
+    } else {
+      check("v71 caption overlap CSS is in-build",
+        await page.evaluate("!!document.getElementById('cb71-j2-caption-overlap')"));
+    }
 
     const fixed = JSON.parse(await page.evaluate(`(() => {
       const rect = (id) => {
@@ -256,11 +303,13 @@ for (const [name, relativeFile] of builds) {
       `caption=${JSON.stringify(fixed.caption)}; panel=${JSON.stringify(fixed.panel)}`);
     check(`${name} landscape caption visible`, fixed.display !== "none");
 
-    const screenshot = await page.command("Page.captureScreenshot", {
-      format: "png", fromSurface: true
-    });
-    writeFileSync(path.join(screenshots, `j2-${name}-740x360.png`),
-      Buffer.from(screenshot.result.data, "base64"));
+    if (integrated) {
+      const screenshot = await page.command("Page.captureScreenshot", {
+        format: "png", fromSurface: true
+      });
+      writeFileSync(path.join(screenshots, "j2-v71-740x360.png"),
+        Buffer.from(screenshot.result.data, "base64"));
+    }
 
     await page.command("Emulation.setDeviceMetricsOverride", {
       width: 390, height: 844, deviceScaleFactor: 1, mobile: true

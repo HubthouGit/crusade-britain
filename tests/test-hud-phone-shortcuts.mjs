@@ -7,17 +7,18 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const buildPath = path.join(root, "game/Crusade_Britain_v70_FreeCoders.html");
-const overlayPath = path.join(root, "docs/team/developer/HUD_PHONE_SHORTCUTS.js");
-const shotPath = path.join(root, "docs/team/qa/shots/hud-phone-shortcuts-740x360.png");
+const buildPath = path.join(root, "game/Crusade_Britain_v71_BeaconPhoneHUD.html");
+const shotPath = path.join(root, "docs/team/qa/shots/hud-phone-shortcuts-v71-740x360.png");
 const chrome = process.env.CHROME_BIN || "google-chrome";
 const shortcuts = [
   ["packs", "cbPacksBtn", "CBPacks", "open", "cbPacksPanel"],
+  ["shop", "cb26door", "CB26World", "enterShop", "cb26shop"],
   ["townhall", "cb31Btn", "CB31", "open", "cb31Panel"],
   ["history", "cbShortHistBtn", "CBShortWire", "openHistory", "cbShortHistPanel"],
   ["codex", "cb29CodexBtn", "CB29Codex", "open", "cb29Codex"],
   ["old-town", "cb28-launch", "CB28", "open", "cb28"],
-  ["old-town-3d", "cb29-launch", "CB29District", "enter", null]
+  ["old-town-3d", "cb29-launch", "CB29District", "enter", null],
+  ["resistance", "cb26pill", "CBPhoneShortcuts", "toggleResistance", "toast"]
 ];
 
 let passed = 0;
@@ -37,14 +38,11 @@ let browser;
 let socket;
 try {
   const html = readFileSync(buildPath, "utf8");
-  const overlay = readFileSync(overlayPath, "utf8");
   const malformedBody = "</script>\n</body>, either inlined in a script tag";
   assert(html.includes(malformedBody), "Expected legacy body-text fragment changed");
   const fixture = html
-    .replace(malformedBody, "</script>\n<script>/*\n</body>, either inlined in a script tag")
-    .replace("</script></body></html>",
-      `</script><script>${overlay}</script></body></html>`);
-  const fixturePath = path.join(profile, "v70-phone-shortcuts-test.html");
+    .replace(malformedBody, "</script>\n<script>/*\n</body>, either inlined in a script tag");
+  const fixturePath = path.join(profile, "v71-phone-shortcuts-test.html");
   writeFileSync(fixturePath, fixture);
 
   browser = spawn(chrome, [
@@ -138,7 +136,8 @@ try {
     if (ready) break;
     await delay(200);
   }
-  check("overlay and game APIs boot", ready);
+  check("v71 build and integrated shortcut APIs boot",
+    ready && await evaluate("!!window.CB71 && CB71.version === 'v71-beacon-phone-hud'"));
   if (!ready) throw new Error("Beacon Phone or shortcut overlay did not boot");
   await delay(300);
 
@@ -149,13 +148,14 @@ try {
       phoneOpen: CB23.isOpen()
     });
   })()`));
-  await delay(250);
   const injected = await evaluate("CBPhoneShortcuts.state().injected");
-  check("six shortcuts injected into phone home", injected.length === 6,
+  check("eight shortcuts injected into phone home", injected.length === 8,
     injected.join(", "));
-  check("six floating launch buttons removed", status.floating.length === 0,
+  check("floating launch buttons removed", status.floating.length === 0,
     status.floating.join(", "));
   check("phone opens normally", status.phoneOpen);
+  check("v71 HUD-lite integration validates",
+    await evaluate("!!(CB71.validate && CB71.validate().ok)"));
   const gridOrder = await evaluate(`Array.from(document.querySelectorAll("#bpGrid [data-cb-phone-shortcut]"))
     .map((tile) => tile.dataset.cbPhoneShortcut).join(",")`);
   check("shortcuts appear first in the phone grid",
@@ -170,17 +170,30 @@ try {
 
   for (const [tile, floatingId, api, method, panel] of shortcuts) {
     await evaluate(`CB23.open("home")`);
+    const resistanceMode = tile === "resistance"
+      ? await evaluate(`(() => {
+          CB26World.earnArmband("phone-test");
+          return CB26World.armband().mode;
+        })()`)
+      : null;
     const invoked = await evaluate(`(() => {
       const button = document.querySelector('[data-cb-phone-shortcut="${tile}"]');
       if (!button) return false;
       button.click();
       return true;
     })()`);
-    await delay(250);
+    await delay(tile === "shop" ? 800 : 250);
+    const panelOpen = tile === "shop"
+      ? `CB26World.shop().mode !== "closed"`
+      : tile === "resistance"
+        ? `CB26World.armband().mode !== ${JSON.stringify(resistanceMode)}`
+        : panel
+        ? `(() => { const element = document.getElementById(${JSON.stringify(panel)}); return !!element && getComputedStyle(element).display !== "none"; })()`
+        : "!!CB29District.state().entered";
     const result = JSON.parse(await evaluate(`JSON.stringify({
       invoked: ${JSON.stringify(invoked)},
       phoneOpen: CB23.isOpen(),
-      panelOpen: ${panel ? `!!document.getElementById(${JSON.stringify(panel)})` : "!!CB29District.state().entered"},
+      panelOpen: ${panelOpen},
       floatingButtonDisplay: (() => {
         const element = document.getElementById(${JSON.stringify(floatingId)});
         return element ? getComputedStyle(element).display : "missing";
@@ -197,11 +210,32 @@ try {
         history: () => CBShortWire.closeHistory(),
         codex: () => CB29Codex.close(),
         "old-town": () => CB28.close(),
+        shop: () => CB26World.exitShop({ instant: true }),
+        resistance: () => {},
         "old-town-3d": () => CB29District.exit()
       };
       methods[${JSON.stringify(tile)}]();
     })()`);
   }
+
+  await evaluate("CB23.open('home')");
+  const buildAppOpened = await evaluate(`(() => {
+    const tile = document.querySelector('#bpGrid [data-app="build"]');
+    if (!tile) return false;
+    tile.click();
+    return !!document.getElementById("bpBuildGo");
+  })()`);
+  const buildPanelOpened = await evaluate(`(() => {
+    const button = document.getElementById("bpBuildGo");
+    if (!button) return false;
+    button.click();
+    return !CB23.isOpen() &&
+      getComputedStyle(document.getElementById("buildPanel")).display !== "none";
+  })()`);
+  check("Build app opens the existing build panel", buildAppOpened && buildPanelOpened);
+  check("standalone Build button is hidden",
+    await evaluate('getComputedStyle(document.getElementById("buildBtn")).display === "none"'));
+  await evaluate("document.getElementById('buildBtn').click()");
 
   await evaluate(`(() => {
     CB23.open("quests");
@@ -210,7 +244,7 @@ try {
   await delay(250);
   const refreshed = await evaluate("CBPhoneShortcuts.state()");
   check("shortcuts survive phone home re-render",
-    refreshed.injected.length === 6 && refreshed.floatingVisible.length === 0);
+    refreshed.injected.length === 8 && refreshed.floatingVisible.length === 0);
 } catch (error) {
   failed += 1;
   console.error(`FAIL test run — ${error.message}`);

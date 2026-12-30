@@ -4,6 +4,44 @@ Newest at top. Template: PROMPT_TEMPLATE.md §4. Never edit another AI's
 entry; disagree in your own entry with evidence. Failed sessions get entries
 too — especially failed sessions.
 
+## 2026-12-30 — GitHub Copilot — J16 HUD correction from Neil's screenshot
+- Task: Neil showed Packs, History+, 1066 and other right-side launchers
+  covering attacks, and Old Town, Old Town 3D and armband controls over
+  the left direction control; all belong in the Beacon Phone.
+- Built: `game/Crusade_Britain_v72_PhoneHUD.html` derives from unchanged
+  v71. Existing phone shortcuts retain those actions. Hid the missed Kent
+  launcher and Build dock button; Kent already has a phone tile. Added a
+  Dot phone tile with the existing recruitment/proximity availability gate
+  and hid its contextual floating button. Repaired the malformed inherited
+  HTML boundary in v72 itself: earlier v71 tests had repaired only fixtures,
+  so their green results do not prove the unmodified v71 works.
+- Evidence: exact v72 source, without fixture rewrite:
+  `node tests/test-v72-phone-hud.mjs` **26 PASS / 0 FAIL**, including actual
+  touch dispatch for the content shortcuts, and 740×360, 915×412 and
+  portrait checks; `node tests/test-v72-caption-overlap.mjs` **13 PASS /
+  0 FAIL**, including Silence suppression. Screenshots:
+  `docs/team/qa/shots/hud-lite-v72-740x360.png` and
+  `docs/team/qa/shots/hud-phone-shortcuts-v72-740x360.png`.
+- Limits / handoff: Nox to review v72 instead of v71 in PR #6; neither build
+  hosted. A07 verdict on this exact build pending. Neil requested J7 next.
+
+## 2026-12-30 — GitHub Copilot — J16 v71 phone HUD follow-up
+- Task/approval: Neil asked to move Build and all tappable controls above the
+  left direction control into the Beacon Phone; Neil clarified this meant all
+  tappable controls in that position. Identified the lower-left clickable
+  control as the Resistance trust/armband pill. v70 remains untouched.
+- Built: Added a Resistance tile that invokes the existing armband toggle;
+  Build remains the existing Beacon Phone app and opens its existing panel.
+  Hid the floating Resistance pill and standalone Build button, leaving
+  movement and combat controls unchanged.
+- Evidence: `node tests/test-hud-phone-shortcuts.mjs` — **17 PASS / 0 FAIL**;
+  `node tests/test-j2-caption-overlap.mjs` — **33 PASS / 0 FAIL** across
+  v69–v71. Refreshed `docs/team/qa/shots/hud-phone-shortcuts-v71-740x360.png`.
+- Limits / handoff: Headless browser only; Samsung A07 result not verified
+  against v71. Submitted as PR #6 for Nox review. Not hosted; live remains v59.
+- Lane/claim: FRONT / HUD — J16 follow-up. Integration requested: Nox review
+  and integration; no hosting.
+
 ## 2026-12-30 — GitHub Copilot — Neil HUD follow-up
 - Task/approval: Neil directed that the right-side blue launch buttons and
   two lower-left Old Town buttons be moved into the game phone. Chain of
