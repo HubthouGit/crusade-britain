@@ -29,15 +29,14 @@ WITH ITS ACCEPTANCE GATE — see WORK_ALLOCATION.md; claim it there first,
 touch only your claimed files, MIDDLE/END deliver packs/specs for Nox to
 integrate, only FRONT mints version numbers>
 
-Neil's shares of remaining work (2026-12-30, equal rebalance): Nox + team
-25% FRONT core + integration, Claude 25% MIDDLE (first chunk Kent county
-pack), ChatGPT 25% END (first chunk London finale contracts), Gemini 25%
-MIDDLE/cross-cutting (first chunk a Stronghold spec+data). Grok is removed
-for the moment — no share/lane until Neil re-adds it. If you are Claude,
-ChatGPT or Gemini, work your lane/chunk above; if you are Grok or another
-AI with no allocation, ask Neil for your share/lane/chunk before starting —
-do not self-allocate. A share is a workload target over sessions: claim one
-chunk at a time.
+Allocation (Neil, 2026-12-30): anything left over is allocated to Claude —
+100% of the leftover allocatable pool, queue C1–C9 in WORK_ALLOCATION.md
+(C1 London finale contracts first), one claimed chunk at a time, finished
+file(s) + return block passed via Neil to Nox, who merges each chunk into
+a new build version. Nox + team keep FRONT core + integration/version
+minting/hosting gate. If you are Claude, claim the next queue chunk and
+work only its files; if you are any other AI, you have no allocation
+unless Neil rebalances — ask Neil before starting, do not self-allocate.
 
 Work it, test it (boot 740x360 + 915x412 + portrait, feature, silence
 regression, quest regression; exact pass/fail counts), screenshot it, then

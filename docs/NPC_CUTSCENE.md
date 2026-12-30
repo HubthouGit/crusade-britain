@@ -48,13 +48,20 @@ the hero cruel to a helper — the hero volunteered; the fantasy is decency
 with teeth, aimed at the Mandate, not at neighbours.
 
 ### Recommendation (the short version for Neil)
-**Build it. Three tiers of conversation, one system:**
+**Build it. Four tiers of conversation, one system** (boss tier added by
+Neil 2026-12-30: low-level enemies get no cutscenes; mini/big bosses get a
+cutscene before any action starts):
 1. **Talk Screen** (full cutscene) — main helpers, quest accept/turn-in,
-   recruitment, story beats, choices that matter.
-2. **In-world bubble** — minor NPCs, reminders, shop/station flavour,
+   recruitment, story beats, named story confrontations (mayor argument,
+   Form 27B caseworker), choices that matter.
+2. **Boss intro** (full cutscene, pre-fight) — mini-bosses and big bosses
+   only, before any action: face-off, boss lines, hero answers, Skip to
+   fight, 1s grace, then combat (§1.5). Never mid-fight.
+3. **In-world bubble** — minor NPCs, reminders, shop/station flavour,
    one-liners. No fade, no pause beyond the existing dialogue pause.
-3. **Bark** — floating one-liner, no interaction (queue murmur, freed
-   neighbours, combat taunts per approved tiering).
+4. **Bark** — floating one-liner, no interaction (queue murmur, freed
+   neighbours, combat taunts per approved tiering). **All low-level enemy
+   NPCs live here and only here — no cutscene, ever.**
 
 v23/v24: Talk Screen shell + Dot's Bell converted as the proof. Everything
 else follows the same template.
@@ -83,6 +90,12 @@ else follows the same template.
 - Repeatable flavour after a Talk Screen has played.
 
 ### 1.3 Never triggers
+- **For low-level enemy NPCs** (shambler, heckler, generic official/
+  enforcer, zombie trash): bark only, straight to action (Neil 2026-12-30).
+  Validator rejects any scene whose tier is `low-enemy`/`minor`.
+- **Mid-fight for bosses:** boss cutscene is pre-fight intro only (§1.5);
+  phase changes use in-world barks, never a scene interrupting combat or
+  a live silence telegraph.
 - During active combat with a live telegraph (see §8.2 — interact is
   blocked or deferred, never a death sentence).
 - For pickups, signs, doors, barricades, destructibles.
@@ -99,8 +112,30 @@ else follows the same template.
 - If the NPC is moving (escort, walking to station), they stop, turn,
   and their movement state is stored and resumed on exit.
 - Trigger is data-driven: dialogue node carries
-  `presentation: "talk" | "bubble" | "bark"`. Default by NPC tier,
+  `presentation: "talk" | "boss-intro" | "bubble" | "bark"` plus `tier: "ally" | "named-story" | "mini-boss" | "big-boss" | "low-enemy" | "minor"` (tier decides presentation; validator-enforced). Default by NPC tier,
   overridable per beat. No hardcoded NPC checks in quest code.
+
+### 1.5 Boss intro cutscene — mini/big bosses, before any action (Neil 2026-12-30)
+- **Who:** mini-bosses (Queue Warden, Castle Binder, Deputy Registrar,
+  Stronghold bosses) and big bosses (mayor-as-boss, Prime Mandator finale).
+  Nobody else on the enemy side. Low-level enemies: §1.3, bark only.
+- **When:** arena entry / aggro threshold, *before* boss, adds, projectiles
+  or telegraphs act. Face-off in world, fade/letterbox, boss 2 lines
+  (weaponised endearment allowed per ENDEARMENT_DIALOGUE §3A; Mandator
+  none), hero spoken answer choices (argument/flavour only), reaction,
+  fade back, **1s grace**, boss bar/tracker appear, fight starts.
+- **Skip to fight** always visible, zero disadvantage: identical arena
+  state/positions/HP/cooldowns watched or skipped. Seen-flag per boss;
+  wipe/retry repeats offer instant skip.
+- **Fairness:** single pause owner; no damage/summons/silence countdown or
+  telegraph runs during intro; intro never casts Silence or pre-telegraphs
+  it. After exit the silence invariant is exactly as always (0 HP loss,
+  main weapon + skill 1 + movement + potion always work, skills 2–3 lock
+  2.0s, 0.9s honest dodgeable ring). Choices never buff/debuff/gate.
+- **Data:** `tier:'mini-boss'|'big-boss', presentation:'boss-intro',
+  phase:'pre-fight', skippable:true, graceMs>=1000` — validator-enforced in
+  prototype `CBDialogue.validateScene`; proof scenes Queue Warden / Castle
+  Binder / Prime Mandator in `slice/endearment-dialogue-overlay.js`.
 
 ---
 
@@ -340,7 +375,7 @@ heart of the screen and must be effortless on a phone.
   escort rules). Player is never punished for wanting to talk, and
   never gets a free pause-button to escape a fight they started:
   if hero dealt/took damage in last 3s, talk is blocked with the
-  same warning. Boss arenas: no Talk Screen mid-fight; pre/post only.
+  same warning. Boss arenas: no Talk Screen mid-fight; boss intro pre-fight (§1.5) and post-fight Talk Screen only.
 - Scripted ambushes trigger **after** fade-out completes and control
   returns, with 1s grace — never during the scene, never on the
   first frame back.
@@ -456,6 +491,10 @@ No separate scene, no loading, no new assets. On trigger:
 - [ ] Skip → lands on choice, never auto-accepts; skip-confirm works.
 - [ ] Talk blocked when hostile aggro/LoS or recent damage; warning
       pill shows; scripted-safe scene still starts.
+- [ ] Low-level enemy encounter: bark only, no fade/pause/letterbox, action
+      starts immediately; validator rejects a low-enemy scene.
+- [ ] Mini/big boss: intro before any action, Skip to fight = identical
+      arena state, 1s grace, no telegraph/silence during scene, retry skip.
 - [ ] Silence active → talk (scripted) → countdown frozen, resumes
       exactly; main weapon/skill 1 rule untouched after exit.
 - [ ] Phone/shop/build cannot open during scene; Esc = skip-confirm;
@@ -486,6 +525,6 @@ No separate scene, no loading, no new assets. On trigger:
 
 ---
 
-*One system, three tiers. Main people get a screen, a face, and a
+*One system, four tiers. Main people and bosses get a screen, a face, and a
 choice. Everyone else keeps the street moving. The world pauses,
 the conversation matters, then the fade gives the street back.*

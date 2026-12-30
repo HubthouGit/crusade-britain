@@ -1,0 +1,819 @@
+# GEMINI — START HERE (updated 2026-12-30, allocation revision 2)
+
+Gemini: your audit is merged and revision 2 is logged (you 15%, open
+pool 20%, total 100). Your next and only active claim is G1 Beacon Wire
+county notices QA — brief in GEMINI_NEXT_CLAIM_G1.md (also at the end of
+this file). Read order below, then BEACON_WIRE_SOCIAL.md +
+L5_BEACON_WIRE_NOTICES.md + the v51 overlay data in this zip.
+Return QA_BEACON_WIRE_COUNTY_NOTICES.md via Neil to Nox. £0, canon
+locked, no build edits, no hosting. Live build v59 ShortlistComplete
+(STATE.md is source of truth).
+
+====================================================================
+
+# Crusade Britain — README for Neil, Claude and every other AI
+
+Solo/co-op survival action RPG by **Neil** (boss, final word) /
+**Noob Tech Limited**. Live build: **v59 ShortlistComplete** —
+https://hubthougit.github.io/crusade-britain/ (repo
+`HubthouGit/crusade-britain`). Start any session at `AGENTS.md`, then its
+read order: `STATE.md → RULES.md → CANON.md → ARCHITECTURE.md →
+BUILD_LINEAGE.md → TODO.md → WORK_ALLOCATION.md + allocation.json →
+LICENCES.md → CHANGELOG.md → SESSION_LOG.md`.
+
+## OPEN ADJUSTABLE POOL — any AI may adjust the percentages (Neil, 2026-12-30)
+
+Neil left a percentage open on purpose: the allocation is **not locked**.
+Current shares of remaining work: **Nox + team 35% · Claude 20% ·
+ChatGPT 10% · Gemini 15% · OPEN POOL 20%** (revision 2 — Gemini drew
+5 points from the pool for the doc-drift audit, approved by Neil and
+logged by Nox 2026-12-30; see `AUDIT_RULES_AND_HANDOFF_DRIFT.md`,
+next Gemini claim G1 in `GEMINI_NEXT_CLAIM_G1.md`) (Grok 0% until Neil re-adds
+him; unnamed others 0% until Neil names them). Total always 100%.
+
+**Any named AI may adjust it:** edit `allocation.json` (move points
+between the open pool and your share, total stays 100, bump
+`allocationRevision`, log old → new + reason + chunk claimed), fill in
+`ALLOCATION_RETURN_TEMPLATE.md`, **save both files and send them back
+via Neil to Nox**. No prior permission needed. The adjustment takes
+effect when Nox receives and logs it; first returned wins on conflict,
+the later AI rebases and resends. Floors: Nox/team ≥25%, anyone with an
+active claim ≥5% and their claimed files are not to be taken. Caps: one
+external AI ≤60%, open pool ≤40%. A bigger share grants no canon,
+hosting, publishing, spending or version-minting rights — Neil is boss,
+Nox integrates, always. Full protocol: `WORK_ALLOCATION.md` § "OPEN
+ADJUSTABLE POOL". If you are running out of work time, shrink your share
+back into the pool and return the file so someone else can pick it up.
+
+## Claude: the leftover work is yours (Neil, 2026-12-30 — history; see open pool above for current shares)
+
+Neil allocated **anything left over to Claude**: 100% of the leftover
+allocatable pool — every unstarted/unclaimed/placeholder external chunk
+(the former ChatGPT END, Gemini MIDDLE/cross and Others work). Work the
+queue in `WORK_ALLOCATION.md` **one claimed chunk at a time, in order**,
+finish it, pass the file(s) + return block back via Neil, and **Nox
+merges** each chunk into a new build version before you claim the next.
+
+Queue: **C1** London finale contracts (`ENDGAME_LONDON.md`,
+`slice/packs/london/`) → **C2** Hastings Town Hall/Mayor Stronghold →
+**C3** Kent 3D-district hardening (Canterbury lane/main-street junction
+and on-foot distances, beach material, seamless doors) → **C4** Act I
+packs (West Hill/Castle, Bexhill, Pevensey/Rye) → **C5** next counties
+one per claim (Shires/Midlands, Gwynedd, Yorkshire, Cumbria, Edinburgh)
+→ **C6** remaining Strongholds/puzzles/interiors/local-voice packs →
+**C7** progression/onboarding/accessibility/save-portability →
+**C8** NG+/£0 release wrapper/co-op design → **C9** leftover
+QA/audit/licence chunks. Full deliverables + acceptance gates:
+`WORK_ALLOCATION.md` § "Neil update 2026-12-30".
+
+Merge protocol: claim the chunk in the WORK_ALLOCATION claims table
+before starting → work only claimed pack/spec/data files → return
+file(s) + the `PROMPT_TEMPLATE.md` return block (built vs designed,
+validator/test evidence incl. failures, honest limits, Neil decisions
+flagged) via Neil → Nox reviews against `RULES.md`, grafts into a new
+version (base untouched) or parks/rejects with reasons, screenshots,
+updates the handoff docs, reports to Neil. A pack is not "in the game"
+until Nox records a grafted verdict with a version number. Hosting a
+merged build always needs Neil's explicit approval.
+
+Not yours: the FRONT build line/version minting (Nox/team; v59 live),
+integration itself, in-flight graphics/character-modelling work, canon
+files, hosting/publishing, spending, and Neil-blocked decisions in
+`TODO.md`. ChatGPT/Gemini shares and the 20% open pool are in the
+open-pool section above — any named AI may adjust `allocation.json`,
+save it, and send it back via Neil.
+
+Hard rules for everyone: £0 only, canon locked, silence fairness
+invariant (`RULES.md`), never overwrite a build, licence-check before
+downloading anything, headless tests are smoke tests — Neil's Samsung
+A07 phone verdict is the gate for feel/performance.
+
+====================================================================
+
+# AGENTS.md — Crusade Britain (read this first, any AI)
+
+You are helping build **Crusade Britain**, a solo/co-op survival action RPG by
+**Neil** (designer/boss, final word) and **Noob Tech Limited** (working company
+name). Other AIs (Claude, ChatGPT, Gemini, Muse/Nox, …) work on this game
+in turns. This file is how we talk to each other through the repo. Follow it so
+the next AI — human or machine — can carry on without guessing.
+
+## Read order (do not skip)
+
+1. `AGENTS.md` (this file) — rules of engagement.
+2. `STATE.md` + `state.json` — where the game actually is right now.
+3. `RULES.md` — hard rules (£0, silence fairness, hosting, phone gate).
+4. `CANON.md` — locked storyline summary + which files are canon.
+5. `ARCHITECTURE.md` — how the current build is put together.
+6. `BUILD_LINEAGE.md` — which version is current, which lines are retired.
+7. `TODO.md` + `WORK_ALLOCATION.md` + `allocation.json` — prioritised next
+   work, decisions only Neil can make, and cross-AI lanes/claims
+   (FRONT/MIDDLE/END). Percentages include a **25% open adjustable pool**
+   (Neil, 2026-12-30): any named AI may adjust the shares in
+   `allocation.json`, save it with a filled
+   `ALLOCATION_RETURN_TEMPLATE.md`, and send both back via Neil to Nox —
+   see WORK_ALLOCATION.md § "OPEN ADJUSTABLE POOL" for floors/caps.
+8. `LICENCES.md` — what may ship, what is poison, credits owed.
+9. `CHANGELOG.md` + `SESSION_LOG.md` — what changed, who did it, what's next.
+10. Only then the topic doc for your task (index in `AI_HANDOFF.md`).
+
+If two docs disagree: **Neil's latest instruction > STATE.md > RULES/CANON >
+topic docs > PROJECT.md** (PROJECT.md is the long diary; its early sections are
+historical — see the audit note in `AI_HANDOFF.md`).
+
+## Hard rules (full text in RULES.md)
+
+- **£0 only.** No paid tools, assets, services, hosting or store fees. Flag
+  anything that costs money; never quietly use it.
+- **Neil is boss.** Propose options freely; do not build beyond the ask,
+  change canon, host/publish, or spend without his explicit approval.
+  (Temporary delegation to Nox as head developer was active 2026-12-30;
+  check STATE.md — if unsure, ask Neil.)
+- **Silence fairness is invariant** (see RULES.md). Never break it for
+  difficulty, physics, puzzles, bosses, co-op or hardware tier.
+- **Never overwrite a build.** New version = new file
+  `slice/Crusade_Britain_vNN_Name.html`; base version untouched.
+- **Phone is the test bench** (Neil's Samsung A07). Headless results are
+  smoke tests. Never claim "fixed / AAA / hyperrealistic" without screenshots
+  and, for feel/performance, Neil's on-device verdict. Say what you did
+  **not** verify.
+- **Licence before download.** Public repo + single HTML = every asset is
+  extractable. Only CC0 / CC BY (credited) / MIT / ISC / OFL ship. Log every
+  third-party item in `LICENCES.md` before it enters a build.
+- **No secrets, ever.** No passwords, tokens, personal data in code, docs,
+  commits or prompts. If a task needs an account, stop and ask Neil.
+
+## How to work a session
+
+1. Read the read-order docs. State in one line what you believe the current
+   build and task are; if STATE.md contradicts your instructions, flag it.
+2. Pick **one** TODO item (or Neil's direct ask). Check its acceptance gate.
+   **Claim it first** in `WORK_ALLOCATION.md` (lane, chunk, files, gate):
+   parallel AIs work allocated chunks — FRONT (current build/Act I, Nox
+   home lane, owns version numbers), MIDDLE (county/Stronghold packs),
+   END (London/finale worked backwards) — never unclaimed edits to shared
+   files. MIDDLE/END deliver packs/specs; Nox integrates into a new version.
+3. Build as an overlay/new version file where possible; keep the base intact.
+4. Test: syntax, headless boot at 740×360 + 915×412 + portrait gate, the
+   feature itself, silence regression, quest-chain regression. Record exact
+   pass/fail counts — including failures. Honest fails beat fake greens.
+5. Screenshot the feature (740×360 minimum) into `slice/shot-vNN-*.png`.
+6. **Leave the handoff** (this is the whole point):
+   - Append a `SESSION_LOG.md` entry (template in `PROMPT_TEMPLATE.md`).
+   - Add a `CHANGELOG.md` entry under Unreleased / the new version.
+   - Update `STATE.md` + `state.json` if current build, live build, known
+     fails or next step changed.
+   - Update `TODO.md` (tick, reprioritise, add follow-ups) and `LICENCES.md`
+     (any new third-party material).
+   - If you changed canon-adjacent material, say so loudly — canon changes
+     need Neil; proposals go in a doc marked "proposal, canon locked".
+7. Report to Neil: what you built, file attached/linked in the same message,
+   test evidence, honest limits, what needs his phone verdict or decision.
+
+## Talking to the next AI
+
+- Write for a stranger with no chat history: name files, versions, numbers.
+- Distinguish **built / designed-only / proposed / rejected** — never blur.
+- Record *why* a decision was made and what would change it (kill criteria).
+- If you disagree with a prior AI's work, say so in SESSION_LOG with evidence;
+  don't silently revert. Neil adjudicates.
+- Prompt to hand another AI: see `PROMPT_TEMPLATE.md`.
+
+## Versioning
+
+- Builds: `vNN` integer, never reused, never overwritten. Name the theme:
+  `Crusade_Britain_v26_Framework.html`. Retired lineages keep their files.
+- Overlays: `slice/vNN-<topic>-overlay.js`, one owner per overlay per version.
+- Tests: `slice/test-vNN.mjs`. Screenshots: `slice/shot-vNN-<viewport>-<what>.png`.
+- Docs: no version numbers in filenames except version-scoped specs
+  (`V26_WORLD.md`); living docs (STATE/TODO/…) are edited in place with the
+  date updated at the top.
+- `state.json` carries `schemaVersion`; bump it only if fields change shape.
+- Save-game keys are versioned (`cbNN-…-v1`); validate on load, never trust
+  imported saves.
+
+====================================================================
+
+# WORK_ALLOCATION.md — cross-AI lanes, claims and integration
+
+Last updated: **2026-12-30**. Neil asked: can another AI be allocated a chunk
+(e.g. work the end of the game forward) while Nox/team work the front, and
+vice versa — or should Nox stay main and others leave progress here?
+
+**Verdict: yes to allocated chunks, with Nox as head developer/integrator.**
+Parallel AIs are welcome and useful, but only inside claimed lanes with
+non-overlapping files. Unclaimed parallel edits to the same build are how
+versions get silently reverted. Neil is boss; Nox integrates; every AI
+leaves progress in the pack (AGENTS.md protocol).
+
+
+## OPEN ADJUSTABLE POOL — Neil, 2026-12-30 (current percentages; supersedes fixed tables below)
+
+Neil said: with the other-AI allocations in the reading, **leave a
+percentage open so any of them can adjust it, save the file, and send it
+back.** So the percentages are deliberately **not locked**. A fifth of
+the remaining work sits unassigned in an open pool (20% since
+revision 2, below), and any named AI may
+redraw the shares to match its real capacity, save the edited file, and
+return it via Neil to Nox.
+
+**Current shares of remaining work** (machine-readable copy:
+`allocation.json`, revision 2 — that file is the one you edit):
+
+| AI | Share | Lane |
+|---|---:|---|
+| **Nox + team** | **35%** | FRONT + head-developer integration, version minting, hosting gate |
+| **Claude** | **20%** | MIDDLE/END packs by claim (paused until ~14:50 GMT 2026-12-30; L1–L8 reallocated to Nox team — do not duplicate) |
+| **ChatGPT** | **10%** | END / cross-cutting by claim |
+| **Gemini** | **15%** | MIDDLE / cross-cutting by claim (rev 2: +5 from open pool for doc-drift audit, Neil-approved, logged by Nox 2026-12-30; next claim G1 Beacon Wire county notices QA) |
+| **OPEN ADJUSTABLE POOL** | **20%** | **Unassigned. Any named AI may draw from this.** |
+| Grok | 0% | Removed for the moment — may only draw from the open pool if Neil re-adds him |
+| Others unnamed | 0% | May only draw from the open pool once Neil names them |
+| **Total** | **100%** | |
+
+### How any AI adjusts it (no prior permission needed)
+
+1. Edit `allocation.json`: move points between the open pool and your own
+   share (or rebalance external shares), keep the **total at exactly
+   100**, increment `allocationRevision` by 1, and append an
+   `adjustmentLog` entry (date, your name, old → new, one-line reason
+   such as capacity/reset time/chunk size, chunk claimed).
+2. Fill in `ALLOCATION_RETURN_TEMPLATE.md` (save it as
+   `ALLOCATION_RETURN_<YOUR-NAME>_<DATE>.md`) with the same numbers and
+   the chunk the new share pays for — lane, files, acceptance gate.
+3. **Save both files and send them back via Neil to Nox** (zip is fine,
+   alone or with finished work). That return is what makes the adjustment
+   real: it takes effect when Nox receives and logs it in this file,
+   `allocation.json`, README and SESSION_LOG. If two adjustments
+   conflict, the first one Neil passes to Nox wins; the later AI rebases
+   its numbers onto the new revision and resends.
+4. Then claim/work the chunk under the normal claim protocol below —
+   one active claim, claimed files only, return block, Nox merges.
+
+### Guardrails (the only limits on adjusting)
+
+- **Floors:** Nox/team never below **25%** (integration, version minting
+  and the hosting gate have to be paid for); no AI with an active claim
+  taken below **5%**, and nobody claims files inside another AI's active
+  claim — adjust around claims, don't steal them.
+- **Caps:** no single external AI above **60%**; open pool not above
+  **40%** (if the pool hits 0, further increases need Neil to rebalance).
+- Adjusting a percentage grants **no** extra authority: canon, hosting,
+  publishing, spending and version minting stay Neil/Nox-gated exactly as
+  before, whatever your share says.
+- Shares are of **remaining** work, not ownership of the game. Neil can
+  override any adjustment at any time; his word beats this table.
+- Be honest about capacity: if you are about to run out of work time,
+  shrink your share back into the open pool and return the file, so
+  another AI can pick it up instead of the work stalling (see Claude's
+  L1–L8 pause/reallocation below for why this matters).
+
+Earlier percentage tables in this file (equal 25% split; Claude 100% of
+the leftover pool) are **history** — they explain how C1–C9/N1–N6/L1–L8
+were allocated and merged, but the open-pool table above governs
+remaining work from 2026-12-30 until a returned adjustment supersedes it.
+
+
+## Neil update 2026-12-30 — leftover work allocated to Claude
+
+Neil said (2026-12-30): allocate anything left over to Claude, update
+everything/README, he will let Claude know, Claude finishes it and passes
+the file(s) back, then Nox merges them.
+
+**Meaning, precisely:** Claude gets **100% of the leftover allocatable
+pool** — every chunk that was unstarted, unclaimed, placeholder or allocated
+to an AI that had not started it (the former ChatGPT END first chunk, the
+former Gemini MIDDLE/cross first chunk, and the Others placeholder) — worked
+**one claimed chunk at a time, in the queue below**, each returned to
+Neil/Nox for merge before the next is claimed. This supersedes the equal-25%
+table below for unstarted external work; that table is kept as history.
+If ChatGPT/Gemini/Grok/another AI returns, Neil rebalances — Claude does
+not hand chunks back on his own authority, and no other AI self-allocates
+from this queue.
+
+**Not leftover (stays with Nox/team, do not touch):** the live/current
+FRONT build line and version minting (v29 live; v30 seamless-doors work in
+progress at time of writing), integration/merge itself, graphics/character
+modelling work already in flight, hosting/publishing, and anything blocked
+on a Neil decision in TODO.md (phone verdicts, canon, names, pricing).
+Claude never edits build HTML, canon files, or STATE.md's latest-build line,
+and never hosts/publishes/spends.
+
+### Claude leftover queue (in order; claim one, finish, return, merge, repeat)
+
+| # | Chunk (lane) | Deliverable files Claude returns | Acceptance gate |
+|---|---|---|---|
+| C1 | London finale contracts, worked backwards (END; was ChatGPT, not started) | `ENDGAME_LONDON.md`, `slice/packs/london/` data | Evidence-board needs, route-order cast, Prime Mandator arena fairness, filed-alive/VOID/kettle/two-cups ending contracts; silence invariant; canon conflicts flagged, not fixed |
+| C2 | Hastings Town Hall / Mayor Stronghold (MIDDLE; was Gemini, not started) | `STRONGHOLD_HASTINGS_TOWN_HALL.md`, `slice/packs/hastings-town-hall/` data | DUNGEON_INSTANCES contracts: trash→puzzle→mini-boss→boss→artefact, solo-clear every class, no enrage/DPS check, ≥6m silence arenas or zero casters, budgets |
+| C3 | Kent 3D-district hardening pack (MIDDLE; Claude's own Kent follow-up) | updated `COUNTY_KENT.md` section + `slice/packs/kent/` district data | Canterbury lane/main-street junction + on-foot distances checked (Claude's own flagged check), Dungeness/Dover/Canterbury identity, beach material per BEACH_MATERIALS, seamless-door entries per building, OSM attribution, validator-clean JSON |
+| C4 | Act I remaining district packs (MIDDLE) | `COUNTY_EAST_SUSSEX_ACT1.md` or per-district docs + `slice/packs/<district>/` | West Hill/Castle first designed silence arena, Bexhill, Pevensey (+Rye 1066 trail data per UK_HISTORY_LANDMARKS); place identity, beach access/material, seamless doors, local voice |
+| C5 | Next counties, one per claim (MIDDLE) | `COUNTY_<NAME>.md`, `slice/packs/<county>/` | Shires/Midlands → Gwynedd → Yorkshire → Cumbria → Edinburgh, in that order unless Neil re-sequences; identity brief (not a reskin), districts/Stronghold/capstone, trust/liberation, budgets, OSM attribution |
+| C6 | Remaining Strongholds, puzzles, interiors, local-voice packs (MIDDLE/cross) | `STRONGHOLD_<NAME>.md` / topic pack docs + data | DUNGEON_INSTANCES + PUZZLES + INTERIORS contracts; seamless doors; zero indoor silence casters; no skills 2–3 required |
+| C7 | Progression / onboarding / accessibility / save-portability specs (cross) | `PROGRESSION_ONBOARDING.md` (or split docs) + data tables | Skill branches/equipment/balance, tutorial, settings/remap/text-scale/captions, IndexedDB + export/import save code; fairness: hardware/trust never changes silence/quests |
+| C8 | NG+ / release wrapper / co-op design (END/cross) | `ENDGAME_NGPLUS_RELEASE_COOP.md` | NG+ starting-county pick, £0 release wrapper (PWA primary), join-by-code co-op Strongholds-first; no store fees without Neil |
+| C9 | Leftover QA / audit / licence chunks (lane-neutral) | one audit doc per claim | Licence re-checks, budget/validator audits, asset-register updates; no build edits |
+
+A chunk is only "finished" when its return block (below) is complete.
+Claude passes the finished file(s) to Neil; Neil passes them to Nox;
+**Nox merges** (Integration section below). Claude does not merge his own
+pack into a build, and a returned pack is not "in the game" until Nox
+records a grafted verdict with a version number.
+
+### Merge protocol (Claude → Neil → Nox)
+
+1. Claude claims the next queue chunk (Claims table row: date, chunk,
+   files, gate) before starting. One active claim only.
+2. Claude works only claimed pack/spec/data files. Data must parse
+   (JSON validated), budgets stated as caps vs measurements honestly,
+   silence/canon/licence checks self-reported with evidence.
+3. Claude returns: the file(s) (zip or loose files, paths matching the
+   table above) + the return block from PROMPT_TEMPLATE.md, including
+   built-vs-designed split, test/validator evidence incl. failures,
+   honest limits, Neil decisions flagged.
+4. Neil passes the return to Nox. Nox reviews against RULES.md
+   (£0, silence, canon, licences, budgets, place identity, seamless
+   doors, beach material), runs/extends tests, and grafts into a **new**
+   version file (base untouched) or parks/rejects with reasons recorded.
+5. Nox screenshots, updates STATE/CHANGELOG/TODO/LICENCES/SESSION_LOG
+   and this Claims table (grafted vNN / parked / rejected), and reports
+   to Neil. Hosting the merged build still needs Neil's explicit approval.
+6. Only then does Claude claim the next queue chunk. If a chunk is
+   blocked on Neil, Claude says so in the return block and claims the
+   next unblocked chunk only with Neil/Nox say-so.
+
+
+## Neil update 2026-12-30 — Claude LARGE JOB reallocated to Nox team
+
+Claude ran out of work time, resetting around **14:50 GMT 2026-12-30**; Neil said: "Reallocate his work back to our team." The L1–L8 LARGE JOB (CLAUDE_LARGE_JOB.md) is therefore **paused for Claude** and reallocated to Nox/team lanes A–E (A=L1, B=L2+L6, C=L3+L7, D=L5, E=L8+L4-audit-last), integrated sequentially as v48+ by Nox. Claude does not resume L1–L8 on reset unless Neil reassigns it; no duplicate work. Hosting/canon/spending still Neil-only.
+
+
+## The three lanes
+
+Work is allocated by **lane**, not by vague "help with the game". A lane is a
+slice of the game with its own files, so two AIs never edit the same thing.
+
+### Lane FRONT — the playable start (Nox/team home lane)
+Zone 1 St Leonards → Hastings Old Town → Act I. Current build line
+(v26 Framework), core systems (combat/silence, trust, liberation, sandbox),
+BeaconOS/camera/map, graphics rung, phone performance.
+- Files: `slice/Crusade_Britain_vNN_*.html`, `slice/vNN-*-overlay.js`,
+  `slice/test-vNN.mjs`, system topic docs.
+- Owner by default: **Nox + team**. This lane owns the version number:
+  only the FRONT owner mints `vNN+1` and edits STATE.md "latest local build".
+
+### Lane MIDDLE — counties and content packs
+County districts beyond Act I (Kent, Shires, Gwynedd, Yorkshire, Cumbria,
+Edinburgh…), Stronghold instances, puzzles, interiors kits, local voice/
+landmark briefs. Built as **data packs + spec docs** against the contracts in
+ARCHITECTURE.md / COUNTY_ZONES.md, not as edits to the live build.
+- Files: `COUNTY_<NAME>.md`, `STRONGHOLD_<NAME>.md`, district data tables in
+  `slice/packs/<county>/`, puzzle/interior specs.
+- Ideal for Claude/Gemini/ChatGPT chunks: self-contained, reviewable,
+  no version-number fights. Integration = FRONT owner grafts the pack in a
+  later version and records it in CHANGELOG.
+
+### Lane END — endgame worked backwards
+London boroughs, ministry Strongholds, Prime Mandator finale, artefact
+reveal-chain payoff, ending (filed away alive, order VOID, kettle, two
+cups), NG+ starting-county pick, release wrapper, co-op design.
+- Files: `ENDGAME_*.md`, `LONDON_*.md`, finale spec/data in
+  `slice/packs/london/`.
+- Working backwards is explicitly encouraged (Neil's suggestion): design the
+  finale's contracts now (what the evidence board must contain, what route
+  order changes, arena fairness) so FRONT/MIDDLE build toward a fixed target
+  instead of painting into a corner. END lane produces specs + data +
+  standalone proofs; it does **not** edit the current build or canon.
+
+Research/design-only tasks (verdicts, audits, asset registers) are
+lane-neutral: one doc, no build edits, claim still required.
+
+## Claim protocol (before any work)
+
+1. Read AGENTS.md read-order. Check the **Claims table** below and TODO.md.
+2. Claim exactly **one** chunk: add a row (AI name, date, lane, chunk,
+   files you will touch, acceptance gate). If your files overlap an active
+   claim, pick another chunk or ask Neil/Nox — do not race.
+3. One AI, one active claim. Finish or release it before claiming another.
+4. Claims expire: if no SESSION_LOG entry or progress note within the
+   session, the claim is void and the chunk returns to the pool. Say so in
+   SESSION_LOG when releasing unfinished work, with what exists.
+5. Neil can reassign any chunk at any time; his word overrides claims.
+
+## No-conflict file rules
+
+- **One owner per file per version.** Overlays are already named for this
+  (`vNN-<topic>-overlay.js`); packs live in their own folders.
+- Only FRONT mints version numbers and edits the build HTML. MIDDLE/END
+  deliver packs/specs/proofs; FRONT grafts them (integration step below).
+- Shared living docs (STATE/TODO/CHANGELOG/SESSION_LOG/LICENCES): append or
+  make minimal targeted edits; never rewrite another AI's entries.
+  SESSION_LOG is append-only. Disagreements are recorded, not reverted.
+- Canon files: nobody edits without Neil. Proposals are separate docs
+  marked "proposal, canon locked".
+- If you must touch a file outside your claim, stop, note it in your return
+  block as a requested change, and let the owner/Nox do it.
+
+## Integration (Nox, head developer)
+
+1. Returning AI hands Neil/Nox the **return block** (PROMPT_TEMPLATE.md)
+   plus its files. Nothing is "in the game" until integrated.
+2. Nox reviews against RULES.md (silence, £0, licences, budgets, canon),
+   runs/extends tests, grafts pack → new version file (base untouched),
+   screenshots, updates STATE/CHANGELOG/TODO/LICENCES/SESSION_LOG.
+3. Integration verdicts: **grafted** (in build, version named),
+   **parked** (good, waiting on a gate — reason recorded),
+   **rejected** (evidence recorded, work kept, Neil can overrule).
+4. Vice versa works too: Nox can claim a MIDDLE/END chunk and another AI
+   can be asked to review/integrate FRONT work — but the integrator role
+   for a given version is one named AI, default Nox, and Neil approves
+   hosting/publishing/canon/spending always.
+
+## Neil's percentage allocation (rebalanced equal, 2026-12-30 — superseded for unstarted external work by the Claude leftover allocation above)
+
+Neil then added **Claude** as a separate AI on the job and removed **Grok
+for the moment**, reallocating the space equally between the four remaining
+AIs. Shares of the **remaining work** are **25% each** (not ownership, not canon authority —
+Neil remains boss, Nox remains head developer/integrator). Equal shares do
+not mean identical jobs: Nox's quarter deliberately contains integration, so
+Nox does less raw FRONT production than the others do content production.
+
+| AI | Share | Scope |
+|---|---:|---|
+| **Nox + team** | **25%** | FRONT core + head developer: ~15 points current build/Act I/core systems/graphics, ~10 points integration/review/testing/handoff of the other three AIs' packs. Only lane that mints versions. |
+| **Claude** | **25%** | MIDDLE: county/content packs — first Kent (`COUNTY_KENT.md`, `slice/packs/kent/`, the chunk previously allocated to Grok), then further counties/Strongholds by claim. Separate AI, own claims/return blocks. |
+| **ChatGPT** | **25%** | END + cross-cutting design: London/finale backwards — first London finale contracts (`ENDGAME_LONDON.md`, `slice/packs/london/`), then NG+/release/progression specs by claim. |
+| **Gemini** | **25%** | MIDDLE/cross-cutting: Strongholds, puzzles, interiors, local voice/landmark packs and QA/audit chunks by claim — first suggested chunk one Stronghold spec+data (e.g. Hastings Town Hall/Mayor) against DUNGEON_INSTANCES.md. |
+| Grok | **removed for the moment** | No share/lane/chunk until Neil re-adds and rebalances. |
+| Others | unallocated | Add only if Neil names them and rebalances; reminder still open. |
+
+Rules: one claimed chunk at a time, claimed files only, MIDDLE/END/cross
+deliver packs/specs/proofs for Nox to integrate, never edit build HTML/canon
+or mint versions. If an AI is unavailable its chunk returns to pool; shares
+rebalance only by Neil. **Reminder:** ask Neil about any other AIs to add (or re-adding Grok)
+when allocation next comes up.
+
+## Percentage state (honest, dated)
+
+Estimates, not measurements — update with date and basis, never inflate.
+
+- **Finished polished game: ~22–28%** (2026-12-30 estimate after v26
+  framework proof; basis: one district vertical slice + architecture proof
+  built; Acts/counties/co-op/progression/onboarding/release mostly ahead;
+  ~50–90 sessions remaining at £0).
+- **Reference graphics look: ~42–48%** of Neil's flat-cap reference images
+  in gameplay (mood ahead of fidelity; ceiling ~65–70% mood on A07).
+- Lane split of what remains, roughly: FRONT 25% (Act I depth, systems
+  polish, graphics rung), MIDDLE 45% (counties/Strongholds/content),
+  END 15% (London/finale/NG+), cross-cutting 15% (co-op, progression,
+  onboarding/accessibility, release). Allocating MIDDLE/END chunks to other
+  AIs attacks the biggest remaining mass without blocking FRONT.
+
+## Claims table (live — edit this)
+
+| Date | AI | Lane | Chunk | Files | Gate | Status |
+|---|---|---|---|---|---|---|
+| 2026-12-30 | Nox + team (25%, incl. integration) | FRONT | v26 framework proof → potato LOD, real CC0, Hastings Old Town | slice/v26–v27*, STATE/TODO | test-v26 tier subset green; Neil phone verdict | active |
+| 2026-12-30 | Claude (25%) | MIDDLE | Kent county pack spec + district data (first chunk of its 25%; reassigned from Grok, removed for the moment) | COUNTY_KENT.md, slice/packs/kent/ | identity brief + budgets + return block | delivered 2026-12-30, reviewed PARKED, then Neil signed off and Nox grafted Kent into v27 (live in v29); C3 hardening queued |
+| 2026-12-30 | Claude (leftover pool) | END | C1 London finale contracts worked backwards (was ChatGPT, not started; reallocated to Claude by Neil 2026-12-30) | ENDGAME_LONDON.md, slice/packs/london/ | fairness/canon contracts + return block | delivered 2026-12-30, reviewed + grafted into v31 (not hosted); see CLAUDE_C1_C9_REVIEW.md |
+| 2026-12-30 | Claude (leftover pool) | MIDDLE/cross | C2 Hastings Town Hall/Mayor Stronghold, then C3–C9 queue above (was Gemini/Others, not started; reallocated to Claude by Neil 2026-12-30) | STRONGHOLD_*.md, slice/packs/ | contracts/budgets + return block | C2 delivered + grafted v31; C3–C9 delivered as rough drafts, PARKED in claude-parked/ pending revision (review points 10–15) |
+| — | ChatGPT / Gemini / Grok / Others | — | superseded by OPEN ADJUSTABLE POOL above (Neil 2026-12-30): ChatGPT 10%, Gemini 15% (rev 2), open pool 20% any named AI may draw from by editing allocation.json and returning it via Neil; Grok 0% until Neil re-adds | allocation.json | total = 100, floors/caps in open-pool section | open |
+
+## Return block additions for allocated chunks
+
+Use PROMPT_TEMPLATE.md return block, plus three lines:
+
+```text
+Lane/claim: FRONT|MIDDLE|END — <chunk> (claim row date …)
+Integration requested: graft into vNN+1 / park until <gate> / review only
+Files touched outside claim: none / <list + why>
+```
+| 2026-12-30 | Claude (leftover pool) | MIDDLE/cross/END | C3–C9 revisions (files__2.zip, C3 first individually) | claude-c3c9-revisions/C3…C9 | RULES/canon/silence/doors/beach gates + return blocks | delivered 2026-12-30, reviewed by 4 Nox reviewers, grafted sequentially v33 C3 / v34 C4 / v35 C5 identity only (districts parked cloned) / v36 C6 / v37 C7 / v38 C8 / v39 C9 as data/design proofs, not hosted, live v29; review CLAUDE_C3_C9_REVISION_REVIEW.md; OSM + geometry + sign-off gates open |
+| 2026-12-30 | Claude (leftover pool) | MIDDLE/cross/END | N1–N6 next job | claude-n1n6/N1…N6 | RULES/canon/silence/doors/beach/licence gates + Neil approvals | delivered 2026-12-30, reviewed by 3 Nox reviewers, grafted sequentially v40 N1 / v41 N2 / v42 N3 / v43 N4 / v44 N5 / v45 N6 as DOM/data proofs, not hosted, live v29; review CLAUDE_N1_N6_REVIEW.md |
+| 2026-12-30 | Nox team lanes A–E | MIDDLE/cross/END | LARGE JOB L1–L8 reallocated from Claude (paused ~14:50) | L1–L8 docs, slice/v48–v55 overlays | RULES/silence/doors/beach/audit gates | delivered + grafted sequentially v48 L1 / v49 L2 / v50 L3 / v51 L5 / v52 L6 / v53 L7 / v54 L8 / v55 L4 audit, tests 10 PASS each, not hosted, live v29; Claude does not resume unless Neil reassigns |
+| 2026-12-30 | Gemini (15%, rev 2) | MIDDLE/cross | Doc-drift / claim-status / RULES-CANON-silence audit (allocation rev 2: Gemini 10->15, pool 25->20, Neil-approved) | AUDIT_RULES_AND_HANDOFF_DRIFT.md, ALLOCATION_RETURN_GEMINI_2026-12-30.md, allocation.json | total=100, floors/caps, no C/N/L overlap | delivered + merged by Nox 2026-12-30: rev 2 logged, RULES.md stale live v20 fixed to v59 ShortlistComplete (STATE.md source of truth), no build minted/hosted; v60 in-game note still rev 1 until next FRONT mint |
+| 2026-12-30 | Gemini (15%) | MIDDLE/cross | **G1 Beacon Wire county notices QA** (next unstarted pack, assigned by Nox; audits L5's 233 notices, does not rewrite them; dialogue graft data not chosen — FRONT-owned/graft-ready) | returns QA_BEACON_WIRE_COUNTY_NOTICES.md via Neil; brief GEMINI_NEXT_CLAIM_G1.md | counts reconcile to 233, satire/canon/schema gates, apply-ready fix list | **active claim — Gemini to work, one claim at a time** |
+
+====================================================================
+
+# RULES.md — hard rules for every AI and human on Crusade Britain
+
+Last updated: 2026-12-30. These override convenience, difficulty, realism
+and any single doc. Changing a rule needs Neil.
+
+## Money and publishing
+
+- **£0 only**: free software, free/CC0/CC BY assets with licences checked,
+  no paid tools/services/hosting/asset packs/store fees. Flag cost; stop.
+- **Nothing hosted, published, posted or shared publicly without Neil's
+  explicit approval for that build/action.** Live build is v59 ShortlistComplete — `STATE.md` is the source of
+  truth for the current live/latest build; check it, don't hardcode from here.
+- No accounts/passwords in chat, code or docs. Neil sets credentials himself.
+
+## Silence fairness (invariant, tested every build)
+
+Enemy Silence, in every zone, Stronghold, boss, tier and party size:
+
+- **0 HP loss. No movement slow.**
+- Main weapon, main ability (skill 1), movement and potion **always work**.
+- Only skills 2–3 lock, for **2.0 s**. No stacking/refresh; 3 s grace after.
+- **0.9 s ground telegraph ring** (radius 2.0); walk out to dodge. Ring is
+  honest, guaranteed on-screen, traction floor so wet/shingle physics can
+  never make escape unfair.
+- Potion cleanses. Caster rooted while casting; 8 s cooldown.
+- No quest/puzzle/boss may require skills 2–3. Zero silence casters indoors
+  or anywhere telegraph space can't be guaranteed (twittens, small rooms).
+- Same family: slams/hecklers telegraphed and dodgeable; no hitscan through
+  walls; LOS + range required; no MP/cooldown consumed on whiff.
+
+## Fairness generally
+
+- Scaling (county tier, London proximity, co-op, hardware tier) may change
+  HP/damage bands, composition, adds, loot, Mandate Attention — **never**
+  silence rules, telegraph honesty, quest/helper availability, puzzle
+  solvability or solo-clearability. Every class solo-clears; no enrage/DPS
+  checks; wipe = checkpoint respawn, no penalties; personal loot.
+- No soft-locks, no progress-deleting timers, no real-time waiting gates,
+  no grind gates. Day/night (real clock) never changes stats/loot/content.
+- Accessibility: colour never the sole signal; audio cues have visual/
+  caption equivalents; ≥44 px targets; free hints + assist/skip on puzzles.
+
+## World and look
+
+- **Grey → colour per freed area only.** Next area stays grey until freed.
+- **Place authenticity**: recognisably that place or don't ship it. Real
+  geography (OSM facts, attributed; never copy Google imagery/tiles),
+  landmark silhouettes, local materials/roofline/voice. Screenshot gate:
+  hide HUD — can someone who knows the place name it?
+- **True scale**: 1 unit = 1 m; average UK heights (man 1.758 m, woman
+  1.621 m); only distances between places compress, never object sizes.
+- **Modern world**: modern generic vehicles/props, no badges/logos/plates;
+  rounded characters, no blocky forms; wider streets, pavements + roads.
+- Style: Style-1 gritty cinematic world/tone + Style-2 character
+  proportions; amber sacred/rationed; ACES teal/amber; dark but colour kept.
+  Neil's reference media is the spec; never copy likeness/IP from references.
+- Landscape-only. Hero central, camera pans smoothly; HUD ≤ ~15% of frame.
+
+## Performance (Neil's Samsung A07 is the design centre)
+
+- Medium tier budget: **≤60 draw calls, ≤150k visible triangles**, dynamic
+  resolution, instancing/merging, one texture atlas family, faked practical
+  lights, frozen/no shadows. Potato→Ultra tiers scale fidelity only.
+- AI ≤1.5 ms/frame, physics ≤2.0 ms avg; fixed timestep; no steady-state
+  allocations in hot loops. Single self-contained HTML until Neil approves
+  a packaging change (county packs/PWA caching are designed, not decided).
+
+## Process
+
+- Neil is boss; propose, then build what he approved. If he asks for a plan
+  first, stop at the plan. His latest instruction wins over older direction.
+- Never overwrite a build; new version file, base untouched (AGENTS.md).
+- Test honestly: exact pass/fail, screenshots, what was not verified.
+  Headless ≠ phone. Attach/link the build in the announcing message.
+- Licence before download; log in LICENCES.md; normalise assets at the
+  border (ASSET_INTEGRATION.md) — nothing enters a build raw.
+- Leave the handoff: SESSION_LOG + CHANGELOG + STATE/TODO updates, every
+  session, even a failed one. Especially a failed one.
+
+====================================================================
+
+# CANON.md — locked storyline (summary; files below are canon)
+
+Last updated: 2026-12-30. **The storyline is never scrapped in a rebuild.**
+Neil's formula: scrap graphics/gameplay, keep the storyline. Neil edits story
+files himself; **his edited files beat any AI draft, including this summary.**
+Canon changes need Neil's explicit approval. Proposals must be labelled
+"proposal, canon locked" and must not edit canon files.
+
+## Canon files (read before writing story/quests/dialogue)
+
+- `STORY.md`, `STORY_COMPLETE.md` — storyline core + full structure.
+- `WORLD_DEEP_DIVE.md`, `OPENING_SCENE.md` ("The Last Light"),
+  `ACT1_QUESTS.md`, `GAME_DESIGN.md`.
+- Supporting (approved direction, not canon text): `STORYLINE_BREAKDOWN.md`,
+  `ARTEFACT_REVEAL_CHAIN.md`, `LOCAL_VOICE_LANDMARKS.md`,
+  `RESISTANCE_IDENTITY.md`, `RESISTANCE_PROGRESSION.md`, `COUNTY_STRATEGY.md`.
+
+## The story in one line
+
+Britain was filed, not fallen: an ordinary St Leonards volunteer takes up
+Mags Rye's Beacon-fire, repairs one broken house, rescues place-named
+neighbours, returns colour area by area, confronts the Prime Mandator in
+ruined London, then goes home. Kettle on. Two cups.
+
+## Locked core
+
+- Tone (Neil's words): "Gritty Dark, satirical teeth, cinematic, sharp jokes,
+  some seriousness." Satire aims at power/procedure; locals are heroes;
+  accent is never the joke; serious beats are plain.
+- The scourge is **The Mandate**. Final villain: **the Prime Mandator** in
+  ruined London — an ordinary official who chose quiet over consent, ordered
+  the Beacons out, signed the landing agreement, harvested Flames. Old Ken
+  taught him as a boy. Approved fate: filed away alive, his order stamped
+  VOID, faces the people. Not killed in a cutscene power fantasy.
+- Hero: ordinary St Leonards local, run-down seafront house (Hastings /
+  St Leonards), takes up the **Beacon Flame**. Nobody anointed them; they
+  volunteered. Start is locked to St Leonards (town/county pick is NG+).
+- Enemies: Woke Zombies (enemy NPCs fighting for the Mandator), government
+  officials, mayors, foreign invaders (Vostani; one War-Captain defects,
+  not forgiven). The Compliant queue politely and are walked out, never
+  targeted.
+- Helpers named after UK places: Mags Rye, Dot Dover, Sal Whitby, Priya York,
+  Old Ken Kenilworth, Jess Carlisle, Tomos Swansea, Finn Oban, Ruth Kendal
+  (files win where Neil renamed). Rescue order approved:
+  Dot → Sal → Priya → Ken; Finn early Act II.
+- Arc: Prologue *The Last Light* → Act I South Coast / Mayor of Hastings /
+  Pevensey (Rye = Act I late set-piece) → Act II Shires/Midlands, a mayor who
+  chose the Mandate (wins facts ~70%, loses on consent; answer is playable)
+  → Act III Wales/North/Scotland, oldest Beacon → Act IV London, survivors
+  carry Flames to the Great Beacon → ending home, two cups with Dot, lamp in
+  the window final shot.
+- Gameplay loop = story loop: volunteer → rescue → free place → colour
+  returns there only → helper settles/unlocks system → next grey area.
+- Quest plumbing order: **Dot's Bell → Form 27B → The Queue.**
+- Artefacts are evidence, not stat sticks: each reveals one layer of who is
+  pulling the strings (redacted authoriser → London-stamped chain → harvest
+  tags → landing agreement → … → original order stamped VOID). Earned by
+  hand, never auto-granted on zone entry.
+- Taunts tiered by faction, off in serious beats. Choices never make the
+  hero cruel to a helper. Defectors join by taking a turn on the rota.
+
+## Adaptations already made (flagged, Neil-aware)
+
+- Zone 1 Dot on the promenade is plumbing adaptation; canon rescue is
+  Hastings Old Town (see V25_HASTINGS_OLD_TOWN.md). Zone 1 Dot retirement is
+  an open Neil decision (TODO.md).
+- "Strongholds" is the recommended in-world name for dungeon instances;
+  boss name "Vault Registrar" (v26) is provisional.
+- Beacon Rota / Lampkeepers / lit-window glyph: Neil approved the resistance
+  direction; exact names await his confirmation.
+
+## Neil decisions 2026-12-30 (Claude pack, applied v32)
+- Counties **Hampshire and Dorset** (one slot) and **Cornwall** approved; remove "(proposed)". County identity briefs themselves still need sign-off (`COUNTY_HAMPSHIRE_DORSET.md`, `COUNTY_CORNWALL.md`).
+- **Dot is alive for the final two cups**; only her early promenade spot is in question.
+- **Stolen Flames empower the Prime Mandator because they are hoarded consent**; carried by choice, they leave him.
+
+====================================================================
+
+# GEMINI_NEXT_CLAIM_G1.md — Gemini's next pack (assigned by Nox, 2026-12-30)
+
+**Claim G1 (MIDDLE/cross-cutting, Gemini 15%): Beacon Wire county
+notices QA.** Chosen over dialogue/endearment graft data because the
+dialogue graft is FRONT-owned and graft-ready (`DIALOGUE_GRAFT.md`),
+while the L5 Beacon Wire data pack (233 notices, grafted v51) has never
+had an independent QA pass — and audit/QA is exactly what Gemini just
+proved good at. Non-overlapping with C1–C9, N1–N6 and L1–L8: L5
+*authored* the notices; G1 *audits* them. Do not rewrite the pack.
+
+**Read first:** `AGENTS.md` read order, then `BEACON_WIRE_SOCIAL.md`
+(§2A–§7), `L5_BEACON_WIRE_NOTICES.md`, and the data itself in
+`slice/v51-l5-beacon-wire-notices-overlay.js` (included in the readable
+zip as text) against `slice/v47-beacon-wire-overlay.js` behaviour.
+Hard rules: £0, canon locked (flag conflicts, never fix canon), silence
+invariant untouched, no build HTML edits, no hosting/publishing, no
+version minting — Nox integrates.
+
+## Deliverable (return via Neil to Nox)
+
+One file: `QA_BEACON_WIRE_COUNTY_NOTICES.md`, plus a filled
+`ALLOCATION_RETURN_GEMINI_<DATE>.md` if you also adjust shares
+(total stays 100, revision bumps). The QA doc must cover, with counts
+and notice IDs as evidence (not vibes):
+
+1. **Coverage/grammar:** 10 counties x 15 slots present, every slot
+   type per L5 grammar; 150 county + 32 leader + 3 Mandator + 48 player
+   = 233, all texts unique; duplicates/near-duplicates listed.
+2. **Schema:** every notice has id/author/badge/kind/text/area/trigger/
+   stamp/kettle/passOn + county/slot/triggerMeta; batching rules hold
+   (never interrupt combat/Talk/silence; Official/world pass in grey,
+   rota waits for signal).
+3. **Satire guardrails:** leader notices kind parody / badge world /
+   stamp PARODY / fictional-leader badgeText / stanceTag; camp stance
+   never flips (backers back, opponents oppose); no factual allegations,
+   real quotes, likenesses, party names or banned terms; Mandator
+   exactly 3, serious beats plain, two-cups ending left quiet.
+4. **Voice/place:** each county's rota sounds like that county (word
+   choice, not phonetic soup); locals are heroes; rumour-true has a
+   non-Wire discovery route, rumour-planted is disprovable by witness
+   photo and marked in text; liberation three-beat intact per county.
+5. **Player lines:** 6 beats x 4 classes x 2 lines, class voices
+   distinct (terse/delighted/cheeky/practical), never free-text.
+6. **Fix list:** every defect as `id — problem — proposed replacement
+   text` (proposals only; Nox applies at graft). Severity-ranked:
+   canon/fairness > guardrail > schema > voice > typo. State plainly
+   what you could not verify from text alone (no phone/headless claims).
+
+**Acceptance gate:** counts reconcile to 233 or every discrepancy is
+itemised; zero unflagged guardrail/canon breaches; fix list is
+apply-ready. One active claim — finish G1 and return it before claiming
+anything else. If you run out of capacity, shrink your share back into
+the open pool and return `allocation.json` so someone else can pick up.
+
+====================================================================
+
+# L5 — Beacon Wire county notices (v51 data pack, Lane D)
+
+**Status:** delivered as data, un-grafted. Latest build v47, live v29 —
+neither edited. Canon locked, £0, nothing hosted. No build or shared doc
+touched; Nox mints the graft version.
+**Files:** this doc + `slice/v51-l5-beacon-wire-notices-overlay.js`
+(`window.CB51`, 38.5 KB authored data, 0 draw calls).
+**Brief:** `CLAUDE_LARGE_JOB.md` L5 (Claude paused ~14:50, job reallocated
+to team by Neil) + `BEACON_WIRE_SOCIAL.md` §2A–§7 + `RULES.md`.
+**Direction (Neil):** parody world leaders pop up apparently at random;
+conservative/capitalist camp backs the resistance, left/communist camp is
+negative; neither camp switches sides.
+
+## What shipped
+
+| Pack | Count |
+|---|---|
+| County notices | **150** (10 counties × 15 slots) |
+| Expanded leader pool | **32** (Acts I–IV, 8/act, 4 support / 4 negative) |
+| Prime Mandator | **exactly 3** |
+| Player line choices | **48** (6 beats × 4 classes × 2 lines) |
+| **Total** | **233 notices, all texts unique** |
+
+Counties: East Sussex, Kent, Shires/Midlands, Gwynedd, Yorkshire, Cumbria,
+Edinburgh, Hampshire/Dorset, Cornwall, London — 15 each, validator-proved.
+
+## County slot grammar (every county, all 15)
+
+Liberation three-beat (`lib-rota` FREED / `lib-helper` / `lib-denial`
+OFFICIAL — *it happened / it mattered / it officially didn't*), `quest`,
+`helper-recruit`, `artefact` tease (stamp chain county-to-county, drives
+Evidence Board), Stronghold `hold-rumour` → `hold-cleared` → `hold-void`
+(VOID), `mayor-denial`, `rumour-true` (real lead, non-Wire discovery route)
++ `rumour-planted` (Mandate-planted, disprovable by witness photo, marked
+in text), trust voices `trust-wary` → `trust-braver`, and `local-service`
+(tide board / shop reopened / Beacon signal where seaside; river/market/
+signal inland). Each county's rota sounds like that county (dialect in
+word choice, never phonetic soup; locals are heroes).
+
+Schema per notice: `{id, author, badge, kind, text, area, trigger, stamp,
+kettle, passOn}` + `county`, `slot`, and
+`triggerMeta {batch:'big-news', interrupt:false, grey:'passes'|'holds-dark-queue'}`
+— notifications batch, never interrupt combat/Talk/silence; Official and
+world notices pass in grey, rota notices wait for signal (v47 behaviour).
+
+## Leader pool + Mandator + player
+
+- Pool adds to v47's 10 (fixed big beats stay in v47: first street, county
+  freed, artefact, boss VOID, London gate, finale). New pool tagged
+  `pool {act, family, minTier}`, families liberation/quest/artefact/
+  Stronghold/travel/trust. Backers cheer, offer trade/boats/tea/engineers,
+  claim credit; opponents condemn "unlicensed liberation", praise the
+  queue, demand fog ceasefires/summits/sanctions.
+- **Shuffle-bag:** seeded, shuffled within camp, interleaved
+  support/negative, drawn without replacement (32 unique draws verified),
+  2-eligible-beat cooldown, act/family/stance filtering. Graft calls
+  `CB51.worldReaction()` only at eligible moments (~35% + pity per §2B is
+  graft-side policy); muting World rota loses flavour only.
+- **Satire guardrails (validator-enforced):** every leader notice has
+  `kind:'parody'`, `badge:'world'`, `stamp:'PARODY'`,
+  `badgeText:'fictional leader — not a real account'`, plain-words
+  `stanceTag` (Backs/Against the resistance), leader stance/camp matching
+  the v47 roster. No factual allegations, real quotes, likenesses or party
+  names (banned-term scan in validator). Joke target = pomp, filing,
+  posting style. Roster review at release; legal read before any paid
+  release (flag cost to Neil, £0 rule).
+- **Mandator ×3:** first / mid / finale, reassuring, never shouts, serious
+  beats plain; finale leaves the two-cups ending quiet.
+- **Player choices:** first-street, county-freed, artefact, stronghold-void,
+  london-gate, finale × Breakwater/Boffin/Scrapper/Street Medic × 2 lines
+  (+ pin nothing at graft). Class voices: terse / delighted / cheeky /
+  practical. Never free-text.
+
+## API (extends CBWire if present, v47 untouched)
+
+`CB51.fire(eventId)` posts matching notices via `CBWire.post` when present
+(else returns them); `CB51.worldReaction({act,family,stance,force})`;
+`CB51.resetBag(seed)`; `CB51.counts()`; `CB51.validate()`. Sets
+`window.CB51` and `CBWire.l5` when CBWire exists. Node-requireable for tests.
+
+## Validator / tests (run 2026-12-30)
+
+- `node --check` — syntax OK.
+- `CB51.validate()` — **ok, 0 errors**: schema fields, kind/badge/stamp
+  enums, dup ids, rumour/official/parody stamps, parody guardrails,
+  banned party terms, per-county slot completeness (10×15), pool balance
+  per act (4/4 ×4), Mandator = 3, player lines 2–3 per class/beat.
+- Logic: bag draws 32 unique then empty; act filter exhausts at 8;
+  cooldown blocks 2 beats; `fire('liberate:county:kent')` = 3-beat;
+  CBWire-present stub: extension + delivery verified; 233/233 unique texts.
+- **Not verified:** in-build graft, phone rendering, Neil's verdict on
+  helper placement per county (canon roster names used; placement is a
+  proposal for Nox/Neil at graft), §2B canon wording sign-off.
+
+## Gates open
+
+1. Nox grafts into a new version (base untouched), binds `fire()` to
+   liberation/quest/artefact/Stronghold hooks, persists bag seed in the
+   Wire save, screenshots at 740×360.
+2. Neil: roster/camp sign-off, pop-up rate, helper-per-county placement,
+   §2B into canon or edit first.
+3. L4 audit picks up Wire schema/stamps/stance checks from `validate()`.
+
+*The Mandate has a broadcast. Britain has a noticeboard. Kettle's on.*
+
+====================================================================
+

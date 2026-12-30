@@ -6,6 +6,217 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
 ## Unreleased
 
+- **Gemini allocation revision 2 + doc-drift audit merged (2026-12-30,
+  docs only; live v59, nothing hosted):** Neil approved Gemini drawing
+  5 points from the open pool (Gemini 10% -> 15%, pool 25% -> 20%,
+  Nox/team 35 / Claude 20 / ChatGPT 10 / Grok 0 / others 0, total 100).
+  `allocation.json` revision 2 logged by Nox; audit filed as
+  `AUDIT_RULES_AND_HANDOFF_DRIFT.md` (return block
+  `ALLOCATION_RETURN_GEMINI_2026-12-30.md`): C1–C9/N1–N6/L1–L8 all
+  delivered/grafted, Hastings Town Hall already C2/v31, £0/silence/canon
+  intact, art licence + Potato debt still open. `RULES.md` stale
+  "Live build is v20" fixed to v59 ShortlistComplete pointing at
+  `STATE.md`. Gemini's next claim assigned: **G1 Beacon Wire county
+  notices QA** (`GEMINI_NEXT_CLAIM_G1.md`, audits L5's 233 notices).
+  No build minted — v60 in-game allocation note still shows revision 1
+  until the next FRONT mint. Readable + progress zips rebuilt.
+
+- **v60 AllocationNote (2026-12-30, not hosted; live v59):** Neil asked
+  whether the open allocation was written into the game file, README and
+  protocols. Verified: README.md front section, AGENTS.md read order and
+  WORK_ALLOCATION.md "OPEN ADJUSTABLE POOL" already carry it. Now also in
+  the game file: Beacon Phone → Software Build dev note (shares
+  Nox/team 35 / Claude 20 / ChatGPT 10 / Gemini 10 / OPEN POOL 25 /
+  Grok 0 / others 0, allocation.json revision 1, adjust/save/send back
+  via Neil to Nox, floors/caps). Base v59 untouched, overlay
+  `slice/v60-allocation-note-overlay.js`, test-v60 11 PASS/0 FAIL/0
+  errors, screenshot `slice/shot-v60-740-allocation-note.png`.
+  Adjustable-allocation handoff zip rebuilt including the v60 overlay.
+- **v59 ShortlistComplete HOSTED LIVE (2026-12-30):** Neil approved
+  "wait for shortlist build then host". Hosted copy `hosted-v59/`
+  (index 2,627,808 bytes): static title fixed v32→v59, manifest/icon
+  links + service-worker registration added, SW cache
+  `crusade-britain-v59-shortlist-complete` (network-first, clears
+  stale v29 cache). Pushed HubthouGit/crusade-britain main commit
+  `789c26be553ec23f50b17c45b8063c24fc99e606`; verified live title/manifest/sw.js/icon 200 at
+  https://hubthougit.github.io/crusade-britain/ (Pages CDN lagged
+  ~1 min serving v29 first). Headless hosted-copy boot: v59 title,
+  CB59 present, silence invariant true. Neil A07 verdict pending;
+  if phone shows v29, close fully and reopen.
+- **Cutscene tiers: bosses only on enemy side (2026-12-30, prototype/docs):**
+  Neil — low-level enemy NPCs don't have cutscenes; mini/big bosses get a
+  cutscene before any action starts. `ENDEARMENT_DIALOGUE.md` §4A +
+  `NPC_CUTSCENE.md` §1.5: low enemies bark-only straight to action, minor
+  bubble, ally/named-story Talk Screen, mini/big boss pre-fight intro
+  (Skip to fight no disadvantage, 1s grace, nothing runs during scene,
+  choices argument/flavour only, silence invariant untouched, never
+  mid-fight). Prototype `CBDialogue` tiers/presentationFor/canCutscene,
+  3 boss proof intros (Queue Warden/Castle Binder/Prime Mandator),
+  validator tier+fairness gates. Tests 50 PASS / 0 FAIL. Un-grafted,
+  no build edited, nothing hosted.
+
+- **Build-time ranking (2026-12-30, docs only):** Neil asked what takes
+  longest/shortest to build. `BUILD_TIME_RANKING.md` ranks remaining work
+  in plain sessions (1 session ≈2–4h) with dependencies: longest playable
+  3D counties/districts 18–30, story campaign 12–20, co-op 8–15,
+  characters/animation 8–14, graphics 6–12; shortest host approved build
+  <0.25, audit/credits/phone checklist 0.25–0.5, Wire hooks/God Save/pub
+  proof 0.5–1. Rows overlap; roughly 45–75 sessions single-player finished
+  + 8–15 co-op. No game files edited, nothing hosted.
+- **Old pubs rest/drink design + prototype (2026-12-30, un-grafted):**
+  Neil directive — visit an old pub for a Rested buff (+5 all stats),
+  sleep there, drink alcohol and get drunk. `PUBS_REST_DRINK.md` +
+  standalone `slice/pub-rest-drink-overlay.js` (`CBPubs`, DOM/data only,
+  0 draw calls, no build edited): +5 Might/Vitality/Focus/Agility/
+  Presence for 30 active minutes, non-stacking/refresh-only, derived
+  effects table; sleep = full HP/MP, sober, save, tab never blocks;
+  generic unbranded menu with UK units, stages warm/merry/drunk/very
+  drunk, landlord 6-unit cut-off with water/food/bed offer, food
+  blunting, any alcohol = no driving, soft-drinks-only setting.
+  Fairness: alcohol/rest never touch HP, movement, aim, input, skills
+  or Silence (asserted every stage); effects off by default; PEGI
+  alcohol-descriptor floor flagged for Neil. Node logic tests
+  `slice/test-pub-rest-drink.mjs` 114 PASS / 0 FAIL. Graft note §10 —
+  rides next interiors build, does not delay L1–L8. Nothing hosted.
+- **v47 Beacon Wire built (2026-12-30, not hosted):** rebase check found
+  v46 Software Build sat on pre-correction v45 (final N1–N6 gate-text
+  overlays absent). v47 = final v45 untouched + Software Build credits
+  re-grafted + Beacon Wire grafted (resolving the v47 prototype name):
+  phone tile + unread dot, in-handset feed, 15 parody world leaders
+  (conservative/capitalist backers vs left/communist opponents, Neil
+  direction), starter notices, timed random leader pop-ups (dot only),
+  cb47-wire-v1 save. test-v47.mjs 17 PASS / 0 FAIL / 0 errors;
+  screenshots shot-v47-740-*.png. Live remains v29.
+- Claude LARGE JOB workload issued: approval sheet first (Neil approves scope/swarm/defaults), then L1-L8 smash-through with parallel agent lanes; zip for Neil to send Claude.
+
+- **v46 Software Build credits built (2026-12-30, not hosted):**
+  Neil directive — company/software credits in the in-game phone
+  menu under "Software Build". Base v45 (Claude N6) untouched;
+  overlay `slice/v46-software-build-overlay.js` adds a Software
+  Build tile to the Beacon Phone grid (after Settings) + a Settings
+  entry, opening a scrollable credits/licences screen inside the
+  handset: Neil/Noob Tech Limited, Nox (Meta Muse), Claude
+  (Anthropic) packs, Three.js r188 MIT, Poly Haven CC0 textures
+  with authors, Mesh2Motion CC0 + 100STYLE CC BY 4.0 adapted,
+  game-icons.net CC BY 3.0 + Kenney CC0, OpenStreetMap ODbL,
+  build/test tools labelled not shipped (esbuild/sharp/Playwright/
+  Chromium/Node/Python, SVGO/glTF-Transform toolbox), GitHub Pages
+  hosting. Checked against LICENCES.md (Poly Haven row added —
+  was missing), v28 CC0 provenance, v25 licence credits,
+  ADDONS_AUDIT. Opening-menu credits corrected + pointer added.
+  Floating launch buttons (Packs/Town Hall/1066/Old Town/Kent)
+  hidden while phone open — they overlapped the handset and stole
+  taps. Zero new draw calls, silence untouched. Live remains v29.
+  Test `slice/test-v46.mjs`; screenshots `shot-v46-740-*.png`.
+
+- **Beacon Wire parody world leaders (2026-12-30, design + prototype):**
+  Neil's President Flump idea adopted — 15 fictional parody leaders
+  in `BEACON_WIRE_SOCIAL.md` §2A with binding satire/defamation
+  guardrails (no factual allegations, PARODY-stamped, big beats
+  only); prototype overlay updated (18 notices, `CBWire.leaders()`),
+  Node test 9 PASS / 0 FAIL. Un-grafted, nothing hosted, £0.
+
+- **Claude next-job workload sorted (2026-12-30, docs only):**
+  `CLAUDE_NEXT_JOB.md` + `Crusade_Britain_Claude_Next_Job.zip` for
+  Neil to send Claude — N1 OSM gate, N2 de-clone C5, N3 Stronghold
+  geometry, N4 save shapes, N5 route proof, N6 audit v2.1, with
+  Neil's do-literally-everything-and-finalise note. Nothing hosted;
+  live v29, latest local v39.
+
+- **v33–v39 Claude C3–C9 sequential grafts built (2026-12-30, not
+  hosted):** one version per chunk C3 Kent / C4 Act I / C5 counties
+  identity (district packs parked, cloned) / C6 Strongholds /
+  C7 progression-saves / C8 NG+-release-co-op / C9 audit, each base
+  untouched, DOM/data proof overlays registered in one Packs panel,
+  zero new draw calls, silence asserted. Audit replicated 54 files
+  37 failures (28 OSM + 9 geometry). Review
+  `CLAUDE_C3_C9_REVISION_REVIEW.md`; revisions filed
+  `claude-c3c9-revisions/`. Neil A07 verdict + hosting gate.
+  Live remains v29.
+
+- **v31 Claude C1+C2 built (2026-12-30, not hosted):**
+  `slice/Crusade_Britain_v31_ClaudeC1C2.html` (2,174,893 bytes,
+  base v30 untouched). Claude C1 London finale contracts + C2
+  Hastings Town Hall Stronghold grafted as DOM/data proof
+  (petition puzzle, queue walk-out, stamps, Chain of Office
+  facet, London Gate 8-county checker). Mayor silence removed
+  on graft (Castle Binder first silence boss); proposed counties
+  flagged. C3–C9 parked in `claude-parked/`; review
+  `CLAUDE_C1_C9_REVIEW.md`. test-v31 13 PASS/0 FAIL/0 errors.
+  Neil A07 verdict + hosting approval gate. Live remains v29.
+
+- **v30 Seamless Doors built (2026-12-30, not hosted):**
+  `slice/Crusade_Britain_v30_SeamlessDoors.html` (2,160,395 bytes,
+  base v29 untouched). Neil directive after shop phone test: door
+  opens on approach, walk in/out, nothing at bottom of screen —
+  across board, every enterable building. `SEAMLESS_DOORS.md` is
+  the builder standard (registry `CB30Doors.register`, approach
+  swing, threshold crossing, door-centre guidance, cooldown, top-
+  only talk/trade cards, trust states preserved, no fade).
+  Implemented: Norman Road corner shop full walk in/out (swinging
+  leaves both sides, wary threshold top card → sway → in, trade
+  top-only at counter) + Bandstand Vaults steps walk-onto entry.
+  Beach §9 slice folded in without delaying doors: Zone 1 walkable
+  shingle, steps + step-free ramp, tide board (wait with a tea),
+  Shingle Line quest, validator; material **MIXED_TIDAL** flint
+  shingle, sand low-tide only. test-v30.mjs 20 PASS/0 FAIL/0 errors
+  (740 walk in/out/wary/beach/vaults; 915 + portrait boot).
+  Screenshots shot-v30-*. Neil A07 verdict + hosting approval gate.
+
+- Leftover work allocated to Claude (2026-12-30): Neil allocated anything
+  left over to Claude — 100% of unstarted/unclaimed external pool (former
+  ChatGPT/Gemini/Others chunks), queue C1–C9 + merge protocol in
+  WORK_ALLOCATION.md, TODO/STATE/state.json/PROMPT_TEMPLATE/README updated,
+  GitHub handoff bundle refreshed locally. Docs only, £0, nothing hosted;
+  bundle **not pushed** (Neil approval needed to publish).
+
+- Beach materials (2026-12-30): BEACH_MATERIALS.md — Neil directive:
+  research which beaches are pebbles/shingle vs pure sand for
+  graphics team. 8-material taxonomy + per-town tables (Sussex/Kent
+  shingle, Camber/Thanet/Whitby/Swansea sand exceptions), graphics
+  spec (data-declared material, validator, wet-band, budgets),
+  v30 send-note. Design only, not in any build.
+
+- Accessible beaches & beach quests (2026-12-30): BEACH_ACCESS_QUESTS.md
+  — Neil directive: seaside towns have walkable beaches that play a part
+  in quests. Access standard (≥2 ways down, step-free, seamless like
+  doors), tide as player-controlled game state (never real waiting),
+  shingle/groyne/wading safety, silence traction floor + caster aprons,
+  10-quest template set + per-town picks, data schema/validator, v30
+  feasible slice note (Zone 1 walkable band + tide board + Shingle Line;
+  do not delay seamless doors). Design only, not in any build.
+
+- v29 Graphics Finish HOSTED LIVE (2026-12-30, Neil approved): replaced
+  v20 on GitHub Pages, commit e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a,
+  hosted index 2,127,625 bytes, SW cache crusade-britain-v29-graphics-finish,
+  verified live title/manifest/sw.js. A07 phone verdict pending.
+
+- God Save the King orchestral v2 (2026-12-30): slice/God_Save_The_King_Orchestra_v2.mp3
+  + render script — full synthesised orchestra (strings/brass/woodwind/
+  timpani/hall), public-domain tune, no samples, £0. Awaiting Neil listen
+  before Beacon Phone integration; not in any build.
+
+- Lampkeepers' March / pomp and ceremony (2026-12-30): AUDIO_DESIGN.md
+  updated — Neil's Beacon Phone ceremonial march; term researched,
+  Elgar Pomp and Circumstance PD in UK since 2005, Coates Dam Busters
+  excluded until 2028, original march composition + CBAudio.setPhone
+  procedural spec. Design only, not in any build.
+
+- Class weapons & modern armour (2026-12-30): CLASS_WEAPONS_ARMOUR.md —
+  modern work kit as armour per class (door-supervisor vest/bodycam,
+  workshop PPE, fighter wraps, paramedic hi-vis/trauma kit), approved
+  weapons, 4-tier earned progression, budgets + silence checklist.
+  Design only, not in any build.
+
+- UK history & landmarks (2026-12-30): UK_HISTORY_LANDMARKS.md — 1066
+  Trail, castles, cathedrals, city walls, dockyards; Codex/Camera/
+  Evidence integration design + sources. Design only, not in any build;
+  v29-feasible data/panel slice noted, else v30.
+
+- Kent county pack from Claude (2026-12-30): COUNTY_KENT.md +
+  slice/packs/kent/ filed at allocated paths; head-dev review PARKED
+  (KENT_REVIEW.md) pending Neil sign-off. Proposal only, not in any build.
+
 - Cross-AI rebalance (2026-12-30): Claude added as separate AI (25%
   MIDDLE, Kent first), Grok removed for the moment; equal 25% each Nox+team /
   Claude / ChatGPT / Gemini. Docs only; GitHub sync prepared, not pushed.
@@ -84,3 +295,92 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
 - Slice/3D/Dungeon/Diablo-style lines v1–v43 (retired, BUILD_LINEAGE.md).
   Storyline locked; uploaded NoobsTech v15 adopted as base on 2026-12-30.
+
+## v27 Kent — 2026-12-30
+- Neil signed off Claude Kent pack; grafted into v27 base v26, not hosted. Fixes: Canterbury silencer market square, Dover apron, gates, NPC/trust/interiors/Beacon, OSM attribution. 12 PASS/0 FAIL.
+
+## v28 Framework — 2026-12-30
+Potato chunk LOD (37 calls/25.7k tris spawn headless), real CC0 atlas ?tex=cc0, 3D interiors furniture kit, Hastings Old Town staged. test-v28 9 PASS/0 FAIL/0 errors. Not hosted; live v20.
+
+## v29 Graphics Finish — 2026-12-30 (not hosted)
+Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfinished. Added CC0 default look, lighting/material/window/wet-ground finish, CPU-skinned rounded hero, interiors dollhouse camera/furniture finish, 3D Hastings Old Town pocket, Union Jack opening title, History Codex 1066 panel. test-v29 12 PASS/0 FAIL/0 errors. Live v20 unchanged.
+
+## v32 Neil Decisions (2026-12-30, not hosted)
+- Hampshire/Dorset + Cornwall approved counties, proposed flags removed; identity briefs pending sign-off.
+- Dot alive for two cups; hoarded-consent Flame rule settled. CB32 overlay + validator.
+
+## Unreleased — Beacon Wire design (2026-12-30)
+- BEACON_WIRE_SOCIAL.md + un-grafted prototype overlay
+  slice/v47-beacon-wire-overlay.js (CBWire, 8/8 node logic tests).
+  Design only; no build changed, nothing hosted.
+
+## Unreleased — Beacon Wire world-leader stance split (2026-12-30)
+- Neil direction written into BEACON_WIRE_SOCIAL.md §2A–§2B (story-canon
+  proposal, canon files untouched): conservative/capitalist parody
+  leaders back the British resistance; left-leaning/communist parody
+  leaders are negative about its achievements; finite authored pool
+  pops up apparently at random alongside the storyline (seeded
+  shuffle-bag, no repeats, caps/cooldowns, never combat/Talk/silence).
+- Prototype slice/v47-beacon-wire-overlay.js updated UN-GRAFTED:
+  stance/camp on all 15 leaders (7 support / 8 negative), fixed beats
+  camp-corrected, 10-notice random pool (5/5), CBWire.worldReaction().
+  Node logic test 14 PASS / 0 FAIL. No build edited, nothing hosted.
+
+## v40–v45 Claude N1–N6 — 2026-12-30 (not hosted)
+- Sequential DOM/data proof grafts: N1 map checks/OSM credit, N2 counties, N3 Strongholds, N4 progression/saves, N5 endgame/co-op/free web, N6 audit. Neil approvals applied; proposal facts labelled. Tests each 11 PASS/0 FAIL/0 errors, final v45 retested. Review CLAUDE_N1_N6_REVIEW.md. Live v29.
+
+## Unreleased — Interior instances research (2026-12-30)
+- INTERIOR_INSTANCES_RESEARCH.md: Neil direction that pubs/houses/
+  enterable buildings be instances separated from the 3D world like
+  dungeons, fade to black in/out. Research: Bethesda interior cells,
+  GTA separate spaces behind fade, RDR2/Cyberpunk seamless shells,
+  WoW instanced dungeons. Verdict: separated underneath, seamless on
+  surface — room instances instant swap no fade (v30 shop proof),
+  building/sacred instances 250-400ms threshold fade, Strongholds
+  fade+title; no prompts/bottom UI either way, trust owns lock, zero
+  silence casters indoors. Design only; no build edited, nothing hosted.
+  Neil decisions: fade policy, pub vs Dot's house first, in-game naming.
+## v48–v55 LARGE JOB team — 2026-12-30 (not hosted)
+- Claude paused to ~14:50; Neil reallocated L1–L8 to Nox team lanes A–E. Sequential data-proof grafts v48 L1, v49 L2, v50 L3, v51 L5 Wire notices (233), v52 L6, v53 L7, v54 L8, v55 L4 audit (8 old-pack failures/12 warnings snapshot, exit 1). Tests each 10 PASS/0 FAIL/0 errors. Live v29.
+
+## Unreleased — Endearment + cutscene dialogue (2026-12-30)
+- ENDEARMENT_DIALOGUE.md research: regional stranger-endearments vs intimate terms, trust-gated address, officials none, serious plain.
+- Prototype slice/endearment-dialogue-overlay.js (CBDialogue, un-grafted): TERMS table, addressFor(), 3 proof scenes (Dot/Tomos/Ruth) with hero spoken choices + NPC reactions, validator, letterbox renderer. test-endearment-dialogue 31 PASS/0 FAIL. No build edited, nothing hosted.
+
+- Enemy weaponised endearments added (Neil follow-up): officials/hecklers/mayors/binders/enforcers sarcastic-condescending sweetheart/darling/love/mate toward resistance, zombie echo, Mandator none, serious plain, hero call-out lines; ENEMY_TAUNTS + enemyAddress() + Form 27B scene. Tests 31 PASS/0 FAIL.
+
+## v56–v59 Shortlist complete — 2026-12-30 (not hosted)
+- Neil: complete shortest-jobs shortlist (hosting separate approval). Sequential after L v48–v55: v56 Beacon Wire story hooks + 14-notice batch + 8 History cards; v57 God Save the King procedural phone music (traditional PD, own synth, grey muffled/freed bright, toggle, silence duck) + proof pub Rested +5/sleep/drink cutoff + settings/accessibility; v58 credits update + balance tweak + validated save export/import + strings starter + puzzle room; v59 phone checklist/audit-licence/promo pack final validator. Lane logic tests 38+44+70 PASS; browser tests test-v56..v59 each 10 PASS/0 FAIL/0 errors, screenshots shot-v56..v59-740-packs.png. Live v29.
+
+## Unreleased — Open adjustable allocation pool (2026-12-30)
+- Neil instruction: leave a percentage open so any other AI can adjust
+  the allocation, save the file, and send it back. Shares of remaining
+  work now Nox/team 35 / Claude 20 / ChatGPT 10 / Gemini 10 / OPEN POOL
+  25 (Grok 0 until re-added, unnamed others 0), total 100, in new
+  allocation.json (revision 1) with ALLOCATION_RETURN_TEMPLATE.md;
+  protocol + floors/caps in WORK_ALLOCATION.md "OPEN ADJUSTABLE POOL"
+  and README.md. Docs only; no build edited, nothing hosted.
+
+## v61 DialoguePub — 2026-12-30 (not hosted)
+- Built on v60 untouched (md5 01c403ddbf75fbc32934e6a25a392cf6):
+  slice/Crusade_Britain_v61_DialoguePub.html (2,688,509 bytes), DOM/data
+  only, 0 new draw calls, silence invariant held, live remains v59.
+- Endearment dialogue + boss cutscene tiers grafted (CBDialogue,
+  cb61-dialogue-v1): regional sincere endearments trust-gated, enemy
+  weaponised, hero spoken choices, low-level enemy bark only (never
+  cutscene), mini/big boss pre-fight intro with Skip to fight.
+- Pub rest/drink grafted (CBPubs, cb61-pub-v1): Rested +5 all core
+  stats 30 active min (refresh, no stack), sleep full restore/sober/
+  tab, drink stages, landlord 6-unit cap, no driving, alcohol never
+  touches HP/movement/input/Silence. The Proof Arms registered as a
+  seamless CB30Doors instance door (walk-in top-card panel, no bottom
+  prompt, no fade; DOM pocket proof, no 3D pub interior yet).
+- Honest limit: Dot/Queue-Warden quest/encounter internals not rewired
+  (canon dialogue line-length decision pending, DIALOGUE_GRAFT.md);
+  playable via CB61 API / ?dialogue=dot-bell-talk /
+  ?boss=queue-warden-intro / ?pub=1; note in Software Build credits.
+- Tests: slice/test-v61.mjs 18 PASS / 0 FAIL / 0 errors (740x360,
+  915x412, 360x740 portrait); prototype regressions endearment 88,
+  endearment-dom 14, pub 114 PASS. Screenshots
+  slice/shot-v61-740-dot-dialogue.png, -boss-intro.png, -pub.png.
+  Headless only; Neil A07 verdict + hosting approval pending.

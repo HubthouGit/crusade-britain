@@ -14,8 +14,13 @@ the next AI — human or machine — can carry on without guessing.
 4. `CANON.md` — locked storyline summary + which files are canon.
 5. `ARCHITECTURE.md` — how the current build is put together.
 6. `BUILD_LINEAGE.md` — which version is current, which lines are retired.
-7. `TODO.md` + `WORK_ALLOCATION.md` — prioritised next work, decisions only
-   Neil can make, and cross-AI lanes/claims (FRONT/MIDDLE/END).
+7. `TODO.md` + `WORK_ALLOCATION.md` + `allocation.json` — prioritised next
+   work, decisions only Neil can make, and cross-AI lanes/claims
+   (FRONT/MIDDLE/END). Percentages include a **25% open adjustable pool**
+   (Neil, 2026-12-30): any named AI may adjust the shares in
+   `allocation.json`, save it with a filled
+   `ALLOCATION_RETURN_TEMPLATE.md`, and send both back via Neil to Nox —
+   see WORK_ALLOCATION.md § "OPEN ADJUSTABLE POOL" for floors/caps.
 8. `LICENCES.md` — what may ship, what is poison, credits owed.
 9. `CHANGELOG.md` + `SESSION_LOG.md` — what changed, who did it, what's next.
 10. Only then the topic doc for your task (index in `AI_HANDOFF.md`).

@@ -82,3 +82,91 @@ birds arrive.
 Voice acting (none, £0), per-zone regional music variants (Wales/Scotland
 instruments via same system), bandstand brass in freed Warrior Square,
 queue murmur layer, co-op positional audio.
+
+## Lampkeepers' March — phone music, pomp and ceremony (Neil, 2026-12-30)
+
+Neil's idea: opening the in-game Beacon Phone (message, menu, or turned
+sideways for the landscape map) plays ceremonial march music in the spirit
+of *The Dam Busters March*, with "a lot of pomp and ceremony."
+
+### The term
+"Pomp and ceremony" (British phrasing; "pomp and circumstance" is the
+Shakespeare/Elgar form) means grand, formal ceremonial display — splendid
+show plus the formalities/trappings around an important occasion: uniforms,
+banners, processions, precise protocol. "Pomp" = splendid display;
+"circumstance" in its archaic sense = ceremony/formality/ado. Shakespeare,
+*Othello* Act 3 Scene 3: "Pride, pomp, and circumstance of glorious war!"
+In Britain it evokes state occasions — Changing of the Guard, State Opening
+of Parliament, royal weddings, Last Night of the Proms. For Crusade Britain
+the twist is deliberate: the Mandate has uniforms and filing; the Beacon
+Rota's ceremony is neighbours, lamps, chalk and a kettle — pomp earned by
+ordinary people, played straight and warm, never mocking.
+
+### Copyright position (£0 rule)
+- *The Dam Busters March* (Eric Coates, 1954; died 21 Dec 1957) is still
+  in UK copyright until 31 Dec 2027 (life + 70). Do **not** copy its melody,
+  use a recording, or write a near-identical version before 1 Jan 2028, and
+  even then recordings/arrangements/other jurisdictions need checking.
+- Elgar's *Pomp and Circumstance* Marches (1901–1930; Elgar died 23 Feb
+  1934) **are** public domain in the UK since 1 Jan 2005 (life + 70) and
+  in the US (March No.1 published 1902). The composition may be used in our
+  own synthesised performance at £0; specific modern arrangements/recordings
+  still carry their own rights — never sample one. Benson's "Land of Hope
+  and Glory" words (1862–1925) are likewise PD in the UK, but we do not need
+  lyrics.
+- Recommendation: compose an **original** Lampkeepers' March in the British
+  ceremonial-march tradition (Elgar/Coates as genre reference, not source),
+  optionally quoting a short Elgar trio phrase only as a deliberate,
+  credited Easter egg if Neil wants it. Original melody = cleanest licence,
+  ownable identity, no graduation-ceremony baggage.
+
+### British ceremonial march traits to use
+- **Form:** march structure — brisk opening strain, contrasting strain,
+  broad singable **trio** (the Elgar template: scherzo-like outer sections,
+  hymn-like trio tune people can hum), return/finale. For phone use, loop
+  strain → trio → quieter trio repeat.
+- **Tempo/metre:** 2/4 or 4/4, 112–120 BPM, left-right marching pulse;
+  dotted rhythms and fanfare figures (rising fourths/fifths, repeated-note
+  calls) for ceremony without militarism.
+- **Harmony:** major key (D or G sit well on phone speakers), I–V–vi–IV
+  warmth, plagal "amen" cadences in the trio, brief borrowed-chord lift
+  before the final strain. Trio melody: stepwise, wide arch, long notes.
+- **Orchestration (synth recipes):** brass choir = detuned saw stacks
+  through lowpass with slow attack swell; side drum = filtered noise bursts
+  on beats 2/4 + rolls into strains; bass drum/tuba = sine thump + low
+  triangle; glockenspiel = high sine partials doubling trio melody at low
+  gain; strings = warm triangle pads; church/Beacon bell = Dot's Bell
+  partials (1, 2.02, 2.74, 3.76, 5.4) marking strain changes.
+- **Ceremony details:** opening fanfare (3-note call), drum roll under
+  message arrival, cymbal-like noise swell only on liberation/map-open,
+  final strain adds bell + fuller brass. Pomp from arrangement and timing,
+  not volume — compressor and capped gains still apply.
+
+### Procedural composition spec (CBAudio)
+- New API: `CBAudio.setPhone({open, app:'home|message|map|quests|settings',
+  orientation:'portrait|landscape', liberation:0..1})`.
+- Scheduler reuses existing lookahead loop; march is note-table data
+  (strain A 8 bars, strain B 8 bars, trio 16 bars) in D major, 116 BPM.
+- Phone open: world music ducks, soft Beacon bell ping, march fades in
+  ~300ms. App switches never restart the march. Map landscape: same
+  position, fuller brass/drums layer. Phone close: fade ~400ms back to
+  grey/freed area music.
+- Grey area: march muffled/thinner/slightly detuned ("No signal — Mandate
+  interference"). Freed: full bright version. Liberation value crossfades
+  filter cutoff + brass layer gain, same as world music transform.
+- After two full loops drop to quiet trio-only so reading quests/map does
+  not grate. Settings: separate "Phone march" on/off, respects music
+  volume/mute.
+- Fairness: silence telegraph and danger cues always cut through (music
+  duck −55% as existing); march never masks them, never plays over
+  cutscene serious beats unless Neil approves.
+- Budget: same voice cap 24, shared noise buffer, no samples, no new
+  files; march note tables are a few hundred bytes.
+
+### Sources checked 2026-12-30
+- Phrase meaning/origin: phrases.org.uk "pomp and circumstance"; Othello
+  Act 3 Scene 3; archaic "circumstance" = ceremony/formality.
+- Elgar marches 1901–1930, died 23 Feb 1934, UK PD from 1 Jan 2005;
+  March No.1 trio = "Land of Hope and Glory" (Benson words, 1902).
+- Coates Dam Busters March 1954, died 21 Dec 1957, UK copyright to
+  31 Dec 2027 — excluded until then (see prior sound verdict).

@@ -6,8 +6,12 @@ regression, screenshots, SESSION_LOG/CHANGELOG/STATE updates (AGENTS.md).
 
 ## Blocked on Neil (ask, don't assume)
 
-- [ ] Phone verdict v21–v26 (feel, FPS, motion, Stronghold) — gates hosting.
-- [ ] Host v26 (or newer) live? Live is v20 until he says so.
+- [ ] Phone verdict on live v29 (A07 look/FPS/thermal; shop/door feel) — gates next hosting.
+- [ ] Phone verdict on v30 Seamless Doors (door swing/walk in-out feel,
+      beach/tide/Shingle Line) + hosting decision — v30 built, not hosted.
+      Every future enterable building registers in CB30Doors per
+      SEAMLESS_DOORS.md; no bottom door prompts ever.
+- [x] Host newer build live: Neil approved, v29 hosted 2026-12-30 (STATE.md). Future hosting still needs his approval each time.
 - [ ] Resistance names: Beacon Rota / Lampkeepers / lit-window glyph.
 - [ ] County picks: list size (12–16), Act II route, London gate
       (8 counties recommended), fast-travel rules, forecast style.
@@ -16,27 +20,36 @@ regression, screenshots, SESSION_LOG/CHANGELOG/STATE updates (AGENTS.md).
 - [ ] Reference videos Neil planned to send as graphics spec (not received).
 - [ ] KayKit manual £0 download click-through (licence check on arrival).
 
-## Allocatable chunks for other AIs (claim in WORK_ALLOCATION.md)
+## Allocatable chunks — leftover pool allocated to Claude (Neil, 2026-12-30)
 
-Neil's shares rebalanced equal (2026-12-30): **Nox+team 25% (FRONT core +
-integration), Claude 25% MIDDLE, ChatGPT 25% END, Gemini 25% MIDDLE/cross.**
-Grok removed for the moment. Remind Neil about any other AIs to add.
-Full table: WORK_ALLOCATION.md.
+Neil allocated **anything left over to Claude**: 100% of the unstarted/
+unclaimed/placeholder external pool (former ChatGPT END + Gemini
+MIDDLE/cross + Others chunks), worked one claimed chunk at a time in
+queue order, each returned via Neil to Nox, who merges it into a new
+build version. Full queue + merge protocol: WORK_ALLOCATION.md
+"Neil update 2026-12-30". Nox/team keep FRONT (current build, v30
+seamless doors in progress, version minting, integration, hosting gate).
+ChatGPT/Gemini/Grok/Others: inactive unless Neil rebalances.
 
-- [ ] **Claude (25%, MIDDLE) first chunk:** Kent county pack (identity brief,
-      districts, Stronghold, local voice) as spec + `slice/packs/kent/`
-      data. No build edits. Then further MIDDLE chunks by claim.
-- [ ] **Gemini (25%, MIDDLE/cross) first chunk:** one Stronghold instance
-      spec+data (e.g. Hastings Town Hall/Mayor) against DUNGEON_INSTANCES.md
-      contracts; then puzzles/interiors/local-voice/QA packs by claim.
-- [ ] **ChatGPT (25%, END) first chunk:** London finale contracts worked
-      backwards (evidence-board needs, route-order cast, arena fairness)
-      — ENDGAME_LONDON.md. Then further END chunks by claim.
-- [ ] END (ChatGPT's lane, or pool if Neil reassigns): NG+ starting-county
-      design + release-wrapper research (£0).
-- [ ] Grok: removed for the moment — re-add only if Neil says so (rebalance required).
-- [ ] Others: placeholder — Neil to name/add later (rebalance required).
-- [ ] Lane-neutral: audits/verdicts/asset research, one doc, no build edits.
+- [ ] **Claude C1 (END):** London finale contracts worked backwards —
+      ENDGAME_LONDON.md + slice/packs/london/. Claim first.
+- [ ] **Claude C2 (MIDDLE):** Hastings Town Hall/Mayor Stronghold
+      spec+data against DUNGEON_INSTANCES.md.
+- [ ] **Claude C3 (MIDDLE):** Kent 3D-district hardening (Canterbury
+      lane/main-street + on-foot distances, beach material, seamless doors).
+- [ ] **Claude C4 (MIDDLE):** Act I packs — West Hill/Castle, Bexhill,
+      Pevensey/Rye 1066.
+- [ ] **Claude C5 (MIDDLE):** next counties one per claim — Shires/
+      Midlands, Gwynedd, Yorkshire, Cumbria, Edinburgh.
+- [ ] **Claude C6 (MIDDLE/cross):** remaining Strongholds/puzzles/
+      interiors/local-voice packs.
+- [ ] **Claude C7 (cross):** progression/onboarding/accessibility/
+      save-portability specs + data.
+- [ ] **Claude C8 (END/cross):** NG+ / £0 release wrapper / co-op design.
+- [ ] **Claude C9 (lane-neutral):** leftover QA/audit/licence chunks,
+      one doc per claim, no build edits.
+- [x] Claude first chunk (Kent) delivered, Neil signed off, Nox grafted
+      into v27; live in v29. C3 above is its hardening follow-up.
 
 ## Next build work (in order)
 
@@ -55,6 +68,22 @@ Full table: WORK_ALLOCATION.md.
       + Witness photo quests, Evidence Board. (BEACON_OS.md)
 - [ ] **Landscape map proof**: phone turns sideways, district level first.
       (MAP_PHONE.md)
+- [ ] **Beacon Wire graft**: Wire tile + amber dot, fire() on story
+      hooks, worldReaction() shuffle-bag pop-ups (parody leaders:
+      conservative/capitalist backers vs left/communist opponents),
+      cbNN-wire-v1 save. (BEACON_WIRE_SOCIAL.md §2A–§2B, §6)
+- [ ] **Endearment + cutscene dialogue graft** (Neil 2026-12-30):
+      regional trust-gated address terms, Talk Screen two-way scenes,
+      hero spoken choices. Design + un-grafted prototype ready
+      (`ENDEARMENT_DIALOGUE.md`, `slice/endearment-dialogue-overlay.js`,
+      tests 50 PASS); graft Dot's Bell first. Cutscene tiers (Neil): low-level enemies bark-only/no cutscene, mini/big bosses pre-fight intro (Skip to fight, grace, fairness validator). Neil decisions doc §7.
+- [ ] **Old pubs graft** (Neil 2026-12-30): Rested +5 all stats on
+      visit, sleep upstairs, drink/get drunk with landlord cut-off.
+      Design + un-grafted prototype ready (`PUBS_REST_DRINK.md`,
+      `slice/pub-rest-drink-overlay.js`, tests 114 PASS); graft per
+      doc §10 with next interiors build (Mercatoria proof pub,
+      seamless door, adapter modifiers). Neil decisions doc §11
+      (stat definition, duration, PEGI 16 alcohol floor, room price).
 - [ ] **3D interiors swap**: corner shop → Broken House → Dot's home,
       trust doors. (INTERIORS.md)
 - [ ] **Driving + Mandate Attention proof**: Zone 1, 10-min A07 thermal

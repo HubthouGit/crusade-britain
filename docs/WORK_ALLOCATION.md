@@ -10,6 +10,147 @@ non-overlapping files. Unclaimed parallel edits to the same build are how
 versions get silently reverted. Neil is boss; Nox integrates; every AI
 leaves progress in the pack (AGENTS.md protocol).
 
+
+## OPEN ADJUSTABLE POOL — Neil, 2026-12-30 (current percentages; supersedes fixed tables below)
+
+Neil said: with the other-AI allocations in the reading, **leave a
+percentage open so any of them can adjust it, save the file, and send it
+back.** So the percentages are deliberately **not locked**. A fifth of
+the remaining work sits unassigned in an open pool (20% since
+revision 2, below), and any named AI may
+redraw the shares to match its real capacity, save the edited file, and
+return it via Neil to Nox.
+
+**Current shares of remaining work** (machine-readable copy:
+`allocation.json`, revision 2 — that file is the one you edit):
+
+| AI | Share | Lane |
+|---|---:|---|
+| **Nox + team** | **35%** | FRONT + head-developer integration, version minting, hosting gate |
+| **Claude** | **20%** | MIDDLE/END packs by claim (paused until ~14:50 GMT 2026-12-30; L1–L8 reallocated to Nox team — do not duplicate) |
+| **ChatGPT** | **10%** | END / cross-cutting by claim |
+| **Gemini** | **15%** | MIDDLE / cross-cutting by claim (rev 2: +5 from open pool for doc-drift audit, Neil-approved, logged by Nox 2026-12-30; next claim G1 Beacon Wire county notices QA) |
+| **OPEN ADJUSTABLE POOL** | **20%** | **Unassigned. Any named AI may draw from this.** |
+| Grok | 0% | Removed for the moment — may only draw from the open pool if Neil re-adds him |
+| Others unnamed | 0% | May only draw from the open pool once Neil names them |
+| **Total** | **100%** | |
+
+### How any AI adjusts it (no prior permission needed)
+
+1. Edit `allocation.json`: move points between the open pool and your own
+   share (or rebalance external shares), keep the **total at exactly
+   100**, increment `allocationRevision` by 1, and append an
+   `adjustmentLog` entry (date, your name, old → new, one-line reason
+   such as capacity/reset time/chunk size, chunk claimed).
+2. Fill in `ALLOCATION_RETURN_TEMPLATE.md` (save it as
+   `ALLOCATION_RETURN_<YOUR-NAME>_<DATE>.md`) with the same numbers and
+   the chunk the new share pays for — lane, files, acceptance gate.
+3. **Save both files and send them back via Neil to Nox** (zip is fine,
+   alone or with finished work). That return is what makes the adjustment
+   real: it takes effect when Nox receives and logs it in this file,
+   `allocation.json`, README and SESSION_LOG. If two adjustments
+   conflict, the first one Neil passes to Nox wins; the later AI rebases
+   its numbers onto the new revision and resends.
+4. Then claim/work the chunk under the normal claim protocol below —
+   one active claim, claimed files only, return block, Nox merges.
+
+### Guardrails (the only limits on adjusting)
+
+- **Floors:** Nox/team never below **25%** (integration, version minting
+  and the hosting gate have to be paid for); no AI with an active claim
+  taken below **5%**, and nobody claims files inside another AI's active
+  claim — adjust around claims, don't steal them.
+- **Caps:** no single external AI above **60%**; open pool not above
+  **40%** (if the pool hits 0, further increases need Neil to rebalance).
+- Adjusting a percentage grants **no** extra authority: canon, hosting,
+  publishing, spending and version minting stay Neil/Nox-gated exactly as
+  before, whatever your share says.
+- Shares are of **remaining** work, not ownership of the game. Neil can
+  override any adjustment at any time; his word beats this table.
+- Be honest about capacity: if you are about to run out of work time,
+  shrink your share back into the open pool and return the file, so
+  another AI can pick it up instead of the work stalling (see Claude's
+  L1–L8 pause/reallocation below for why this matters).
+
+Earlier percentage tables in this file (equal 25% split; Claude 100% of
+the leftover pool) are **history** — they explain how C1–C9/N1–N6/L1–L8
+were allocated and merged, but the open-pool table above governs
+remaining work from 2026-12-30 until a returned adjustment supersedes it.
+
+
+## Neil update 2026-12-30 — leftover work allocated to Claude
+
+Neil said (2026-12-30): allocate anything left over to Claude, update
+everything/README, he will let Claude know, Claude finishes it and passes
+the file(s) back, then Nox merges them.
+
+**Meaning, precisely:** Claude gets **100% of the leftover allocatable
+pool** — every chunk that was unstarted, unclaimed, placeholder or allocated
+to an AI that had not started it (the former ChatGPT END first chunk, the
+former Gemini MIDDLE/cross first chunk, and the Others placeholder) — worked
+**one claimed chunk at a time, in the queue below**, each returned to
+Neil/Nox for merge before the next is claimed. This supersedes the equal-25%
+table below for unstarted external work; that table is kept as history.
+If ChatGPT/Gemini/Grok/another AI returns, Neil rebalances — Claude does
+not hand chunks back on his own authority, and no other AI self-allocates
+from this queue.
+
+**Not leftover (stays with Nox/team, do not touch):** the live/current
+FRONT build line and version minting (v29 live; v30 seamless-doors work in
+progress at time of writing), integration/merge itself, graphics/character
+modelling work already in flight, hosting/publishing, and anything blocked
+on a Neil decision in TODO.md (phone verdicts, canon, names, pricing).
+Claude never edits build HTML, canon files, or STATE.md's latest-build line,
+and never hosts/publishes/spends.
+
+### Claude leftover queue (in order; claim one, finish, return, merge, repeat)
+
+| # | Chunk (lane) | Deliverable files Claude returns | Acceptance gate |
+|---|---|---|---|
+| C1 | London finale contracts, worked backwards (END; was ChatGPT, not started) | `ENDGAME_LONDON.md`, `slice/packs/london/` data | Evidence-board needs, route-order cast, Prime Mandator arena fairness, filed-alive/VOID/kettle/two-cups ending contracts; silence invariant; canon conflicts flagged, not fixed |
+| C2 | Hastings Town Hall / Mayor Stronghold (MIDDLE; was Gemini, not started) | `STRONGHOLD_HASTINGS_TOWN_HALL.md`, `slice/packs/hastings-town-hall/` data | DUNGEON_INSTANCES contracts: trash→puzzle→mini-boss→boss→artefact, solo-clear every class, no enrage/DPS check, ≥6m silence arenas or zero casters, budgets |
+| C3 | Kent 3D-district hardening pack (MIDDLE; Claude's own Kent follow-up) | updated `COUNTY_KENT.md` section + `slice/packs/kent/` district data | Canterbury lane/main-street junction + on-foot distances checked (Claude's own flagged check), Dungeness/Dover/Canterbury identity, beach material per BEACH_MATERIALS, seamless-door entries per building, OSM attribution, validator-clean JSON |
+| C4 | Act I remaining district packs (MIDDLE) | `COUNTY_EAST_SUSSEX_ACT1.md` or per-district docs + `slice/packs/<district>/` | West Hill/Castle first designed silence arena, Bexhill, Pevensey (+Rye 1066 trail data per UK_HISTORY_LANDMARKS); place identity, beach access/material, seamless doors, local voice |
+| C5 | Next counties, one per claim (MIDDLE) | `COUNTY_<NAME>.md`, `slice/packs/<county>/` | Shires/Midlands → Gwynedd → Yorkshire → Cumbria → Edinburgh, in that order unless Neil re-sequences; identity brief (not a reskin), districts/Stronghold/capstone, trust/liberation, budgets, OSM attribution |
+| C6 | Remaining Strongholds, puzzles, interiors, local-voice packs (MIDDLE/cross) | `STRONGHOLD_<NAME>.md` / topic pack docs + data | DUNGEON_INSTANCES + PUZZLES + INTERIORS contracts; seamless doors; zero indoor silence casters; no skills 2–3 required |
+| C7 | Progression / onboarding / accessibility / save-portability specs (cross) | `PROGRESSION_ONBOARDING.md` (or split docs) + data tables | Skill branches/equipment/balance, tutorial, settings/remap/text-scale/captions, IndexedDB + export/import save code; fairness: hardware/trust never changes silence/quests |
+| C8 | NG+ / release wrapper / co-op design (END/cross) | `ENDGAME_NGPLUS_RELEASE_COOP.md` | NG+ starting-county pick, £0 release wrapper (PWA primary), join-by-code co-op Strongholds-first; no store fees without Neil |
+| C9 | Leftover QA / audit / licence chunks (lane-neutral) | one audit doc per claim | Licence re-checks, budget/validator audits, asset-register updates; no build edits |
+
+A chunk is only "finished" when its return block (below) is complete.
+Claude passes the finished file(s) to Neil; Neil passes them to Nox;
+**Nox merges** (Integration section below). Claude does not merge his own
+pack into a build, and a returned pack is not "in the game" until Nox
+records a grafted verdict with a version number.
+
+### Merge protocol (Claude → Neil → Nox)
+
+1. Claude claims the next queue chunk (Claims table row: date, chunk,
+   files, gate) before starting. One active claim only.
+2. Claude works only claimed pack/spec/data files. Data must parse
+   (JSON validated), budgets stated as caps vs measurements honestly,
+   silence/canon/licence checks self-reported with evidence.
+3. Claude returns: the file(s) (zip or loose files, paths matching the
+   table above) + the return block from PROMPT_TEMPLATE.md, including
+   built-vs-designed split, test/validator evidence incl. failures,
+   honest limits, Neil decisions flagged.
+4. Neil passes the return to Nox. Nox reviews against RULES.md
+   (£0, silence, canon, licences, budgets, place identity, seamless
+   doors, beach material), runs/extends tests, and grafts into a **new**
+   version file (base untouched) or parks/rejects with reasons recorded.
+5. Nox screenshots, updates STATE/CHANGELOG/TODO/LICENCES/SESSION_LOG
+   and this Claims table (grafted vNN / parked / rejected), and reports
+   to Neil. Hosting the merged build still needs Neil's explicit approval.
+6. Only then does Claude claim the next queue chunk. If a chunk is
+   blocked on Neil, Claude says so in the return block and claims the
+   next unblocked chunk only with Neil/Nox say-so.
+
+
+## Neil update 2026-12-30 — Claude LARGE JOB reallocated to Nox team
+
+Claude ran out of work time, resetting around **14:50 GMT 2026-12-30**; Neil said: "Reallocate his work back to our team." The L1–L8 LARGE JOB (CLAUDE_LARGE_JOB.md) is therefore **paused for Claude** and reallocated to Nox/team lanes A–E (A=L1, B=L2+L6, C=L3+L7, D=L5, E=L8+L4-audit-last), integrated sequentially as v48+ by Nox. Claude does not resume L1–L8 on reset unless Neil reassigns it; no duplicate work. Hosting/canon/spending still Neil-only.
+
+
 ## The three lanes
 
 Work is allocated by **lane**, not by vague "help with the game". A lane is a
@@ -91,7 +232,7 @@ lane-neutral: one doc, no build edits, claim still required.
    for a given version is one named AI, default Nox, and Neil approves
    hosting/publishing/canon/spending always.
 
-## Neil's percentage allocation (rebalanced equal, 2026-12-30)
+## Neil's percentage allocation (rebalanced equal, 2026-12-30 — superseded for unstarted external work by the Claude leftover allocation above)
 
 Neil then added **Claude** as a separate AI on the job and removed **Grok
 for the moment**, reallocating the space equally between the four remaining
@@ -136,10 +277,10 @@ Estimates, not measurements — update with date and basis, never inflate.
 | Date | AI | Lane | Chunk | Files | Gate | Status |
 |---|---|---|---|---|---|---|
 | 2026-12-30 | Nox + team (25%, incl. integration) | FRONT | v26 framework proof → potato LOD, real CC0, Hastings Old Town | slice/v26–v27*, STATE/TODO | test-v26 tier subset green; Neil phone verdict | active |
-| 2026-12-30 | Claude (25%) | MIDDLE | Kent county pack spec + district data (first chunk of its 25%; reassigned from Grok, removed for the moment) | COUNTY_KENT.md, slice/packs/kent/ | identity brief + budgets + return block | allocated by Neil, not yet started |
-| 2026-12-30 | ChatGPT (25%) | END | London finale contracts worked backwards (first chunk of its 25%) | ENDGAME_LONDON.md, slice/packs/london/ | fairness/canon contracts + return block | allocated by Neil, not yet started |
-| 2026-12-30 | Gemini (25%) | MIDDLE/cross | Stronghold spec+data first chunk (e.g. Hastings Town Hall/Mayor), then puzzles/interiors/local-voice/QA by claim | STRONGHOLD_*.md, slice/packs/ | contracts/budgets + return block | allocated by Neil, not yet started |
-| — | Others (placeholder) | — | unallocated — Neil to name/add later (remind him) | — | — | placeholder |
+| 2026-12-30 | Claude (25%) | MIDDLE | Kent county pack spec + district data (first chunk of its 25%; reassigned from Grok, removed for the moment) | COUNTY_KENT.md, slice/packs/kent/ | identity brief + budgets + return block | delivered 2026-12-30, reviewed PARKED, then Neil signed off and Nox grafted Kent into v27 (live in v29); C3 hardening queued |
+| 2026-12-30 | Claude (leftover pool) | END | C1 London finale contracts worked backwards (was ChatGPT, not started; reallocated to Claude by Neil 2026-12-30) | ENDGAME_LONDON.md, slice/packs/london/ | fairness/canon contracts + return block | delivered 2026-12-30, reviewed + grafted into v31 (not hosted); see CLAUDE_C1_C9_REVIEW.md |
+| 2026-12-30 | Claude (leftover pool) | MIDDLE/cross | C2 Hastings Town Hall/Mayor Stronghold, then C3–C9 queue above (was Gemini/Others, not started; reallocated to Claude by Neil 2026-12-30) | STRONGHOLD_*.md, slice/packs/ | contracts/budgets + return block | C2 delivered + grafted v31; C3–C9 delivered as rough drafts, PARKED in claude-parked/ pending revision (review points 10–15) |
+| — | ChatGPT / Gemini / Grok / Others | — | superseded by OPEN ADJUSTABLE POOL above (Neil 2026-12-30): ChatGPT 10%, Gemini 15% (rev 2), open pool 20% any named AI may draw from by editing allocation.json and returning it via Neil; Grok 0% until Neil re-adds | allocation.json | total = 100, floors/caps in open-pool section | open |
 
 ## Return block additions for allocated chunks
 
@@ -150,3 +291,8 @@ Lane/claim: FRONT|MIDDLE|END — <chunk> (claim row date …)
 Integration requested: graft into vNN+1 / park until <gate> / review only
 Files touched outside claim: none / <list + why>
 ```
+| 2026-12-30 | Claude (leftover pool) | MIDDLE/cross/END | C3–C9 revisions (files__2.zip, C3 first individually) | claude-c3c9-revisions/C3…C9 | RULES/canon/silence/doors/beach gates + return blocks | delivered 2026-12-30, reviewed by 4 Nox reviewers, grafted sequentially v33 C3 / v34 C4 / v35 C5 identity only (districts parked cloned) / v36 C6 / v37 C7 / v38 C8 / v39 C9 as data/design proofs, not hosted, live v29; review CLAUDE_C3_C9_REVISION_REVIEW.md; OSM + geometry + sign-off gates open |
+| 2026-12-30 | Claude (leftover pool) | MIDDLE/cross/END | N1–N6 next job | claude-n1n6/N1…N6 | RULES/canon/silence/doors/beach/licence gates + Neil approvals | delivered 2026-12-30, reviewed by 3 Nox reviewers, grafted sequentially v40 N1 / v41 N2 / v42 N3 / v43 N4 / v44 N5 / v45 N6 as DOM/data proofs, not hosted, live v29; review CLAUDE_N1_N6_REVIEW.md |
+| 2026-12-30 | Nox team lanes A–E | MIDDLE/cross/END | LARGE JOB L1–L8 reallocated from Claude (paused ~14:50) | L1–L8 docs, slice/v48–v55 overlays | RULES/silence/doors/beach/audit gates | delivered + grafted sequentially v48 L1 / v49 L2 / v50 L3 / v51 L5 / v52 L6 / v53 L7 / v54 L8 / v55 L4 audit, tests 10 PASS each, not hosted, live v29; Claude does not resume unless Neil reassigns |
+| 2026-12-30 | Gemini (15%, rev 2) | MIDDLE/cross | Doc-drift / claim-status / RULES-CANON-silence audit (allocation rev 2: Gemini 10->15, pool 25->20, Neil-approved) | AUDIT_RULES_AND_HANDOFF_DRIFT.md, ALLOCATION_RETURN_GEMINI_2026-12-30.md, allocation.json | total=100, floors/caps, no C/N/L overlap | delivered + merged by Nox 2026-12-30: rev 2 logged, RULES.md stale live v20 fixed to v59 ShortlistComplete (STATE.md source of truth), no build minted/hosted; v60 in-game note still rev 1 until next FRONT mint |
+| 2026-12-30 | Gemini (15%) | MIDDLE/cross | **G1 Beacon Wire county notices QA** (next unstarted pack, assigned by Nox; audits L5's 233 notices, does not rewrite them; dialogue graft data not chosen — FRONT-owned/graft-ready) | returns QA_BEACON_WIRE_COUNTY_NOTICES.md via Neil; brief GEMINI_NEXT_CLAIM_G1.md | counts reconcile to 233, satire/canon/schema gates, apply-ready fix list | **active claim — Gemini to work, one claim at a time** |

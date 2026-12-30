@@ -1,6 +1,6 @@
 # STATE.md — where Crusade Britain actually is
 
-Last updated: **2026-12-30** (after v26 Framework proof). Update this file and
+Last updated: **2026-12-30** (v59 ShortlistComplete HOSTED LIVE with Neil approval — wait for shortlist build then host; commit 789c26be553ec23f50b17c45b8063c24fc99e606). Update this file and
 `state.json` whenever the current build, live build, known fails or next step
 changes. If this file is stale, the handoff has failed — fix it first.
 
@@ -15,9 +15,13 @@ architecture proof built; most of Britain still to build.
 
 | What | Where | Status |
 |---|---|---|
-| **Live hosted build** | https://hubthougit.github.io/crusade-britain/ (repo HubthouGit/crusade-britain) | **v20 Sandbox-lite**. Nothing newer is hosted. Hosting each build needs Neil's separate approval. |
-| **Latest local build** | `slice/Crusade_Britain_v26_Framework.html` (~1.5 MB, single file) | Built + headless-tested 2026-12-30, **not hosted, Neil phone verdict pending**. |
+| **Live hosted build** | https://hubthougit.github.io/crusade-britain/ (repo HubthouGit/crusade-britain) | **v59 ShortlistComplete** (hosted 2026-12-30 with Neil approval, commit `789c26be553ec23f50b17c45b8063c24fc99e606`, hosted index 2,627,808 bytes in `hosted-v59/`, SW cache `crusade-britain-v59-shortlist-complete`, network-first). Replaced v29. Static title fixed in hosted copy (local v59 static title still says v32; runtime title v59). Verified live title/manifest/sw.js/icon 200. Neil A07 phone verdict pending. |
+| **Latest local build** | `slice/Crusade_Britain_v61_DialoguePub.html` (single file, 2,688,509 bytes) | Built 2026-12-30, **not hosted** — live remains v59. Base v60 untouched (md5 `01c403ddbf75fbc32934e6a25a392cf6`). Grafts endearment dialogue + boss cutscene tiers (`CBDialogue`, save `cb61-dialogue-v1`: regional sincere/trust-gated, enemy weaponised, hero spoken lines, low enemy bark-only, mini/big boss pre-fight intro Skip-to-fight) and pub rest/drink (`CBPubs`, save `cb61-pub-v1`: Rested +5 core 30 active min, sleep sober/tab, 6-unit landlord cap, no driving) via `slice/v61-*-overlay.js` + glue `CB61`; proof pub The Proof Arms registered as seamless CB30Doors instance door (walk-in top-card, no bottom prompt/fade; DOM pocket, no 3D interior yet). Dot/Queue-Warden quest internals not rewired (canon line-length decision pending); scenes via `?dialogue=dot-bell-talk` / `?boss=queue-warden-intro` / `?pub=1`. test-v61 18 PASS/0 FAIL/0 errors (740×360/915×412/360×740), prototype regressions 88+14+114 PASS, screenshots `slice/shot-v61-740-{dot-dialogue,boss-intro,pub}.png`. Silence invariant held. Neil A07 verdict + hosting approval pending. |
 | Adopted base lineage | Neil's uploaded NoobsTech v15 → v16 → … → v26 | See BUILD_LINEAGE.md. Older Slice/3D/Dungeon lines are retired; storyline carried over. |
+
+## What v27 adds
+
+Kent county signed off by Neil and grafted: Dungeness/Dover/Canterbury, Bet Deal, port manifest, Canterbury Filing Office Stronghold, Deputy Registrar, silence caster moved to market square (16m clear), Dover apron modelled, OSM bearings checked © OpenStreetMap contributors. DOM county/Stronghold overlay, not 3D districts yet. Test slice/test-v27.mjs 12 PASS/0 FAIL/0 errors.
 
 ## What v26 proves (built, headless-verified)
 
@@ -92,12 +96,15 @@ Then Act I depth → counties → co-op. Full list: TODO.md.
   numbers), MIDDLE (county/Stronghold packs), END (London/finale backwards)
   — under the claim protocol in `WORK_ALLOCATION.md`. Nox integrates;
   Neil approves hosting/canon/spending always.
-- **Neil's shares rebalanced equal (2026-12-30): Nox+team 25% (FRONT core
-  ~15 + integration/head-dev ~10), Claude 25% MIDDLE (Kent first), ChatGPT
-  25% END (London finale first), Gemini 25% MIDDLE/cross (Stronghold
-  first).** Grok removed for the moment (no share/lane); others unallocated;
-  remind Neil about adding any / re-adding Grok. One claimed chunk at a
-  time still applies.
+- **Leftover work allocated to Claude (Neil, 2026-12-30, supersedes the
+  equal-25% split for unstarted external work):** Claude gets 100% of the
+  leftover allocatable pool (former ChatGPT END, Gemini MIDDLE/cross and
+  Others placeholder chunks), queue C1–C9 in WORK_ALLOCATION.md, one
+  claimed chunk at a time, returned via Neil to Nox who merges each into
+  a new version. Nox/team keep FRONT + integration + version minting +
+  hosting gate. ChatGPT/Gemini/Grok/Others inactive unless Neil rebalances.
+  GitHub handoff bundle refreshed locally 2026-12-30; **not pushed** —
+  publishing the updated README/docs needs Neil's approval.
 - **Time estimate equal split (TIME_ESTIMATE.md):** almost finished 44–78
   total sessions, 11–20 each AI; parallel calendar factor 35–45% after
   integration/relay/gates = 15–35 calendar sessions. Steady 1/day 5d/wk:
@@ -110,3 +117,16 @@ Then Act I depth → counties → co-op. Full list: TODO.md.
 developer ("until I say stop"), preserving: £0, canon locked, nothing hosted
 or published without Neil. **Verify with Neil before relying on this** if you
 are reading this later than 2026-12-30.
+
+## v28
+Potato LOD in budget headless, real CC0 ?tex=cc0, 3D interiors/furniture, Hastings staged. Not hosted, phone verdict pending.
+
+## Neil v28 phone verdict + v29
+Neil 2026-12-30: "v28: boot OK / Hastings OK / interior OK / FPS ~90 / worst thing: graphics unfinished." Recorded as phone gate PASS for boot/Hastings/interior/FPS; graphics finish became v29 priority. Live remains v20; hosting still needs Neil approval.
+
+v29 Graphics Finish (base v28 untouched): CC0 textures default-on with procedural fallback (?tex=proc, ?gfx=off A/B), grade/lighting/material variation/window variation/wet ground/hero light (skipped Potato/Low), CPU-skinned rounded hero 1 draw call with ?skin=0 fallback, interiors dollhouse camera + furniture finish, first 3D Hastings Old Town pocket (net shops/Stade/twittens/church/railway, per-area grey→freed), opening CRUSADE BRITAIN title in Union Jack colours (Neil suggestion, CSS only), History Codex 1066 panel (UK_HISTORY_LANDMARKS §10, 7 cards, DOM only). Test slice/test-v29.mjs 12 PASS/0 FAIL/0 errors at 740x360, 915x412, 360x740; ledger spawn menu 50 calls/125,046 tris headless. Screenshots shot-v29-740-opening/codex + lane shots. Honest limits: headless SwiftShader only, A07 look/FPS/thermal unverified; Hastings proof pocket not full district; hero procedural blockout not mocap; interior input yaw/panel compaction debt; pre-existing Potato morphAttributes bug flagged. Next: Neil phone verdict v29, then hosting decision / Potato fix / full district swap.
+
+## v29 hosted live (2026-12-30)
+Neil approved "update the live build". Pushed hosted-v29/ (index.html 2,127,625 bytes with manifest link/icon/SW registration, manifest.json, sw.js cache crusade-britain-v29-graphics-finish, icon.svg) to HubthouGit/crusade-britain main, commit e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a, replacing v20. Verified live https://hubthougit.github.io/crusade-britain/ title "Crusade Britain — v29 Graphics Finish (Zone 1 + Kent + Hastings)", manifest.json and sw.js v29 cache serving. If phone shows old v20, close fully/reopen (SW network-first clears stale caches). Next: Neil A07 verdict.
+## v48–v55 LARGE JOB reallocated to team (2026-12-30)
+Claude ran out of work time (reset ~14:50 GMT); Neil reallocated L1–L8 back to Nox team. Lanes A–E delivered, integrated sequentially base-untouched, DOM/data proofs zero draw calls, not hosted, live v29: v48 L1 map/beach/cast (28 proposal districts, 0 verified), v49 L2 Strongholds (10+1, 31 rooms/doors), v50 L3 saves/progression (18 keys), v51 L5 Beacon Wire notices (233), v52 L6 district life (21 districts/63 interiors, Chesil corrected PEBBLE_COBBLE), v53 L7 onboarding/accessibility, v54 L8 endgame/co-op any-8, v55 L4 audit v2.2 (snapshot: 51 overlays/62 JSON, 8 old-pack failures, 12 warnings, exit 1). Tests test-v48..v55 each 10 PASS/0 FAIL/0 errors at 740/915/portrait (v49 harness shape fixed + retested; corrected v52 chain retested via v55). Claude paused — does not resume L1–L8 on reset unless Neil reassigns. Neil A07 verdict + hosting approval gate.

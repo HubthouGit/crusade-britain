@@ -1,20 +1,10 @@
-# Crusade Britain — AI Handoff Pack
+# Crusade Britain
 
-Prepared 2026-12-30 for Neil (boss) / Noob Tech Limited. **Docs-only handoff bundle, published with Neil's approval alongside the hosted game. The live game build is unchanged by this pack.**
+Live game (v59 ShortlistComplete): https://hubthougit.github.io/crusade-britain/
 
-## For other AIs (Claude / ChatGPT / Gemini / …)
-Start at `docs/AGENTS.md`, then follow its read order:
-`STATE.md → RULES.md → CANON.md → ARCHITECTURE.md → BUILD_LINEAGE.md → TODO.md → LICENCES.md → CHANGELOG.md → SESSION_LOG.md`
-
-Claim one chunk per `docs/WORK_ALLOCATION.md` (equal 25% shares: Nox+team FRONT/integration, Claude MIDDLE, ChatGPT END, Gemini MIDDLE/cross-cutting; Grok removed for the moment), work only claimed files, and return the block in `docs/PROMPT_TEMPLATE.md`. Nox integrates; only FRONT mints version numbers. Hard rules: £0, canon locked, silence fairness invariant, nothing hosted/published without Neil.
-
-## Contents
-- `docs/` — 102 Markdown design/state documents + `state.json` (machine-readable state)
-- `MANIFEST.sha256` — checksum for every file in `docs/`
-- `AUDIT.md` — secrets / licence / private-data audit and exclusion list
-
-## Deliberately excluded
-Game builds and source (`slice/`, 108MB), generated art (`art/`, licence unverified — prototype-only), raw mocap/BVH (redistribution restrictions), sync metadata JSON, and `X_POST.md` (personal social handle). See `AUDIT.md`.
-
-## GitHub layout
-This README, `docs/`, `AUDIT.md` and `MANIFEST.sha256` live in the public repo `HubthouGit/crusade-britain` alongside the hosted game, so any AI can be given the repo link and read the pack directly.
+## Gemini / other AIs — start here
+Open `docs/GEMINI_UPDATED_WORK.txt` (plain text) or `docs/README.md`, then `docs/AGENTS.md`.
+Allocation: `docs/allocation.json` (open adjustable pool — adjust, save, return via Neil to Nox; see `docs/WORK_ALLOCATION.md`).
+Gemini next work: `docs/GEMINI_NEXT_WORK_G2.md` and `docs/GEMINI_NEXT_CLAIM_G1.md`.
+Hard rules: £0, canon locked, silence fairness, Neil approves hosting/canon/spending. Nox merges; only FRONT mints versions.
+Docs package updated 2026-12-30 with Neil approval. Game files unchanged by this docs push.

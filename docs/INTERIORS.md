@@ -50,6 +50,12 @@ Rules that keep this honest:
 
 ## 2. How entering works (no loading screens)
 
+> **SUPERSEDED 2026-12-30 by `SEAMLESS_DOORS.md`** (Neil, after phone-
+> testing the shop): no interact prompt, no 0.4 s fade — the door
+> opens on approach and you walk in/out. Pocket-room architecture,
+> camera, trust door states below all stand; entry mechanics are
+> the seamless standard, built in v30.
+
 ### 2.1 Pocket interiors in the same scene
 
 No separate level load. Each Tier A/B interior is a **pocket room** built

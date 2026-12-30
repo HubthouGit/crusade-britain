@@ -8,7 +8,8 @@ and any single doc. Changing a rule needs Neil.
 - **£0 only**: free software, free/CC0/CC BY assets with licences checked,
   no paid tools/services/hosting/asset packs/store fees. Flag cost; stop.
 - **Nothing hosted, published, posted or shared publicly without Neil's
-  explicit approval for that build/action.** Live build is v20 (STATE.md).
+  explicit approval for that build/action.** Live build is v59 ShortlistComplete — `STATE.md` is the source of
+  truth for the current live/latest build; check it, don't hardcode from here.
 - No accounts/passwords in chat, code or docs. Neil sets credentials himself.
 
 ## Silence fairness (invariant, tested every build)

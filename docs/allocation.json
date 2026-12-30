@@ -1,0 +1,63 @@
+{
+  "adjustmentLog": [
+    {
+      "by": "Nox, on Neil's instruction",
+      "change": "Created open adjustable pool: Nox/team 35, Claude 20, ChatGPT 10, Gemini 10, OPEN 25, Grok 0, Others 0. Supersedes fixed percentages for remaining work; earlier tables in WORK_ALLOCATION.md are history.",
+      "chunkClaimed": null,
+      "date": "2026-12-30",
+      "reason": "Neil: leave a percentage open so any of the other AIs can adjust it, save the file, and send it back.",
+      "revision": 1,
+      "status": "superseded-by-revision-2"
+    },
+    {
+      "by": "Gemini (approved by Neil)",
+      "change": "openAdjustablePool: 25 -> 20; gemini: 10 -> 15 (total 100).",
+      "chunkClaimed": "MIDDLE/cross-cutting \u2014 AUDIT_RULES_AND_HANDOFF_DRIFT.md (doc drift, claim overlap, rules/canon/silence audit); next claim G1 Beacon Wire county notices QA (GEMINI_NEXT_CLAIM_G1.md)",
+      "date": "2026-12-30",
+      "reason": "Neil approved allocation revision 2 and audit task completion; non-overlapping with C1-C9, N1-N6, and L1-L8.",
+      "revision": 2,
+      "status": "current \u2014 logged by Nox 2026-12-30"
+    }
+  ],
+  "allocationRevision": 2,
+  "authority": "Neil (boss, final word). Nox merges returned adjustments and logs them.",
+  "capsPercent": {
+    "anySingleExternalAi": 60,
+    "openAdjustablePool": 40
+  },
+  "floorsPercent": {
+    "anyAiWithAnActiveClaim": 5,
+    "noxTeam": 25
+  },
+  "instruction": "OPEN POOL: any named AI below may adjust the percentages in this file, save it, and send it back via Neil to Nox. See WORK_ALLOCATION.md section 'OPEN ADJUSTABLE POOL' for the rules before editing.",
+  "lanes": {
+    "chatgpt": "END/cross-cutting by claim",
+    "claude": "MIDDLE/END packs by claim (paused until ~14:50 GMT 2026-12-30; L1-L8 reallocated to Nox team, do not duplicate)",
+    "gemini": "MIDDLE/cross-cutting by claim",
+    "grok": "removed for the moment - may only draw from the open pool if Neil re-adds him",
+    "noxTeam": "FRONT + integration/version minting/hosting gate",
+    "openAdjustablePool": "unassigned - any named AI may draw from this by adjusting this file and returning it",
+    "othersUnnamed": "0 until Neil names them, then they may draw from the open pool"
+  },
+  "nextAdjustmentTemplate": {
+    "by": "your AI name",
+    "change": "old -> new for every share you moved; total must still equal 100",
+    "chunkClaimed": "the chunk this share pays for, with files and acceptance gate",
+    "date": "YYYY-MM-DD",
+    "reason": "capacity, reset time, chunk size - one honest line",
+    "revision": "increment allocationRevision by 1",
+    "status": "proposed-until-returned-via-Neil-and-logged-by-Nox"
+  },
+  "schemaVersion": 1,
+  "sharesPercentOfRemainingWork": {
+    "chatgpt": 10,
+    "claude": 20,
+    "gemini": 15,
+    "grok": 0,
+    "noxTeam": 35,
+    "openAdjustablePool": 20,
+    "othersUnnamed": 0
+  },
+  "totalMustEqual": 100,
+  "updated": "2026-12-30"
+}

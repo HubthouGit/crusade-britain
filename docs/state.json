@@ -1,1 +1,174 @@
-{"boss":"Neil","company":"Noob Tech Limited","crossAIAllocation":{"date":"2026-12-30","lanes":{"ChatGPT":"END (London finale first)","Claude":"MIDDLE (Kent first)","Gemini":"MIDDLE/cross-cutting (Stronghold first)","Nox+team":"FRONT core + integration"},"removedForNow":["Grok"],"sharesPercent":{"ChatGPT":25,"Claude":25,"Gemini":25,"Nox+team":25}},"direction":["open districts + Stronghold instances + Beacon Phone/BeaconOS","county zones, player-chosen order after locked St Leonards start","difficulty rises per county freed + London proximity; London hardest","grey world, colour returns per freed area only","place authenticity, true-metre scale, modern world, rounded characters","resistance = Beacon Rota (names awaiting Neil confirmation)"],"game":"Crusade Britain","hardRules":{"budgetGBP":0,"canonLocked":true,"hostingNeedsNeilApproval":true,"neverOverwriteBuild":true,"phoneGate":"Samsung A07 verdict required for feel/performance","silenceFairness":"0 HP, no slow, main weapon+skill1+movement+potion always work, skills 2-3 lock 2.0s, 0.9s dodgeable telegraph, potion cleanses"},"knownFails":["Potato tier 55 draw calls / ~124k tris vs 40 / 60k budget","No real CC0 texture scans yet (proof swap only)","Shop/Stronghold are DOM overlays, not 3D interiors","art/ generated images licence unverified, prototype-only"],"latestLocalBuild":{"base":"v25","file":"slice/Crusade_Britain_v26_Framework.html","hosted":false,"name":"Framework","phoneVerdict":"pending","tests":"headless subset 32 PASS / 2 FAIL, errors none","version":"v26"},"liveBuild":{"name":"Sandbox-lite","phoneVerdict":"90-100 FPS, good (2026-12-30)","repo":"HubthouGit/crusade-britain","url":"https://hubthougit.github.io/crusade-britain/","version":"v20"},"nextSteps":["Neil phone verdict on v26 + hosting decision","Potato merged-mesh LOD","Real CC0 texture Phase A","CPU-skinned rounded hero","Hastings Old Town district"],"readOrder":["AGENTS.md","STATE.md","RULES.md","CANON.md","ARCHITECTURE.md","BUILD_LINEAGE.md","TODO.md","LICENCES.md","CHANGELOG.md","SESSION_LOG.md"],"schemaVersion":1,"updated":"2026-12-30"}
+{
+  "boss": "Neil",
+  "company": "Noob Tech Limited",
+  "crossAIAllocation": {
+    "date": "2026-12-30",
+    "note": "Neil allocated anything left over to Claude: 100% of leftover allocatable pool, queue C1-C9 in WORK_ALLOCATION.md, one claimed chunk at a time, returned via Neil to Nox for merge. Supersedes equal-25% split for unstarted external work.",
+    "lanes": {
+      "Claude": "leftover pool C1 END London, C2 Hastings Town Hall Stronghold, C3 Kent hardening, C4 Act I packs, C5 counties, C6 Strongholds/puzzles/interiors/voice, C7 progression/onboarding/accessibility/save, C8 NG+/release/co-op, C9 QA/audit/licence",
+      "Nox+team": "FRONT core + integration/merge + version minting + hosting gate"
+    },
+    "inactiveUnlessNeilRebalances": [
+      "ChatGPT",
+      "Gemini",
+      "Grok",
+      "Others"
+    ],
+    "mergeProtocol": "Claude claims one chunk, returns file(s)+return block via Neil, Nox reviews vs RULES and grafts into new version (base untouched) or parks/rejects with reasons; hosting needs Neil approval",
+    "githubBundle": "refreshed locally 2026-12-30, not pushed; Neil approval needed to publish updated README/docs"
+  },
+  "direction": [
+    "open districts + Stronghold instances + Beacon Phone/BeaconOS",
+    "county zones, player-chosen order after locked St Leonards start",
+    "difficulty rises per county freed + London proximity; London hardest",
+    "grey world, colour returns per freed area only",
+    "place authenticity, true-metre scale, modern world, rounded characters",
+    "resistance = Beacon Rota (names awaiting Neil confirmation)"
+  ],
+  "game": "Crusade Britain",
+  "hardRules": {
+    "budgetGBP": 0,
+    "canonLocked": true,
+    "hostingNeedsNeilApproval": true,
+    "neverOverwriteBuild": true,
+    "phoneGate": "Samsung A07 verdict required for feel/performance",
+    "silenceFairness": "0 HP, no slow, main weapon+skill1+movement+potion always work, skills 2-3 lock 2.0s, 0.9s dodgeable telegraph, potion cleanses"
+  },
+  "knownFails": [
+    "Potato tier 55 draw calls / ~124k tris vs 40 / 60k budget",
+    "No real CC0 texture scans yet (proof swap only)",
+    "Shop/Stronghold are DOM overlays, not 3D interiors",
+    "art/ generated images licence unverified, prototype-only"
+  ],
+  "latestLocalBuild": "slice/Crusade_Britain_v61_DialoguePub.html",
+  "liveBuild": {
+    "name": "ShortlistComplete",
+    "version": "v59",
+    "url": "https://hubthougit.github.io/crusade-britain/",
+    "repo": "HubthouGit/crusade-britain",
+    "commit": "789c26be553ec23f50b17c45b8063c24fc99e606",
+    "hostedSizeBytes": 2627808,
+    "title": "Crusade Britain \u2014 v59 ShortlistComplete (Zone 1 + Kent + Hastings + London Gate)",
+    "swCache": "crusade-britain-v59-shortlist-complete",
+    "phoneVerdict": "pending (Neil approved hosting 2026-12-30: wait for shortlist build then host; A07 look/FPS verdict still gate)",
+    "verifiedLive": "2026-12-30 title/manifest/sw.js/icon via Pages fetch, index 200 2627808 bytes"
+  },
+  "nextSteps": [
+    "Neil phone verdict on live v59 (A07 look/FPS/thermal, seamless doors, beach, Beacon Wire, pub, God Save phone music)",
+    "Pass CLAUDE_N1_N6_REVIEW.md to Claude; map/beach/cast/geometry/save/audit fixes",
+    "Progression cap/branches/charm + release A/B/C Neil decisions",
+    "Potato morphAttributes fix",
+    "Full Hastings district swap / core camera-input mode",
+    "BeaconOS shell + camera/photo quests"
+  ],
+  "readOrder": [
+    "AGENTS.md",
+    "STATE.md",
+    "RULES.md",
+    "CANON.md",
+    "ARCHITECTURE.md",
+    "BUILD_LINEAGE.md",
+    "TODO.md",
+    "LICENCES.md",
+    "CHANGELOG.md",
+    "SESSION_LOG.md"
+  ],
+  "schemaVersion": 1,
+  "updated": "2026-12-30",
+  "kent": {
+    "status": "grafted-v27-dom-overlay",
+    "signedOff": "2026-12-30",
+    "hosted": false
+  },
+  "v28": {
+    "hosted": false,
+    "test": "9 PASS/0 FAIL",
+    "neilPhoneVerdict": "boot OK / Hastings OK / interior OK / FPS ~90 / worst thing: graphics unfinished (2026-12-30)"
+  },
+  "v29": {
+    "hosted": true,
+    "commit": "e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a",
+    "test": "12 PASS/0 FAIL/0 errors",
+    "theme": "Graphics Finish + Union Jack title + Codex 1066",
+    "phoneVerdict": "pending"
+  },
+  "v30": {
+    "hosted": false,
+    "test": "20 PASS/0 FAIL/0 errors",
+    "theme": "Seamless Doors standard + Zone 1 beach MIXED_TIDAL/tide board/Shingle Line",
+    "sizeBytes": 2160395,
+    "phoneVerdict": "pending"
+  },
+  "v32": {
+    "name": "Neil Decisions",
+    "hosted": false,
+    "test": "test-v32 9 PASS / 0 FAIL / 0 errors",
+    "decisions": [
+      "Hampshire/Dorset+Cornwall approved, identity briefs pending",
+      "Dot alive two cups",
+      "hoarded consent Flame rule"
+    ]
+  },
+  "v33_v39": {
+    "hosted": false,
+    "theme": "Claude C3-C9 sequential data/design proof grafts, one version per chunk, Packs panel registry",
+    "review": "CLAUDE_C3_C9_REVISION_REVIEW.md",
+    "phoneVerdict": "pending",
+    "test": "test-v33..v39 each 11 PASS / 0 FAIL / 0 errors (740x360, 915x412, 360x740; headless SwiftShader)"
+  },
+  "v40_v45": {
+    "hosted": false,
+    "theme": "Claude N1-N6 sequential DOM/data proof grafts, Neil approvals applied",
+    "review": "CLAUDE_N1_N6_REVIEW.md",
+    "phoneVerdict": "pending",
+    "test": "test-v40..v45 each 11 PASS/0 FAIL/0 errors; final v45 retested after gate-text additions"
+  },
+  "v47": {
+    "build": "slice/Crusade_Britain_v47_BeaconWire.html",
+    "base": "final v45 + v46 Software Build re-graft + Beacon Wire",
+    "tests": "test-v47.mjs 17 PASS / 0 FAIL / 0 errors",
+    "hosted": false
+  },
+  "largeJobReallocation": {
+    "date": "2026-12-30",
+    "claudePausedUntil": "~14:50 GMT",
+    "owner": "Nox team lanes A-E",
+    "builds": "v48 L1, v49 L2, v50 L3, v51 L5, v52 L6, v53 L7, v54 L8, v55 L4 audit",
+    "tests": "test-v48..v55 each 10 PASS/0 FAIL/0 errors",
+    "hosted": false,
+    "live": "v29",
+    "claudeResumes": "only if Neil reassigns"
+  },
+  "shortlist": {
+    "builds": "v56 Wire/History, v57 PhoneMusic/Pub/Settings, v58 Systems, v59 ShortlistComplete",
+    "tests": "test-v56..v59 each 10 PASS/0 FAIL/0 errors; lane logic 38+44+70 PASS",
+    "hosting": "not hosted; Neil approval separate; live v29",
+    "docs": [
+      "PHONE_TEST_CHECKLIST.md",
+      "SHORTLIST_AUDIT_LICENCE.md",
+      "slice/promo-shortlist/PROMO_PACK.md",
+      "slice/STRINGS_STARTER.md"
+    ]
+  },
+  "v60": {
+    "name": "AllocationNote",
+    "base": "v59 untouched",
+    "hosted": false,
+    "note": "Open adjustable AI allocation dev note in Beacon Phone Software Build; shares 35/20/10/10/OPEN25/0/0 allocation.json revision 1",
+    "tests": "test-v60 11 PASS / 0 FAIL / 0 errors",
+    "screenshot": "slice/shot-v60-740-allocation-note.png"
+  },
+  "v61": {
+    "name": "DialoguePub",
+    "base": "v60 untouched",
+    "hosted": false,
+    "sizeBytes": 2688509,
+    "note": "CBDialogue endearment+cutscene tiers (low bark-only, boss pre-fight intro) + CBPubs rest/drink (Rested +5, sleep, 6-unit cap, no driving); seamless proof-pub door; DOM/data only, quest internals not rewired",
+    "tests": "test-v61 18 PASS / 0 FAIL / 0 errors; prototypes 88+14+114 PASS",
+    "screenshots": [
+      "slice/shot-v61-740-dot-dialogue.png",
+      "slice/shot-v61-740-boss-intro.png",
+      "slice/shot-v61-740-pub.png"
+    ]
+  }
+}

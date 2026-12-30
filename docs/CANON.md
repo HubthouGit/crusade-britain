@@ -68,3 +68,8 @@ ruined London, then goes home. Kettle on. Two cups.
   boss name "Vault Registrar" (v26) is provisional.
 - Beacon Rota / Lampkeepers / lit-window glyph: Neil approved the resistance
   direction; exact names await his confirmation.
+
+## Neil decisions 2026-12-30 (Claude pack, applied v32)
+- Counties **Hampshire and Dorset** (one slot) and **Cornwall** approved; remove "(proposed)". County identity briefs themselves still need sign-off (`COUNTY_HAMPSHIRE_DORSET.md`, `COUNTY_CORNWALL.md`).
+- **Dot is alive for the final two cups**; only her early promenade spot is in question.
+- **Stolen Flames empower the Prime Mandator because they are hoarded consent**; carried by choice, they leave him.
