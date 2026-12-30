@@ -6,6 +6,8 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
 ## Unreleased
 
+- **v65 BeaconWireQA (2026-12-30, not hosted; live v59):** ChatGPT G1 QA merged; CB65 adapter explicit delivered/queued/duplicate status, idempotency, grey sentWhileDark, serious/finale suppression, London liberation gate, minTier/persisted worldReaction, extended validator (233 unique), rumour map. test-v65 16 PASS/0 FAIL/0 errors. Parody/helper-placement sign-offs still gated for Neil.
+
 - **v62 DistrictManager (2026-12-30, not hosted; live v59):** Lane A
   district template + interior instance manager grafted onto v61
   untouched, all five host hooks wired (swap `unwired=[]`, HUD district

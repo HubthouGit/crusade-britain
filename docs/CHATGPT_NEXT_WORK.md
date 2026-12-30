@@ -1,9 +1,9 @@
 # ChatGPT next work (Neil 2026-12-30, allocation rev 4, ChatGPT 25%)
 
-Grok's jobs/share moved to ChatGPT by Neil (Grok 15→0, ChatGPT 10→25).
-Start: `CHATGPT_START_HERE.txt`.
+G1 Beacon Wire QA: RETURNED by ChatGPT, merged by Nox into v65 BeaconWireQA (see CHATGPT_G1_REVIEW.md). Do not redo G1.
 
-1. **G1 Beacon Wire county notices QA** — audit 233 notices, return `QA_BEACON_WIRE_COUNTY_NOTICES.md` via Neil to Nox.
-2. **G2 Enemy Voice Data Pack** — queued behind G1; enemy negative-endearment/voice data per `ENDEARMENT_DIALOGUE.md`.
-
-One claim at a time. £0, canon locked, silence invariant. Nox merges.
+**Now claim G2 Enemy Voice Data Pack** — enemy negative-endearment/voice data per ENDEARMENT_DIALOGUE.md:
+- Data pack only (JSON/MD), no build HTML, no canon changes. Low-level enemies bark-only (no cutscenes); mini/big bosses pre-fight intro lines only.
+- Faction-tiered taunts, serious beats plain/off, silence cue never masked, frequency caps, wrong-region term exposes placeless briefing, hero call-out lines.
+- Validator + counts + return block (built vs designed, test evidence, honest limits) via Neil to Nox. £0, canon locked, silence invariant.
+- Also flag (do not decide): parody roster sign-off list and helper-placement mismatches from G1 if you spot them in county packs.

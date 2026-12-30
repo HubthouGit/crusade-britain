@@ -15,14 +15,11 @@ docs/TODO.md -> docs/WORK_ALLOCATION.md + docs/allocation.json ->
 docs/LICENCES.md -> docs/CHANGELOG.md -> docs/SESSION_LOG.md
 
 YOUR JOBS (formerly Grok's, formerly Gemini's, in order, one claim at a time):
-G1 Beacon Wire county notices QA - audit all 233 notices in
-   docs/v51-l5-beacon-wire-notices-overlay.txt against BEACON_WIRE_SOCIAL.md,
-   L5_BEACON_WIRE_NOTICES.md, v47 overlay, RULES/CANON. Return
-   QA_BEACON_WIRE_COUNTY_NOTICES.md via Neil to Nox. Do not rewrite notices.
-G2 Enemy Voice Data Pack - queued behind G1 (see docs/CHATGPT_NEXT_WORK.md).
+G1 Beacon Wire QA: DONE, merged into v65 (docs/CHATGPT_G1_REVIEW.md). Do not redo.
+G2 Enemy Voice Data Pack: YOUR CLAIM NOW (see docs/CHATGPT_NEXT_WORK.md).
 
-GAME FILE: game/Crusade_Britain_v64_ChatGPTAllocation.html (latest local,
-v63 + rev4 allocation note; live hosted remains v59 ShortlistComplete at
+GAME FILE: game/Crusade_Britain_v65_BeaconWireQA.html (latest local,
+v64 + ChatGPT G1 fixes adapter CB65; live hosted remains v59 ShortlistComplete at
 https://hubthougit.github.io/crusade-britain/ - hosting needs Neil approval).
 REPO: https://github.com/HubthouGit/crusade-britain
 

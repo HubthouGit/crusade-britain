@@ -638,3 +638,5 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 
 - 2026-12-30 Nox: Neil scrapped Gemini jobs -> Grok. allocation rev3, docs updated, v63 note build, GitHub package push for Grok. Usage ~95% finalize.
 - 2026-12-30 Nox: Neil changed allocation Grok -> ChatGPT. allocation rev4 (ChatGPT 25, Grok 0), docs updated, v64 note build, GitHub package push for ChatGPT. Usage finalize.
+
+- 2026-12-30 Nox: ChatGPT G1 QA merged (3 identical uploads), v65 BeaconWireQA CB65 adapter, test-v65 16 PASS, G2 assigned ChatGPT, GitHub push. Live v59, hosting pending Neil.

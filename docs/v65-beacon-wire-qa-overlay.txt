@@ -1,0 +1,52 @@
+/* Crusade Britain v65 BeaconWireQA: ChatGPT G1 fixes adapter. Base v64 untouched, DOM/data only, 0 new draw calls, not hosted (live v59). Canon locked: helper placements, parody roster sign-off, finale timing remain Neil/Nox gates — this adapter enforces delivery contracts only. */
+(function(){'use strict';var root=typeof window!=='undefined'?window:globalThis;
+var KEY='cb65-wire-qa-v1';var state={seen:{},drawn:{},cooldown:0,serious:false,finale:false,seed:20261230};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.seen)state=s;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function greyOf(n){return (n.triggerMeta&&n.triggerMeta.grey)||(n.badge==='official'||n.badge==='world'?'passes':'holds-dark-queue');}
+function deliver(n,opts){opts=opts||{};if(!n||!n.id)return{status:'rejected',id:null};
+ if(state.seen[n.id])return{status:'duplicate',id:n.id};
+ if((state.serious||state.finale)&&!opts.essential)return{status:'suppressed-serious',id:n.id};
+ if(n.county==='london'&&/^lib-/.test(n.slot||'')&&!opts.londonAreasLiberated)return{status:'held-finale-gate',id:n.id};
+ var wire=root.CBWire;if(!wire||!wire.post)return{status:'no-wire',id:n.id};
+ var dark=wire.signal&&wire.signal()==='grey';var q0=wire.queued?wire.queued():0;
+ var copy=wire.post(n);state.seen[n.id]=1;save();
+ if(copy){copy.sentWhileDark=!!dark;return{status:'delivered',id:n.id,sentWhileDark:!!dark,grey:greyOf(n)};}
+ var q1=wire.queued?wire.queued():0;
+ return{status:q1>q0?'queued':'rejected',id:n.id,grey:greyOf(n)};}
+function fire(eventId,opts){var all=(root.CB51&&root.CB51.notices)||[];
+ return all.filter(function(n){return n.trigger===eventId;}).map(function(n){return deliver(n,opts);});}
+function worldReaction(opts){opts=opts||{};if(state.serious||state.finale)return{status:'suppressed-serious'};
+ if(state.cooldown>0&&!opts.force){state.cooldown--;save();return{status:'cooldown',remaining:state.cooldown};}
+ var pool=((root.CB51&&root.CB51.leaderPool)||[]).filter(function(n){
+  return !state.drawn[n.id]&&(!opts.act||n.pool.act<=opts.act)&&(!opts.family||n.pool.family===opts.family)
+   &&(!opts.stance||n.stance===opts.stance)&&(!opts.tier||(n.pool.minTier||1)<=opts.tier);});
+ if(!pool.length)return{status:'pool-spent'};
+ var n=pool[0];state.drawn[n.id]=1;state.cooldown=2;save();
+ var r=deliver(n,opts);r.poolRemaining=pool.length-1;return r;}
+function validate(){var errs=[],all=(root.CB51&&root.CB51.notices)||[],ids={},texts={};
+ all.forEach(function(n){if(ids[n.id])errs.push('dup id '+n.id);ids[n.id]=1;
+  if(texts[n.text])errs.push('dup text '+n.id);texts[n.text]=1;
+  ['id','author','badge','kind','text','area','trigger'].forEach(function(f){if(!n[f])errs.push('missing '+f+' '+n.id);});
+  if(!n.triggerMeta||n.triggerMeta.interrupt!==false||!n.triggerMeta.batch)errs.push('triggerMeta '+n.id);
+  var expect=(n.badge==='official'||n.badge==='world')?'passes':'holds-dark-queue';
+  if(greyOf(n)!==expect)errs.push('grey '+n.id+' '+greyOf(n)+'!='+expect);
+  if((n.badge==='official'||n.kind==='parody'||n.kind==='rumour')&&!n.stamp)errs.push('missing stamp '+n.id);
+  if(n.kind==='parody'&&(!n.badgeText||!n.stanceTag))errs.push('parody tags '+n.id);});
+ var c=root.CB51?root.CB51.counts():{};
+ if(c.total!==233)errs.push('total '+c.total);
+ return{ok:errs.length===0,errors:errs,counts:c,uniqueIds:Object.keys(ids).length,uniqueTexts:Object.keys(texts).length};}
+function rumourMap(){return((root.CB51&&root.CB51.countyNotices)||[])
+ .filter(function(n){return n.kind==='rumour';})
+ .map(function(n){return{id:n.id,county:n.county,slot:n.slot,
+  proof:/witness|photo/i.test(n.text)?'witness-photo':'discovery-route-required',
+  optional:true,blocksProgress:false};});}
+function assertSilence(){try{return !!(root.CB64&&root.CB64.assertSilence());}catch(e){return false;}}
+root.CB65={version:'v65-beacon-wire-qa',deliver:deliver,fire:fire,worldReaction:worldReaction,
+ validate:validate,rumourMap:rumourMap,assertSilence:assertSilence,
+ setSerious:function(v){state.serious=!!v;save();return state.serious;},
+ setFinale:function(v){state.finale=!!v;save();return state.finale;},
+ state:function(){return JSON.parse(JSON.stringify(state));},
+ reset:function(){state={seen:{},drawn:{},cooldown:0,serious:false,finale:false,seed:20261230};save();}};
+try{document.title='Crusade Britain \u2014 v65 BeaconWireQA (Zone 1 + Kent + Hastings + London Gate)';}catch(e){}
+})();
