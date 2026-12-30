@@ -33,7 +33,8 @@ Neil's approval each time.**
 |---|---|---|---|
 | v69 | `game/Crusade_Britain_v69_StadeHUDQueue.html` | Stade HUD queue and caption layout baseline | No |
 | v70 | `game/Crusade_Britain_v70_FreeCoders.html` | Free-coder allocation note; J16 base, untouched | No |
-| v71 | `game/Crusade_Britain_v71_BeaconPhoneHUD.html` | Beacon Phone shortcuts, Build/Resistance controls in phone, HUD-lite reference styling, J2 caption-overlap fix | No — Nox review and v71 A07 verdict pending |
+| v71 | `game/Crusade_Britain_v71_BeaconPhoneHUD.html` | Beacon Phone shortcuts and HUD-lite reference; inherited malformed HTML boundary, previous checks used a repaired fixture | No — superseded for review by v72 |
+| v72 | `game/Crusade_Britain_v72_PhoneHUD.html` | Phone-only content launchers including Kent and Dot, hidden Build dock button, inherited HTML boundary repaired | No — Nox review and v72 A07 verdict pending |
 
 ## Retired lines (reference only — do not extend)
 

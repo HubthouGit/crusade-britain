@@ -16,8 +16,11 @@ stays open. Older sections are kept where they still describe unfinished work.
       tile. Standalone Build and Resistance controls are hidden. Headless
       Chrome: 17 phone checks and 33 HUD/caption/Silence checks pass; v70 is
       unchanged. Screenshot: `docs/team/qa/shots/hud-phone-shortcuts-v71-740x360.png`.
-- [ ] **J16 review gate:** Nox review and Neil's Samsung A07 verdict for v71
-      remain pending in PR #6; Neil's earlier A07 pass did not identify the tested build.
+- [ ] **J16 review gate:** Nox review of the corrected v72 candidate in PR #6
+      and Neil's Samsung A07 verdict for v72 remain pending; earlier A07 pass
+      did not identify the tested build.
+- [ ] **J7, Neil requested next:** prevent enemy timer reactivation during
+      Talk, boss introductions and Silence telegraphs; add regression tests.
 - [ ] **Standing gate before every upload:** update README, STATE.md,
       state.json, CHANGELOG.md, TODO.md and the handoff for Nox, in plain
       language. Done for this v67 preparation; repeat if anything changes.
