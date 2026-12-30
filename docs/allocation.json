@@ -34,10 +34,19 @@
       "date": "2026-12-30",
       "reason": "Neil: change it to ChatGPT from Grok (allocation).",
       "revision": 4,
+      "status": "superseded-by-revision-5"
+    },
+    {
+      "by": "Nox, on Neil instruction",
+      "change": "openAdjustablePool: 20 -> 0, split equally: claude 20->25, chatgpt 25->30, gemini 0->5, grok 0->5 (total 100).",
+      "chunkClaimed": "Pool share workload allocated across Gemini, ChatGPT, Grok and Claude by claim; G3 next for ChatGPT, others claim via Neil/Nox without duplicating C/N/L/G1/G2.",
+      "date": "2026-12-30",
+      "reason": "Neil: put Gemini, ChatGPT, Grok and Claude pool share workload allocated.",
+      "revision": 5,
       "status": "current - logged by Nox 2026-12-30"
     }
   ],
-  "allocationRevision": 4,
+  "allocationRevision": 5,
   "authority": "Neil (boss, final word). Nox merges returned adjustments and logs them.",
   "capsPercent": {
     "anySingleExternalAi": 60,
@@ -47,14 +56,14 @@
     "anyAiWithAnActiveClaim": 5,
     "noxTeam": 25
   },
-  "instruction": "OPEN POOL: any named AI below may adjust the percentages in this file, save it, and send it back via Neil to Nox. See WORK_ALLOCATION.md section 'OPEN ADJUSTABLE POOL' for the rules before editing.",
+  "instruction": "Rev5: pool fully allocated. Any named AI may propose moving shares between named AIs in this file, save it, and send back via Neil to Nox. Total must equal 100.",
   "lanes": {
-    "chatgpt": "MIDDLE/cross-cutting + END by claim (rev 4: Neil moved Grok's 15% and jobs G1/G2 to ChatGPT, 10->25)",
-    "claude": "MIDDLE/END packs by claim (paused until ~14:50 GMT 2026-12-30; L1-L8 reallocated to Nox team, do not duplicate)",
-    "gemini": "removed by Neil 2026-12-30 - no jobs; may only return if Neil re-adds",
-    "grok": "removed by Neil 2026-12-30 - no jobs; may only return if Neil re-adds",
+    "chatgpt": "MIDDLE/cross-cutting + END by claim (rev5 30%)",
+    "claude": "MIDDLE/END packs by claim (rev5 25%)",
+    "gemini": "re-added by Neil rev5 5% - claim via Neil/Nox, no duplicate work",
+    "grok": "re-added by Neil rev5 5% - claim via Neil/Nox, no duplicate work",
     "noxTeam": "FRONT + integration/version minting/hosting gate",
-    "openAdjustablePool": "unassigned - any named AI may draw from this by adjusting this file and returning it",
+    "openAdjustablePool": "0 at rev5 - fully allocated; future adjustments move shares between named AIs, total 100",
     "othersUnnamed": "0 until Neil names them, then they may draw from the open pool"
   },
   "nextAdjustmentTemplate": {
@@ -68,12 +77,12 @@
   },
   "schemaVersion": 1,
   "sharesPercentOfRemainingWork": {
-    "chatgpt": 25,
-    "claude": 20,
-    "gemini": 0,
-    "grok": 0,
+    "chatgpt": 30,
+    "claude": 25,
+    "gemini": 5,
+    "grok": 5,
     "noxTeam": 35,
-    "openAdjustablePool": 20,
+    "openAdjustablePool": 0,
     "othersUnnamed": 0
   },
   "totalMustEqual": 100,

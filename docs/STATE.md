@@ -158,3 +158,4 @@ Silence invariant held. Neil A07 verdict + hosting approval pending.
 - 2026-12-30 rev3: Gemini jobs scrapped by Neil, Grok re-added 15% (Gemini 0%), G1/G2 reassigned to Grok. Latest local v63 GrokAllocation (unhosted), live v59. Grok start GROK_START_HERE.txt.
 - 2026-12-30: ChatGPT G1 QA merged, latest local v65 BeaconWireQA (unhosted), live v59, G2 Enemy Voice assigned ChatGPT.
 - 2026-12-30 rev4: Neil moved Grok's share/jobs to ChatGPT (Grok 15→0, ChatGPT 10→25, total 100). G1/G2 reassigned to ChatGPT. Latest local v64 ChatGPTAllocation (unhosted), live v59. ChatGPT start CHATGPT_START_HERE.txt.
+- 2026-12-30: ChatGPT G2 Enemy Voice merged, latest local v66 EnemyVoice (unhosted), live v59, test-v66 17 PASS. Allocation rev5: pool 20 split equally Claude/ChatGPT/Gemini/Grok +5 each => Nox/team 35, Claude 25, ChatGPT 30, Gemini 5, Grok 5, pool 0, total 100. G3 Helper Voice assigned ChatGPT.

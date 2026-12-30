@@ -400,3 +400,4 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
 - 2026-12-30: allocation rev3 Grok 15%/Gemini 0%; v63 GrokAllocation built on v62, not hosted.
 
 - 2026-12-30: allocation rev4 ChatGPT 25%/Grok 0% (Neil moved Grok's share/jobs to ChatGPT); v64 ChatGPTAllocation built on v63, not hosted, live v59.
+- v66 EnemyVoice (2026-12-30, unhosted): ChatGPT G2 graft CB66, allocation rev5 note. test-v66 17 PASS/0 FAIL.

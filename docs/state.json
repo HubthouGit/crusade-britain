@@ -5,8 +5,6 @@
     "date": "2026-12-30",
     "githubBundle": "refreshed locally 2026-12-30, not pushed; Neil approval needed to publish updated README/docs",
     "inactiveUnlessNeilRebalances": [
-      "Gemini",
-      "Grok",
       "Others"
     ],
     "lanes": {
@@ -14,7 +12,7 @@
       "Nox+team": "FRONT core + integration/merge + version minting + hosting gate"
     },
     "mergeProtocol": "Claude claims one chunk, returns file(s)+return block via Neil, Nox reviews vs RULES and grafts into new version (base untouched) or parks/rejects with reasons; hosting needs Neil approval",
-    "note": "Allocation rev 4 (2026-12-30): Nox/team 35, Claude 20, ChatGPT 25, OPEN POOL 20, Grok 0, Gemini 0, others 0, total 100. Neil moved Grok's share/jobs (G1/G2) to ChatGPT. Open pool adjustable via allocation.json returned via Neil to Nox."
+    "note": "Allocation rev 5 (2026-12-30): Nox/team 35, Claude 25, ChatGPT 30, Gemini 5, Grok 5, OPEN POOL 0, others 0, total 100. Neil split pool equally across Claude/ChatGPT/Gemini/Grok."
   },
   "direction": [
     "open districts + Stronghold instances + Beacon Phone/BeaconOS",
