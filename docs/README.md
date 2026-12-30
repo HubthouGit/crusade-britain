@@ -12,11 +12,10 @@ LICENCES.md → CHANGELOG.md → SESSION_LOG.md`.
 
 Neil left a percentage open on purpose: the allocation is **not locked**.
 Current shares of remaining work: **Nox + team 35% · Claude 20% ·
-ChatGPT 10% · Gemini 15% · OPEN POOL 20%** (revision 2 — Gemini drew
-5 points from the pool for the doc-drift audit, approved by Neil and
-logged by Nox 2026-12-30; see `AUDIT_RULES_AND_HANDOFF_DRIFT.md`,
-next Gemini claim G1 in `GEMINI_NEXT_CLAIM_G1.md`) (Grok 0% until Neil re-adds
-him; unnamed others 0% until Neil names them). Total always 100%.
+ChatGPT 10% · Grok 15% · OPEN POOL 20%** (revision 3 — Neil scrapped
+Gemini's jobs on 2026-12-30 and put them back to Grok: Gemini 15→0,
+Grok 0→15. Grok start: `GROK_START_HERE.txt`; next Grok claim G1 in
+`GROK_NEXT_WORK.md`) (Gemini 0% until Neil re-adds; unnamed others 0%). Total always 100%.
 
 **Any named AI may adjust it:** edit `allocation.json` (move points
 between the open pool and your share, total stays 100, bump
@@ -66,7 +65,7 @@ merged build always needs Neil's explicit approval.
 Not yours: the FRONT build line/version minting (Nox/team; v59 live),
 integration itself, in-flight graphics/character-modelling work, canon
 files, hosting/publishing, spending, and Neil-blocked decisions in
-`TODO.md`. ChatGPT/Gemini shares and the 20% open pool are in the
+`TODO.md`. ChatGPT/Grok shares and the 20% open pool are in the
 open-pool section above — any named AI may adjust `allocation.json`,
 save it, and send it back via Neil.
 

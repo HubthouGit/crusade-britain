@@ -594,3 +594,46 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
   endearment-dom 14, pub 114 PASS. Screenshots
   slice/shot-v61-740-dot-dialogue.png, -boss-intro.png, -pub.png.
   Headless only; Neil A07 verdict + hosting approval pending.
+
+## v62 DistrictManager — 2026-12-30 (not hosted)
+- Built on v61 untouched (md5 782f78adf7aba63fd61f588abc85291d):
+  slice/Crusade_Britain_v62_DistrictManager.html (2,795,740 bytes),
+  DOM/data only, 0 new draw calls, silence invariant held, live v59.
+- Grafted Lane A district template + interior instance manager
+  (slice/v62-district-template-overlay.js,
+  slice/v62-interior-instance-overlay.js, glue
+  slice/v62-district-manager-glue-overlay.js = CB62). All five host
+  hooks wired: gateCoreSpawns (all alive core enemies active=false +
+  mesh hidden in Hastings, 150ms watcher re-gates core-timer
+  reactivations, exact restore on return), cullDistrict (intent +
+  CB29District enter/exit exterior-cull delegate, verified isEntered),
+  teleportHero (proof-spawn landing delegate / Zone 1 return pos,
+  never yanks hero already in pocket), setHudDistrict (#loc label +
+  top chip + minimap descriptor), syncLiberation (CB28 owner read,
+  hills grey). Swap unwired=[] both ways; grey-locked West Hill gate
+  refuses prompt-free. Watcher syncs CB29 launch button + CB30
+  proof-pub door into the state machines. Save cb62-district-v1;
+  ?district=hastings / ?interior=proof-pub / ?districtManager=1 /
+  ?restore=1.
+- Interiors: proof-pub (services delegate CBPubs) + Bandstand Vaults
+  Stronghold instances registered, cb62-interior-* save keys,
+  Stronghold exit panel-Leave only, zero casters indoors, bottom
+  prompts never. No 3D interior geometry (DOM pocket).
+- Gemini pack (via Neil): boss-intro contract filed
+  slice/packs/dialogue/boss_intro_contracts.json + embedded copy in
+  glue (test deep-compares), validated vs live CBDialogue boss scenes
+  (9 checks, planted violation fails). Beacon Wire shuffle-bag
+  checklist: CB62.validateWire + gated CB62.wireDraw (suppression
+  combat/Talk/silence/serious, session cap 3, min beat gap 2, parody
+  fields, no gameplay leverage; seeded bag determinism tested).
+- Honest unwired: full-pocket Hastings geometry (proof delegate),
+  authored west-gate landing, Hastings full-pocket doors, P1-P7
+  spawn actors (data only), CBWire v47 interval draw not routed
+  through CB62 gate, 3D interiors, core-timer enemy reactivation
+  between watcher polls. Panel is prototype-cluttered at 740x360.
+- Tests: slice/test-v62.mjs 29 PASS / 0 FAIL / 0 errors (740x360,
+  915x412, 360x740); regressions lane-a 24 PASS, interiors 50 PASS.
+  Screenshots shot-v62-740-district/interior, 915-district,
+  360-portrait. Headless only; Neil A07 verdict + hosting pending.
+
+- 2026-12-30 Nox: Neil scrapped Gemini jobs -> Grok. allocation rev3, docs updated, v63 note build, GitHub package push for Grok. Usage ~95% finalize.

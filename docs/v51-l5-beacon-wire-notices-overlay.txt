@@ -1,0 +1,499 @@
+/* Silence references only: RULES.md silence invariant via CB31.assertSilence — never fork numbers. */
+/* Crusade Britain v51 — L5 Beacon Wire county notices (Lane D).
+   Data pack only: extends window.CBWire (v47) if present, never edits a build.
+   Canon locked, £0, nothing hosted. Design: BEACON_WIRE_SOCIAL.md §2A-§7,
+   CLAUDE_LARGE_JOB.md L5. Neil direction: parody world leaders pop up
+   apparently at random; conservative/capitalist camp backs the resistance,
+   left/communist camp is negative. Satire guardrails binding: every leader
+   notice carries stamp PARODY + badge 'world' + badgeText 'fictional leader
+   — not a real account' + stanceTag in plain words; no factual allegations,
+   no real quotes/likenesses/party names. Notices never interrupt
+   combat/Talk/silence: triggerMeta.batch='big-news', interrupt=false. */
+(function () {
+  'use strict';
+  var KINDS = ['news', 'rumour', 'official', 'helper', 'player', 'parody'];
+  var BADGES = ['rota', 'official', 'world', 'none'];
+  var STAMPS = ['FREED', 'VOID', 'RUMOUR', 'OFFICIAL', 'PARODY', null];
+  var COUNTIES = ['east-sussex', 'kent', 'shires-midlands', 'gwynedd',
+    'yorkshire', 'cumbria', 'edinburgh', 'hampshire-dorset', 'cornwall', 'london'];
+
+  /* Slot grammar: every county fills all 15. kind/badge/stamp/trigger are
+     fixed by slot so the validator can prove completeness per county. */
+  var SLOTS = [
+    { slot: 'lib-rota',       kind: 'news',     badge: 'rota',     stamp: 'FREED',    trig: 'liberate:county' },
+    { slot: 'lib-helper',     kind: 'helper',   badge: 'rota',     stamp: null,       trig: 'liberate:county' },
+    { slot: 'lib-denial',     kind: 'official', badge: 'official', stamp: 'OFFICIAL', trig: 'liberate:county' },
+    { slot: 'quest',          kind: 'news',     badge: 'rota',     stamp: null,       trig: 'quest:county' },
+    { slot: 'helper-recruit', kind: 'helper',   badge: 'rota',     stamp: null,       trig: 'helper:recruit' },
+    { slot: 'artefact',       kind: 'news',     badge: 'rota',     stamp: null,       trig: 'artefact:county' },
+    { slot: 'hold-rumour',    kind: 'rumour',   badge: 'none',     stamp: 'RUMOUR',   trig: 'stronghold:rumour' },
+    { slot: 'hold-cleared',   kind: 'news',     badge: 'rota',     stamp: 'FREED',    trig: 'stronghold:cleared' },
+    { slot: 'hold-void',      kind: 'official', badge: 'official', stamp: 'VOID',     trig: 'stronghold:void' },
+    { slot: 'mayor-denial',   kind: 'official', badge: 'official', stamp: 'OFFICIAL', trig: 'mayor:denial' },
+    { slot: 'rumour-true',    kind: 'rumour',   badge: 'none',     stamp: 'RUMOUR',   trig: 'rumour:true' },
+    { slot: 'rumour-planted', kind: 'rumour',   badge: 'none',     stamp: 'RUMOUR',   trig: 'rumour:planted' },
+    { slot: 'trust-wary',     kind: 'helper',   badge: 'none',     stamp: null,       trig: 'trust:wary' },
+    { slot: 'trust-braver',   kind: 'helper',   badge: 'none',     stamp: null,       trig: 'trust:braver' },
+    { slot: 'local-service',  kind: 'news',     badge: 'rota',     stamp: null,       trig: 'service:local' }
+  ];
+
+  /* Authored county rows. t[] texts are in SLOTS order, written per county
+     (rota voice = that county; dialect in word choice, never phonetic soup).
+     rumour-planted is Mandate-planted and disprovable by witness photo;
+     rumour-true leads somewhere real and has a non-Wire discovery route. */
+  var ROWS = [
+  { key: 'east-sussex', label: 'East Sussex', area: 'Hastings Old Town',
+    rota: 'Stade rota', helper: 'Dot Dover — Stade', mayor: "Mayor's Office (Hastings)",
+    t: [
+    'Old Town lamps lit, nets back on the Stade, colour up George Street. Hastings can see itself again.',
+    'Heard the bell from the hill, love. That is the whole town answering. Kettle is on at the Stade.',
+    'Reports of colour in the Old Town are unfiled and therefore have not occurred. The nets remain grey in spirit.',
+    'Twitten run done: the queue at the Stade has gone home for tea. Nobody pushed, nobody filed.',
+    'Dot is on the rota proper now — bell, kettle and a list of who needs checking on. Knock twice.',
+    'That stamp on the harbour form matches one on your board. Same hand. Check the Evidence Board.',
+    'Rumour — unconfirmed: the Town Hall Stronghold door only opens when the filing bell stops. Chalk window by the steps.',
+    'Town Hall Stronghold cleared. The bell has stopped and the Parade can hear the sea again.',
+    'Stronghold file closed: VOID. The bell was never rung. Any ringing heard was weather.',
+    'The Mayor welcomes the Old Town\u2019s continued compliance and notes liberation still requires Form 9, in triplicate.',
+    'Rumour — unconfirmed: a twitten behind the market comes out by the sea, marked with a chalk lit window.',
+    'Rumour — unconfirmed: Beacon masts sour the milk and frighten the gulls. Just asking questions. (Witness photo disproves.)',
+    'Not saying I believe it. Just saying our street looks less grey than yours. Prove it kindly, eh?',
+    'Didn\u2019t queue today. Felt odd. Felt good. Left a lamp in the window for whoever is next.',
+    'Tide board is back up at the Stade, chip shop open till late, Beacon signal strong on the Parade.'] },
+  { key: 'kent', label: 'Kent', area: 'Canterbury',
+    rota: 'Canterbury rota', helper: 'Mags Rye — orchard gate', mayor: "Mayor's Office (Canterbury)",
+    t: [
+    'Cathedral close in colour again, orchard rows lit to the horizon. Kent remembers it is the garden, not the filing cabinet.',
+    'Apples in, lamps on, gate open. That is a county working, not a county queuing. Come and eat.',
+    'Colour in Canterbury is a seasonal anomaly. The orchards remain administratively grey. Remain calm.',
+    'Pilgrim path cleared of queue barriers from the city wall to the orchard gate. Walk it free.',
+    'Mags is on the rota: orchard stores, spare boots and a memory for every lane in Kent.',
+    'A hop-token stamp matches the harbour form. Two counties, one handwriting. Board, now.',
+    'Rumour — unconfirmed: the Stronghold under the old granary hums when the wind is off the Channel.',
+    'Granary Stronghold cleared. Grain moving again, and not one form asked where it was going.',
+    'Granary file: VOID. There was no humming. Humming is not a recognised category.',
+    'The Mayor insists Canterbury is calm, compliant and entirely unlit, and cuts a ribbon to prove it.',
+    'Rumour — unconfirmed: the orchard gate chalk mark means a dry barn and a kettle for travellers.',
+    'Rumour — unconfirmed: rota apples are unlicensed and possibly political. (Witness photo of the harvest disproves.)',
+    'We have seen promises before, mostly on posters. Show us the lamps stay lit, then we will talk.',
+    'Put our own lamp up tonight. Neighbour did too. Whole lane, just like that. No permission asked.',
+    'Signal back along the coast road, farm shop open, tide times chalked at the harbour wall.'] },
+  { key: 'shires-midlands', label: 'Shires / Midlands', area: 'Kenilworth',
+    rota: 'Kenilworth rota', helper: 'Old Ken Kenilworth — canal bridge', mayor: "Mayor's Office (Kenilworth)",
+    t: [
+    'Castle walls in evening colour, canal boats moving again. The Shires are not a corridor. We live here.',
+    'Sixty years I have watched this bridge. First time the lamps answered back. Proud of you, duck.',
+    'Colour reported in Kenilworth is a reflection issue. The canal remains grey by regulation.',
+    'Towpath queue dispersed, lock gates open, boats through without a single stamped permit.',
+    'Old Ken is on the rota: canal knowledge, engine sense and tea strong enough to file a complaint about.',
+    'A canal toll stamp matches the Kent token. The Mandate files by water too. Check your board.',
+    'Rumour — unconfirmed: the Stronghold in the old mill only sleeps when the lock bell rings twice.',
+    'Mill Stronghold cleared. Wheels turning, flour moving, nobody queuing for permission to bake.',
+    'Mill file: VOID. The wheel was always still. Turning is an unfiled activity.',
+    'The Mayor thanks residents for their patience and confirms the castle is, officially, a grey area.',
+    'Rumour — unconfirmed: a chalk window under the canal bridge means the lock-keeper will help after dark.',
+    'Rumour — unconfirmed: rota boats carry unlicensed colour upstream. (Witness photo of the cargo — tea — disproves.)',
+    'Midlands folk do not rush. But we do notice who stayed to help. Keep staying.',
+    'Lit the bridge lamp ourselves tonight. Whole towpath glowed. Felt like the old days, only ours.',
+    'Canal shop reopened, signal steady at the bridge, market day back on the high street.'] },
+  { key: 'gwynedd', label: 'Gwynedd', area: 'Caernarfon',
+    rota: 'Caernarfon rota', helper: 'Tomos Swansea — harbour wall', mayor: "Mayor's Office (Caernarfon)",
+    t: [
+    'Castle and harbour in full colour, mountains clear behind. Gwynedd was never grey — it was waiting.',
+    'Croeso. The harbour lamps are ours again. Come down, there is tea and the tide is turning.',
+    'Colour in Caernarfon is a meteorological event. The mountains remain unfiled and therefore uncoloured.',
+    'Harbour queue gone home, boats out on the tide, no permits stamped at the gate.',
+    'Tomos is on the rota: harbour sense, mountain weather and a welcome in both languages.',
+    'A slate-quarry stamp matches the canal toll. Same hand, three counties. Evidence Board.',
+    'Rumour — unconfirmed: the Stronghold in the old slate shed echoes like a choir when nobody sings.',
+    'Slate Stronghold cleared. The echo is just the mountain now, and it sounds like itself.',
+    'Slate file: VOID. No choir was heard. Singing requires a permit (Form 12, Welsh copy pending).',
+    'The Mayor confirms Caernarfon is calm and compliant, in a statement nobody here asked for.',
+    'Rumour — unconfirmed: a chalk window at the harbour steps means the lifeboat crew will row you out.',
+    'Rumour — unconfirmed: rota lamps confuse the mountain mist on purpose. (Witness photo at dawn disproves.)',
+    'We are careful with strangers here, and careful is not unkind. Earn the harbour, then it is yours.',
+    'Sang on the harbour wall tonight, lamps lit, nobody filed it. That is the point, isn\u2019t it?',
+    'Tide board chalked, harbour shop open, Beacon signal clear across the strait.'] },
+  { key: 'yorkshire', label: 'Yorkshire', area: 'York',
+    rota: 'York rota', helper: 'Priya York — Shambles', mayor: "Mayor's Office (York)",
+    t: [
+    'Minster stone gold again, Shambles lit end to end. Yorkshire does not do grey, love. Never did.',
+    'Right. Lamps on, kettle on, doors open. That is how a city says thank you round here.',
+    'Colour in York is a heritage lighting fault. The Minster remains grey in the official record.',
+    'Queue barriers off the city walls. Walk the whole circuit free, like folk always should.',
+    'Priya is on the rota: Shambles stores, sharp eyes and a kettle that never quite empties.',
+    'A Minster mason\u2019s mark matches the slate stamp. The filing goes back further than we thought.',
+    'Rumour — unconfirmed: the Stronghold under the old guildhall counts footsteps and files the odd ones.',
+    'Guildhall Stronghold cleared. Footsteps uncounted, hall open, dancing not ruled out.',
+    'Guildhall file: VOID. No footsteps were counted. Counting is a filing function only.',
+    'The Mayor insists York is compliant and unlit, while standing in a lit street, squinting.',
+    'Rumour — unconfirmed: a chalk window in the snickelway means a dry shortcut to the river.',
+    'Rumour — unconfirmed: rota tea is unlicensed and dangerously welcoming. (Witness photo of the queue for it disproves.)',
+    'We will believe it when the lamps are still lit at Christmas. Till then, we are watching — kindly.',
+    'Lit our window, then the whole snickelway did. Yorkshire looks after its own. You are counted in.',
+    'River level board up, market open, signal strong from the walls to the station.'] }
+  ];
+  ROWS.push(
+  { key: 'cumbria', label: 'Cumbria', area: 'Carlisle',
+    rota: 'Carlisle rota', helper: 'Jess Carlisle — market cross', mayor: "Mayor's Office (Carlisle)",
+    t: [
+    'Market cross in colour, fells clear over the rooftops. Cumbria stands up straight again.',
+    'Aye, well. Lamps lit, market open, nobody queuing in the rain for a stamp. That will do nicely.',
+    'Colour in Carlisle is a northern light anomaly. The fells remain administratively grey.',
+    'Market queue dispersed, stalls up before dawn, no permits demanded at the cross.',
+    'Jess is on the rota: market sense, fell weather and a list of every farm that needs a hand.',
+    'A drovers\u2019 stamp matches the mason\u2019s mark. The Mandate walked the old roads too. Board.',
+    'Rumour — unconfirmed: the Stronghold in the old tannery smells of rain even on dry days.',
+    'Tannery Stronghold cleared. Air clean, river running clear, market breathing again.',
+    'Tannery file: VOID. There was no smell. Smell is not a filed category.',
+    'The Mayor confirms Carlisle is calm, compliant and unlit, from inside a very lit market square.',
+    'Rumour — unconfirmed: a chalk window at the market cross means a fell guide will walk you over.',
+    'Rumour — unconfirmed: rota lamps startle the sheep into politics. (Witness photo of unbothered sheep disproves.)',
+    'Folk here judge by winter. Get us through one with the lamps lit and you are family.',
+    'Lit the cross lamps ourselves tonight. Whole market glowed against the fells. Grand sight.',
+    'River board chalked, farm shop open, signal holding from the cross to the station.'] },
+  { key: 'edinburgh', label: 'Edinburgh', area: 'Edinburgh Old Town',
+    rota: 'Old Town rota', helper: 'Finn Oban — closes runner', mayor: "Mayor's Office (Edinburgh)",
+    t: [
+    'Castle rock gold, closes lit stair by stair. Edinburgh looks like Edinburgh again — that was the test.',
+    'Ran every close tonight with the lamps coming on behind me. Auld Reekie, new light. Magic.',
+    'Colour in the Old Town is a festival lighting error. The castle remains grey by record.',
+    'Close barriers lifted from the Royal Mile down. Every stair open, no permits at the doors.',
+    'Finn is on the rota: every close and shortcut in the Old Town, run at a cheerful sprint.',
+    'A castle guard stamp matches the drovers\u2019 mark. One hand, whole island. Evidence Board.',
+    'Rumour — unconfirmed: the Stronghold in the old vaults files the echo of every footstep twice.',
+    'Vault Stronghold cleared. Echoes single again, closes open, somebody is playing a fiddle.',
+    'Vault file: VOID. No echoes were filed. The vaults were always silent and compliant.',
+    'The Mayor insists Edinburgh is unlit and compliant, in a statement read by torchlight.',
+    'Rumour — unconfirmed: a chalk window in a close means a dry stair and a kettle at the top.',
+    'Rumour — unconfirmed: rota lamps make the haar jealous. (Witness photo of haar ignoring everyone disproves.)',
+    'Edinburgh has seen grand promises before. We prefer small lamps that stay lit. Keep going.',
+    'Lit our close tonight, top to bottom. Neighbours we had never met brought tea. That is the city.',
+    'Harbour tide board up at Leith, shops open on the Mile, signal clear from castle to shore.'] },
+  { key: 'hampshire-dorset', label: 'Hampshire / Dorset', area: 'Poole quay',
+    rota: 'Poole quay rota', helper: 'Sal Whitby — quay wall', mayor: "Mayor's Office (Poole)",
+    t: [
+    'Quay lamps lit, harbour gold to the horizon, boats out free. The south coast breathes again.',
+    'Tide is right, lamps are lit, kettle is on the quay wall. Come down before the light goes, love.',
+    'Colour on Poole quay is a harbour reflection issue. The water remains grey by regulation.',
+    'Quay queue gone, fish market open at dawn, no stamped permits at the harbour gate.',
+    'Sal is on the rota: tide sense, boat sense and a memory for every mooring on the quay.',
+    'A harbour dues stamp matches the castle guard mark. The filing sailed. Check your board.',
+    'Rumour — unconfirmed: the Stronghold in the old sail loft creaks like a ship that never launched.',
+    'Sail loft Stronghold cleared. Canvas moving, boats rigged, gulls unimpressed as ever.',
+    'Sail loft file: VOID. No creaking occurred. Creaking requires a permit.',
+    'The Mayor welcomes the quay\u2019s continued compliance and denies the lamps, while using one to read.',
+    'Rumour — unconfirmed: a chalk window on the quay wall means a boat will take you across the harbour.',
+    'Rumour — unconfirmed: rota lamps confuse the tide tables. (Witness photo of the tide arriving on time disproves.)',
+    'Harbour folk wait and watch the weather. We are watching you the same way. So far, fair.',
+    'Lit the quay lamps ourselves tonight, whole harbour answering. Felt like a homecoming.',
+    'Tide board chalked at dawn, chandlery open, Beacon signal strong across the harbour.'] },
+  { key: 'cornwall', label: 'Cornwall', area: 'St Ives harbour',
+    rota: 'St Ives rota', helper: 'Ruth Kendal — harbour steps', mayor: "Mayor's Office (St Ives)",
+    t: [
+    'Harbour colour like a painting let loose, boats bobbing lit. Cornwall was never meant for grey.',
+    'Lamps on the harbour, pasties in the oven, tide coming in right. Dreckly no more — now.',
+    'Colour in St Ives is an artistic anomaly. The harbour remains grey in the official record.',
+    'Harbour queue dispersed, boats launched on the tide, no permits stamped at the slipway.',
+    'Ruth is on the rota: harbour steps, tide tables and a kettle with your name on it.',
+    'A tin-mine stamp matches the harbour dues mark. Deep filing, old hand. Evidence Board.',
+    'Rumour — unconfirmed: the Stronghold in the old engine house sighs when the sea is calm.',
+    'Engine house Stronghold cleared. Beam still, air sweet, harbour singing under its breath.',
+    'Engine house file: VOID. No sighing was recorded. The sea is not a witness.',
+    'The Mayor confirms St Ives is compliant and unlit, in a postcard-coloured harbour.',
+    'Rumour — unconfirmed: a chalk window on the harbour steps means a dry loft and a pasty.',
+    'Rumour — unconfirmed: rota lamps attract unlicensed seagulls. (Witness photo: gulls were always like this.)',
+    'Cornwall takes its time deciding. But when we decide, we decide proper. Keep the lamps lit.',
+    'Lit the harbour steps tonight, every window answering. Whole town in the water, shining.',
+    'Tide board chalked, bakery open at dawn, signal clear from harbour to headland.'] },
+  { key: 'london', label: 'London', area: 'London — the gate',
+    rota: 'Gate rota', helper: 'The gate rota — all counties', mayor: "Mayor's Office (London)",
+    t: [
+    'The gate is open and the river is gold. London, street by street, in colour. We are coming home.',
+    'Every county sent somebody to this gate. Every lamp behind us is lit. Open it wide.',
+    'Reports of an open gate are unfiled. The capital remains grey, calm and correctly queued.',
+    'The last queue in London has gone home. Nobody pushed. Somebody started singing.',
+    'The gate rota is everyone: every helper, every street, every lit window in Britain.',
+    'The final stamp matches the first. One hand filed a country. The board is complete.',
+    'Rumour — unconfirmed: the last Stronghold files its own door, over and over, waiting.',
+    'Last Stronghold cleared. The door stands open and nobody is filing anything.',
+    'Final file: VOID. The Mandate\u2019s last stamp, applied to itself.',
+    'The Mayor of London denies the gate, the colour and the singing, in that order.',
+    'Rumour — unconfirmed: a chalk lit window on any London street means a kettle and a welcome.',
+    'Rumour — unconfirmed: the rota intends to file the fog. (Witness photo: we just lit the lamps.)',
+    'London has heard everything twice. Show us, street by street, and we will believe it once.',
+    'Our street lit its own lamps tonight. Then the next street. Then, well. Look at it.',
+    'River board up, markets open, Beacon signal live from the gate to the last grey corner.'] }
+  );
+
+  function authorFor(row, slot) {
+    if (slot === 'lib-helper' || slot === 'helper-recruit' || slot === 'artefact') return row.helper;
+    if (slot === 'mayor-denial') return row.mayor;
+    if (slot === 'lib-denial') return 'Office of Public Quiet';
+    if (slot === 'hold-void') return 'Filing & Calm';
+    if (slot === 'rumour-planted') return 'Concerned Resident';
+    if (slot === 'rumour-true' || slot === 'hold-rumour') return row.rota + ' — overheard';
+    if (slot === 'trust-wary' || slot === 'trust-braver') return 'A neighbour — ' + row.area;
+    return row.rota;
+  }
+  var countyNotices = [];
+  ROWS.forEach(function (row, ci) {
+    SLOTS.forEach(function (s, si) {
+      countyNotices.push({
+        id: 'l5-' + row.key + '-' + s.slot, author: authorFor(row, s.slot),
+        badge: s.badge, kind: s.kind, text: row.t[si], area: row.area,
+        trigger: s.trig + ':' + row.key, stamp: s.stamp,
+        kettle: (s.badge === 'official' ? 0 : 6 + ((ci * 7 + si * 3) % 22)),
+        passOn: 3 + ((ci * 5 + si * 2) % 16),
+        county: row.key, slot: s.slot,
+        triggerMeta: { batch: 'big-news', interrupt: false,
+          grey: (s.badge === 'official' ? 'passes' : 'holds-dark-queue') }
+      });
+    });
+  });
+
+  /* Expanded parody-leader pool (adds to v47's 10; fixed big beats stay in
+     v47). 8 per act, camp-balanced 4/4, shuffle-bag ready: pool{act,family,
+     minTier}, drawn without replacement, camps alternate via bag order.
+     Backers cheer + offer trade/boats/tea/engineers + claim credit.
+     Opponents condemn unlicensed liberation, praise the queue, demand fog
+     ceasefires/summits/sanctions. Neither camp switches sides. */
+  var LEADERS = {
+    flump: ['President Donny Flump', 'United States of Ammerica', 'support', 'conservative-capitalist'],
+    muddle: ['Chancellor Friedrich Muddle', 'Germany', 'support', 'conservative-capitalist'],
+    moti: ['PM Narendra Moti', 'India', 'support', 'conservative-capitalist'],
+    jellysky: ['President Volodymyr Jellysky', 'Ukraine', 'support', 'freedom-ally'],
+    erdogone: ['President Recep Tayyip Erdo-Gone', 'Türkiye', 'support', 'conservative-capitalist'],
+    melon: ['PM Giorgia Melon', 'Italy', 'support', 'conservative-capitalist'],
+    tusktusk: ['PM Donald Tusk-Tusk', 'Poland', 'support', 'conservative-capitalist'],
+    macaroon: ['President Emmanuel Macaroon', 'France', 'negative', 'left-managerial'],
+    puddin: ['President Vlad Puddin', 'The Federation', 'negative', 'authoritarian-collectivist'],
+    jinping: ['Chairman Jin Ping', 'The People’s Republic', 'negative', 'communist'],
+    sanchips: ['PM Pedro San-Chips', 'Spain', 'negative', 'left-leaning'],
+    lula: ['President Lula Lemon', 'Brazil', 'negative', 'left-leaning'],
+    albatross: ['PM Anthony Albatross', 'Australia', 'negative', 'left-leaning'],
+    barney: ['PM Mark Barney', 'Canada', 'negative', 'left-leaning'],
+    shinebaum: ['President Claudia Shinebaum', 'Mexico', 'negative', 'left-leaning']
+  };
+  var POOL_ROWS = [
+    /* Act I — South Coast */
+    ['flump',1,'quest','Another street! I told the rota: light it big, light it beautiful. They listened. Trade deals for everybody.'],
+    ['melon',1,'liberation','A harbour lit by its own people, food on the table, family at the door. Italy approves. Eat, then march.'],
+    ['muddle',1,'artefact','The stamp evidence has been reviewed. A working group supports the rota. Engineers are available. Forms attached.'],
+    ['jellysky',1,'trust','One street is how every country starts. Keep your lamps lit and your humour dry. We are watching with respect.'],
+    ['jinping',1,'quest','A bell rung without permission is only noise. The queue was harmony. File the bell.'],
+    ['macaroon',1,'liberation','Colour on one street, without a framework? France proposes a summit, a statement and supervised cheese.'],
+    ['sanchips',1,'travel','Liberation before lunch is irresponsible. Colour must return by ministry timetable, with chips.'],
+    ['barney',1,'trust','Sorry, eh, but a rota cannot simply be trusted because neighbours vouch for it. We propose a listening exercise.'],
+    /* Act II — Shires / Midlands */
+    ['moti',2,'liberation','A county free and breathing. We send tea expertise, trade offers and a festival timetable. Breathe in colour.'],
+    ['tusktusk',2,'stronghold','Stronghold filed. Next.'],
+    ['flump',2,'artefact','That stamp? I called it. The Mandate is a terrible filer, everybody knows. Beautiful evidence, tremendous board.'],
+    ['erdogone',2,'quest','We offer boats, builders and a noticeboard of palace size. Critics may leave the group chat. I remain.'],
+    ['lula',2,'liberation','Friends, a county lit by neighbours must be collectivised and lit by committee. Until then, lemons.'],
+    ['shinebaum',2,'artefact','Our graph confirms: stamps do not prove filing. The rota remains statistically unlicensed.'],
+    ['macaroon',2,'stronghold','A Stronghold cleared without a European framework? Magnifique, and unacceptable. Summit at once.'],
+    ['jinping',2,'trust','Trust earned street by street is disorder. Harmony is assigned centrally. The filing is correct.'],
+    /* Act III — Wales / North / Scotland */
+    ['jellysky',3,'liberation','County by county, lamp by lamp. That is how a country comes back. Keep going — we know this road.'],
+    ['melon',3,'quest','Mountains, harbours, lampposts — a nation remembering itself. Italy sends pasta, boats and respect.'],
+    ['muddle',3,'stronghold','Stronghold VOID noted, spreadsheet updated, coalition informed. The rota\u2019s filing is, quietly, approved.'],
+    ['moti',3,'travel','The north queues no more. Tea, trade and an extremely organised festival are on their way.'],
+    ['puddin',3,'liberation','There is no grey in the north. There has never been grey. The pudding is a colour of strength.'],
+    ['albatross',3,'quest','No harbour should be lit until every harbour can be lit equally, mate. Barbecue permits processed fairly.'],
+    ['barney',3,'artefact','Sorry, eh, but evidence cannot simply be believed because it matches. We propose reconciliation with the stamp.'],
+    ['sanchips',3,'stronghold','A Stronghold cleared without a ministry is unplanned. Sanctions on Beacon masts, after lunch.'],
+    /* Act IV — London */
+    ['flump',4,'liberation','LONDON IS LIT AND I SAID IT FIRST. Beautiful gate, tremendous kettle. Trade is OPEN.'],
+    ['jellysky',4,'stronghold','You filed the filer. A country that lights itself cannot be unlit. We salute the rota.'],
+    ['tusktusk',4,'quest','London. Yours.'],
+    ['melon',4,'trust','A capital remembers its name, its food, its people. Dot, family. Everyone, eat. Kettle on.'],
+    ['macaroon',4,'liberation','A capital entered because its people asked? France demands a framework, a summit and one confident mayor.'],
+    ['jinping',4,'stronghold','The last file was harmony. Its voiding is disorder. The queue must be restored by decree.'],
+    ['lula',4,'quest','The Beacon belongs to everyone, which is why a ministry must now own it. Lemons until the handover.'],
+    ['puddin',4,'trust','London is not lit. London has never been unlit. The pudding remains.']
+  ];
+  var leaderPool = POOL_ROWS.map(function (r, i) {
+    var L = LEADERS[r[0]];
+    return { id: 'l5-pool-' + r[0] + '-a' + r[1] + '-' + i, author: L[0], badge: 'world',
+      kind: 'parody', text: r[3], area: L[1], trigger: 'world:random', stamp: 'PARODY',
+      kettle: L[2] === 'support' ? 18 + (i % 20) : 2 + (i % 6),
+      passOn: 10 + (i % 18), leaderId: r[0], stance: L[2], camp: L[3],
+      badgeText: 'fictional leader — not a real account',
+      stanceTag: L[2] === 'support' ? 'Backs the resistance' : 'Against the resistance',
+      pool: { act: r[1], family: r[2], minTier: r[1] },
+      triggerMeta: { batch: 'big-news', interrupt: false, grey: 'passes' } };
+  });
+
+  /* Prime Mandator: exactly three posts in the whole game. Reassuring,
+     never shouts. Serious beats plain. */
+  var mandator = [
+    { id: 'l5-mandator-1', author: 'The Prime Mandator', badge: 'official', kind: 'official',
+      text: 'Good evening. You are safe, you are filed, and nothing is required of you. Rest now.',
+      area: 'London', trigger: 'mandator:first', stamp: 'OFFICIAL', kettle: 0, passOn: 30,
+      triggerMeta: { batch: 'big-news', interrupt: false, grey: 'passes' } },
+    { id: 'l5-mandator-2', author: 'The Prime Mandator', badge: 'official', kind: 'official',
+      text: 'Some streets are lit. That is understandable. Come back to the queue when you are tired. It will keep your place.',
+      area: 'London', trigger: 'mandator:mid', stamp: 'OFFICIAL', kettle: 0, passOn: 34,
+      triggerMeta: { batch: 'big-news', interrupt: false, grey: 'passes' } },
+    { id: 'l5-mandator-3', author: 'The Prime Mandator', badge: 'official', kind: 'official',
+      text: 'The gate is open, and still I ask only this: let me file the last page, and everyone can rest.',
+      area: 'London', trigger: 'mandator:finale', stamp: 'OFFICIAL', kettle: 0, passOn: 41,
+      triggerMeta: { batch: 'big-news', interrupt: false, grey: 'passes' } }
+  ];
+
+  /* Player big-beat line choices: 2 per class voice per major beat, plus
+     always-available silence (pin nothing). Never free-text. */
+  var BEATS = ['first-street', 'county-freed', 'artefact', 'stronghold-void', 'london-gate', 'finale'];
+  var PLAYER_LINES = {
+    'first-street': { breakwater: ['One street lit. Hold it.', 'We stand here. Pass it on.'],
+      boffin: ['Signal, colour, kettle — all three readings excellent!', 'Hypothesis confirmed: lamps beat filing.'],
+      scrapper: ['One street down, fog. Who is next?', 'Told you the queue was optional.'],
+      medic: ['Street lit, everyone accounted for. Kettle on.', 'Check on your neighbours. Then celebrate.'] },
+    'county-freed': { breakwater: ['County held. Move on together.', 'Colour stays. We see to that.'],
+      boffin: ['Whole county on Beacon 4G. Beautiful data!', 'Liberation, measured in lit windows.'],
+      scrapper: ['County is ours. Mayor can file that.', 'From one street to this. Not bad, eh?'],
+      medic: ['County breathing easier tonight. Rest, all of you.', 'Clinics open, doors open. That is the win.'] },
+    'artefact': { breakwater: ['Evidence secured. Nobody touches it.', 'One stamp. Whole story.'],
+      boffin: ['The stamps match! Same hand, every county!', 'Filing pattern cracked. Board updated.'],
+      scrapper: ['Caught them in their own paperwork. Lovely.', 'Their stamp, their mess.'],
+      medic: ['Proof helps people feel safe. Pin it up.', 'Truth, gently delivered. Pass it on.'] },
+    'stronghold-void': { breakwater: ['Stronghold cleared. File closed.', 'VOID. And staying void.'],
+      boffin: ['Boss filed VOID. Systems nominal, kettle optimal.', 'Their own stamp, turned round. Poetry.'],
+      scrapper: ['Filed the filer. Still grinning.', 'VOID suits them.'],
+      medic: ['Nobody left behind in there. That matters most.', 'Rest now. The hall is open and safe.'] },
+    'london-gate': { breakwater: ['Gate open. Together, in order.', 'Every county behind us. Forward.'],
+      boffin: ['Signal from every county at once. Listen to that!', 'The Great Beacon is in range.'],
+      scrapper: ['London, we are home. Kettle on.', 'Gate was never going to hold us.'],
+      medic: ['Check on each other at the gate. Then in.', 'Everyone through. Nobody queued.'] },
+    'finale': { breakwater: ['Lit. All of it. Stand easy.', 'We held. Britain holds.'],
+      boffin: ['Every reading green. Every window lit.', 'Experiment complete: hope, replicated.'],
+      scrapper: ['Fog filed. Kettle on. Two cups.', 'Told the Mandate where to file it.'],
+      medic: ['Home now. Two cups, lamp in the window.', 'Everyone accounted for. Rest.'] }
+  };
+  var playerChoices = [];
+  BEATS.forEach(function (beat) {
+    Object.keys(PLAYER_LINES[beat]).forEach(function (cls) {
+      PLAYER_LINES[beat][cls].forEach(function (line, li) {
+        playerChoices.push({ id: 'l5-player-' + beat + '-' + cls + '-' + li,
+          author: 'You — Beacon Rota', badge: 'rota', kind: 'player', text: line,
+          area: 'Beacon Wire', trigger: 'player:' + beat, stamp: null,
+          kettle: 12, passOn: 12, beat: beat, playerClass: cls,
+          triggerMeta: { batch: 'big-news', interrupt: false, grey: 'holds-dark-queue' } });
+      });
+    });
+  });
+
+  var ALL = countyNotices.concat(leaderPool, mandator, playerChoices);
+
+  /* Camp-balanced seeded shuffle-bag: shuffle within camp, interleave
+     support/negative so both camps keep arriving; no repeats till spent. */
+  function mulberry32(a) { return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var bag = [], cooldown = 0;
+  function resetBag(seed) {
+    var rnd = mulberry32((seed | 0) || 20261230);
+    function sh(a) { for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    var sup = sh(leaderPool.filter(function (n) { return n.stance === 'support'; }));
+    var neg = sh(leaderPool.filter(function (n) { return n.stance === 'negative'; }));
+    bag = []; cooldown = 0;
+    while (sup.length || neg.length) { if (sup.length) bag.push(sup.shift()); if (neg.length) bag.push(neg.shift()); }
+    return bag.length;
+  }
+  resetBag(20261230);
+  function deliver(n) {
+    if (typeof window !== 'undefined' && window.CBWire && window.CBWire.post) return window.CBWire.post(n) || n;
+    return n;
+  }
+  /* Eligible moments only (liberation/quest/artefact/Stronghold/travel/
+     trust): graft calls this after such beats, never in combat/Talk/
+     silence/serious beats. Cooldown = 2 eligible beats; force for tests. */
+  function worldReaction(opts) {
+    opts = opts || {};
+    if (cooldown > 0 && !opts.force) { cooldown--; return null; }
+    for (var i = 0; i < bag.length; i++) {
+      var n = bag[i];
+      if (opts.act && n.pool.act > opts.act) continue;
+      if (opts.family && n.pool.family !== opts.family) continue;
+      if (opts.stance && n.stance !== opts.stance) continue;
+      bag.splice(i, 1); cooldown = 2; return deliver(n);
+    }
+    return null;
+  }
+  function fire(eventId) {
+    return ALL.filter(function (n) { return n.trigger === eventId; }).map(deliver);
+  }
+  function counts() {
+    var per = {}; COUNTIES.forEach(function (c) { per[c] = 0; });
+    countyNotices.forEach(function (n) { per[n.county]++; });
+    var pool = {}; [1, 2, 3, 4].forEach(function (a) {
+      pool['act' + a] = { support: 0, negative: 0 }; });
+    leaderPool.forEach(function (n) { pool['act' + n.pool.act][n.stance]++; });
+    return { perCounty: per, countyTotal: countyNotices.length,
+      leaderPool: leaderPool.length, poolByAct: pool,
+      mandator: mandator.length, playerChoices: playerChoices.length,
+      total: ALL.length };
+  }
+  var BANNED = ['conservative party', 'labour party', 'liberal democrat',
+    'reform uk', 'green party', 'snp', 'plaid cymru', 'republican party',
+    'democrat party', 'maga'];
+  function validate() {
+    var errs = [], seen = {};
+    ALL.forEach(function (n) {
+      if (seen[n.id]) errs.push('dup ' + n.id); seen[n.id] = 1;
+      ['id', 'author', 'badge', 'kind', 'text', 'area', 'trigger'].forEach(function (f) {
+        if (!n[f]) errs.push('missing ' + f + ' ' + n.id); });
+      if (KINDS.indexOf(n.kind) < 0) errs.push('kind ' + n.id);
+      if (BADGES.indexOf(n.badge) < 0) errs.push('badge ' + n.id);
+      if (STAMPS.indexOf(n.stamp) < 0) errs.push('stamp ' + n.id);
+      if (typeof n.kettle !== 'number' || typeof n.passOn !== 'number') errs.push('counts ' + n.id);
+      if (!n.triggerMeta || n.triggerMeta.interrupt !== false) errs.push('interrupt ' + n.id);
+      if (n.kind === 'rumour' && n.stamp !== 'RUMOUR') errs.push('rumour stamp ' + n.id);
+      if (n.kind === 'parody' && (n.stamp !== 'PARODY' || n.badge !== 'world' ||
+          n.badgeText !== 'fictional leader — not a real account' || !n.stanceTag ||
+          !LEADERS[n.leaderId] || LEADERS[n.leaderId][2] !== n.stance ||
+          LEADERS[n.leaderId][3] !== n.camp)) errs.push('parody guardrail ' + n.id);
+      var low = (n.text + ' ' + n.author).toLowerCase();
+      BANNED.forEach(function (b) { if (low.indexOf(b) >= 0) errs.push('banned term ' + b + ' ' + n.id); });
+    });
+    COUNTIES.forEach(function (c) {
+      SLOTS.forEach(function (s) {
+        var hit = countyNotices.filter(function (n) { return n.county === c && n.slot === s.slot; });
+        if (hit.length !== 1) errs.push('county slot ' + c + '/' + s.slot + '=' + hit.length);
+      });
+    });
+    [1, 2, 3, 4].forEach(function (a) {
+      var sup = leaderPool.filter(function (n) { return n.pool.act === a && n.stance === 'support'; }).length;
+      var neg = leaderPool.filter(function (n) { return n.pool.act === a && n.stance === 'negative'; }).length;
+      if (sup !== neg || sup < 4) errs.push('pool balance act' + a + ' ' + sup + '/' + neg);
+      leaderPool.forEach(function (n) {
+        if (!n.pool.family || !n.pool.minTier) errs.push('pool tags ' + n.id); });
+    });
+    if (mandator.length !== 3) errs.push('mandator != 3');
+    BEATS.forEach(function (beat) {
+      ['breakwater', 'boffin', 'scrapper', 'medic'].forEach(function (cls) {
+        var n = playerChoices.filter(function (p) { return p.beat === beat && p.playerClass === cls; }).length;
+        if (n < 2 || n > 3) errs.push('player lines ' + beat + '/' + cls + '=' + n);
+      });
+    });
+    var c = counts();
+    return { ok: errs.length === 0, errors: errs, counts: c };
+  }
+
+  var CB51 = { version: 'v51-l5-beacon-wire-notices', notices: ALL,
+    countyNotices: countyNotices, leaderPool: leaderPool, mandator: mandator,
+    playerChoices: playerChoices, slots: SLOTS, counties: COUNTIES,
+    fire: fire, worldReaction: worldReaction, resetBag: resetBag,
+    bagRemaining: function () { return bag.length; },
+    counts: counts, validate: validate,
+    extendsCBWire: !!(typeof window !== 'undefined' && window.CBWire) };
+  if (typeof window !== 'undefined') {
+    window.CB51 = CB51;
+    if (window.CBWire) window.CBWire.l5 = CB51; /* extension, v47 untouched */
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = CB51;
+})();

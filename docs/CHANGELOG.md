@@ -6,6 +6,16 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
 ## Unreleased
 
+- **v62 DistrictManager (2026-12-30, not hosted; live v59):** Lane A
+  district template + interior instance manager grafted onto v61
+  untouched, all five host hooks wired (swap `unwired=[]`, HUD district
+  label, core-spawn gating, liberation sync), proof-pub + Bandstand
+  Vaults interior instances, Gemini boss-intro contract pack filed
+  `slice/packs/dialogue/boss_intro_contracts.json` + validated, Beacon
+  Wire shuffle-bag checklist/gated draw. Geometry still proof-pocket
+  delegate (full pocket unbuilt, stated in geometryMode). test-v62
+  29 PASS/0 FAIL/0 errors; screenshots `slice/shot-v62-*.png`.
+
 - **Gemini allocation revision 2 + doc-drift audit merged (2026-12-30,
   docs only; live v59, nothing hosted):** Neil approved Gemini drawing
   5 points from the open pool (Gemini 10% -> 15%, pool 25% -> 20%,
@@ -384,3 +394,5 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
   endearment-dom 14, pub 114 PASS. Screenshots
   slice/shot-v61-740-dot-dialogue.png, -boss-intro.png, -pub.png.
   Headless only; Neil A07 verdict + hosting approval pending.
+
+- 2026-12-30: allocation rev3 Grok 15%/Gemini 0%; v63 GrokAllocation built on v62, not hosted.

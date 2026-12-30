@@ -130,3 +130,29 @@ v29 Graphics Finish (base v28 untouched): CC0 textures default-on with procedura
 Neil approved "update the live build". Pushed hosted-v29/ (index.html 2,127,625 bytes with manifest link/icon/SW registration, manifest.json, sw.js cache crusade-britain-v29-graphics-finish, icon.svg) to HubthouGit/crusade-britain main, commit e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a, replacing v20. Verified live https://hubthougit.github.io/crusade-britain/ title "Crusade Britain — v29 Graphics Finish (Zone 1 + Kent + Hastings)", manifest.json and sw.js v29 cache serving. If phone shows old v20, close fully/reopen (SW network-first clears stale caches). Next: Neil A07 verdict.
 ## v48–v55 LARGE JOB reallocated to team (2026-12-30)
 Claude ran out of work time (reset ~14:50 GMT); Neil reallocated L1–L8 back to Nox team. Lanes A–E delivered, integrated sequentially base-untouched, DOM/data proofs zero draw calls, not hosted, live v29: v48 L1 map/beach/cast (28 proposal districts, 0 verified), v49 L2 Strongholds (10+1, 31 rooms/doors), v50 L3 saves/progression (18 keys), v51 L5 Beacon Wire notices (233), v52 L6 district life (21 districts/63 interiors, Chesil corrected PEBBLE_COBBLE), v53 L7 onboarding/accessibility, v54 L8 endgame/co-op any-8, v55 L4 audit v2.2 (snapshot: 51 overlays/62 JSON, 8 old-pack failures, 12 warnings, exit 1). Tests test-v48..v55 each 10 PASS/0 FAIL/0 errors at 740/915/portrait (v49 harness shape fixed + retested; corrected v52 chain retested via v55). Claude paused — does not resume L1–L8 on reset unless Neil reassigns. Neil A07 verdict + hosting approval gate.
+
+## v62 DistrictManager (2026-12-30, latest local, not hosted; live v59)
+`slice/Crusade_Britain_v62_DistrictManager.html` (2,795,740 bytes), base v61
+untouched (md5 `782f78adf7aba63fd61f588abc85291d`). Grafts Lane A district
+template (`CBDistrictTemplate`) + interior instance manager (`CBInteriors`)
+via `slice/v62-*-overlay.js` + glue `CB62`, DOM/data only, 0 new draw calls.
+All five host hooks wired (gateCoreSpawns/cullDistrict/teleportHero/
+setHudDistrict/syncLiberation); swap report `unwired=[]` both ways, HUD
+#loc switches St Leonards<->Hastings Old Town, core enemies gated/restored,
+liberation read from CB28 (hills grey). Honest geometryMode stays
+`full-pocket-data+proof-pocket-3d-delegate`: full-pocket geometry, authored
+west-gate landing, Hastings full-pocket doors and P1-P7 spawn actors remain
+unbuilt/unwired. Interiors: proof-pub + Bandstand Vaults instances
+registered (save keys cb62-interior-*), seamless via CB30Doors watcher /
+CB62 API, Stronghold panel-Leave only, no 3D interior geometry yet.
+Gemini boss-intro contract embedded + filed
+`slice/packs/dialogue/boss_intro_contracts.json`, validated vs live boss
+scenes; Beacon Wire shuffle-bag checklist in CB62.validateWire/wireDraw
+(v47 interval draw not routed through gate — unwired, reported).
+Save `cb62-district-v1`, reload `?restore=1` restores district.
+test-v62 29 PASS/0 FAIL/0 errors (740x360/915x412/360x740); prototype
+regressions lane-a 24 + interiors 50 PASS. Screenshots
+`slice/shot-v62-{740-district,740-interior,915-district,360-portrait}.png`.
+Silence invariant held. Neil A07 verdict + hosting approval pending.
+
+- 2026-12-30 rev3: Gemini jobs scrapped by Neil, Grok re-added 15% (Gemini 0%), G1/G2 reassigned to Grok. Latest local v63 GrokAllocation (unhosted), live v59. Grok start GROK_START_HERE.txt.

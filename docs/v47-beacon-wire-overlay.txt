@@ -1,0 +1,389 @@
+/* Crusade Britain — Beacon Wire overlay — GRAFTED in v47 (2026-12-30).
+   Original in-fiction social feed for BeaconOS. No real-platform branding,
+   no network, no accounts: authored notices fired by story events.
+   Design: BEACON_WIRE_SOCIAL.md. Grafted v47 on final v45 + v46
+   Software Build: Wire tile + unread dot in Beacon Phone, feed renders
+   inside handset, cb47-wire-v1 save, starter notices + timed random
+   parody-leader pop-ups (dot only, never interrupts combat/Talk/silence).
+   fire() remains the story-event hook for liberation/quest bindings. */
+(function () {
+  'use strict';
+  var KINDS = ['news', 'rumour', 'official', 'helper', 'player', 'parody'];
+  var BADGES = ['rota', 'official', 'world', 'none'];
+
+  /* Parody world leaders (Neil 2026-12-30: President Flump etc.).
+     Fictional leaders, close-but-comical names, PARODY-stamped.
+     Neil's stance direction: conservative/capitalist camp BACKS the
+     British resistance; left-leaning/communist camp is NEGATIVE
+     about its achievements. Stance is a fictional Wire assignment
+     (opinion inside the Mandate scenario), not a claim about any
+     real person/party. Guardrails: BEACON_WIRE_SOCIAL.md 2A-2B. */
+  var LEADERS = [
+    /* Backs the resistance -- conservative / capitalist camp. */
+    { id: 'flump', name: 'President Donny Flump', post: 'United States of Ammerica', stance: 'support', camp: 'conservative-capitalist' },
+    { id: 'muddle', name: 'Chancellor Friedrich Muddle', post: 'Germany', stance: 'support', camp: 'conservative-capitalist' },
+    { id: 'moti', name: 'PM Narendra Moti', post: 'India', stance: 'support', camp: 'conservative-capitalist' },
+    { id: 'jellysky', name: 'President Volodymyr Jellysky', post: 'Ukraine', stance: 'support', camp: 'freedom-ally' },
+    { id: 'erdogone', name: 'President Recep Tayyip Erdo-Gone', post: 'T\u00fcrkiye', stance: 'support', camp: 'conservative-capitalist' },
+    { id: 'melon', name: 'PM Giorgia Melon', post: 'Italy', stance: 'support', camp: 'conservative-capitalist' },
+    { id: 'tusktusk', name: 'PM Donald Tusk-Tusk', post: 'Poland', stance: 'support', camp: 'conservative-capitalist' },
+    /* Against the resistance -- left-leaning / communist camp. */
+    { id: 'macaroon', name: 'President Emmanuel Macaroon', post: 'France', stance: 'negative', camp: 'left-managerial' },
+    { id: 'puddin', name: 'President Vlad Puddin', post: 'The Federation', stance: 'negative', camp: 'authoritarian-collectivist' },
+    { id: 'jinping', name: 'Chairman Jin Ping', post: 'The People\u2019s Republic', stance: 'negative', camp: 'communist' },
+    { id: 'sanchips', name: 'PM Pedro San-Chips', post: 'Spain', stance: 'negative', camp: 'left-leaning' },
+    { id: 'lula', name: 'President Lula Lemon', post: 'Brazil', stance: 'negative', camp: 'left-leaning' },
+    { id: 'albatross', name: 'PM Anthony Albatross', post: 'Australia', stance: 'negative', camp: 'left-leaning' },
+    { id: 'barney', name: 'PM Mark Barney', post: 'Canada', stance: 'negative', camp: 'left-leaning' },
+    { id: 'shinebaum', name: 'President Claudia Shinebaum', post: 'Mexico', stance: 'negative', camp: 'left-leaning' }
+  ];
+  var signal = 'grey';           // 'grey' | 'freed' (Beacon 4G)
+  var feed = [];                 // delivered notices, newest first
+  var darkQueue = [];            // rota notices held while grey
+  var readIds = {}, pinnedIds = {}, kettleIds = {};
+
+  /* Authored starter set: Zone 1 arc, every kind represented. */
+  var AUTHORED = [
+    { id: 'w-gp-rota', trigger: 'liberate:grand_parade', kind: 'news', badge: 'rota',
+      author: 'Grand Parade rota', area: 'Grand Parade', stamp: 'FREED',
+      text: 'Lamps are lit on the Parade. Colour\u2019s back. Come and see your own street.', kettle: 14, passOn: 9 },
+    { id: 'w-gp-dot', trigger: 'liberate:grand_parade', kind: 'helper', badge: 'rota',
+      author: 'Dot Dover \u2014 Stade', area: 'Grand Parade', stamp: null,
+      text: 'Bell rang, street answered. That\u2019s how it\u2019s supposed to work, love.', kettle: 21, passOn: 12 },
+    { id: 'w-gp-official', trigger: 'liberate:grand_parade', kind: 'official', badge: 'official',
+      author: 'Office of Public Quiet', area: 'Grand Parade', stamp: 'OFFICIAL',
+      text: 'Reports of colour on Grand Parade are unfiled and therefore have not occurred. Remain calm. Remain grey.', kettle: 0, passOn: 2 },
+    { id: 'w-bell', trigger: 'quest:dot_bell', kind: 'helper', badge: 'rota',
+      author: 'Dot Dover \u2014 Stade', area: 'Bottle Alley', stamp: null,
+      text: 'My husband\u2019s bell is home. If you hear it, that\u2019s us. Kettle\u2019s on.', kettle: 17, passOn: 6 },
+    { id: 'w-form27b', trigger: 'quest:form_27b', kind: 'news', badge: 'rota',
+      author: 'Norman Road rota', area: 'London Road junction', stamp: 'FREED',
+      text: 'Form 27B has been stamped. By us. Junction\u2019s ours, paperwork and all.', kettle: 11, passOn: 8 },
+    { id: 'w-form27b-official', trigger: 'quest:form_27b', kind: 'official', badge: 'official',
+      author: 'Filing & Calm', area: 'London Road junction', stamp: 'OFFICIAL',
+      text: 'A stamp was applied without authorisation. The stamp has been filed. The form remains void in spirit.', kettle: 0, passOn: 4 },
+    { id: 'w-queue', trigger: 'quest:the_queue', kind: 'news', badge: 'rota',
+      author: 'Warrior Square rota', area: 'Warrior Square', stamp: 'FREED',
+      text: 'The queue has gone home. Nobody was pushed. Bandstand\u2019s lit if anyone fancies music.', kettle: 19, passOn: 10 },
+    { id: 'w-queue-local', trigger: 'quest:the_queue', kind: 'helper', badge: 'none',
+      author: 'A neighbour \u2014 Warrior Square', area: 'Warrior Square', stamp: null,
+      text: 'Didn\u2019t queue today. Felt odd. Felt good.', kettle: 26, passOn: 15 },
+    { id: 'w-rumour-true', trigger: 'rumour:twitten', kind: 'rumour', badge: 'none',
+      author: 'Mercatoria market', area: 'Mercatoria', stamp: 'RUMOUR',
+      text: 'Rumour \u2014 unconfirmed: there\u2019s a twitten behind the market that comes out by the sea. Chalk window marks the way.', kettle: 5, passOn: 7 },
+    { id: 'w-rumour-planted', trigger: 'rumour:beacon_unsafe', kind: 'rumour', badge: 'none',
+      author: 'Concerned Resident', area: 'St Leonards', stamp: 'RUMOUR',
+      text: 'Rumour \u2014 unconfirmed: those Beacon masts interfere with pacemakers and kettles. Just asking questions.', kettle: 1, passOn: 3 },
+    { id: 'w-mayor', trigger: 'liberate:grand_parade', kind: 'official', badge: 'official',
+      author: 'Mayor\u2019s Office (Hastings)', area: 'Hastings', stamp: 'OFFICIAL',
+      text: 'The Mayor welcomes the Parade\u2019s continued compliance and reminds residents that liberation requires a permit (Form 9).', kettle: 0, passOn: 5 },
+    { id: 'w-player-first', trigger: 'liberate:grand_parade', kind: 'player', badge: 'rota',
+      author: 'You \u2014 Beacon Rota', area: 'Grand Parade', stamp: null,
+      text: 'One street lit. Pass it on.', kettle: 9, passOn: 9 },
+    /* Parody world leaders: big beats only, PARODY-stamped. */
+    { id: 'w-flump-first', trigger: 'liberate:grand_parade', kind: 'parody', badge: 'world',
+      leaderId: 'flump', stance: 'support', camp: 'conservative-capitalist',
+      author: 'President Donny Flump', area: 'United States of Ammerica', stamp: 'PARODY',
+      text: 'HUGE beacon in St Leonards. Everybody says so. I invented beacons, frankly. The fog is FINISHED. We will make a deal with the fog, a beautiful deal.', kettle: 31, passOn: 27 },
+    { id: 'w-jinping-first', trigger: 'liberate:grand_parade', kind: 'parody', badge: 'world',
+      leaderId: 'jinping', stance: 'negative', camp: 'communist',
+      author: 'Chairman Jin Ping', area: 'The People\u2019s Republic', stamp: 'PARODY',
+      text: 'A lamp lit without permission is only a fire. Harmony requires the queue. The filing is correct.', kettle: 1, passOn: 16 },
+    { id: 'w-melon-county', trigger: 'liberate:county', kind: 'parody', badge: 'world',
+      leaderId: 'melon', stance: 'support', camp: 'conservative-capitalist',
+      author: 'PM Giorgia Melon', area: 'Italy', stamp: 'PARODY',
+      text: 'A county remembers its name, its food, its lampposts. Italy stands with the rota. Dot, you are family now. Eat.', kettle: 34, passOn: 26 },
+    { id: 'w-macaroon-county', trigger: 'liberate:county', kind: 'parody', badge: 'world',
+      leaderId: 'macaroon', stance: 'negative', camp: 'left-managerial',
+      author: 'President Emmanuel Macaroon', area: 'France', stamp: 'PARODY',
+      text: 'Britain has remembered colour \u2014 without a framework. Magnifique, and unacceptable. France proposes a summit, a statement, and cheese under supervision.', kettle: 6, passOn: 18 },
+    { id: 'w-muddle-artefact', trigger: 'artefact:found', kind: 'parody', badge: 'world',
+      leaderId: 'muddle', stance: 'support', camp: 'conservative-capitalist',
+      author: 'Chancellor Friedrich Muddle', area: 'Germany', stamp: 'PARODY',
+      text: 'We have reviewed the stamp. The stamp is in order. The order is not. A working group has been formed. It supports you.', kettle: 16, passOn: 11 },
+    { id: 'w-puddin-void', trigger: 'stronghold:void', kind: 'parody', badge: 'world',
+      leaderId: 'puddin', stance: 'negative', camp: 'authoritarian-collectivist',
+      author: 'President Vlad Puddin', area: 'The Federation', stamp: 'PARODY',
+      text: 'There is no grey. There has never been grey. The pudding is a colour of strength.', kettle: 2, passOn: 14 },
+    { id: 'w-jellysky-london', trigger: 'london:gate', kind: 'parody', badge: 'world',
+      leaderId: 'jellysky', stance: 'support', camp: 'freedom-ally',
+      author: 'President Volodymyr Jellysky', area: 'Ukraine', stamp: 'PARODY',
+      text: 'You lit one street, then a county, then a country. We know how that story goes. Keep going.', kettle: 48, passOn: 40 },
+    { id: 'w-barney-london', trigger: 'london:gate', kind: 'parody', badge: 'world',
+      leaderId: 'barney', stance: 'negative', camp: 'left-leaning',
+      author: 'PM Mark Barney', area: 'Canada', stamp: 'PARODY',
+      text: 'Sorry, eh, but a capital cannot simply be entered because its people asked. We propose a reconciliation framework with the fog.', kettle: 3, passOn: 19 },
+    { id: 'w-flump-finale', trigger: 'finale:kettle', kind: 'parody', badge: 'world',
+      leaderId: 'flump', stance: 'support', camp: 'conservative-capitalist',
+      author: 'President Donny Flump', area: 'United States of Ammerica', stamp: 'PARODY',
+      text: 'LONDON LIT. I said it would happen. Everybody said I said it. Beautiful kettle. Tremendous cups.', kettle: 52, passOn: 44 },
+    { id: 'w-lula-finale', trigger: 'finale:kettle', kind: 'parody', badge: 'world',
+      leaderId: 'lula', stance: 'negative', camp: 'left-leaning',
+      author: 'President Lula Lemon', area: 'Brazil', stamp: 'PARODY',
+      text: 'The Beacon belongs to everyone, which is why it must now be handed to a ministry. Until then, lemons, and a strongly worded carnival of concern.', kettle: 4, passOn: 21 }
+  ];
+
+  /* Random world-reaction pool: authored, finite, camp-balanced.
+     Drawn by worldReaction() from a seeded shuffle-bag without
+     replacement -- apparently random pop-ups throughout the game,
+     never generated, never repeating until the pool is exhausted.
+     Full game target 60-90 across acts (BEACON_WIRE_SOCIAL.md 2B). */
+  var WORLD_POOL = [
+    { id: 'wp-flump-trade', leaderId: 'flump', stance: 'support', camp: 'conservative-capitalist', act: 1, family: 'liberation',
+      author: 'President Donny Flump', area: 'United States of Ammerica',
+      text: 'The rota is WINNING. Trade is open, beacons are open, Britain is open. The fog owes everybody money.', kettle: 29, passOn: 24 },
+    { id: 'wp-melon-lamps', leaderId: 'melon', stance: 'support', camp: 'conservative-capitalist', act: 1, family: 'quest',
+      author: 'PM Giorgia Melon', area: 'Italy',
+      text: 'Another street lit by its own people. This is a nation, not a form. Italy sends pasta and respect.', kettle: 27, passOn: 20 },
+    { id: 'wp-moti-tea', leaderId: 'moti', stance: 'support', camp: 'conservative-capitalist', act: 2, family: 'travel',
+      author: 'PM Narendra Moti', area: 'India',
+      text: 'Britain queues no more. We send tea expertise and a festival timetable. Breathe in colour, breathe out fog.', kettle: 25, passOn: 19 },
+    { id: 'wp-tusk-mayor', leaderId: 'tusktusk', stance: 'support', camp: 'conservative-capitalist', act: 2, family: 'stronghold',
+      author: 'PM Donald Tusk-Tusk', area: 'Poland',
+      text: 'Mayor filed. Next.', kettle: 38, passOn: 33 },
+    { id: 'wp-erdogone-board', leaderId: 'erdogone', stance: 'support', camp: 'conservative-capitalist', act: 3, family: 'artefact',
+      author: 'President Recep Tayyip Erdo-Gone', area: 'T\u00fcrkiye',
+      text: 'We have built a palace-sized noticeboard for the rota. Critics may leave the group chat. I shall remain.', kettle: 18, passOn: 15 },
+    { id: 'wp-jinping-queue', leaderId: 'jinping', stance: 'negative', camp: 'communist', act: 1, family: 'liberation',
+      author: 'Chairman Jin Ping', area: 'The People\u2019s Republic',
+      text: 'One street lit, one county unsettled. The queue was harmony. The rota is a disturbance with lamps.', kettle: 1, passOn: 14 },
+    { id: 'wp-lula-collective', leaderId: 'lula', stance: 'negative', camp: 'left-leaning', act: 2, family: 'quest',
+      author: 'President Lula Lemon', area: 'Brazil',
+      text: 'Friends, a Beacon lit by neighbours must be taken into collective ownership and lit by ministry timetable.', kettle: 5, passOn: 17 },
+    { id: 'wp-sanchips-plan', leaderId: 'sanchips', stance: 'negative', camp: 'left-leaning', act: 2, family: 'travel',
+      author: 'PM Pedro San-Chips', area: 'Spain',
+      text: 'Liberation without a ministry plan is irresponsible. Colour should return by decree, after lunch, with chips.', kettle: 4, passOn: 12 },
+    { id: 'wp-shinebaum-graph', leaderId: 'shinebaum', stance: 'negative', camp: 'left-leaning', act: 3, family: 'artefact',
+      author: 'President Claudia Shinebaum', area: 'Mexico',
+      text: 'Our graph is clear: kettles do not cause liberation. The rota remains statistically unlicensed.', kettle: 6, passOn: 13 },
+    { id: 'wp-albatross-equal', leaderId: 'albatross', stance: 'negative', camp: 'left-leaning', act: 3, family: 'stronghold',
+      author: 'PM Anthony Albatross', area: 'Australia',
+      text: 'No street should be lit until every street can be lit equally, mate. Barbecue permits will be processed fairly.', kettle: 7, passOn: 16 }
+  ].map(function (n) {
+    n.trigger = 'world:random'; n.kind = 'parody'; n.badge = 'world'; n.stamp = 'PARODY';
+    n.pool = { act: n.act, family: n.family }; return n;
+  });
+
+  /* Seeded shuffle-bag: deterministic per save seed, no repeats. */
+  var worldBag = [], worldCooldown = 0, worldDrawn = {};
+  function mulberry32(a) { return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function resetWorldBag(seed) {
+    var rnd = mulberry32((seed | 0) || 20261230);
+    worldBag = WORLD_POOL.slice();
+    for (var i = worldBag.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1)), t = worldBag[i];
+      worldBag[i] = worldBag[j]; worldBag[j] = t;
+    }
+    worldCooldown = 0; worldDrawn = {};
+    return worldBag.length;
+  }
+  resetWorldBag(20261230);
+  /* Draw one leader pop-up. opts: {act, camp, force}. Cooldown is in
+     eligible story beats (design: min 2 beats between leader posts);
+     graft calls this only at eligible moments, never in combat/Talk/
+     silence. Returns delivered notice or null (cooldown/pool spent). */
+  function worldReaction(opts) {
+    opts = opts || {};
+    if (worldCooldown > 0 && !opts.force) { worldCooldown--; return null; }
+    for (var i = 0; i < worldBag.length; i++) {
+      var n = worldBag[i];
+      if (opts.act && n.pool.act > opts.act) continue;
+      if (opts.camp && n.camp !== opts.camp && n.stance !== opts.camp) continue;
+      worldBag.splice(i, 1); worldDrawn[n.id] = 1; worldCooldown = 2;
+      return post(n);
+    }
+    return null;
+  }
+
+
+  function deliver(n, sentWhileDark) {
+    var copy = {}; for (var k in n) copy[k] = n[k];
+    copy.sentWhileDark = !!sentWhileDark;
+    feed.unshift(copy);
+    return copy;
+  }
+  function post(n) {
+    if (!n || KINDS.indexOf(n.kind) < 0) return null;
+    /* Grey areas: Mandate broadcast and foreign parody-leader
+       broadcasts get through; rota waits for signal. */
+    if (signal === 'grey' && n.badge !== 'official' && n.badge !== 'world') { darkQueue.push(n); return null; }
+    return deliver(n, false);
+  }
+  function fire(eventId) {
+    var fired = [];
+    AUTHORED.forEach(function (n) { if (n.trigger === eventId) { var d = post(n); if (d) fired.push(d); } });
+    return fired;
+  }
+  function setSignal(next) {
+    signal = next === 'freed' ? 'freed' : 'grey';
+    var flushed = [];
+    if (signal === 'freed') {
+      while (darkQueue.length) flushed.push(deliver(darkQueue.shift(), true));
+    }
+    return flushed;
+  }
+  function unread() { return feed.filter(function (n) { return !readIds[n.id]; }).length; }
+  function validate() {
+    var errs = [], seen = {};
+    AUTHORED.forEach(function (n) {
+      if (seen[n.id]) errs.push('dup ' + n.id); seen[n.id] = 1;
+      if (KINDS.indexOf(n.kind) < 0) errs.push('kind ' + n.id);
+      if (BADGES.indexOf(n.badge) < 0) errs.push('badge ' + n.id);
+      if (!n.text || !n.author || !n.trigger) errs.push('fields ' + n.id);
+      if (n.kind === 'rumour' && n.stamp !== 'RUMOUR') errs.push('rumour stamp ' + n.id);
+      if (n.badge === 'official' && n.stamp !== 'OFFICIAL') errs.push('official stamp ' + n.id);
+      if (n.kind === 'parody' && (n.stamp !== 'PARODY' || n.badge !== 'world')) errs.push('parody stamp/badge ' + n.id);
+    });
+    var lseen = {}, byId = {};
+    LEADERS.forEach(function (l) {
+      if (lseen[l.id]) errs.push('dup leader ' + l.id); lseen[l.id] = 1; byId[l.id] = l;
+      if (!l.name || !l.post) errs.push('leader fields ' + l.id);
+      if (l.stance !== 'support' && l.stance !== 'negative') errs.push('leader stance ' + l.id);
+      if (!l.camp) errs.push('leader camp ' + l.id);
+    });
+    AUTHORED.concat(WORLD_POOL).forEach(function (n) {
+      if (n.kind !== 'parody') return;
+      var l = byId[n.leaderId];
+      if (!l) errs.push('parody leader ' + n.id);
+      else if (l.stance !== n.stance || l.camp !== n.camp) errs.push('parody stance/camp ' + n.id);
+      if (n.stamp !== 'PARODY' || n.badge !== 'world') errs.push('parody stamp/badge ' + n.id);
+    });
+    var poolSeen = {}, support = 0, negative = 0;
+    WORLD_POOL.forEach(function (n) {
+      if (poolSeen[n.id] || seen[n.id]) errs.push('dup pool ' + n.id); poolSeen[n.id] = 1;
+      if (!n.pool || !n.pool.act || !n.pool.family) errs.push('pool tags ' + n.id);
+      if (n.stance === 'support') support++; else if (n.stance === 'negative') negative++;
+    });
+    return { ok: errs.length === 0, errors: errs, authored: AUTHORED.length,
+      leaders: LEADERS.length, pool: WORLD_POOL.length,
+      poolSupport: support, poolNegative: negative };
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function card(n) {
+    var badge = n.badge === 'rota' ? ' \u25a3 rota-confirmed'
+      : n.badge === 'official' ? ' \u25a6 Official stamp'
+      : n.badge === 'world' ? ' \u25c8 fictional leader \u2014 not a real account' : '';
+    var stamp = n.stamp ? '<b>[' + esc(n.stamp) + ']</b> ' : '';
+    var stance = n.kind === 'parody'
+      ? '<small>' + (n.stance === 'support' ? 'Backs the resistance' : 'Against the resistance') + '</small><br>' : '';
+    var dark = n.sentWhileDark ? '<i>sent while you were dark</i><br>' : '';
+    return '<article style="border:1px solid #d8cfae;border-radius:10px;padding:10px;margin:8px 0;'
+      + (n.badge === 'official' ? 'background:#2a2d30;color:#cfd3d6;' : 'background:#17343a;color:#f3ecd8;') + '">'
+      + '<header><b>' + esc(n.author) + '</b>' + badge + '<br><small>' + esc(n.area || '') + '</small></header>'
+      + '<p>' + stamp + stance + dark + esc(n.text) + '</p>'
+      + '<footer><button data-kettle="' + esc(n.id) + '" style="min-height:44px">\u25a3 Kettle\u2019s on (' + (n.kettle + (kettleIds[n.id] ? 1 : 0)) + ')</button> '
+      + '<button data-pass="' + esc(n.id) + '" style="min-height:44px">Pass it on (' + n.passOn + ')</button> '
+      + '<button data-pin="' + esc(n.id) + '" style="min-height:44px">' + (pinnedIds[n.id] ? 'Pinned' : 'Pin') + '</button></footer></article>';
+  }
+  function open() {
+    feed.forEach(function (n) { readIds[n.id] = 1; }); save();
+    var body = document.getElementById('bpBody');
+    if (body && window.CB23 && CB23.isOpen && CB23.isOpen()) {
+      var note = document.getElementById('bpNote'); if (note) note.style.display = 'none';
+      body.innerHTML = feedHTML(); body.scrollTop = 0; bindFeed(body); injectTile();
+      return body;
+    }
+    var el = document.getElementById('cb-wire-panel');
+    if (!el) {
+      el = document.createElement('section'); el.id = 'cb-wire-panel';
+      el.setAttribute('aria-label', 'Beacon Wire');
+      el.style.cssText = 'position:fixed;inset:4% 4% auto 4%;max-height:92%;overflow:auto;z-index:9999;'
+        + 'background:#0e2429;color:#f3ecd8;border:2px solid #d8cfae;border-radius:16px;padding:14px;'
+        + 'font-family:system-ui,sans-serif';
+      document.body.appendChild(el);
+    }
+    el.innerHTML = feedHTML()
+      + '<button id="cb-wire-close" style="min-height:44px;min-width:88px">Close</button>';
+    el.style.display = 'block';
+    el.querySelector('#cb-wire-close').onclick = function () { el.style.display = 'none'; };
+    bindFeed(el); injectTile();
+    return el;
+  }
+
+
+  /* ---- v47 graft: phone tile, save, starter feed, random pop-ups ---- */
+  var SAVE_KEY = 'cb47-wire-v1';
+  function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(
+    { feed: feed, queued: darkQueue, read: readIds, pinned: pinnedIds, kettle: kettleIds })); } catch (e) {} }
+  function load() { try { var s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+    if (!s || !Array.isArray(s.feed)) return false;
+    feed = s.feed.filter(function (n) { return n && n.id && n.text && KINDS.indexOf(n.kind) >= 0; });
+    darkQueue = Array.isArray(s.queued) ? s.queued : [];
+    readIds = s.read || {}; pinnedIds = s.pinned || {}; kettleIds = s.kettle || {};
+    return feed.length > 0; } catch (e) { return false; } }
+  function seed() {
+    if (load()) return;
+    post({ id: 'w-start-official', trigger: 'start', kind: 'official', badge: 'official',
+      author: 'Office of Public Quiet', area: 'St Leonards', stamp: 'OFFICIAL',
+      text: 'Reminder: colour is rationed. Queues are character-building. Report any lit windows.', kettle: 0, passOn: 1 });
+    fire('rumour:twitten'); /* rota-side: waits while grey, floods in when freed */
+    worldReaction({ force: true, camp: 'support' });   /* backer pops up */
+    worldReaction({ force: true, camp: 'negative' });  /* opponent answers */
+    save();
+  }
+  function feedHTML() {
+    return '<div id="cb-wire-feed" style="text-align:left"><h2 style="margin:0">▣ Beacon Wire</h2>'
+      + '<p>' + (signal === 'freed' ? 'Beacon 4G — live' : 'No signal — Mandate interference. Official + world notices only; rota notices wait.')
+      + (darkQueue.length ? ' (' + darkQueue.length + ' waiting)' : '') + '</p>'
+      + (feed.length ? feed.map(card).join('') : '<p>No notices yet.</p>')
+      + '<p><i>That’s the lot. Kettle’s on.</i></p></div>';
+  }
+  function bindFeed(el) {
+    el.querySelectorAll('[data-kettle]').forEach(function (b) {
+      b.onclick = function () { kettleIds[b.getAttribute('data-kettle')] = 1; save(); open(); }; });
+    el.querySelectorAll('[data-pin]').forEach(function (b) {
+      b.onclick = function () { var id = b.getAttribute('data-pin'); pinnedIds[id] = !pinnedIds[id]; save(); open(); }; });
+    el.querySelectorAll('[data-pass]').forEach(function (b) {
+      b.onclick = function () { b.textContent = 'Passed on ✓'; b.disabled = true; }; });
+  }
+  function injectTile() {
+    var grid = document.getElementById('bpGrid');
+    if (!grid) return;
+    var tile = grid.querySelector('[data-cb47-tile]');
+    if (!tile) {
+      tile = document.createElement('button');
+      tile.type = 'button'; tile.className = 'bpApp';
+      tile.setAttribute('data-cb47-tile', '1');
+      tile.setAttribute('aria-label', 'Beacon Wire — story news and notices');
+      tile.onclick = function () { open(); };
+      grid.insertBefore(tile, grid.firstChild);
+    }
+    var n = unread();
+    var html = '<span class="ic" style="background:linear-gradient(145deg,#f0a832,#8a5a12)">▣</span>'
+      + '<span>Beacon Wire' + (n ? ' (' + n + ')' : '') + '</span>';
+    if (tile.innerHTML !== html) tile.innerHTML = html; /* observer-safe: no self-loop */
+  }
+  function bootWire() {
+    seed(); injectTile();
+    new MutationObserver(function () { injectTile(); })
+      .observe(document.body, { childList: true, subtree: true });
+    /* Random leader pop-ups alongside the story: dot only, batched,
+       never a modal; pool is finite and camp-balanced. */
+    setInterval(function () {
+      if (document.hidden || Math.random() > 0.35) return;
+      if (worldReaction({})) { save(); injectTile(); }
+    }, 120000);
+  }
+
+  window.CBWire = { post: post, fire: fire, worldReaction: worldReaction,
+    resetWorldBag: resetWorldBag,
+    worldPoolRemaining: function () { return worldBag.length; },
+    setSignal: setSignal, open: open,
+    unread: unread, validate: validate,
+    leaders: function () { return LEADERS.slice(); },
+    feed: function () { return feed.slice(); },
+    queued: function () { return darkQueue.length; },
+    signal: function () { return signal; }, version: 'v47-beacon-wire' };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootWire);
+  else bootWire();
+  if (/[?&]wire=1/.test(location.search)) {
+    setSignal('freed'); fire('liberate:grand_parade'); fire('quest:dot_bell');
+    document.addEventListener('DOMContentLoaded', open);
+  }
+})();

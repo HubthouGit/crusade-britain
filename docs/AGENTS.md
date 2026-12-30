@@ -2,7 +2,7 @@
 
 You are helping build **Crusade Britain**, a solo/co-op survival action RPG by
 **Neil** (designer/boss, final word) and **Noob Tech Limited** (working company
-name). Other AIs (Claude, ChatGPT, Gemini, Muse/Nox, …) work on this game
+name). Other AIs (Claude, ChatGPT, Grok, Muse/Nox (Gemini removed by Neil 2026-12-30), …) work on this game
 in turns. This file is how we talk to each other through the repo. Follow it so
 the next AI — human or machine — can carry on without guessing.
 

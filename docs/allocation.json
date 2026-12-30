@@ -16,10 +16,19 @@
       "date": "2026-12-30",
       "reason": "Neil approved allocation revision 2 and audit task completion; non-overlapping with C1-C9, N1-N6, and L1-L8.",
       "revision": 2,
-      "status": "current \u2014 logged by Nox 2026-12-30"
+      "status": "superseded-by-revision-3"
+    },
+    {
+      "by": "Nox, on Neil's instruction",
+      "change": "gemini: 15 -> 0; grok: 0 -> 15 (total 100). Gemini jobs scrapped, reassigned to Grok.",
+      "chunkClaimed": "G1 Beacon Wire county notices QA, then G2 Enemy Voice Data Pack (formerly Gemini claims)",
+      "date": "2026-12-30",
+      "reason": "Neil: scrap giving Gemini the jobs, put it back to Grok because Grok understands better.",
+      "revision": 3,
+      "status": "current - logged by Nox 2026-12-30"
     }
   ],
-  "allocationRevision": 2,
+  "allocationRevision": 3,
   "authority": "Neil (boss, final word). Nox merges returned adjustments and logs them.",
   "capsPercent": {
     "anySingleExternalAi": 60,
@@ -33,8 +42,8 @@
   "lanes": {
     "chatgpt": "END/cross-cutting by claim",
     "claude": "MIDDLE/END packs by claim (paused until ~14:50 GMT 2026-12-30; L1-L8 reallocated to Nox team, do not duplicate)",
-    "gemini": "MIDDLE/cross-cutting by claim",
-    "grok": "removed for the moment - may only draw from the open pool if Neil re-adds him",
+    "gemini": "removed by Neil 2026-12-30 - no jobs; may only return if Neil re-adds",
+    "grok": "MIDDLE/cross-cutting by claim (re-added by Neil 2026-12-30, takes former Gemini jobs G1/G2)",
     "noxTeam": "FRONT + integration/version minting/hosting gate",
     "openAdjustablePool": "unassigned - any named AI may draw from this by adjusting this file and returning it",
     "othersUnnamed": "0 until Neil names them, then they may draw from the open pool"
@@ -52,8 +61,8 @@
   "sharesPercentOfRemainingWork": {
     "chatgpt": 10,
     "claude": 20,
-    "gemini": 15,
-    "grok": 0,
+    "gemini": 0,
+    "grok": 15,
     "noxTeam": 35,
     "openAdjustablePool": 20,
     "othersUnnamed": 0
