@@ -6,6 +6,10 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
 ## Unreleased
 
+- Cross-AI rebalance (2026-12-30): Claude added as separate AI (25%
+  MIDDLE, Kent first), Grok removed for the moment; equal 25% each Nox+team /
+  Claude / ChatGPT / Gemini. Docs only; GitHub sync prepared, not pushed.
+
 - Time estimate (2026-12-30): TIME_ESTIMATE.md — almost finished 44–78
   sessions total; Grok+ChatGPT parallel calendar 29–56 sessions (~6–11
   weeks at 1 session/day, 5/week) vs ~9–16 weeks Nox-only. Docs only.

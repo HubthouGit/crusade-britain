@@ -93,9 +93,10 @@ Then Act I depth → counties → co-op. Full list: TODO.md.
   — under the claim protocol in `WORK_ALLOCATION.md`. Nox integrates;
   Neil approves hosting/canon/spending always.
 - **Neil's shares rebalanced equal (2026-12-30): Nox+team 25% (FRONT core
-  ~15 + integration/head-dev ~10), Grok 25% MIDDLE (Kent first), ChatGPT 25%
-  END (London finale first), Gemini 25% MIDDLE/cross (Stronghold first).**
-  Others unallocated; remind Neil about adding any. One claimed chunk at a
+  ~15 + integration/head-dev ~10), Claude 25% MIDDLE (Kent first), ChatGPT
+  25% END (London finale first), Gemini 25% MIDDLE/cross (Stronghold
+  first).** Grok removed for the moment (no share/lane); others unallocated;
+  remind Neil about adding any / re-adding Grok. One claimed chunk at a
   time still applies.
 - **Time estimate equal split (TIME_ESTIMATE.md):** almost finished 44–78
   total sessions, 11–20 each AI; parallel calendar factor 35–45% after

@@ -1,8 +1,10 @@
 # TIME_ESTIMATE.md — rough time to almost finished / finished
 
-Last updated: **2026-12-30 (equal rebalance)**. Neil added Gemini and said
-balance it equal: **Nox/team, Grok, ChatGPT and Gemini 25% each** of remaining
+Last updated: **2026-12-30 (Claude in, Grok out for the moment)**. Neil
+added Claude as a separate AI, removed Grok for the moment, and reallocated
+equally: **Nox/team, Claude, ChatGPT and Gemini 25% each** of remaining
 work (WORK_ALLOCATION.md). Nox's 25% includes head-developer integration.
+Headcount and shares unchanged, so the time maths below is unchanged.
 
 **Plain answer: at steady pace (1 session/day, 5 days/week), almost finished
 in roughly 3–7 weeks if all four AIs work in parallel and chunks move
@@ -44,4 +46,4 @@ Serial relay through Neil erases saving; same-day handover assumed. Phone
 gates 15–25, same-day verdicts assumed; multi-day adds day-for-day. Scope
 creep (county count, co-op, graphics) not counted. External quality/rework
 partly in 35–45% factor. Re-estimate after Hastings Old Town and first
-Grok/ChatGPT/Gemini chunks integrate. Confidence low-to-medium.
+Claude/ChatGPT/Gemini chunks integrate. Confidence low-to-medium.

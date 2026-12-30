@@ -1,6 +1,6 @@
 # PROMPT_TEMPLATE.md — handing Crusade Britain to another AI (and back)
 
-Last updated: 2026-12-30. Neil: copy a block below into ChatGPT/Gemini/etc.
+Last updated: 2026-12-30. Neil: copy a block below into Claude/ChatGPT/Gemini/etc.
 along with the repo (or at minimum AGENTS, STATE, RULES, CANON,
 ARCHITECTURE, BUILD_LINEAGE, TODO, LICENCES + the topic doc + latest build
 file). The returning AI must hand back the return block; paste it to Nox/the
@@ -29,14 +29,15 @@ WITH ITS ACCEPTANCE GATE — see WORK_ALLOCATION.md; claim it there first,
 touch only your claimed files, MIDDLE/END deliver packs/specs for Nox to
 integrate, only FRONT mints version numbers>
 
-Neil's shares of remaining work (2026-12-30): Grok 20% MIDDLE (first chunk
-Kent county pack), ChatGPT 20% END (first chunk London finale contracts),
-Nox + team 60% remainder FRONT + integration, Gemini placeholder
-unallocated (Neil to allocate later), others to be named by Neil. If you
-are Grok or ChatGPT, work your lane/chunk above; if you are Gemini or
-another AI with no allocation yet, ask Neil for your share/lane/chunk
-before starting — do not self-allocate. A share is a workload target over
-sessions: claim one chunk at a time.
+Neil's shares of remaining work (2026-12-30, equal rebalance): Nox + team
+25% FRONT core + integration, Claude 25% MIDDLE (first chunk Kent county
+pack), ChatGPT 25% END (first chunk London finale contracts), Gemini 25%
+MIDDLE/cross-cutting (first chunk a Stronghold spec+data). Grok is removed
+for the moment — no share/lane until Neil re-adds it. If you are Claude,
+ChatGPT or Gemini, work your lane/chunk above; if you are Grok or another
+AI with no allocation, ask Neil for your share/lane/chunk before starting —
+do not self-allocate. A share is a workload target over sessions: claim one
+chunk at a time.
 
 Work it, test it (boot 740x360 + 915x412 + portrait, feature, silence
 regression, quest regression; exact pass/fail counts), screenshot it, then

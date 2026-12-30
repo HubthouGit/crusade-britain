@@ -19,10 +19,11 @@ regression, screenshots, SESSION_LOG/CHANGELOG/STATE updates (AGENTS.md).
 ## Allocatable chunks for other AIs (claim in WORK_ALLOCATION.md)
 
 Neil's shares rebalanced equal (2026-12-30): **Nox+team 25% (FRONT core +
-integration), Grok 25% MIDDLE, ChatGPT 25% END, Gemini 25% MIDDLE/cross.**
-Remind Neil about any other AIs to add. Full table: WORK_ALLOCATION.md.
+integration), Claude 25% MIDDLE, ChatGPT 25% END, Gemini 25% MIDDLE/cross.**
+Grok removed for the moment. Remind Neil about any other AIs to add.
+Full table: WORK_ALLOCATION.md.
 
-- [ ] **Grok (25%, MIDDLE) first chunk:** Kent county pack (identity brief,
+- [ ] **Claude (25%, MIDDLE) first chunk:** Kent county pack (identity brief,
       districts, Stronghold, local voice) as spec + `slice/packs/kent/`
       data. No build edits. Then further MIDDLE chunks by claim.
 - [ ] **Gemini (25%, MIDDLE/cross) first chunk:** one Stronghold instance
@@ -33,6 +34,7 @@ Remind Neil about any other AIs to add. Full table: WORK_ALLOCATION.md.
       — ENDGAME_LONDON.md. Then further END chunks by claim.
 - [ ] END (ChatGPT's lane, or pool if Neil reassigns): NG+ starting-county
       design + release-wrapper research (£0).
+- [ ] Grok: removed for the moment — re-add only if Neil says so (rebalance required).
 - [ ] Others: placeholder — Neil to name/add later (rebalance required).
 - [ ] Lane-neutral: audits/verdicts/asset research, one doc, no build edits.
 

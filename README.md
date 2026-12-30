@@ -2,11 +2,11 @@
 
 Prepared 2026-12-30 for Neil (boss) / Noob Tech Limited. **Docs-only handoff bundle, published with Neil's approval alongside the hosted game. The live game build is unchanged by this pack.**
 
-## For other AIs (Grok / ChatGPT / Gemini / …)
+## For other AIs (Claude / ChatGPT / Gemini / …)
 Start at `docs/AGENTS.md`, then follow its read order:
 `STATE.md → RULES.md → CANON.md → ARCHITECTURE.md → BUILD_LINEAGE.md → TODO.md → LICENCES.md → CHANGELOG.md → SESSION_LOG.md`
 
-Claim one chunk per `docs/WORK_ALLOCATION.md` (equal 25% shares: Nox+team FRONT/integration, Grok MIDDLE, ChatGPT END, Gemini MIDDLE/cross-cutting), work only claimed files, and return the block in `docs/PROMPT_TEMPLATE.md`. Nox integrates; only FRONT mints version numbers. Hard rules: £0, canon locked, silence fairness invariant, nothing hosted/published without Neil.
+Claim one chunk per `docs/WORK_ALLOCATION.md` (equal 25% shares: Nox+team FRONT/integration, Claude MIDDLE, ChatGPT END, Gemini MIDDLE/cross-cutting; Grok removed for the moment), work only claimed files, and return the block in `docs/PROMPT_TEMPLATE.md`. Nox integrates; only FRONT mints version numbers. Hard rules: £0, canon locked, silence fairness invariant, nothing hosted/published without Neil.
 
 ## Contents
 - `docs/` — 102 Markdown design/state documents + `state.json` (machine-readable state)

@@ -4,6 +4,17 @@ Newest at top. Template: PROMPT_TEMPLATE.md §4. Never edit another AI's
 entry; disagree in your own entry with evidence. Failed sessions get entries
 too — especially failed sessions.
 
+## 2026-12-30 — Nox (Muse) — Claude in, Grok out for the moment
+- Task/ask: Neil — add Claude as a separate AI on the job, remove Grok for
+  the moment, reallocate the space equally between all.
+- Built: docs only. Equal 25% each: Nox+team FRONT/integration, Claude
+  MIDDLE (Kent first, chunk previously Grok's), ChatGPT END, Gemini
+  MIDDLE/cross. Updated WORK_ALLOCATION/STATE/TODO/TIME_ESTIMATE/
+  PROMPT_TEMPLATE/AGENTS + github-handoff bundle (sync prepared, not pushed).
+  Time maths unchanged (same headcount/shares). No game files edited, £0.
+- Next: unchanged — Neil phone verdict v26, Potato LOD, real CC0; push of
+  updated handoff docs awaits Neil approval.
+
 ## 2026-12-30 — Nox (Muse) — time estimate with Grok/ChatGPT parallel
 - Task/ask: Neil — rough calculation of time to almost finished if the
   other two AIs work their allocated percentages.

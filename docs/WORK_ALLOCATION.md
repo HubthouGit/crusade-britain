@@ -31,7 +31,7 @@ landmark briefs. Built as **data packs + spec docs** against the contracts in
 ARCHITECTURE.md / COUNTY_ZONES.md, not as edits to the live build.
 - Files: `COUNTY_<NAME>.md`, `STRONGHOLD_<NAME>.md`, district data tables in
   `slice/packs/<county>/`, puzzle/interior specs.
-- Ideal for ChatGPT/Gemini/Claude/Grok chunks: self-contained, reviewable,
+- Ideal for Claude/Gemini/ChatGPT chunks: self-contained, reviewable,
   no version-number fights. Integration = FRONT owner grafts the pack in a
   later version and records it in CHANGELOG.
 
@@ -93,8 +93,9 @@ lane-neutral: one doc, no build edits, claim still required.
 
 ## Neil's percentage allocation (rebalanced equal, 2026-12-30)
 
-Neil asked Gemini to help too and said balance it out equal. Shares of the
-**remaining work** are now **25% each** (not ownership, not canon authority —
+Neil then added **Claude** as a separate AI on the job and removed **Grok
+for the moment**, reallocating the space equally between the four remaining
+AIs. Shares of the **remaining work** are **25% each** (not ownership, not canon authority —
 Neil remains boss, Nox remains head developer/integrator). Equal shares do
 not mean identical jobs: Nox's quarter deliberately contains integration, so
 Nox does less raw FRONT production than the others do content production.
@@ -102,16 +103,17 @@ Nox does less raw FRONT production than the others do content production.
 | AI | Share | Scope |
 |---|---:|---|
 | **Nox + team** | **25%** | FRONT core + head developer: ~15 points current build/Act I/core systems/graphics, ~10 points integration/review/testing/handoff of the other three AIs' packs. Only lane that mints versions. |
-| **Grok** | **25%** | MIDDLE: county/content packs — first Kent (`COUNTY_KENT.md`, `slice/packs/kent/`), then further counties/Strongholds by claim. |
+| **Claude** | **25%** | MIDDLE: county/content packs — first Kent (`COUNTY_KENT.md`, `slice/packs/kent/`, the chunk previously allocated to Grok), then further counties/Strongholds by claim. Separate AI, own claims/return blocks. |
 | **ChatGPT** | **25%** | END + cross-cutting design: London/finale backwards — first London finale contracts (`ENDGAME_LONDON.md`, `slice/packs/london/`), then NG+/release/progression specs by claim. |
 | **Gemini** | **25%** | MIDDLE/cross-cutting: Strongholds, puzzles, interiors, local voice/landmark packs and QA/audit chunks by claim — first suggested chunk one Stronghold spec+data (e.g. Hastings Town Hall/Mayor) against DUNGEON_INSTANCES.md. |
+| Grok | **removed for the moment** | No share/lane/chunk until Neil re-adds and rebalances. |
 | Others | unallocated | Add only if Neil names them and rebalances; reminder still open. |
 
 Rules: one claimed chunk at a time, claimed files only, MIDDLE/END/cross
 deliver packs/specs/proofs for Nox to integrate, never edit build HTML/canon
 or mint versions. If an AI is unavailable its chunk returns to pool; shares
-rebalance only by Neil. **Reminder:** ask Neil about any other AIs to add
-when allocation next comes up; Gemini is now allocated, no longer placeholder.
+rebalance only by Neil. **Reminder:** ask Neil about any other AIs to add (or re-adding Grok)
+when allocation next comes up.
 
 ## Percentage state (honest, dated)
 
@@ -134,7 +136,7 @@ Estimates, not measurements — update with date and basis, never inflate.
 | Date | AI | Lane | Chunk | Files | Gate | Status |
 |---|---|---|---|---|---|---|
 | 2026-12-30 | Nox + team (25%, incl. integration) | FRONT | v26 framework proof → potato LOD, real CC0, Hastings Old Town | slice/v26–v27*, STATE/TODO | test-v26 tier subset green; Neil phone verdict | active |
-| 2026-12-30 | Grok (25%) | MIDDLE | Kent county pack spec + district data (first chunk of its 25%) | COUNTY_KENT.md, slice/packs/kent/ | identity brief + budgets + return block | allocated by Neil, not yet started |
+| 2026-12-30 | Claude (25%) | MIDDLE | Kent county pack spec + district data (first chunk of its 25%; reassigned from Grok, removed for the moment) | COUNTY_KENT.md, slice/packs/kent/ | identity brief + budgets + return block | allocated by Neil, not yet started |
 | 2026-12-30 | ChatGPT (25%) | END | London finale contracts worked backwards (first chunk of its 25%) | ENDGAME_LONDON.md, slice/packs/london/ | fairness/canon contracts + return block | allocated by Neil, not yet started |
 | 2026-12-30 | Gemini (25%) | MIDDLE/cross | Stronghold spec+data first chunk (e.g. Hastings Town Hall/Mayor), then puzzles/interiors/local-voice/QA by claim | STRONGHOLD_*.md, slice/packs/ | contracts/budgets + return block | allocated by Neil, not yet started |
 | — | Others (placeholder) | — | unallocated — Neil to name/add later (remind him) | — | — | placeholder |
