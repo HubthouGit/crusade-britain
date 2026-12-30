@@ -6,6 +6,14 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
 ## Unreleased
 
+- **C4/C5 county pack code and data (2026-12-30, designed-only; live
+  v59):** East Sussex Act I and Shires/Midlands packs added with JSON
+  contracts, a standalone `CBCountyPacks` runtime proof, and route/silence/
+  door/budget validators. `node slice/packs/validate-packs.mjs`:
+  2 PASS / 0 FAIL. `node slice/packs/test-county-pack-runtime.mjs`:
+  11 PASS / 0 FAIL. No existing build HTML changed, no version minted,
+  no assets downloaded, and no build hosted.
+
 - **v65 BeaconWireQA (2026-12-30, not hosted; live v59):** ChatGPT G1 QA merged; CB65 adapter explicit delivered/queued/duplicate status, idempotency, grey sentWhileDark, serious/finale suppression, London liberation gate, minTier/persisted worldReaction, extended validator (233 unique), rumour map. test-v65 16 PASS/0 FAIL/0 errors. Parody/helper-placement sign-offs still gated for Neil.
 
 - **v62 DistrictManager (2026-12-30, not hosted; live v59):** Lane A

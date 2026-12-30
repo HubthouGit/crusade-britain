@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "county-eact1",
+  "county": "East Sussex",
+  "lane": "MIDDLE",
+  "status": "designed",
+  "canon": "locked",
+  "currency": "GBP",
+  "cost": 0,
+  "levelBand": [1, 5],
+  "districtOrder": [
+    "st_leonards",
+    "west_hill_castle",
+    "hastings_old_town",
+    "bexhill",
+    "pevensey",
+    "rye"
+  ],
+  "districts": [
+    {
+      "id": "st_leonards",
+      "name": "St Leonards",
+      "role": "locked_origin",
+      "objective": "Repair the Broken House and take the Beacon Flame",
+      "silenceCasters": 0
+    },
+    {
+      "id": "west_hill_castle",
+      "name": "West Hill / Castle",
+      "role": "first_silence_arena",
+      "objective": "Relight the hill route and reach the castle circuit",
+      "silenceCasters": 1,
+      "arena": {
+        "clearRadiusM": 8,
+        "playableDiameterM": 18,
+        "noneIn": ["lanes", "twittens", "castle_interior"]
+      }
+    },
+    {
+      "id": "hastings_old_town",
+      "name": "Hastings Old Town",
+      "role": "canon_rescue",
+      "objective": "Stage the Hastings rescue and resolve Dot's canon home",
+      "silenceCasters": 1,
+      "beach": {
+        "material": "SHINGLE_FLINT",
+        "access": [
+          {
+            "id": "stade_steps",
+            "kind": "steps",
+            "stepFree": false,
+            "seamless": true,
+            "prompt": false,
+            "bottomUi": false
+          },
+          {
+            "id": "stade_ramp",
+            "kind": "ramp",
+            "stepFree": true,
+            "seamless": true,
+            "prompt": false,
+            "bottomUi": false
+          }
+        ],
+        "source": "East Sussex shingle coast per BEACH_MATERIALS.md"
+      }
+    },
+    {
+      "id": "bexhill",
+      "name": "Bexhill",
+      "role": "coast_route",
+      "objective": "Restore the De La Warr route and seafront lamps",
+      "silenceCasters": 1,
+      "arena": {
+        "clearWidthM": 10,
+        "location": "open_seafront_apron"
+      },
+      "beach": {
+        "material": "MIXED_TIDAL",
+        "access": [
+          {
+            "id": "de_la_warr_ramp",
+            "kind": "ramp",
+            "stepFree": true,
+            "seamless": true,
+            "prompt": false,
+            "bottomUi": false
+          },
+          {
+            "id": "seafront_slipway",
+            "kind": "slipway",
+            "stepFree": true,
+            "seamless": true,
+            "prompt": false,
+            "bottomUi": false
+          }
+        ],
+        "source": "East Sussex tidal coast per BEACH_MATERIALS.md"
+      }
+    },
+    {
+      "id": "pevensey",
+      "name": "Pevensey",
+      "role": "signature_facet",
+      "objective": "Recover the Pevensey agreement",
+      "silenceCasters": 1,
+      "arena": {
+        "location": "open_fort_marsh_apron",
+        "noneIn": ["fort_interior", "settlement_lanes"]
+      }
+    },
+    {
+      "id": "rye",
+      "name": "Rye",
+      "role": "history_set_piece",
+      "objective": "Complete the 1066 evidence trail",
+      "silenceCasters": 1,
+      "arena": {
+        "location": "open_trial_ground",
+        "noneIn": ["cobbled_lanes", "interiors"]
+      }
+    }
+  ],
+  "silence": {
+    "hpLoss": 0,
+    "movementSlow": 0,
+    "mainWeapon": true,
+    "skill1": true,
+    "movement": true,
+    "potion": true,
+    "skills2And3LockSeconds": 2,
+    "ringSeconds": 0.9,
+    "ringRadiusM": 2,
+    "casterCooldownSeconds": 8,
+    "graceSeconds": 3
+  },
+  "doors": {
+    "bottomPrompts": false,
+    "fadeForOrdinaryDoors": false,
+    "approachM": 3.2,
+    "cooldownMs": 900
+  },
+  "perf": {
+    "mediumMaxCalls": 60,
+    "mediumMaxTris": 150000,
+    "districtMaxCalls": 14,
+    "districtMaxTris": 60000,
+    "potatoMaxCalls": 40,
+    "potatoMaxTris": 60000
+  },
+  "attribution": {
+    "osm": "© OpenStreetMap contributors",
+    "odbl": true,
+    "noTilesOrImagery": true
+  },
+  "buildStatus": "not_grafted",
+  "phoneVerdict": "pending"
+}

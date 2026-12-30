@@ -37,9 +37,9 @@ ChatGPT/Gemini/Grok/Others: inactive unless Neil rebalances.
       spec+data against DUNGEON_INSTANCES.md.
 - [ ] **Claude C3 (MIDDLE):** Kent 3D-district hardening (Canterbury
       lane/main-street + on-foot distances, beach material, seamless doors).
-- [ ] **Claude C4 (MIDDLE):** Act I packs — West Hill/Castle, Bexhill,
+- [x] **Claude C4 (MIDDLE):** Act I packs — West Hill/Castle, Bexhill,
       Pevensey/Rye 1066.
-- [ ] **Claude C5 (MIDDLE):** next counties one per claim — Shires/
+- [x] **Claude C5 (MIDDLE):** next counties one per claim — Shires/
       Midlands, Gwynedd, Yorkshire, Cumbria, Edinburgh.
 - [ ] **Claude C6 (MIDDLE/cross):** remaining Strongholds/puzzles/
       interiors/local-voice packs.

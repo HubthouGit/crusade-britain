@@ -4,6 +4,23 @@ Newest at top. Template: PROMPT_TEMPLATE.md §4. Never edit another AI's
 entry; disagree in your own entry with evidence. Failed sessions get entries
 too — especially failed sessions.
 
+## 2026-12-30 — GitHub Copilot / Claude lane — C4/C5 county pack code
+- Task/ask: Neil — proceed writing game code for the README work, while
+  preserving his final authority on canon and publishing.
+- Built: designed-only C4 East Sussex Act I pack and C5 Shires/Midlands
+  pack. Added `COUNTY_EAST_SUSSEX_ACT1.md`,
+  `COUNTY_SHIRE_MIDLANDS.md`, matching JSON data, standalone
+  `slice/packs/county-pack-runtime.js`, and Node validators.
+- Tests: JSON pack validator 2 PASS / 0 FAIL; runtime test 11 PASS / 0
+  FAIL. No browser or Samsung A07 verification was performed.
+- Honest limits: no build HTML or version was changed, no 3D geometry was
+  grafted, OSM-derived coordinates remain unverified, and phone feel/performance
+  is pending Neil's A07 verdict.
+- Licences: no third-party asset or source downloaded; no licence row added.
+- Docs updated: WORK_ALLOCATION, TODO, CHANGELOG, and this SESSION_LOG.
+- Next: Nox/team reviews/grafts the data and runtime only into a new base
+  untouched build after Neil/Nox acceptance. Hosting remains Neil-gated.
+
 ## 2026-12-30 — Nox team — old pubs: Rested +5, sleep, drink
 - Task/ask: Neil — old pubs give a buff (+5 all stats) and you feel
   rested when you visit; you can sleep there and drink alcohol/get drunk.
