@@ -1,0 +1,176 @@
+--- a/Crusade_Britain_v67_HUDTidy.html
++++ b/Crusade_Britain_v67_HUDTidy.html
+@@ -29825,4 +29825,172 @@
+ try{document.title='Crusade Britain \u2014 v67 HUDTidy (Zone 1 + Kent + Hastings + London Gate)';}catch(e){}
+ })();
+ 
+-</script></body></html>
++</script>
++<script>
++/* CB Graphics VFX — weather patch (v67 HUDTidy). Append-only graft before </body>.
++   Problem: rain is drawn twice. Core Points rain Xs (900 pts, 380 on Low FX, line 4512)
++   PLUS the v22 merged streak mesh (260 boxes = 3,120 tris, 9,360 verts, lines 5913-5917).
++   Low FX does not touch the streak mesh; only the Potato tier hides it (~14000).
++   Fix: hide the duplicate streak mesh while Low FX is on, or when the OS asks for
++   reduced motion. Restores it when Low FX goes off, unless something else hid it.
++   Never shows anything the game hid. No gameplay, telegraph or liberation change. £0, no assets. */
++(function(){"use strict";
++  var S={streak:null,hiddenByUs:false,reduced:false,ticks:0};
++  try{S.reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
++  function findStreak(){
++    var sc=window.CB19&&window.CB19.scene; if(!sc) return null;
++    var found=null;
++    for(var i=0;i<sc.children.length;i++){
++      var o=sc.children[i];
++      if(!o.isMesh||!o.material||Array.isArray(o.material)) continue;
++      var g=o.geometry, p=g&&g.attributes&&g.attributes.position;
++      if(p&&p.count===9360&&o.material.transparent&&Math.abs(o.material.opacity-0.55)<0.001&&o.material.depthWrite===false){found=o;break;}
++    }
++    return found;
++  }
++  function lowFx(){ try{ return !!window.CB18.state().lowFx; }catch(e){ return false; } }
++  function apply(){
++    S.ticks++;
++    if(!S.streak){ S.streak=findStreak(); if(!S.streak) return; }
++    var want=lowFx()||S.reduced;
++    if(want){
++      if(S.streak.visible){ S.streak.visible=false; S.hiddenByUs=true; }
++    }else if(S.hiddenByUs){
++      S.streak.visible=true; S.hiddenByUs=false;
++    }
++  }
++  function boot(){
++    if(!window.CB18||!window.CB19){ setTimeout(boot,250); return; }
++    apply(); setInterval(apply,500);
++  }
++  window.CBVFXWeather={state:function(){return {found:!!S.streak,visible:S.streak?S.streak.visible:null,hiddenByUs:S.hiddenByUs,reduced:S.reduced,lowFx:lowFx()};}};
++  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
++})();
++</script>
++<script>
++/* CB Graphics VFX — sparks / hit particles patch (v67 HUDTidy). Append-only graft before </body>.
++   Core spark pool: one additive Points of 360 (Qr, os(), line 4512), already capped by ring overwrite.
++   Gap: Low FX never reduces sparks.
++   Fix (quality tier, no core edits):
++   - Low FX: spark sprites 25% smaller (less additive overdraw) — same count, same timing.
++   Does not touch telegraphs, Silence, liberation or beacon. £0, no assets. */
++(function(){"use strict";
++  var S={pts:null,baseSize:null,lowApplied:false};
++  function findSparks(){
++    var sc=window.CB19&&window.CB19.scene; if(!sc) return null;
++    for(var i=0;i<sc.children.length;i++){
++      var o=sc.children[i];
++      if(o.isPoints&&o.geometry&&o.geometry.attributes.position&&o.geometry.attributes.position.count===360&&o.material&&o.material.blending===2) return o;
++    }
++    return null;
++  }
++  function lowFx(){ try{ return !!window.CB18.state().lowFx; }catch(e){ return false; } }
++  function apply(){
++    if(!S.pts){
++      S.pts=findSparks(); if(!S.pts) return;
++      S.baseSize=S.pts.material.size;
++    }
++    var low=lowFx();
++    if(low&&!S.lowApplied){ S.pts.material.size=S.baseSize*0.75; S.lowApplied=true; }
++    else if(!low&&S.lowApplied){ S.pts.material.size=S.baseSize; S.lowApplied=false; }
++  }
++  function boot(){
++    if(!window.CB18||!window.CB19){ setTimeout(boot,250); return; }
++    apply(); setInterval(apply,500);
++  }
++  window.CBVFXSparks={state:function(){return {found:!!S.pts,size:S.pts?S.pts.material.size:null,lowApplied:S.lowApplied};}};
++  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
++})();
++</script>
++<script>
++/* CB Graphics VFX — floaters patch (v67 HUDTidy). Append-only graft before </body>.
++   Core floaters: 16 pooled DOM divs (Kt(), line 4512), positioned with left/top every frame,
++   no clamping and no stacking. Pool reuse takes pl[0], not the oldest.
++   Seen in phone QA: "SILENCE — MOVE!" floater at [-65,-16,65,0], i.e. off the top edge.
++   #floaters is z-index 5 (line 41), so floaters also slide under HUD panels.
++   Fix: after the core frame, nudge each visible .floater (never .ebar enemy HP bars) so it
++   stays inside the viewport and out of visible HUD panels / captions, and stack floaters that
++   overlap each other. Uses the CSS translate property, which composes with the existing
++   transform:translate(-50%,-100%) and does not fight the core's left/top writes.
++   Floaters whose text contains SILENCE are never moved, recoloured or retimed. £0, no assets. */
++(function(){"use strict";
++  var HUD=["#loc","#stats","#bars","#qtracker","#toast","#map22","#btnFs","#btnFx","#dock22","#cb66-caption","#cb-short-caption","#qinteract","#buffs","#stamp21","#sandboxHud"];
++  var M=6, GAP=2;
++  var S={runs:0,adjusted:0,on:true};
++  function rects(){
++    var out=[];
++    for(var i=0;i<HUD.length;i++){
++      var el=document.querySelector(HUD[i]); if(!el) continue;
++      var cs=getComputedStyle(el); if(cs.display==="none"||cs.visibility==="hidden"||+cs.opacity===0) continue;
++      var r=el.getBoundingClientRect(); if(r.width<2||r.height<2) continue;
++      out.push(r);
++    }
++    return out;
++  }
++  function hit(a,b){ return a.left<b.right && a.right>b.left && a.top<b.bottom && a.bottom>b.top; }
++  function shift(el,dx,dy){
++    var px=(parseFloat(el._vx)||0)+dx, py=(parseFloat(el._vy)||0)+dy;
++    el._vx=px; el._vy=py;
++    el.style.translate=px.toFixed(1)+"px "+py.toFixed(1)+"px";
++  }
++  function reset(el){ if(el._vx||el._vy){ el._vx=0; el._vy=0; el.style.translate=""; } }
++  function tick(){
++    requestAnimationFrame(tick);
++    if(!S.on||document.hidden) return;
++    var host=document.getElementById("floaters"); if(!host) return;
++    var els=host.getElementsByClassName("floater");
++    var live=[];
++    for(var i=0;i<els.length;i++){
++      var el=els[i];
++      if(el.style.display==="none"){ reset(el); continue; }
++      /* Silence-related floaters are left exactly where the core puts them (Silence code/presentation untouched). */
++      if(/SILENCE/i.test(el.textContent||"")){ S.silenceSkipped=(S.silenceSkipped||0)+1; continue; }
++      live.push(el);
++    }
++    if(!live.length) return;
++    S.runs++;
++    var hud=rects(), W=innerWidth, H=innerHeight, placed=[];
++    /* stable order: top-most first */
++    var items=live.map(function(el){ reset(el); return {el:el, r:el.getBoundingClientRect()}; });
++    items.sort(function(a,b){ return a.r.top-b.r.top; });
++    for(var k=0;k<items.length;k++){
++      var it=items[k], r=it.r, dx=0, dy=0;
++      if(r.top<M) dy=M-r.top;
++      if(r.left<M) dx=M-r.left;
++      if(r.right>W-M) dx=(W-M)-r.right;
++      if(r.bottom>H-M) dy=(H-M)-r.bottom;
++      var moved=true, guard=0;
++      while(moved && guard++<6){
++        moved=false;
++        var cur={left:r.left+dx,right:r.right+dx,top:r.top+dy,bottom:r.bottom+dy};
++        for(var h=0;h<hud.length;h++){
++          var q=hud[h];
++          if(!hit(cur,q)) continue;
++          /* push to the nearest side that stays on screen */
++          var up=q.top-GAP-cur.bottom, down=q.bottom+GAP-cur.top;
++          var cands=[];
++          if(cur.top+up>=M) cands.push(up);
++          if(cur.bottom+down<=H-M) cands.push(down);
++          if(cands.length){ dy+=Math.abs(cands[0])<Math.abs(cands[cands.length-1])?cands[0]:cands[cands.length-1]; }
++          else { var lf=q.left-GAP-cur.right, rt=q.right+GAP-cur.left; dx+=Math.abs(lf)<Math.abs(rt)?lf:rt; }
++          moved=true;
++          cur={left:r.left+dx,right:r.right+dx,top:r.top+dy,bottom:r.bottom+dy};
++        }
++        for(var p=0;p<placed.length;p++){
++          var o=placed[p];
++          if(!hit(cur,o)) continue;
++          var u2=o.top-GAP-cur.bottom, d2=o.bottom+GAP-cur.top;
++          if(cur.bottom+d2<=H-M) dy+=d2; else if(cur.top+u2>=M) dy+=u2;
++          moved=true;
++          cur={left:r.left+dx,right:r.right+dx,top:r.top+dy,bottom:r.bottom+dy};
++        }
++      }
++      if(dx||dy){ shift(it.el,dx,dy); S.adjusted++; }
++      placed.push({left:r.left+dx,right:r.right+dx,top:r.top+dy,bottom:r.bottom+dy});
++    }
++  }
++  window.CBVFXFloaters={state:function(){return {runs:S.runs,adjusted:S.adjusted,on:S.on};},enable:function(v){S.on=!!v;}};
++  requestAnimationFrame(tick);
++})();
++</script>
++</body></html>

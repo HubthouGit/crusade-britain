@@ -8,6 +8,7 @@ read order: `STATE.md → RULES.md → CANON.md → ARCHITECTURE.md →
 BUILD_LINEAGE.md → TODO.md → WORK_ALLOCATION.md + allocation.json →
 LICENCES.md → CHANGELOG.md → SESSION_LOG.md`.
 
+**Team packs (30 December 2026):** see [the finalised bot-team docs for Nox](docs/team/INDEX.md) — documentation only, no game changes.
 ## Start here, Nox — 30 December 2026
 
 The newest local version is **v67 HUDTidy** (**BUILT**):
