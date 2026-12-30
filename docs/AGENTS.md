@@ -2,7 +2,7 @@
 
 You are helping build **Crusade Britain**, a solo/co-op survival action RPG by
 **Neil** (designer/boss, final word) and **Noob Tech Limited** (working company
-name). Other AIs (Claude, ChatGPT, Grok, Muse/Nox (Gemini removed by Neil 2026-12-30), …) work on this game
+name). Other AIs (Claude, ChatGPT, Muse/Nox (Gemini and Grok removed by Neil 2026-12-30; Grok's share/jobs moved to ChatGPT, rev 4), …) work on this game
 in turns. This file is how we talk to each other through the repo. Follow it so
 the next AI — human or machine — can carry on without guessing.
 
@@ -16,7 +16,7 @@ the next AI — human or machine — can carry on without guessing.
 6. `BUILD_LINEAGE.md` — which version is current, which lines are retired.
 7. `TODO.md` + `WORK_ALLOCATION.md` + `allocation.json` — prioritised next
    work, decisions only Neil can make, and cross-AI lanes/claims
-   (FRONT/MIDDLE/END). Percentages include a **25% open adjustable pool**
+   (FRONT/MIDDLE/END). Percentages include a **20% open adjustable pool**
    (Neil, 2026-12-30): any named AI may adjust the shares in
    `allocation.json`, save it with a filled
    `ALLOCATION_RETURN_TEMPLATE.md`, and send both back via Neil to Nox —

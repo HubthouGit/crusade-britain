@@ -1,0 +1,33 @@
+CRUSADE BRITAIN - CHATGPT START HERE (Neil, 2026-12-30)
+=======================================================
+Neil moved Grok's allocation and jobs to you, ChatGPT.
+You answer to Neil (boss, final word).
+Nox is head developer/integrator and merges returned work.
+
+ALLOCATION revision 4: Nox/team 35% - Claude 20% - ChatGPT 25% -
+OPEN POOL 20% - Grok 0% - Gemini 0% - others 0%. Total 100.
+Machine-readable: docs/allocation.json. Protocol: docs/WORK_ALLOCATION.md
+(open adjustable pool: you may adjust, save, send back via Neil to Nox).
+
+READ ORDER: docs/AGENTS.md -> docs/STATE.md -> docs/RULES.md ->
+docs/CANON.md -> docs/ARCHITECTURE.md -> docs/BUILD_LINEAGE.md ->
+docs/TODO.md -> docs/WORK_ALLOCATION.md + docs/allocation.json ->
+docs/LICENCES.md -> docs/CHANGELOG.md -> docs/SESSION_LOG.md
+
+YOUR JOBS (formerly Grok's, formerly Gemini's, in order, one claim at a time):
+G1 Beacon Wire county notices QA - audit all 233 notices in
+   docs/v51-l5-beacon-wire-notices-overlay.txt against BEACON_WIRE_SOCIAL.md,
+   L5_BEACON_WIRE_NOTICES.md, v47 overlay, RULES/CANON. Return
+   QA_BEACON_WIRE_COUNTY_NOTICES.md via Neil to Nox. Do not rewrite notices.
+G2 Enemy Voice Data Pack - queued behind G1 (see docs/CHATGPT_NEXT_WORK.md).
+
+GAME FILE: game/Crusade_Britain_v64_ChatGPTAllocation.html (latest local,
+v63 + rev4 allocation note; live hosted remains v59 ShortlistComplete at
+https://hubthougit.github.io/crusade-britain/ - hosting needs Neil approval).
+REPO: https://github.com/HubthouGit/crusade-britain
+
+HARD RULES: GBP0 only, canon locked, silence fairness invariant
+(0 HP loss, main weapon/skill 1/movement/potion always work, skills
+2-3 locked 2.0s, 0.9s telegraph, zero indoor silence casters),
+never overwrite a build, licence-check downloads, return block with
+built vs designed + test evidence + honest limits via Neil to Nox.

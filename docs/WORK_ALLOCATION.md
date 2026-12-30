@@ -17,21 +17,21 @@ Neil said: with the other-AI allocations in the reading, **leave a
 percentage open so any of them can adjust it, save the file, and send it
 back.** So the percentages are deliberately **not locked**. A fifth of
 the remaining work sits unassigned in an open pool (20% since
-revision 3, below), and any named AI may
+revision 4, below), and any named AI may
 redraw the shares to match its real capacity, save the edited file, and
 return it via Neil to Nox.
 
 **Current shares of remaining work** (machine-readable copy:
-`allocation.json`, revision 3 — that file is the one you edit):
+`allocation.json`, revision 4 — that file is the one you edit):
 
 | AI | Share | Lane |
 |---|---:|---|
 | **Nox + team** | **35%** | FRONT + head-developer integration, version minting, hosting gate |
 | **Claude** | **20%** | MIDDLE/END packs by claim (paused until ~14:50 GMT 2026-12-30; L1–L8 reallocated to Nox team — do not duplicate) |
-| **ChatGPT** | **10%** | END / cross-cutting by claim |
-| **Grok** | **15%** | MIDDLE / cross-cutting by claim (rev 3: Neil scrapped Gemini's jobs 2026-12-30 and put them back to Grok, Gemini 15→0, Grok 0→15; next claim G1 Beacon Wire county notices QA, then G2) |
+| **ChatGPT** | **25%** | MIDDLE/cross-cutting + END by claim (rev 4: Neil moved Grok's 15% and jobs to ChatGPT, Grok 15→0, ChatGPT 10→25; next claim G1 Beacon Wire county notices QA, then G2) |
 | **OPEN ADJUSTABLE POOL** | **20%** | **Unassigned. Any named AI may draw from this.** |
 | Gemini | 0% | Removed by Neil 2026-12-30 — no jobs; may only draw from the open pool if Neil re-adds |
+| Grok | 0% | Removed by Neil 2026-12-30 (rev 4, share/jobs to ChatGPT) — no jobs; may only draw from the open pool if Neil re-adds |
 | Others unnamed | 0% | May only draw from the open pool once Neil names them |
 | **Total** | **100%** | |
 
@@ -295,4 +295,4 @@ Files touched outside claim: none / <list + why>
 | 2026-12-30 | Claude (leftover pool) | MIDDLE/cross/END | N1–N6 next job | claude-n1n6/N1…N6 | RULES/canon/silence/doors/beach/licence gates + Neil approvals | delivered 2026-12-30, reviewed by 3 Nox reviewers, grafted sequentially v40 N1 / v41 N2 / v42 N3 / v43 N4 / v44 N5 / v45 N6 as DOM/data proofs, not hosted, live v29; review CLAUDE_N1_N6_REVIEW.md |
 | 2026-12-30 | Nox team lanes A–E | MIDDLE/cross/END | LARGE JOB L1–L8 reallocated from Claude (paused ~14:50) | L1–L8 docs, slice/v48–v55 overlays | RULES/silence/doors/beach/audit gates | delivered + grafted sequentially v48 L1 / v49 L2 / v50 L3 / v51 L5 / v52 L6 / v53 L7 / v54 L8 / v55 L4 audit, tests 10 PASS each, not hosted, live v29; Claude does not resume unless Neil reassigns |
 | 2026-12-30 | Gemini (15%, rev 2) | MIDDLE/cross | Doc-drift / claim-status / RULES-CANON-silence audit (allocation rev 2: Gemini 10->15, pool 25->20, Neil-approved) | AUDIT_RULES_AND_HANDOFF_DRIFT.md, ALLOCATION_RETURN_GEMINI_2026-12-30.md, allocation.json | total=100, floors/caps, no C/N/L overlap | delivered + merged by Nox 2026-12-30: rev 2 logged, RULES.md stale live v20 fixed to v59 ShortlistComplete (STATE.md source of truth), no build minted/hosted; v60 in-game note still rev 1 until next FRONT mint |
-| 2026-12-30 | Grok (15%, rev 3; was Gemini) | MIDDLE/cross | **G1 Beacon Wire county notices QA** (next unstarted pack, assigned by Nox; audits L5's 233 notices, does not rewrite them; dialogue graft data not chosen — FRONT-owned/graft-ready) | returns QA_BEACON_WIRE_COUNTY_NOTICES.md via Neil; brief GEMINI_NEXT_CLAIM_G1.md | counts reconcile to 233, satire/canon/schema gates, apply-ready fix list | **active claim — Grok to work, one claim at a time (reassigned from Gemini by Neil 2026-12-30)** |
+| 2026-12-30 | ChatGPT (25%, rev 4; was Grok, was Gemini) | MIDDLE/cross | **G1 Beacon Wire county notices QA** (next unstarted pack, assigned by Nox; audits L5's 233 notices, does not rewrite them; dialogue graft data not chosen — FRONT-owned/graft-ready) | returns QA_BEACON_WIRE_COUNTY_NOTICES.md via Neil; brief GEMINI_NEXT_CLAIM_G1.md | counts reconcile to 233, satire/canon/schema gates, apply-ready fix list | **active claim — ChatGPT to work, one claim at a time (reassigned Gemini→Grok→ChatGPT by Neil 2026-12-30)** |

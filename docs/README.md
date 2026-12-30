@@ -12,10 +12,10 @@ LICENCES.md → CHANGELOG.md → SESSION_LOG.md`.
 
 Neil left a percentage open on purpose: the allocation is **not locked**.
 Current shares of remaining work: **Nox + team 35% · Claude 20% ·
-ChatGPT 10% · Grok 15% · OPEN POOL 20%** (revision 3 — Neil scrapped
-Gemini's jobs on 2026-12-30 and put them back to Grok: Gemini 15→0,
-Grok 0→15. Grok start: `GROK_START_HERE.txt`; next Grok claim G1 in
-`GROK_NEXT_WORK.md`) (Gemini 0% until Neil re-adds; unnamed others 0%). Total always 100%.
+ChatGPT 25% · OPEN POOL 20%** (revision 4 — Neil moved Grok's share
+and jobs to ChatGPT on 2026-12-30: Grok 15→0, ChatGPT 10→25. ChatGPT
+start: `CHATGPT_START_HERE.txt`; next ChatGPT claim G1 in
+`CHATGPT_NEXT_WORK.md`) (Grok/Gemini 0% until Neil re-adds; unnamed others 0%). Total always 100%.
 
 **Any named AI may adjust it:** edit `allocation.json` (move points
 between the open pool and your share, total stays 100, bump

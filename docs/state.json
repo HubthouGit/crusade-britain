@@ -3,19 +3,18 @@
   "company": "Noob Tech Limited",
   "crossAIAllocation": {
     "date": "2026-12-30",
-    "note": "Neil allocated anything left over to Claude: 100% of leftover allocatable pool, queue C1-C9 in WORK_ALLOCATION.md, one claimed chunk at a time, returned via Neil to Nox for merge. Supersedes equal-25% split for unstarted external work.",
-    "lanes": {
-      "Claude": "leftover pool C1 END London, C2 Hastings Town Hall Stronghold, C3 Kent hardening, C4 Act I packs, C5 counties, C6 Strongholds/puzzles/interiors/voice, C7 progression/onboarding/accessibility/save, C8 NG+/release/co-op, C9 QA/audit/licence",
-      "Nox+team": "FRONT core + integration/merge + version minting + hosting gate"
-    },
+    "githubBundle": "refreshed locally 2026-12-30, not pushed; Neil approval needed to publish updated README/docs",
     "inactiveUnlessNeilRebalances": [
-      "ChatGPT",
       "Gemini",
       "Grok",
       "Others"
     ],
+    "lanes": {
+      "Claude": "leftover pool C1 END London, C2 Hastings Town Hall Stronghold, C3 Kent hardening, C4 Act I packs, C5 counties, C6 Strongholds/puzzles/interiors/voice, C7 progression/onboarding/accessibility/save, C8 NG+/release/co-op, C9 QA/audit/licence",
+      "Nox+team": "FRONT core + integration/merge + version minting + hosting gate"
+    },
     "mergeProtocol": "Claude claims one chunk, returns file(s)+return block via Neil, Nox reviews vs RULES and grafts into new version (base untouched) or parks/rejects with reasons; hosting needs Neil approval",
-    "githubBundle": "refreshed locally 2026-12-30, not pushed; Neil approval needed to publish updated README/docs"
+    "note": "Allocation rev 4 (2026-12-30): Nox/team 35, Claude 20, ChatGPT 25, OPEN POOL 20, Grok 0, Gemini 0, others 0, total 100. Neil moved Grok's share/jobs (G1/G2) to ChatGPT. Open pool adjustable via allocation.json returned via Neil to Nox."
   },
   "direction": [
     "open districts + Stronghold instances + Beacon Phone/BeaconOS",
@@ -34,24 +33,39 @@
     "phoneGate": "Samsung A07 verdict required for feel/performance",
     "silenceFairness": "0 HP, no slow, main weapon+skill1+movement+potion always work, skills 2-3 lock 2.0s, 0.9s dodgeable telegraph, potion cleanses"
   },
+  "kent": {
+    "hosted": false,
+    "signedOff": "2026-12-30",
+    "status": "grafted-v27-dom-overlay"
+  },
   "knownFails": [
     "Potato tier 55 draw calls / ~124k tris vs 40 / 60k budget",
     "No real CC0 texture scans yet (proof swap only)",
     "Shop/Stronghold are DOM overlays, not 3D interiors",
     "art/ generated images licence unverified, prototype-only"
   ],
-  "latestLocalBuild": "slice/Crusade_Britain_v61_DialoguePub.html",
+  "largeJobReallocation": {
+    "builds": "v48 L1, v49 L2, v50 L3, v51 L5, v52 L6, v53 L7, v54 L8, v55 L4 audit",
+    "claudePausedUntil": "~14:50 GMT",
+    "claudeResumes": "only if Neil reassigns",
+    "date": "2026-12-30",
+    "hosted": false,
+    "live": "v29",
+    "owner": "Nox team lanes A-E",
+    "tests": "test-v48..v55 each 10 PASS/0 FAIL/0 errors"
+  },
+  "latestLocalBuild": "slice/Crusade_Britain_v64_ChatGPTAllocation.html",
   "liveBuild": {
-    "name": "ShortlistComplete",
-    "version": "v59",
-    "url": "https://hubthougit.github.io/crusade-britain/",
-    "repo": "HubthouGit/crusade-britain",
     "commit": "789c26be553ec23f50b17c45b8063c24fc99e606",
     "hostedSizeBytes": 2627808,
-    "title": "Crusade Britain \u2014 v59 ShortlistComplete (Zone 1 + Kent + Hastings + London Gate)",
-    "swCache": "crusade-britain-v59-shortlist-complete",
+    "name": "ShortlistComplete",
     "phoneVerdict": "pending (Neil approved hosting 2026-12-30: wait for shortlist build then host; A07 look/FPS verdict still gate)",
-    "verifiedLive": "2026-12-30 title/manifest/sw.js/icon via Pages fetch, index 200 2627808 bytes"
+    "repo": "HubthouGit/crusade-britain",
+    "swCache": "crusade-britain-v59-shortlist-complete",
+    "title": "Crusade Britain \u2014 v59 ShortlistComplete (Zone 1 + Kent + Hastings + London Gate)",
+    "url": "https://hubthougit.github.io/crusade-britain/",
+    "verifiedLive": "2026-12-30 title/manifest/sw.js/icon via Pages fetch, index 200 2627808 bytes",
+    "version": "v59"
   },
   "nextSteps": [
     "Neil phone verdict on live v59 (A07 look/FPS/thermal, seamless doors, beach, Beacon Wire, pub, God Save phone music)",
@@ -74,101 +88,100 @@
     "SESSION_LOG.md"
   ],
   "schemaVersion": 1,
-  "updated": "2026-12-30",
-  "kent": {
-    "status": "grafted-v27-dom-overlay",
-    "signedOff": "2026-12-30",
-    "hosted": false
-  },
-  "v28": {
-    "hosted": false,
-    "test": "9 PASS/0 FAIL",
-    "neilPhoneVerdict": "boot OK / Hastings OK / interior OK / FPS ~90 / worst thing: graphics unfinished (2026-12-30)"
-  },
-  "v29": {
-    "hosted": true,
-    "commit": "e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a",
-    "test": "12 PASS/0 FAIL/0 errors",
-    "theme": "Graphics Finish + Union Jack title + Codex 1066",
-    "phoneVerdict": "pending"
-  },
-  "v30": {
-    "hosted": false,
-    "test": "20 PASS/0 FAIL/0 errors",
-    "theme": "Seamless Doors standard + Zone 1 beach MIXED_TIDAL/tide board/Shingle Line",
-    "sizeBytes": 2160395,
-    "phoneVerdict": "pending"
-  },
-  "v32": {
-    "name": "Neil Decisions",
-    "hosted": false,
-    "test": "test-v32 9 PASS / 0 FAIL / 0 errors",
-    "decisions": [
-      "Hampshire/Dorset+Cornwall approved, identity briefs pending",
-      "Dot alive two cups",
-      "hoarded consent Flame rule"
-    ]
-  },
-  "v33_v39": {
-    "hosted": false,
-    "theme": "Claude C3-C9 sequential data/design proof grafts, one version per chunk, Packs panel registry",
-    "review": "CLAUDE_C3_C9_REVISION_REVIEW.md",
-    "phoneVerdict": "pending",
-    "test": "test-v33..v39 each 11 PASS / 0 FAIL / 0 errors (740x360, 915x412, 360x740; headless SwiftShader)"
-  },
-  "v40_v45": {
-    "hosted": false,
-    "theme": "Claude N1-N6 sequential DOM/data proof grafts, Neil approvals applied",
-    "review": "CLAUDE_N1_N6_REVIEW.md",
-    "phoneVerdict": "pending",
-    "test": "test-v40..v45 each 11 PASS/0 FAIL/0 errors; final v45 retested after gate-text additions"
-  },
-  "v47": {
-    "build": "slice/Crusade_Britain_v47_BeaconWire.html",
-    "base": "final v45 + v46 Software Build re-graft + Beacon Wire",
-    "tests": "test-v47.mjs 17 PASS / 0 FAIL / 0 errors",
-    "hosted": false
-  },
-  "largeJobReallocation": {
-    "date": "2026-12-30",
-    "claudePausedUntil": "~14:50 GMT",
-    "owner": "Nox team lanes A-E",
-    "builds": "v48 L1, v49 L2, v50 L3, v51 L5, v52 L6, v53 L7, v54 L8, v55 L4 audit",
-    "tests": "test-v48..v55 each 10 PASS/0 FAIL/0 errors",
-    "hosted": false,
-    "live": "v29",
-    "claudeResumes": "only if Neil reassigns"
-  },
   "shortlist": {
     "builds": "v56 Wire/History, v57 PhoneMusic/Pub/Settings, v58 Systems, v59 ShortlistComplete",
-    "tests": "test-v56..v59 each 10 PASS/0 FAIL/0 errors; lane logic 38+44+70 PASS",
-    "hosting": "not hosted; Neil approval separate; live v29",
     "docs": [
       "PHONE_TEST_CHECKLIST.md",
       "SHORTLIST_AUDIT_LICENCE.md",
       "slice/promo-shortlist/PROMO_PACK.md",
       "slice/STRINGS_STARTER.md"
-    ]
+    ],
+    "hosting": "not hosted; Neil approval separate; live v29",
+    "tests": "test-v56..v59 each 10 PASS/0 FAIL/0 errors; lane logic 38+44+70 PASS"
+  },
+  "updated": "2026-12-30",
+  "v28": {
+    "hosted": false,
+    "neilPhoneVerdict": "boot OK / Hastings OK / interior OK / FPS ~90 / worst thing: graphics unfinished (2026-12-30)",
+    "test": "9 PASS/0 FAIL"
+  },
+  "v29": {
+    "commit": "e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a",
+    "hosted": true,
+    "phoneVerdict": "pending",
+    "test": "12 PASS/0 FAIL/0 errors",
+    "theme": "Graphics Finish + Union Jack title + Codex 1066"
+  },
+  "v30": {
+    "hosted": false,
+    "phoneVerdict": "pending",
+    "sizeBytes": 2160395,
+    "test": "20 PASS/0 FAIL/0 errors",
+    "theme": "Seamless Doors standard + Zone 1 beach MIXED_TIDAL/tide board/Shingle Line"
+  },
+  "v32": {
+    "decisions": [
+      "Hampshire/Dorset+Cornwall approved, identity briefs pending",
+      "Dot alive two cups",
+      "hoarded consent Flame rule"
+    ],
+    "hosted": false,
+    "name": "Neil Decisions",
+    "test": "test-v32 9 PASS / 0 FAIL / 0 errors"
+  },
+  "v33_v39": {
+    "hosted": false,
+    "phoneVerdict": "pending",
+    "review": "CLAUDE_C3_C9_REVISION_REVIEW.md",
+    "test": "test-v33..v39 each 11 PASS / 0 FAIL / 0 errors (740x360, 915x412, 360x740; headless SwiftShader)",
+    "theme": "Claude C3-C9 sequential data/design proof grafts, one version per chunk, Packs panel registry"
+  },
+  "v40_v45": {
+    "hosted": false,
+    "phoneVerdict": "pending",
+    "review": "CLAUDE_N1_N6_REVIEW.md",
+    "test": "test-v40..v45 each 11 PASS/0 FAIL/0 errors; final v45 retested after gate-text additions",
+    "theme": "Claude N1-N6 sequential DOM/data proof grafts, Neil approvals applied"
+  },
+  "v47": {
+    "base": "final v45 + v46 Software Build re-graft + Beacon Wire",
+    "build": "slice/Crusade_Britain_v47_BeaconWire.html",
+    "hosted": false,
+    "tests": "test-v47.mjs 17 PASS / 0 FAIL / 0 errors"
   },
   "v60": {
-    "name": "AllocationNote",
     "base": "v59 untouched",
     "hosted": false,
+    "name": "AllocationNote",
     "note": "Open adjustable AI allocation dev note in Beacon Phone Software Build; shares 35/20/10/10/OPEN25/0/0 allocation.json revision 1",
-    "tests": "test-v60 11 PASS / 0 FAIL / 0 errors",
-    "screenshot": "slice/shot-v60-740-allocation-note.png"
+    "screenshot": "slice/shot-v60-740-allocation-note.png",
+    "tests": "test-v60 11 PASS / 0 FAIL / 0 errors"
   },
   "v61": {
-    "name": "DialoguePub",
     "base": "v60 untouched",
     "hosted": false,
-    "sizeBytes": 2688509,
+    "name": "DialoguePub",
     "note": "CBDialogue endearment+cutscene tiers (low bark-only, boss pre-fight intro) + CBPubs rest/drink (Rested +5, sleep, 6-unit cap, no driving); seamless proof-pub door; DOM/data only, quest internals not rewired",
-    "tests": "test-v61 18 PASS / 0 FAIL / 0 errors; prototypes 88+14+114 PASS",
     "screenshots": [
       "slice/shot-v61-740-dot-dialogue.png",
       "slice/shot-v61-740-boss-intro.png",
       "slice/shot-v61-740-pub.png"
-    ]
+    ],
+    "sizeBytes": 2688509,
+    "tests": "test-v61 18 PASS / 0 FAIL / 0 errors; prototypes 88+14+114 PASS"
+  },
+  "v62": {
+    "base": "v61 untouched (md5 782f78adf7aba63fd61f588abc85291d)",
+    "hosted": false,
+    "name": "DistrictManager",
+    "note": "CBDistrictTemplate+CBInteriors grafted, 5 host hooks wired swap unwired=[], HUD district label, core-spawn gating, proof-pub/Vaults instances, Gemini boss contract + Wire shuffle-bag checklist; geometryMode full-pocket-data+proof-pocket-3d-delegate (full geometry/doors/P1-P7 actors unwired)",
+    "screenshots": [
+      "slice/shot-v62-740-district.png",
+      "slice/shot-v62-740-interior.png",
+      "slice/shot-v62-915-district.png",
+      "slice/shot-v62-360-portrait.png"
+    ],
+    "sizeBytes": 2795740,
+    "tests": "test-v62 29 PASS / 0 FAIL / 0 errors; lane-a 24, interiors 50 PASS"
   }
 }

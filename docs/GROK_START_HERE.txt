@@ -1,3 +1,5 @@
+SUPERSEDED 2026-12-30 rev4: Neil moved Grok's share/jobs to ChatGPT. See CHATGPT_START_HERE.txt. Grok 0% until Neil re-adds.
+
 CRUSADE BRITAIN - GROK START HERE (Neil, 2026-12-30)
 =====================================================
 Neil scrapped Gemini's jobs and put them back to you, Grok, because

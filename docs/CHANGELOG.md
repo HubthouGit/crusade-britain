@@ -396,3 +396,5 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
   Headless only; Neil A07 verdict + hosting approval pending.
 
 - 2026-12-30: allocation rev3 Grok 15%/Gemini 0%; v63 GrokAllocation built on v62, not hosted.
+
+- 2026-12-30: allocation rev4 ChatGPT 25%/Grok 0% (Neil moved Grok's share/jobs to ChatGPT); v64 ChatGPTAllocation built on v63, not hosted, live v59.

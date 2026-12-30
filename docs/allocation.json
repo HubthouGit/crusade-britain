@@ -25,10 +25,19 @@
       "date": "2026-12-30",
       "reason": "Neil: scrap giving Gemini the jobs, put it back to Grok because Grok understands better.",
       "revision": 3,
+      "status": "superseded-by-revision-4"
+    },
+    {
+      "by": "Nox, on Neil's instruction",
+      "change": "grok: 15 -> 0; chatgpt: 10 -> 25 (total 100). Grok's jobs/share moved to ChatGPT.",
+      "chunkClaimed": "G1 Beacon Wire county notices QA, then G2 Enemy Voice Data Pack (formerly Grok/Gemini claims)",
+      "date": "2026-12-30",
+      "reason": "Neil: change it to ChatGPT from Grok (allocation).",
+      "revision": 4,
       "status": "current - logged by Nox 2026-12-30"
     }
   ],
-  "allocationRevision": 3,
+  "allocationRevision": 4,
   "authority": "Neil (boss, final word). Nox merges returned adjustments and logs them.",
   "capsPercent": {
     "anySingleExternalAi": 60,
@@ -40,10 +49,10 @@
   },
   "instruction": "OPEN POOL: any named AI below may adjust the percentages in this file, save it, and send it back via Neil to Nox. See WORK_ALLOCATION.md section 'OPEN ADJUSTABLE POOL' for the rules before editing.",
   "lanes": {
-    "chatgpt": "END/cross-cutting by claim",
+    "chatgpt": "MIDDLE/cross-cutting + END by claim (rev 4: Neil moved Grok's 15% and jobs G1/G2 to ChatGPT, 10->25)",
     "claude": "MIDDLE/END packs by claim (paused until ~14:50 GMT 2026-12-30; L1-L8 reallocated to Nox team, do not duplicate)",
     "gemini": "removed by Neil 2026-12-30 - no jobs; may only return if Neil re-adds",
-    "grok": "MIDDLE/cross-cutting by claim (re-added by Neil 2026-12-30, takes former Gemini jobs G1/G2)",
+    "grok": "removed by Neil 2026-12-30 - no jobs; may only return if Neil re-adds",
     "noxTeam": "FRONT + integration/version minting/hosting gate",
     "openAdjustablePool": "unassigned - any named AI may draw from this by adjusting this file and returning it",
     "othersUnnamed": "0 until Neil names them, then they may draw from the open pool"
@@ -59,10 +68,10 @@
   },
   "schemaVersion": 1,
   "sharesPercentOfRemainingWork": {
-    "chatgpt": 10,
+    "chatgpt": 25,
     "claude": 20,
     "gemini": 0,
-    "grok": 15,
+    "grok": 0,
     "noxTeam": 35,
     "openAdjustablePool": 20,
     "othersUnnamed": 0
