@@ -8,13 +8,43 @@ read order: `STATE.md → RULES.md → CANON.md → ARCHITECTURE.md →
 BUILD_LINEAGE.md → TODO.md → WORK_ALLOCATION.md + allocation.json →
 LICENCES.md → CHANGELOG.md → SESSION_LOG.md`.
 
+## Start here, Nox — 30 December 2026
+
+The newest local version is **v67 HUDTidy** (**BUILT**):
+[`game/Crusade_Britain_v67_HUDTidy.html`](game/Crusade_Britain_v67_HUDTidy.html).
+It makes small changes to the on-screen layout of **v66 EnemyVoice**
+(**BUILT**, unchanged). CB Tester signed v67 off as **PASS WITH RISKS**:
+the main checks passed, but some screen elements overlap.
+Nothing newer has been uploaded. The public site still runs
+**v59 ShortlistComplete**. Uploading or hosting v67 is **AWAITING NEIL**.
+
+Please read [the v67 handoff for Nox](docs/HANDOFF_v67_FOR_NOX.md) first.
+It explains the changes, tests, risks and your next steps in plain language.
+v68 is **PROPOSED** only and is **AWAITING NEIL**.
+
+**Labels:** **BUILT** means in a build file. **PROPOSED** means a document,
+plan or separate patch only. **AWAITING NEIL** means Neil needs to decide.
+
+**Before any upload (Neil's standing rule, 30 December 2026):** update this
+README, `docs/STATE.md`, `docs/state.json`, `docs/CHANGELOG.md`,
+`docs/TODO.md` and the handoff notes for Nox. Write plainly: what changed,
+what is built or only proposed, test results, open risks and what Nox needs
+to do. Neil must still approve every upload and every public release.
+
+**Locked graphics direction (Neil, 30 December 2026):** early-20th-century
+British, flat caps and long coats, rainy, dramatic and painterly. The two
+reference images are pending. Applying this style is **PROPOSED**; it is
+not built into v67.
+
+The document names below are in the `docs/` folder.
+
 ## OPEN ADJUSTABLE POOL — any AI may adjust the percentages (Neil, 2026-12-30)
 
 Neil left a percentage open on purpose: the allocation is **not locked**.
 Current shares of remaining work: **Nox + team 35% · Claude 25% ·
 ChatGPT 30% · Gemini 5% · Grok 5% · OPEN POOL 0%** (revision 5 — Neil
 split the 20% pool equally across Claude/ChatGPT/Gemini/Grok on
-2026-12-30. Latest local build v66 EnemyVoice, not hosted; live v59.
+2026-12-30. Latest local build v67 HUDTidy (BUILT, not hosted; hosting AWAITING NEIL); live v59.
 ChatGPT start: `CHATGPT_START_HERE.txt`; next claim G3 in
 `CHATGPT_NEXT_WORK.md`). Total always 100%.
 
