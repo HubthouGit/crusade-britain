@@ -1,0 +1,1419 @@
+{
+  "$defs": {
+    "beach": {
+      "additionalProperties": false,
+      "properties": {
+        "access": {
+          "description": "Coastal district: >=2 ways down, >=1 step-free, lateral route along the beach. Tide is game state, never a waiting gate. Validator enforces; material 'none' = empty access allowed.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "bottomUi": {
+                "const": false
+              },
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "open-shingle",
+                  "steps",
+                  "slipway",
+                  "ramp",
+                  "boardwalk"
+                ],
+                "type": "string"
+              },
+              "prompt": {
+                "const": false
+              },
+              "seamless": {
+                "const": true
+              },
+              "stepFree": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "stepFree",
+              "seamless"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "dunes": {
+          "default": false,
+          "description": "True only for declared dune systems (Camber, Holkham, Formby...). Never Sussex shingle towns.",
+          "type": "boolean"
+        },
+        "groyneSpacingM": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "groynes": {
+          "enum": [
+            "timber",
+            "rock",
+            "none"
+          ],
+          "type": "string"
+        },
+        "highTide": {
+          "$ref": "#/$defs/beachMaterial"
+        },
+        "lateralRoute": {
+          "default": false,
+          "type": "boolean"
+        },
+        "lowTide": {
+          "$ref": "#/$defs/beachMaterial"
+        },
+        "material": {
+          "$ref": "#/$defs/beachMaterial"
+        },
+        "pebbleMm": {
+          "$ref": "#/$defs/range"
+        },
+        "seaDirection": {
+          "enum": [
+            "north",
+            "south",
+            "east",
+            "west",
+            "none"
+          ],
+          "type": "string"
+        },
+        "source": {
+          "description": "Material evidence, e.g. 'EA bathing water profile, checked 2026-12-30'. Required for coastal districts; validator fails a material contradicting BEACH_MATERIALS.md without a cited source.",
+          "type": "string"
+        },
+        "walkableBandM": {
+          "$ref": "#/$defs/range",
+          "description": "Walkable width range across tide states; beach is playable space, not backdrop."
+        }
+      },
+      "required": [
+        "material",
+        "access"
+      ],
+      "type": "object"
+    },
+    "beachMaterial": {
+      "description": "Hastings/Stade = SHINGLE_FLINT (never sand). St Leonards Zone 1 = MIXED_TIDAL (shingle; sand flats low tide only). Camber/Thanet/Whitby/Swansea = sand family.",
+      "enum": [
+        "SHINGLE_FLINT",
+        "PEBBLE_COBBLE",
+        "MIXED_TIDAL",
+        "SAND_FINE",
+        "SAND_DUNE",
+        "SAND_ROCK",
+        "MUD_SALT",
+        "ROCK_PLATFORM",
+        "none"
+      ],
+      "type": "string"
+    },
+    "bucket": {
+      "additionalProperties": false,
+      "properties": {
+        "calls": {
+          "description": "Planned draw calls at Medium when district active. Sum <= perf.districtMaxCalls (14).",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "castShadow": {
+          "default": false,
+          "description": "False on Potato/Low (baked/blob only); shadow pass tris count against the frame budget.",
+          "type": "boolean"
+        },
+        "chunkM": {
+          "default": 32,
+          "description": "Spatial chunk cell for frustum culling + Potato LOD. Map-spanning merged meshes are banned: their bounding spheres defeat culling (V28_POTATO.md root cause).",
+          "maximum": 48,
+          "minimum": 16,
+          "type": "number"
+        },
+        "contents": {
+          "type": "string"
+        },
+        "id": {
+          "examples": [
+            "ground_beach_sea",
+            "stade",
+            "george_high",
+            "all_saints",
+            "glow",
+            "backdrop_grey",
+            "props_modern",
+            "dot_rig"
+          ],
+          "type": "string"
+        },
+        "liberationUniform": {
+          "default": true,
+          "description": "Recolour via uLiberation uniform / instance colour, not bucket rebuild, so freeing an area never hitches.",
+          "type": "boolean"
+        },
+        "lod": {
+          "additionalProperties": false,
+          "properties": {
+            "l0MaxM": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "l1MaxM": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "l2MaxM": {
+              "description": "Beyond l2MaxM: hidden on Potato (fog), silhouette only above Potato.",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "potatoTris": {
+              "description": "Visible tris for this bucket on Potato after decimation/culling. Sum of potatoTris + hero/enemies must fit perf.potatoMaxVisibleTris.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "l0MaxM",
+            "l1MaxM",
+            "l2MaxM",
+            "potatoTris"
+          ],
+          "type": "object"
+        },
+        "subArea": {
+          "description": "Buckets split by sub-area x material class so liberation recolours without rebuilding the whole district.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tris": {
+          "description": "Planned visible tris at Medium. Sum <= perf.districtMaxTris (60000); aim <=50000 to leave frame headroom.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "calls",
+        "tris",
+        "contents",
+        "chunkM",
+        "lod"
+      ],
+      "type": "object"
+    },
+    "collider": {
+      "additionalProperties": false,
+      "properties": {
+        "aabb": {
+          "description": "[x0, x1, z0, z1] district-local metres. Hero radius 0.32 m resolved against these after core movement.",
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        "label": {
+          "type": "string"
+        },
+        "subArea": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "aabb",
+        "label"
+      ],
+      "type": "object"
+    },
+    "door": {
+      "additionalProperties": false,
+      "description": "SEAMLESS_DOORS.md standard as data. Trust owns the lock; conversation/trade UI is top-card only.",
+      "properties": {
+        "ajarAngleRad": {
+          "const": 0.38
+        },
+        "approachM": {
+          "const": 3.2
+        },
+        "bottomUi": {
+          "const": false
+        },
+        "cooldownMs": {
+          "const": 900
+        },
+        "handleM": {
+          "const": 0.95
+        },
+        "hingeX": {
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "interiorId": {
+          "description": "Required for kind interior/instance; must match interiors[].id.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "interior",
+            "instance",
+            "counter",
+            "repair-slot"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "leafHM": {
+          "const": 1.981
+        },
+        "leafWM": {
+          "const": 0.762
+        },
+        "openAngleRad": {
+          "const": 1.85
+        },
+        "planeZ": {
+          "type": "number"
+        },
+        "prompt": {
+          "const": false
+        },
+        "rearmM": {
+          "const": 1.6
+        },
+        "seamless": {
+          "const": true
+        },
+        "stateWhenFreed": {
+          "$ref": "#/$defs/doorState"
+        },
+        "stateWhenGrey": {
+          "$ref": "#/$defs/doorState"
+        },
+        "subArea": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "swingSeconds": {
+          "const": 0.55
+        },
+        "thresholdHalfWidthM": {
+          "const": 0.95
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "x",
+        "z",
+        "stateWhenGrey",
+        "stateWhenFreed",
+        "seamless"
+      ],
+      "type": "object"
+    },
+    "doorState": {
+      "enum": [
+        "open",
+        "helper",
+        "wary",
+        "hostile",
+        "sealed",
+        "closed-hours"
+      ],
+      "type": "string"
+    },
+    "gate": {
+      "additionalProperties": false,
+      "properties": {
+        "bottomUi": {
+          "const": false
+        },
+        "cooldownMs": {
+          "const": 900
+        },
+        "fade": {
+          "const": false
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "planeYaw": {
+          "description": "Crossing plane orientation; swap triggers on geography (crossing), never on a prompt.",
+          "type": "number"
+        },
+        "preloadM": {
+          "default": 25,
+          "description": "Start building/warming the far district this far from the gate so the crossing itself does no allocation.",
+          "maximum": 40,
+          "minimum": 15,
+          "type": "number"
+        },
+        "prompt": {
+          "const": false
+        },
+        "seamless": {
+          "const": true
+        },
+        "state": {
+          "enum": [
+            "open",
+            "grey-locked",
+            "quest-locked"
+          ],
+          "type": "string"
+        },
+        "to": {
+          "description": "District id or 'grey-locked:<place>'.",
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "to",
+        "state",
+        "x",
+        "z",
+        "seamless"
+      ],
+      "type": "object"
+    },
+    "interior": {
+      "additionalProperties": false,
+      "properties": {
+        "boss": {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "description": "Stronghold: exactly 1 big boss (validator). Others: 0.",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "cutsceneTier": {
+              "description": "Low enemies never get cutscenes; validator rejects, runtime returns null.",
+              "enum": [
+                "none",
+                "mini",
+                "big"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "count",
+            "cutsceneTier"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "budget": {
+          "additionalProperties": false,
+          "properties": {
+            "maxDrawCalls": {
+              "description": "Interior instance cap; Stronghold still bounded by frame cap in perf.",
+              "maximum": 45,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxTris": {
+              "maximum": 60000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "maxDrawCalls",
+            "maxTris"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "room",
+            "building",
+            "sacred",
+            "pub",
+            "shop",
+            "stronghold"
+          ],
+          "type": "string"
+        },
+        "rooms": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "exits": {
+                "description": "Room ids or 'outside'. Validator BFS: exit reachable from every room, no soft-lock.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "services": {
+                "items": {
+                  "enum": [
+                    "talk",
+                    "trade",
+                    "sleep",
+                    "drink",
+                    "eat",
+                    "water",
+                    "checkpoint",
+                    "loot",
+                    "quest",
+                    "boss"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "exits"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "sanctuary": {
+          "description": "True = no combat spawns inside (pub/shop/home).",
+          "type": "boolean"
+        },
+        "saveKey": {
+          "description": "Reload indoors restores indoors (interiorId + position).",
+          "pattern": "^cb[0-9]+-interior-[a-z0-9-]+$",
+          "type": "string"
+        },
+        "silenceCasters": {
+          "const": 0,
+          "description": "Zero indoors, every kind including Stronghold templates, unless Neil explicitly relaxes the validator."
+        },
+        "transition": {
+          "description": "room/shop = instant swap, no fade (Neil seamless rule). building/sacred may fade 250-400 ms behind the swing only with transitionReason. stronghold = fade + title card; its exit is panel Leave.",
+          "enum": [
+            "instant-swap",
+            "fade-behind-swing",
+            "fade-title-card"
+          ],
+          "type": "string"
+        },
+        "transitionReason": {
+          "description": "Required by validator whenever transition is not instant-swap.",
+          "type": "string"
+        },
+        "warmCache": {
+          "default": true,
+          "description": "Keep last-2 interiors warm; exterior culled inside, interior culled outside.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "rooms",
+        "transition",
+        "budget",
+        "silenceCasters",
+        "sanctuary"
+      ],
+      "type": "object"
+    },
+    "kitUse": {
+      "additionalProperties": false,
+      "properties": {
+        "bucket": {
+          "description": "Must match buckets[].id; kit geometry merges/instances into that bucket.",
+          "type": "string"
+        },
+        "instances": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "kit": {
+          "description": "Reusable geometry kit underneath, local identity on top. A new place adds parameters/materials, not a copy-pasted street. Kit definitions (params, tri cost, LODs) in .md §5.",
+          "enum": [
+            "ground-street",
+            "beach-sea",
+            "terrace-row",
+            "cottage-row",
+            "net-shop-row",
+            "half-timbered-row",
+            "church-tower",
+            "cliff-railway",
+            "backdrop-hill",
+            "pier-distant",
+            "boat-hauled",
+            "stall-row",
+            "twitten",
+            "lamp-row",
+            "vehicle-generic",
+            "prop-clutter",
+            "beacon-mast",
+            "figure-queue",
+            "interior-room",
+            "interior-furniture",
+            "door-leaf"
+          ],
+          "type": "string"
+        },
+        "params": {
+          "description": "Kit parameters: heights, roof pitch, material palette, window rhythm, seed. Seeded variation, never uniform repetition.",
+          "type": "object"
+        },
+        "subArea": {
+          "description": "Drives liberation tint/glow for this kit's instances.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kit",
+        "bucket",
+        "instances"
+      ],
+      "type": "object"
+    },
+    "landmark": {
+      "additionalProperties": false,
+      "properties": {
+        "heightM": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kit": {
+          "description": "Geometry kit id that builds it (see kits[]).",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "hero",
+            "supporting",
+            "backdrop-grey",
+            "quest",
+            "beacon"
+          ],
+          "type": "string"
+        },
+        "subArea": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role"
+      ],
+      "type": "object"
+    },
+    "perf": {
+      "additionalProperties": false,
+      "description": "Tier changes fidelity only: never enemy stats, quest content, silence timing, XP/loot or helper behaviour. Potato keeps same material IDs, walkable band, doors and quests; only texture/relief/prop density drop.",
+      "properties": {
+        "beachMaxCalls": {
+          "default": 3,
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "districtMaxCalls": {
+          "maximum": 14,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "districtMaxTris": {
+          "maximum": 60000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "interiorMaxCalls": {
+          "default": 45,
+          "maximum": 45,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "interiorMaxTris": {
+          "default": 60000,
+          "maximum": 60000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maxDrawCalls": {
+          "const": 60,
+          "description": "Medium (A07 design centre) frame cap, RULES.md."
+        },
+        "maxVisibleTris": {
+          "const": 150000
+        },
+        "note": {
+          "type": "string"
+        },
+        "potatoMaxDrawCalls": {
+          "const": 40
+        },
+        "potatoMaxVisibleTris": {
+          "const": 60000
+        }
+      },
+      "required": [
+        "maxDrawCalls",
+        "maxVisibleTris",
+        "districtMaxCalls",
+        "districtMaxTris",
+        "potatoMaxDrawCalls",
+        "potatoMaxVisibleTris"
+      ],
+      "type": "object"
+    },
+    "point": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "default": 0,
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ],
+      "type": "object"
+    },
+    "range": {
+      "description": "[min, max] metres, min < max (validator-checked).",
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "type": "array"
+    },
+    "silence": {
+      "additionalProperties": false,
+      "description": "Invariant, never forked per district. District code never writes HP, timers or skill locks.",
+      "properties": {
+        "always": {
+          "const": [
+            "main",
+            "skill1",
+            "move",
+            "potion",
+            "dodge"
+          ]
+        },
+        "cleansedBy": {
+          "const": "potion"
+        },
+        "graceSeconds": {
+          "const": 3.0
+        },
+        "hpLoss": {
+          "const": 0
+        },
+        "lockSeconds": {
+          "const": 2.0
+        },
+        "locks": {
+          "const": [
+            "skill2",
+            "skill3"
+          ]
+        },
+        "minArenaClearRadiusM": {
+          "const": 6
+        },
+        "movementSlow": {
+          "const": 0
+        },
+        "refreshes": {
+          "const": false
+        },
+        "stacks": {
+          "const": false
+        },
+        "telegraphRadiusM": {
+          "const": 2.0
+        },
+        "telegraphSeconds": {
+          "minimum": 0.9,
+          "type": "number"
+        }
+      },
+      "required": [
+        "hpLoss",
+        "movementSlow",
+        "lockSeconds",
+        "telegraphSeconds",
+        "telegraphRadiusM",
+        "graceSeconds",
+        "stacks",
+        "refreshes",
+        "cleansedBy",
+        "locks",
+        "always"
+      ],
+      "type": "object"
+    },
+    "spawnPack": {
+      "additionalProperties": false,
+      "properties": {
+        "clearanceM": {
+          "description": "Clear radius to nearest collider. Silence arena packs need >=6 (Stade Screecher measured 11.1 m; cover outside the ring).",
+          "minimum": 0,
+          "type": "number"
+        },
+        "enemies": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "type": {
+                "examples": [
+                  "shambler",
+                  "heckler",
+                  "screecher",
+                  "silence-caster"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "count"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "leashM": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "pack": {
+          "examples": [
+            "P1"
+          ],
+          "type": "string"
+        },
+        "respawnUntilFreed": {
+          "description": "Packs stop respawning when their sub-area frees; packs must not all be live at once if authored hecklers exceed caps.maxHecklers (leash/trigger gating).",
+          "type": "boolean"
+        },
+        "subArea": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trigger": {
+          "examples": [
+            "proximity",
+            "objective",
+            "quest-step"
+          ],
+          "type": "string"
+        },
+        "widthM": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "pack",
+        "x",
+        "z",
+        "subArea",
+        "widthM",
+        "clearanceM",
+        "enemies",
+        "leashM",
+        "respawnUntilFreed"
+      ],
+      "type": "object"
+    },
+    "street": {
+      "additionalProperties": false,
+      "properties": {
+        "combat": {
+          "description": "Twittens/lanes are shamblers-only at most; silence casters only in 'arena' with clearanceM >= 6 to nearest collider.",
+          "enum": [
+            "none",
+            "shamblers-only",
+            "arena",
+            "open"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "polyline": {
+          "items": {
+            "items": false,
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 2,
+          "type": "array"
+        },
+        "subArea": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surface": {
+          "examples": [
+            "tarmac",
+            "setts",
+            "shingle",
+            "promenade"
+          ],
+          "type": "string"
+        },
+        "widthM": {
+          "$ref": "#/$defs/range",
+          "description": "True metres: George 5.0, High 4.5, All Saints 5.5, twittens 2.3. Combat streets need measured clearance, not vibes."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "widthM",
+        "polyline",
+        "subArea",
+        "combat"
+      ],
+      "type": "object"
+    },
+    "subArea": {
+      "additionalProperties": false,
+      "properties": {
+        "colour": {
+          "description": "Freed dressing: lit windows, repainted boats/huts, wet-specular colour first on coast.",
+          "type": "string"
+        },
+        "grey": {
+          "description": "Unliberated dressing: decay, boarded windows, dead lamps.",
+          "type": "string"
+        },
+        "greyLocked": {
+          "default": false,
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "onFreed": {
+          "description": "Visible consequences: lamps, signal, helpers return, shop reopens.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "streets": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "streets",
+        "grey",
+        "colour",
+        "onFreed"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://crusade-britain.invalid/schemas/district-template-v61.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One district = one JSON object. District-local metres, 1 unit = 1 m. +x east, +z south, +y up, yaw radians clockwise from north (-z). Only distances between places compress; object sizes never do. Companion: V61_DISTRICT_TEMPLATE.md. House invariants (silence, seamless doors, beach truth, budgets) are encoded as const/enum/maximum wherever JSON Schema can enforce them; cross-field rules live in the validator list in the .md §9.",
+  "properties": {
+    "act": {
+      "minimum": 1,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "attribution": {
+      "examples": [
+        "© OpenStreetMap contributors"
+      ],
+      "minLength": 1,
+      "type": "string"
+    },
+    "beach": {
+      "$ref": "#/$defs/beach"
+    },
+    "bounds": {
+      "additionalProperties": false,
+      "description": "Authored pocket, e.g. Hastings 160x110 m: x[-80,80] z[-55,55]. Walk bounds may be tighter; colliders enforce the rest.",
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/range"
+        },
+        "z": {
+          "$ref": "#/$defs/range"
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ],
+      "type": "object"
+    },
+    "buckets": {
+      "items": {
+        "$ref": "#/$defs/bucket"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "caps": {
+      "additionalProperties": false,
+      "properties": {
+        "maxActiveEnemies": {
+          "maximum": 8,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxHecklers": {
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "silenceCasters": {
+          "description": "0 unless this district contains a measured silence arena (clear radius >=6 m, never lane/twitten/indoors). Hastings Zone 2 = 0; first arena is West Hill Q2.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "maxActiveEnemies",
+        "maxHecklers",
+        "silenceCasters"
+      ],
+      "type": "object"
+    },
+    "colliders": {
+      "items": {
+        "$ref": "#/$defs/collider"
+      },
+      "type": "array"
+    },
+    "doors": {
+      "items": {
+        "$ref": "#/$defs/door"
+      },
+      "type": "array"
+    },
+    "entry": {
+      "additionalProperties": false,
+      "properties": {
+        "viaGate": {
+          "description": "Must match a gates[].id. Landing is just inside that gate plane, never a proof spawn in the middle of the district.",
+          "type": "string"
+        },
+        "x": {
+          "type": "number"
+        },
+        "yaw": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "z",
+        "yaw",
+        "viaGate"
+      ],
+      "type": "object"
+    },
+    "gates": {
+      "items": {
+        "$ref": "#/$defs/gate"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "geometryMode": {
+      "default": "data-only",
+      "description": "Honesty field. 'playable-3d' only when full-pocket geometry is built, entry is at the authored gate, and swap report unwired=[] (see .md §3).",
+      "enum": [
+        "data-only",
+        "full-pocket-data+proof-pocket-3d-delegate",
+        "playable-3d"
+      ],
+      "type": "string"
+    },
+    "id": {
+      "examples": [
+        "hastings-old-town"
+      ],
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "identity": {
+      "additionalProperties": false,
+      "properties": {
+        "brief": {
+          "minLength": 20,
+          "type": "string"
+        },
+        "heroLandmark": {
+          "description": "The one silhouette that names the place with HUD hidden.",
+          "type": "string"
+        },
+        "materials": {
+          "description": "Local material kit, e.g. tarred weatherboard, flint, clay tile. Generic signs only, no logos/plates.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "type": "array"
+        },
+        "mustNotReuse": {
+          "description": "Identity kits from other places that must never appear here (e.g. Kent must not reuse Sussex net shops).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "screenshotTest": {
+          "description": "What a local must name from a HUD-hidden screenshot.",
+          "type": "string"
+        },
+        "supporting": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "brief",
+        "heroLandmark",
+        "supporting",
+        "materials",
+        "screenshotTest",
+        "mustNotReuse"
+      ],
+      "type": "object"
+    },
+    "interiors": {
+      "items": {
+        "$ref": "#/$defs/interior"
+      },
+      "type": "array"
+    },
+    "kits": {
+      "items": {
+        "$ref": "#/$defs/kitUse"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "landmarks": {
+      "items": {
+        "$ref": "#/$defs/landmark"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "liberation": {
+      "additionalProperties": false,
+      "properties": {
+        "greyLockedSubAreas": {
+          "description": "Forced grey regardless of owner state (Hastings: West/East Hill, cliff railway, Pier backdrop).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "owner": {
+          "description": "Single quest/save owner read live, e.g. 'CB28.state()'. District geometry never forks liberation state.",
+          "type": "string"
+        },
+        "values": {
+          "additionalProperties": false,
+          "properties": {
+            "contested": {
+              "const": 0.45
+            },
+            "freed": {
+              "const": 1
+            },
+            "grey": {
+              "const": 0
+            }
+          },
+          "required": [
+            "grey",
+            "contested",
+            "freed"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "owner",
+        "values",
+        "greyLockedSubAreas"
+      ],
+      "type": "object"
+    },
+    "name": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "perf": {
+      "$ref": "#/$defs/perf"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "silence": {
+      "$ref": "#/$defs/silence"
+    },
+    "spawns": {
+      "items": {
+        "$ref": "#/$defs/spawnPack"
+      },
+      "type": "array"
+    },
+    "streets": {
+      "items": {
+        "$ref": "#/$defs/street"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "subAreas": {
+      "additionalProperties": {
+        "$ref": "#/$defs/subArea"
+      },
+      "description": "Liberation unit. Colour returns per freed sub-area only; the next area stays grey.",
+      "minProperties": 1,
+      "type": "object"
+    },
+    "voice": {
+      "additionalProperties": false,
+      "properties": {
+        "notes": {
+          "type": "string"
+        },
+        "officialsRegion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "waypoints": {
+      "additionalProperties": false,
+      "properties": {
+        "edges": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "a": {
+                "type": "string"
+              },
+              "b": {
+                "type": "string"
+              },
+              "helperOk": {
+                "description": "False for twittens/lanes helpers must not route through (Dot routes via streets, never twittens).",
+                "type": "boolean"
+              },
+              "via": {
+                "description": "street id or 'open'",
+                "type": "string"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "via",
+              "helperOk"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "nodes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/point"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "type": "object"
+    },
+    "zone": {
+      "examples": [
+        "zone-2"
+      ],
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "zone",
+    "bounds",
+    "entry",
+    "identity",
+    "subAreas",
+    "streets",
+    "landmarks",
+    "gates",
+    "doors",
+    "interiors",
+    "beach",
+    "spawns",
+    "waypoints",
+    "colliders",
+    "kits",
+    "buckets",
+    "caps",
+    "perf",
+    "liberation",
+    "attribution"
+  ],
+  "title": "Crusade Britain playable 3D district (v61 template)",
+  "type": "object"
+}

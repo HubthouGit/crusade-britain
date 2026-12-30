@@ -641,3 +641,7 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 
 - 2026-12-30 Nox: ChatGPT G1 QA merged (3 identical uploads), v65 BeaconWireQA CB65 adapter, test-v65 16 PASS, G2 assigned ChatGPT, GitHub push. Live v59, hosting pending Neil.
 - 2026-12-30 Nox: merged ChatGPT G2 into v66, allocation rev5 pool split, G3 assigned, GitHub package push. Live v59 unchanged.
+
+## 2026-12-30 — Final save to GitHub (Neil: save everything and upload)
+
+- Final local build v66 EnemyVoice + all docs + allocation rev5 staged and pushed to HubthouGit/crusade-britain (docs/, game/, root start files). Live hosted game unchanged v59 ShortlistComplete; v66 hosting still needs Neil approval + A07 verdict. Excluded: sync metadata, licence-unverified art/, old build archive, X_POST.md.

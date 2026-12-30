@@ -111,3 +111,12 @@ ChatGPT/Gemini/Grok/Others: inactive unless Neil rebalances.
 - [ ] TOOLS_RESEARCH.md: re-verify touched categories; full check monthly
       and before any paid release.
 - [ ] Keep STATE.md/state.json/CHANGELOG.md/SESSION_LOG.md current.
+
+## v62 follow-ups (2026-12-30)
+- [ ] Neil A07 verdict on v62 DistrictManager (swap feel, HUD chip,
+      panel clutter) + hosting decision — built, not hosted, live v59.
+- [ ] Full-pocket Hastings geometry buckets (<=50k tris target) then
+      authored west-gate landing + registerDoors confirmFullPocket.
+- [ ] Spawn Hastings P1-P7 packs as actors (leash/trigger-gated,
+      heckler cap 2); route CBWire interval draws through CB62 gate.
+- [ ] 3D interior geometry for proof-pub/Vaults instances.

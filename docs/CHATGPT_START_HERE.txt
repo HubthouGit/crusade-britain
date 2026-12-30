@@ -4,8 +4,9 @@ Neil moved Grok's allocation and jobs to you, ChatGPT.
 You answer to Neil (boss, final word).
 Nox is head developer/integrator and merges returned work.
 
-ALLOCATION revision 4: Nox/team 35% - Claude 20% - ChatGPT 25% -
-OPEN POOL 20% - Grok 0% - Gemini 0% - others 0%. Total 100.
+ALLOCATION revision 5: Nox/team 35% - Claude 25% - ChatGPT 30% -
+Gemini 5% - Grok 5% - OPEN POOL 0% - others 0%. Total 100.
+(Neil split the 20% pool equally across Claude/ChatGPT/Gemini/Grok.)
 Machine-readable: docs/allocation.json. Protocol: docs/WORK_ALLOCATION.md
 (open adjustable pool: you may adjust, save, send back via Neil to Nox).
 
@@ -16,10 +17,11 @@ docs/LICENCES.md -> docs/CHANGELOG.md -> docs/SESSION_LOG.md
 
 YOUR JOBS (formerly Grok's, formerly Gemini's, in order, one claim at a time):
 G1 Beacon Wire QA: DONE, merged into v65 (docs/CHATGPT_G1_REVIEW.md). Do not redo.
-G2 Enemy Voice Data Pack: YOUR CLAIM NOW (see docs/CHATGPT_NEXT_WORK.md).
+G2 Enemy Voice: DONE, merged into v66 (docs/CHATGPT_G2_REVIEW.md).
+G3 Helper Voice Data Pack: YOUR CLAIM NOW (see docs/CHATGPT_NEXT_WORK.md).
 
-GAME FILE: game/Crusade_Britain_v65_BeaconWireQA.html (latest local,
-v64 + ChatGPT G1 fixes adapter CB65; live hosted remains v59 ShortlistComplete at
+GAME FILE: game/Crusade_Britain_v66_EnemyVoice.html (latest local,
+v65 + ChatGPT G2 enemy voice CB66 + allocation rev5; live hosted remains v59 ShortlistComplete at
 https://hubthougit.github.io/crusade-britain/ - hosting needs Neil approval).
 REPO: https://github.com/HubthouGit/crusade-britain
 

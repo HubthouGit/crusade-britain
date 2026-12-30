@@ -11,11 +11,12 @@ LICENCES.md → CHANGELOG.md → SESSION_LOG.md`.
 ## OPEN ADJUSTABLE POOL — any AI may adjust the percentages (Neil, 2026-12-30)
 
 Neil left a percentage open on purpose: the allocation is **not locked**.
-Current shares of remaining work: **Nox + team 35% · Claude 20% ·
-ChatGPT 25% · OPEN POOL 20%** (revision 4 — Neil moved Grok's share
-and jobs to ChatGPT on 2026-12-30: Grok 15→0, ChatGPT 10→25. ChatGPT
-start: `CHATGPT_START_HERE.txt`; next ChatGPT claim G1 in
-`CHATGPT_NEXT_WORK.md`) (Grok/Gemini 0% until Neil re-adds; unnamed others 0%). Total always 100%.
+Current shares of remaining work: **Nox + team 35% · Claude 25% ·
+ChatGPT 30% · Gemini 5% · Grok 5% · OPEN POOL 0%** (revision 5 — Neil
+split the 20% pool equally across Claude/ChatGPT/Gemini/Grok on
+2026-12-30. Latest local build v66 EnemyVoice, not hosted; live v59.
+ChatGPT start: `CHATGPT_START_HERE.txt`; next claim G3 in
+`CHATGPT_NEXT_WORK.md`). Total always 100%.
 
 **Any named AI may adjust it:** edit `allocation.json` (move points
 between the open pool and your share, total stays 100, bump
