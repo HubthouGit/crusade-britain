@@ -4,14 +4,16 @@
      (the core update returns early for enemies >=62m away, so no move, no
      timers, no telegraph progress) and restored exactly when Talk ends. The
      core re-activation code runs on active enemies near the hero, which is why
-     setting active=false does not work.
+     setting active=false does not work. Enemies that spawn AFTER the freeze
+     starts are parked on the next sync tick, so a late summon or reinforcement
+     cannot act mid-Talk either.
    - Silence (hero locked/grace or a silence telegraph in progress): other
      enemies' special timers are held above zero, so no second cast or summon
      can start. The casting enemy and hero Silence values are never written. */
 (function (root) {
   "use strict";
   var FAR = 1e5, INTRO_MS = 4300;
-  var S = { frozen: null, reason: null, introUntil: 0, freezes: 0, holds: 0 };
+  var S = { frozen: null, reason: null, introUntil: 0, freezes: 0, holds: 0, late: 0 };
 
   function enemies() { try { return root.CB18.enemies() || []; } catch (e) { return []; } }
   function hero() { try { return root.CB18.hero; } catch (e) { return null; } }
@@ -30,13 +32,18 @@
     return enemies().some(function (e) { return !e.dead && e.telegraph && e.telegraph.kind === "silence"; });
   }
 
+  // Park a single live enemy at the far sentinel. Skips dead enemies and any
+  // enemy already parked (x > FAR/2), so calling this repeatedly is safe.
+  function park(e) {
+    if (e.dead || e.x > FAR / 2) return;
+    S.frozen.push({ e: e, x: e.x, z: e.z });
+    e.x = FAR; e.z = FAR;
+    S.late++;
+  }
+
   function freeze(reason) {
     S.frozen = [];
-    enemies().forEach(function (e) {
-      if (e.dead || e.x > FAR / 2) return;
-      S.frozen.push({ e: e, x: e.x, z: e.z });
-      e.x = FAR; e.z = FAR;
-    });
+    enemies().forEach(park);
     S.reason = reason; S.freezes++;
   }
   function thaw() {
@@ -53,8 +60,11 @@
     var h2 = document.querySelector("#menu h2");
     if (h2 && /v7[45]/.test(h2.textContent)) h2.textContent = h2.textContent.replace(/v7[45]/, "v76");
     var r = talk();
-    if (r && !S.frozen) freeze(r);
-    else if (!r && S.frozen) thaw();
+    if (r) {
+      if (!S.frozen) freeze(r);
+      else enemies().forEach(park);   // catch enemies that spawned after the freeze started
+    }
+    else if (S.frozen) thaw();
     if (!S.frozen && silence()) {
       enemies().forEach(function (e) {
         if (!e.dead && !e.telegraph && e.special < 0.25) { e.special = 0.25; S.holds++; }
@@ -80,5 +90,5 @@
   var q = document.getElementById("qdlg");
   if (q && root.MutationObserver) new MutationObserver(sync).observe(q, { attributes: true, attributeFilter: ["style", "class"] });
   root.addEventListener("pagehide", thaw);
-  root.CBJ7 = { sync: sync, state: function () { return { frozen: !!S.frozen, reason: S.reason, freezes: S.freezes, holds: S.holds }; } };
+  root.CBJ7 = { sync: sync, state: function () { return { frozen: !!S.frozen, reason: S.reason, freezes: S.freezes, holds: S.holds, late: S.late }; } };
 })(window);

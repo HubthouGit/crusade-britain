@@ -33,6 +33,24 @@ try {
   check("hero HP unchanged during Talk", rest.hp === before.hp);
   check("thawed after Talk", await b.evaluate(`!CBJ7.state().frozen`));
 
+  // spawn-during-freeze: an enemy that appears mid-Talk must also be parked
+  await b.evaluate(setup);
+  await b.evaluate(talkOn); await sleep(300);
+  check("Talk freeze active before late spawn", await b.evaluate(`CBJ7.state().frozen&&CBJ7.state().reason==='talk'`));
+  // inject a brand-new enemy near the hero while the freeze is already active
+  await b.evaluate(`(()=>{const e={kind:'shambler',dead:false,active:true,x:CB18.hero.x+3,z:CB18.hero.z,homeX:CB18.hero.x+3,homeZ:CB18.hero.z,hp:36,maxHp:36,special:4,atk:0,telegraph:null,aggro:12,yaw:0};CB18.enemies().push(e);window.__late=e;window.__lateOrig={x:e.x,z:e.z};return true})()`);
+  await b.evaluate(`CBJ7.sync()`); await sleep(120);
+  check("enemy spawned during freeze is parked", await b.evaluate(`window.__late.x>5e4&&CBJ7.state().frozen`), JSON.stringify(await b.evaluate(`{x:window.__late.x,frozen:CBJ7.state().frozen}`)));
+  const lateSp1 = await b.evaluate(`window.__late.special`);
+  await sleep(1200);
+  const lateSp2 = await b.evaluate(`window.__late.special`);
+  check("late-spawned enemy timer held during freeze", lateSp2===lateSp1, `${lateSp1}->${lateSp2}`);
+  await b.evaluate(talkOff);
+  await b.until(`!CBJ7.state().frozen`, "thaw after late-spawn test");
+  const lateRest = await b.evaluate(`({x:window.__late.x,z:window.__late.z,ox:window.__lateOrig.x,oz:window.__lateOrig.z})`);
+  check("late-spawned enemy restored to spawn point on thaw", lateRest.x===lateRest.ox && lateRest.z===lateRest.oz, JSON.stringify(lateRest));
+  await b.evaluate(`window.__late.dead=true`); // remove from further tests
+
   // boss intro window
   await b.evaluate(setup);
   const bi = await b.evaluate(`(()=>{const r=CB66.bossIntro('queue_warden');return {r:r&&r.status,fr:CBJ7.state().frozen,why:CBJ7.state().reason}})()`);
