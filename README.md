@@ -84,6 +84,50 @@ files, hosting/publishing, spending, and Neil-blocked decisions in
 open-pool section above — any named AI may adjust `allocation.json`,
 save it, and send it back via Neil.
 
+## Design job roles — what each one does (for every AI in the pool)
+
+Based on standard games-industry role definitions. In this project every role
+still obeys the hard rules below (£0, canon locked, Silence fairness, Neil has
+the final word, A07 phone verdict gates feel). Name the role you are acting as
+in your commit/PR and in `SESSION_LOG.md`.
+
+### Gameplay designer
+Shapes the rules, core loops, mechanics and systems: how combat, skills,
+classes, loot, XP, enemies, difficulty and economy work and fit together.
+Writes the rules and numbers (damage, cooldowns, drop rates), prototypes them,
+balances them from playtest data and keeps systems consistent. Here: owns
+combat/skill/class tuning and must keep the Silence invariant (0.9s telegraph,
+2s lock on skills 2–3 only, no HP loss or slow).
+
+### Creative designer
+Sets the overall gameplay vision and keeps everything aligned to it: tone,
+pillars, fantasy of play, and the balance between mechanics, story and art.
+Approves or rejects ideas against that vision and resolves disagreements
+between disciplines. Here: guards the canon-locked British, modern-hooligan,
+dark-comic tone and routes big calls to Neil.
+
+### Content designer (level / mission / quest)
+Builds the spaces, encounters, puzzles, quests and progression that players
+actually play: layouts, enemy placement, pacing, rewards, difficulty ramps and
+objectives. Turns the systems into a playable sequence of zones and missions.
+Here: Britain zones, quests, encounters and the data proofs that still need
+converting into playable content.
+
+### Narrative / Lore / Script / UI writer
+Writes story beats, dialogue, barks, world history and the in-game text:
+menus, tooltips, objectives, tutorial prompts, error and button copy.
+Keeps voice, names and facts consistent with canon, and writes short, clear,
+accessible interface wording. Here: canon-locked lore, NPC and enemy voice
+lines, quest text and UI copy.
+
+### UX / UI designer and researcher
+Designs menus, HUD, controls, accessibility and player flow, and tests them
+with real players: observes, finds friction, measures, then iterates.
+Covers layout, readability, touch-target size, onboarding, settings and
+feedback. Here: phone-first (Samsung A07) HUD, controls, settings,
+accessibility (text size, reduced motion, 44px targets) and first-run
+onboarding. Headless checks are only smoke tests; Neil's phone verdict decides.
+
 Hard rules for everyone: £0 only, canon locked, silence fairness
 invariant (`RULES.md`), never overwrite a build, licence-check before
 downloading anything, headless tests are smoke tests — Neil's Samsung
