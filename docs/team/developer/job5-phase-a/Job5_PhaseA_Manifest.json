@@ -1,0 +1,12 @@
+{
+  "schema": "crusade-britain-texture-manifest-v1",
+  "base": "v70 FreeCoders",
+  "status": "planning-not-integrated",
+  "cellPixels": 256,
+  "atlasColumns": 4,
+  "atlasRows": 2,
+  "slots": ["brick", "stucco", "roof", "asphalt", "paving", "shingle", "wood", "hedge"],
+  "sourcePolicy": {"acceptedLicences": ["CC0-1.0"], "requireSourceURL": true, "requireAuthor": true, "requireLicenceURL": true, "requireDownloadedHash": true, "requireHumanVerification": true},
+  "fallback": "existing procedural atlas; no unverified replacement",
+  "assets": []
+}

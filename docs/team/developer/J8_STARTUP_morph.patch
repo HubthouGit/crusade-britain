@@ -1,0 +1,31 @@
+--- a/game/Crusade_Britain_v72_PhoneHUD.html
++++ b/game/Crusade_Britain_v72_PhoneHUD.html
+@@ -14326,7 +14326,9 @@
+         mat.vertexColors = true;
+         if (mat.color && mat.color.setRGB) mat.color.setRGB(1, 1, 1);
+         var mesh = template.clone();
+-        mesh.geometry = geometryFromArrays(template.geometry, l0);
++        var l0geo = geometryFromArrays(template.geometry, l0);
++        var placeholderGeo = l0geo ? null : new template.geometry.constructor();
++        mesh.geometry = l0geo || placeholderGeo;
+         mesh.material = mat;
+         mesh.position.set(0, 0, 0);
+         if (mesh.rotation) mesh.rotation.set(0, 0, 0);
+@@ -14343,7 +14345,8 @@
+         S.chunks.push({
+           mesh: mesh, cellX: bucket.cellX, cellZ: bucket.cellZ,
+           cellSize: bucket.cellSize, cls: bucket.cls,
+-          geos: [mesh.geometry,
++          placeholderGeo: placeholderGeo,
++          geos: [l0geo,
+                  geometryFromArrays(template.geometry, l1),
+                  geometryFromArrays(template.geometry, l2)],
+           tris: [l0.tris, l1.tris, l2.tris], band: 0,
+@@ -14419,6 +14422,7 @@
+       if (scene && chunk.mesh.parent === scene) scene.remove(chunk.mesh);
+       else if (chunk.mesh.parent) chunk.mesh.parent.remove(chunk.mesh);
+       chunk.geos.forEach(function (g) { if (g && g.dispose) g.dispose(); });
++      if (chunk.placeholderGeo && chunk.placeholderGeo.dispose) chunk.placeholderGeo.dispose();
+       if (chunk.mesh.material && chunk.mesh.material.dispose) chunk.mesh.material.dispose();
+     });
+     S.chunks = [];

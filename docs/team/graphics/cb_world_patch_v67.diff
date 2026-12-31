@@ -1,0 +1,135 @@
+--- /workspace/cb-repo/game/Crusade_Britain_v67_HUDTidy.html	2026-12-30 14:54:30.668554540 +0000
++++ cb_world_patch_on_v67.html	2026-12-30 15:10:36.766621592 +0000
+@@ -5821,39 +5821,82 @@
+  box(0,0.03,58.5,176,0.04,7,0x8a7c62);          /* shingle band */
+  /* ---- roads + pavements: [cx,cz,len,wid,vertical] ---- */
+  var ASPH=0x272d31,PAVE=0x9aa0a2,KERB=0xcac4b4,COBBLE=0x6a6e72;
++ var STREETS=[
++  [-5,-26,142,7.6,2.2,false,0],           /* Norman Road 12.0m total */
++  [0,42.5,156,9.2,2.6,false,0],           /* Grand Parade + prom */
++  [58,3,92,9.1,3.0,true,0],               /* London Road 15.1m total */
++  [10,8,62,6.2,1.3,true,0],               /* Warrior Sq west street */
++  [-47,7,60,4.6,1.1,true,COBBLE]          /* Mercatoria market lane */
++ ];
++ function spans(a,b,gaps){
++  var out=[[a,b]];
++  for(var gi=0;gi<gaps.length;gi++){
++   var g0=gaps[gi][0],g1=gaps[gi][1],nxt=[];
++   for(var oi=0;oi<out.length;oi++){
++    var s0=out[oi][0],s1=out[oi][1];
++    if(g1<=s0||g0>=s1){nxt.push([s0,s1]);continue;}
++    if(g0>s0+0.2)nxt.push([s0,g0]);
++    if(g1<s1-0.2)nxt.push([g1,s1]);
++   }
++   out=nxt;
++  }
++  return out;
++ }
++ function crossGaps(vert,tMin,tMax,pad){
++  var gaps=[];
++  for(var si=0;si<STREETS.length;si++){
++   var c=STREETS[si]; if(c[5]===vert)continue;
++   var cSpan0=(vert?c[0]:c[1])-c[2]/2,cSpan1=(vert?c[0]:c[1])+c[2]/2;
++   var cAxis=vert?c[1]:c[0],cHalf=c[3]/2+(pad||0);
++   if(tMax>cSpan0&&tMin<cSpan1)gaps.push([cAxis-cHalf,cAxis+cHalf]);
++  }
++  return gaps;
++ }
++ function inGap(v,gaps){
++  for(var i=0;i<gaps.length;i++)if(v>=gaps[i][0]&&v<=gaps[i][1])return true;
++  return false;
++ }
+  function street(cx,cz,len,roadW,paveW,vert,surface){
+-  var tot=roadW+paveW*2;
++  var dy=vert?-0.006:0; /* subtle y-offset on crossing roads stops z-fighting */
+   if(!vert){
++   var x0=cx-len/2,x1=cx+len/2;
+    box(cx,0.045,cz,len,0.05,roadW,surface||ASPH);
+-   box(cx,0.075,cz-roadW/2-paveW/2,len,0.11,paveW,PAVE);
+-   box(cx,0.075,cz+roadW/2+paveW/2,len,0.11,paveW,PAVE);
+-   box(cx,0.09,cz-roadW/2-0.09,len,0.14,0.18,KERB);
+-   box(cx,0.09,cz+roadW/2+0.09,len,0.14,0.18,KERB);
+-   mark(cx,cz-roadW/2+0.35,len,0.14,0xd8d2c0);mark(cx,cz+roadW/2-0.35,len,0.14,0xd8d2c0);
+-   for(var x=cx-len/2+3;x<cx+len/2-2;x+=6)mark(x,cz,2.6,0.22,0xf0e8d2);
+-   for(var d=cx-len/2+6;d<cx+len/2-4;d+=14){ /* drains + manholes */
+-    box(d,0.075,cz-roadW/2+0.55,0.9,0.03,0.5,0x14181c);
+-    box(d+7,0.075,cz+roadW/2-0.55,0.9,0.03,0.5,0x14181c);
+-    parts.push(["cyl",d+3.5,0.075,cz+((d/14)%2?1.4:-1.4),0.85,0.03,0.85,0,0x1c2126]);}
++   [-1,1].forEach(function(side){
++    var pz=cz+side*(roadW/2+paveW/2),kz=cz+side*(roadW/2+0.09),mz=cz+side*(roadW/2-0.35);
++    var pGaps=crossGaps(false,pz-paveW/2,pz+paveW/2,0.05);
++    spans(x0,x1,pGaps).forEach(function(s){box((s[0]+s[1])/2,0.075,pz,s[1]-s[0],0.11,paveW,PAVE);});
++    var kGaps=crossGaps(false,kz-0.12,kz+0.12,0.12);
++    spans(x0,x1,kGaps).forEach(function(s){box((s[0]+s[1])/2,0.09,kz,s[1]-s[0],0.14,0.18,KERB);});
++    var mGaps=crossGaps(false,mz-0.15,mz+0.15,0.35);
++    spans(x0,x1,mGaps).forEach(function(s){mark((s[0]+s[1])/2,mz,s[1]-s[0],0.14,0xd8d2c0);});
++   });
++   var cGaps=crossGaps(false,cz-0.5,cz+0.5,1.5);
++   for(var x=x0+3;x<x1-2;x+=6)if(!inGap(x,cGaps))mark(x,cz,2.6,0.22,0xf0e8d2);
++   for(var d=x0+6;d<x1-4;d+=14){ /* drains + manholes */
++    if(!inGap(d,cGaps))box(d,0.075,cz-roadW/2+0.55,0.9,0.03,0.5,0x14181c);
++    if(!inGap(d+7,cGaps))box(d+7,0.075,cz+roadW/2-0.55,0.9,0.03,0.5,0x14181c);
++    if(!inGap(d+3.5,cGaps))parts.push(["cyl",d+3.5,0.075,cz+((d/14)%2?1.4:-1.4),0.85,0.03,0.85,0,0x1c2126]);}
+   }else{
+-   box(cx,0.045,cz,roadW,0.05,len,surface||ASPH);
+-   box(cx-roadW/2-paveW/2,0.075,cz,paveW,0.11,len,PAVE);
+-   box(cx+roadW/2+paveW/2,0.075,cz,paveW,0.11,len,PAVE);
+-   box(cx-roadW/2-0.09,0.09,cz,0.18,0.14,len,KERB);
+-   box(cx+roadW/2+0.09,0.09,cz,0.18,0.14,len,KERB);
+-   mark(cx-roadW/2+0.35,cz,0.14,len,0xd8d2c0);mark(cx+roadW/2-0.35,cz,0.14,len,0xd8d2c0);
+-   for(var z=cz-len/2+3;z<cz+len/2-2;z+=6)mark(cx,z,0.22,2.6,0xf0e8d2);
+-   for(var e=cz-len/2+6;e<cz+len/2-4;e+=14){
+-    box(cx-roadW/2+0.55,0.075,e,0.5,0.03,0.9,0x14181c);
+-    box(cx+roadW/2-0.55,0.075,e+7,0.5,0.03,0.9,0x14181c);}
++   var z0=cz-len/2,z1=cz+len/2;
++   box(cx,0.045+dy,cz,roadW,0.05,len,surface||ASPH);
++   [-1,1].forEach(function(side){
++    var px=cx+side*(roadW/2+paveW/2),kx=cx+side*(roadW/2+0.09),mx=cx+side*(roadW/2-0.35);
++    var pGaps=crossGaps(true,px-paveW/2,px+paveW/2,0.05);
++    spans(z0,z1,pGaps).forEach(function(s){box(px,0.075+dy*0.5,(s[0]+s[1])/2,paveW,0.11,s[1]-s[0],PAVE);});
++    var kGaps=crossGaps(true,kx-0.12,kx+0.12,0.12);
++    spans(z0,z1,kGaps).forEach(function(s){box(kx,0.09+dy*0.5,(s[0]+s[1])/2,0.18,0.14,s[1]-s[0],KERB);});
++    var mGaps=crossGaps(true,mx-0.15,mx+0.15,0.35);
++    spans(z0,z1,mGaps).forEach(function(s){mark(mx,(s[0]+s[1])/2,0.14,s[1]-s[0],0xd8d2c0);});
++   });
++   var cGapsV=crossGaps(true,cx-0.5,cx+0.5,1.5);
++   for(var z=z0+3;z<z1-2;z+=6)if(!inGap(z,cGapsV))mark(cx,z,0.22,2.6,0xf0e8d2);
++   for(var e=z0+6;e<z1-4;e+=14){
++    if(!inGap(e,cGapsV))box(cx-roadW/2+0.55,0.075+dy,e,0.5,0.03,0.9,0x14181c);
++    if(!inGap(e+7,cGapsV))box(cx+roadW/2-0.55,0.075+dy,e+7,0.5,0.03,0.9,0x14181c);}
+   }
+  }
+  /* wider than v21 reading: carriageway fills corridor, pavements distinct */
+- street(-5,-26,142,7.6,2.2,false);        /* Norman Road 12.0m total */
+- street(0,42.5,156,9.2,2.6,false);        /* Grand Parade + prom */
+- street(58,3,92,9.1,3.0,true);            /* London Road 15.1m total */
+- street(10,8,62,6.2,1.3,true);            /* Warrior Sq west street */
+- street(-47,7,60,4.6,1.1,true,COBBLE);    /* Mercatoria market lane */
++ STREETS.forEach(function(s){street(s[0],s[1],s[2],s[3],s[4],s[5],s[6]||undefined);});
+  /* zebra crossings + dropped kerbs */
+  function zebraH(x,z,w){for(var i=-2;i<=2;i++)mark(x,z+i*(w/5),2.8,w/6.5,0xf2ecd8);
+   box(x,0.10,z-w/2-0.8,3.0,0.05,0.7,0xb8b2a2);box(x,0.10,z+w/2+0.8,3.0,0.05,0.7,0xb8b2a2);}
+@@ -19549,7 +19592,10 @@
+     if (m.userData && m.userData.cb29) return false;
+     var uni = { value: 1 };
+     uniforms.push(uni);
+-    m.onBeforeCompile = function (shader) {
++    var prevCompile = typeof m.onBeforeCompile === "function" ? m.onBeforeCompile : null;
++    var prevKey = typeof m.customProgramCacheKey === "function" ? m.customProgramCacheKey : null;
++    m.onBeforeCompile = function (shader, renderer) {
++      if (prevCompile) prevCompile.call(m, shader, renderer);
+       shader.uniforms.uCb29Amt = uni;
+       shader.vertexShader = VERT_HEAD + shader.vertexShader
+         .replace("#include <project_vertex>", VERT_BODY);
+@@ -19582,7 +19628,10 @@
+            "  diffuseColor.rgb *= mix(1.0, v * grime, uCb29Amt); }"].join("\n"));
+       }
+     };
+-    m.customProgramCacheKey = function () { return "cb29-" + kind; };
++    m.customProgramCacheKey = function () {
++      var pk = prevKey ? prevKey.call(m) : "";
++      return (pk ? pk + "+" : "") + "cb29-" + kind;
++    };
+     if (!m.userData) m.userData = {};
+     m.userData.cb29 = kind;
+     m.needsUpdate = true;

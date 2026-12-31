@@ -4,15 +4,13 @@
   "crossAIAllocation": {
     "date": "2026-12-30",
     "githubBundle": "refreshed locally 2026-12-30, not pushed; Neil approval needed to publish updated README/docs",
-    "inactiveUnlessNeilRebalances": [
-      "Others"
-    ],
+    "inactiveUnlessNeilRebalances": [],
     "lanes": {
       "Claude": "leftover pool C1 END London, C2 Hastings Town Hall Stronghold, C3 Kent hardening, C4 Act I packs, C5 counties, C6 Strongholds/puzzles/interiors/voice, C7 progression/onboarding/accessibility/save, C8 NG+/release/co-op, C9 QA/audit/licence",
       "Nox+team": "FRONT core + integration/merge + version minting + hosting gate"
     },
     "mergeProtocol": "Claude claims one chunk, returns file(s)+return block via Neil, Nox reviews vs RULES and grafts into new version (base untouched) or parks/rejects with reasons; hosting needs Neil approval",
-    "note": "Allocation rev 5 (2026-12-30): Nox/team 35, Claude 25, ChatGPT 30, Gemini 5, Grok 5, OPEN POOL 0, others 0, total 100. Neil split pool equally across Claude/ChatGPT/Gemini/Grok."
+    "note": "Allocation rev7 (2026-12-30): Shared Pool 100%, no fixed shares, nine named quota claimants max 20% claimed each: Nox/team, Claude, ChatGPT, Gemini, Grok, GitHub Copilot, Google Antigravity, Google Jules, OpenCode (free coders \u00a30 only, stop at free limit). Live v59 ShortlistComplete; latest review candidate v72 PhoneHUD is on the J16 review branch and is not hosted."
   },
   "direction": [
     "open districts + Stronghold instances + Beacon Phone/BeaconOS",
@@ -52,7 +50,7 @@
     "owner": "Nox team lanes A-E",
     "tests": "test-v48..v55 each 10 PASS/0 FAIL/0 errors"
   },
-  "latestLocalBuild": "slice/Crusade_Britain_v64_ChatGPTAllocation.html",
+  "latestLocalBuild": "game/Crusade_Britain_v72_PhoneHUD.html",
   "liveBuild": {
     "commit": "789c26be553ec23f50b17c45b8063c24fc99e606",
     "hostedSizeBytes": 2627808,
@@ -66,6 +64,7 @@
     "version": "v59"
   },
   "nextSteps": [
+    "Nox review v72 PhoneHUD; Neil A07 verdict must identify the tested build; hosting requires Neil approval",
     "Neil phone verdict on live v59 (A07 look/FPS/thermal, seamless doors, beach, Beacon Wire, pub, God Save phone music)",
     "Pass CLAUDE_N1_N6_REVIEW.md to Claude; map/beach/cast/geometry/save/audit fixes",
     "Progression cap/branches/charm + release A/B/C Neil decisions",
@@ -181,5 +180,26 @@
     ],
     "sizeBytes": 2795740,
     "tests": "test-v62 29 PASS / 0 FAIL / 0 errors; lane-a 24, interiors 50 PASS"
+  },
+  "v71": {
+    "base": "v70 untouched",
+    "build": "game/Crusade_Britain_v71_BeaconPhoneHUD.html",
+    "branch": "copilot/j16-v71-phone-graft",
+    "hosted": false,
+    "name": "BeaconPhoneHUD",
+    "phoneVerdict": "pending; Neil's reported A07 pass did not identify the tested build",
+    "review": "superseded by v72; v71 source has an inherited malformed HTML boundary, repaired only in previous test fixtures",
+    "tests": "17 phone HUD PASS / 0 FAIL; 33 HUD/caption/Silence PASS / 0 FAIL",
+    "theme": "Beacon Phone shortcuts including Shop/Resistance; Build app exposes existing build panel; floating Build and Resistance controls hidden; HUD-lite reference and J2 caption fix"
+  },
+  "v72": {
+    "base": "v71 untouched",
+    "build": "game/Crusade_Britain_v72_PhoneHUD.html",
+    "branch": "copilot/j16-v71-phone-graft",
+    "hosted": false,
+    "name": "PhoneHUD",
+    "phoneVerdict": "pending for v72",
+    "review": "Nox pending, PR #6",
+    "tests": "raw v72: 26 phone HUD PASS / 0 FAIL; 13 caption/Silence PASS / 0 FAIL"
   }
 }

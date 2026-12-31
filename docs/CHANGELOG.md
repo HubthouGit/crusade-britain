@@ -13,6 +13,17 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
   2 PASS / 0 FAIL. `node slice/packs/test-county-pack-runtime.mjs`:
   11 PASS / 0 FAIL. No existing build HTML changed, no version minted,
   no assets downloaded, and no build hosted.
+- **J16 v72 HUD correction (2026-12-30, PR #6; not hosted):** Based on unchanged v71, hides the Kent and contextual Dot launchers and Build dock button; Kent's existing phone icon and a gated Dot phone icon preserve access. The blue Packs, History+, 1066 and Town Hall launchers and left Old Town/Old Town 3D/Resistance launchers remain phone-only. Repairs the inherited malformed HTML boundary in the actual v72 file; prior v71 tests repaired only their fixture. `node tests/test-v72-phone-hud.mjs`: 26 PASS / 0 FAIL, including touch scroll and touch-dispatched shortcut actions and 740×360 / 915×412 / portrait checks. `node tests/test-v72-caption-overlap.mjs`: 13 PASS / 0 FAIL including Silence suppression. Nox review and v72 A07 verdict pending.
+
+- **J16 v71 Beacon Phone HUD (2026-12-30, [PR #6](https://github.com/HubthouGit/crusade-britain/pull/6); not hosted):** Based on untouched v70, adds the eight phone shortcuts including Shop and Resistance; the Build phone app opens the existing build panel, and standalone Build/Resistance buttons are hidden. Also integrates J2 caption-overlap CSS and compact HUD-lite styling based on Neil's selected bottom reference image. `node tests/test-hud-phone-shortcuts.mjs`: 17 PASS / 0 FAIL; `node tests/test-j2-caption-overlap.mjs`: 33 PASS / 0 FAIL across v69–v71, including in-build CSS and Silence checks. Screenshots: `hud-lite-v71-740x360.png`, `j2-v71-740x360.png`, `hud-phone-shortcuts-v71-740x360.png`. v70 remains unchanged. Nox review pending; Neil reports an A07 pass, but the tested build is unidentified, so no v71 device verification is claimed.
+
+- **Neil HUD follow-up — Beacon Phone shortcuts (2026-12-30, integration patch only):** Moved the Packs, Town Hall, History+, 1066 Trail, Old Town and Old Town 3D launch actions into the Beacon Phone home grid and hid the six standalone floating launchers. `node tests/test-hud-phone-shortcuts.mjs`: 12 PASS / 0 FAIL, including all destination API actions and phone re-render; screenshot `docs/team/qa/shots/hud-phone-shortcuts-740x360.png`. Overlay is ready for Nox to graft into a newly versioned build; v70 remains untouched and nothing was hosted.
+
+- **J2 v69/v70 HUD QA (2026-12-30, local QA patch; builds unchanged):** Headless Chrome/SwiftShader confirmed the v69/v70 CB69 caption collides with the heckle pill and Hastings panel at 740×360. Added `docs/team/developer/J2_CAPTION_OVERLAP_FIX.css` to move it to the top HUD lane; verifies zero intersections, portrait hiding and Silence suppression. `node tests/test-j2-caption-overlap.mjs`: 20 PASS / 0 FAIL. Screenshots under `docs/team/qa/shots/`. The two HTML builds are not modified; Nox must graft the CSS into a new version. Samsung A07 not tested.
+
+- **v68 SharedPool (2026-12-30, not hosted; live v59):** allocation rev6 reset — Shared Pool 100%, per-AI quota cap 20% claimed (Nox/Claude/ChatGPT/Gemini/Grok), note in Software Build.
+
+- **v67 HUDTidy (2026-12-30, not hosted; live v59):** Grok/Bot Team HUD tidy on v66 untouched — enemy caption bottom-centre, minimap 104x82 on short screens, Stade chip wording, v67 titles. test-v67 17 PASS/0 FAIL/0 errors; known caption overlaps PASS WITH RISKS, v68 fix proposed.
 
 - **v65 BeaconWireQA (2026-12-30, not hosted; live v59):** ChatGPT G1 QA merged; CB65 adapter explicit delivered/queued/duplicate status, idempotency, grey sentWhileDark, serious/finale suppression, London liberation gate, minTier/persisted worldReaction, extended validator (233 unique), rumour map. test-v65 16 PASS/0 FAIL/0 errors. Parody/helper-placement sign-offs still gated for Neil.
 
@@ -409,3 +420,5 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
 
 - 2026-12-30: allocation rev4 ChatGPT 25%/Grok 0% (Neil moved Grok's share/jobs to ChatGPT); v64 ChatGPTAllocation built on v63, not hosted, live v59.
 - v66 EnemyVoice (2026-12-30, unhosted): ChatGPT G2 graft CB66, allocation rev5 note. test-v66 17 PASS/0 FAIL.
+
+- 2026-12-30: allocation rev7 — Copilot, Antigravity, Jules, OpenCode added as free-coder Shared Pool quota claimants (pool 100%, cap 20% each, £0 stop-at-limit); README/AGENTS/WORK_ALLOCATION updated; v70 FreeCoders note build on v69, not hosted, live v68.

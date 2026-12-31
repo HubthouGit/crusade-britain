@@ -11,7 +11,30 @@ versions get silently reverted. Neil is boss; Nox integrates; every AI
 leaves progress in the pack (AGENTS.md protocol).
 
 
-## OPEN ADJUSTABLE POOL — Neil, 2026-12-30 (current percentages; supersedes fixed tables below)
+## SHARED POOL QUOTA rev7 — free coders added (Neil, 2026-12-30; current, supersedes rev6 list + open-pool table below)
+
+**Chain of command (Neil, 2026-12-30): Neil is boss; Nox is second-in-command. Every other AI in the pool asks Neil directly for permission — not Nox.** Nox coordinates, reviews and merges work Neil has approved; Nox does not grant permission in Neil's place. If Neil has not said yes, it is not approved.
+
+
+Gemini ran out of usage; Neil added every free Android coding option
+to the quota. **Shared Pool 100%, no fixed shares, max 20% claimed
+at a time per AI, total claimed ≤100%.** Nine named claimants:
+Nox/team, Claude, ChatGPT, Gemini, Grok, **GitHub Copilot** (Free:
+2,000 completions/month + limited chat/agent; small fixes/QA
+in-repo), **Google Antigravity** (free weekly agent quota),
+**Google Jules** (free ~15 tasks/day; async tasks), **OpenCode**
+(open-source, free models, no account). Free tiers checked Dec
+2026 and change without warning. **£0 only: stop at the free limit,
+never pay/add a card/start a converting trial.** Claim via Neil/Nox
+before starting, one active claim, claimed files only, return block
+via Neil, Nox merges; quota grants no canon/hosting/publishing/
+spending/version-minting rights. Full text:
+`ALLOCATION_REV7_FREE_CODERS.md`; machine-readable
+`allocation.json` revision 7.
+**Open jobs: `POOL_JOB_LIST.md`** — claim one job ID at a time.
+
+
+## OPEN ADJUSTABLE POOL (history — rev1–rev5; rev6 reset, rev7 above governs) — Neil, 2026-12-30 (current percentages; supersedes fixed tables below)
 
 Neil said: with the other-AI allocations in the reading, **leave a
 percentage open so any of them can adjust it, save the file, and send it
@@ -276,11 +299,46 @@ Estimates, not measurements — update with date and basis, never inflate.
 
 | Date | AI | Lane | Chunk | Files | Gate | Status |
 |---|---|---|---|---|---|---|
+| 2026-12-30 | GitHub Copilot (20% Shared Pool quota; Neil-approved) | FRONT / graphics | J8 — Potato-tier rendering budget | `docs/team/developer/J8*`, `tests/test-j8*`, handoff docs | Measured headless draw-call and triangle ledger; A07 verdict requested; base build untouched | partial; no graft recommended because the 40-call target still fails in sampled locations; startup morph fix patch + regression delivered for Nox review; Neil redirected to J9 |
+| 2026-12-30 | GitHub Copilot (20% Shared Pool quota; Neil-approved) | FRONT / interiors | J9 — real pub, Dot's home and church instances | `docs/team/developer/J9*`, `tests/test-j9*`, handoff docs | Brief fade per Neil; pocket-instance lifecycle/culling/save and exit; zero indoor Silence casters; no build overwrite | prototype headless lifecycle now passes after render isolation and culling-aware restore checks; not integrated or accepted; A07 pending |
+| 2026-12-30 | GitHub Copilot (20% Shared Pool quota; Neil-approved) | FRONT / graphics | Mood pass — blue-hour grade, wet-ground sheen and silhouette readability | `docs/team/developer/GRAPHICS_MOOD_PASS.js`, `tests/test-graphics-mood.mjs`, handoff docs | Global grade weather-only; per-area liberation remains local; preserve material/core hooks; v72 headless evidence plus visual and A07 gates | prototype; headless smoke passed, but local warmth, sheen, silhouette, combat and A07 checks remain unverified; see `docs/team/developer/GRAPHICS_MOOD_PASS.md` |
 | 2026-12-30 | Nox + team (25%, incl. integration) | FRONT | v26 framework proof → potato LOD, real CC0, Hastings Old Town | slice/v26–v27*, STATE/TODO | test-v26 tier subset green; Neil phone verdict | active |
+| 2026-12-30 | GitHub Copilot (10% Shared Pool quota; Neil-approved) | FRONT / HUD | J16 — v72 HUD correction from Neil's screenshot, based on v71 | `game/Crusade_Britain_v72_PhoneHUD.html`, v72 tests and screenshots | Exact v72 HTML: 26 phone/HUD + 13 caption/Silence checks PASS; v70 and v71 unchanged. Prior v71 checks used a repaired fixture. A07 verdict unspecified | PR #6 merged into main; not hosted; quota released |
 | 2026-12-30 | Claude (25%) | MIDDLE | Kent county pack spec + district data (first chunk of its 25%; reassigned from Grok, removed for the moment) | COUNTY_KENT.md, slice/packs/kent/ | identity brief + budgets + return block | delivered 2026-12-30, reviewed PARKED, then Neil signed off and Nox grafted Kent into v27 (live in v29); C3 hardening queued |
 | 2026-12-30 | Claude (leftover pool) | END | C1 London finale contracts worked backwards (was ChatGPT, not started; reallocated to Claude by Neil 2026-12-30) | ENDGAME_LONDON.md, slice/packs/london/ | fairness/canon contracts + return block | delivered 2026-12-30, reviewed + grafted into v31 (not hosted); see CLAUDE_C1_C9_REVIEW.md |
 | 2026-12-30 | Claude (leftover pool) | MIDDLE/cross | C2 Hastings Town Hall/Mayor Stronghold, then C3–C9 queue above (was Gemini/Others, not started; reallocated to Claude by Neil 2026-12-30) | STRONGHOLD_*.md, slice/packs/ | contracts/budgets + return block | C2 delivered + grafted v31; C3–C9 delivered as rough drafts, PARKED in claude-parked/ pending revision (review points 10–15) |
 | — | ChatGPT / Gemini / Grok / Others | — | superseded by OPEN ADJUSTABLE POOL above (Neil 2026-12-30): ChatGPT 10%, Gemini 15% (rev 2), open pool 20% any named AI may draw from by editing allocation.json and returning it via Neil; Grok 0% until Neil re-adds | allocation.json | total = 100, floors/caps in open-pool section | open |
+
+## Copilot helper queue — 2026-12-30
+
+Neil asked for all remaining pool jobs to be distributed as a queue within
+the existing limits. These are **planned internal assignments, not active
+claims**: Copilot's helpers are not separate pool AIs. Finish or pause the
+current mood pass before claiming the next job, verify its current status
+and file ownership, then claim and return one job at a time under rev7.
+Queued assignments do not start themselves or grant publishing, spending,
+canon, version-minting or other decision-gated authority.
+
+The active mood pass is distinct from **pool J10**, the character-model job
+in `POOL_JOB_LIST.md`; the shared label does not mean that job is done.
+
+| Order | Pool job | Planned lead and support | Gate / dependency |
+|---:|---|---|---|
+| 1 | J8 Potato LOD | J8 graphics developer; graphics QA | Resume partial work; measured budget and A07 verdict remain open. |
+| 2 | J9 interiors | J8 startup developer; graphics QA | Resume paused proof; fix reload visibility and preserve indoor Silence rule. Neil chose a brief fade. |
+| 3 | J7 enemy timer | J8 startup developer; graphics QA | Preserve Talk, boss-intro and Silence fairness. |
+| 4 | J1 enemy captions | J8 startup developer; graphics QA | Live barks, suppression, headless test and screenshot. |
+| 5 | J6 Beacon Wire gate | J8 startup developer; graphics QA | Suppression and seeded-bag tests. |
+| 6 | J4 Stade and morph guard | J8 graphics developer; J8 startup developer | Check existing partial J8 fix and current build before duplicating work. |
+| 7 | J10 character/NPC modelling | Graphics developer; graphics researcher and QA | Pool J10, not the current mood pass; licence, scale and budget gates. |
+| 8 | J3 helper voice data | J8 startup developer; graphics researcher | Validate data; canon remains locked and placements need Neil. |
+| 9 | J5 Hastings doors and actors | J8 startup developer; graphics QA | Check J9 integration and existing claims; Nox integrates. |
+| 10 | J11 county district pack | Graphics researcher and J8 startup developer | One county per claim; identity, attribution and Neil-gated choices. |
+| 11 | J12 Stronghold slice | J8 startup developer; graphics researcher and QA | Confirm the next location and relevant Neil decisions; fairness gates apply. |
+| 12 | J13 licence and drift audit | Graphics QA; graphics researcher | Evidence-based audit only; no build edits. |
+| 13 | J14 photo quest and map | J8 startup developer; graphics QA | No device-camera permission; scene-verified quests. |
+| 14 | J15 class kits | Graphics developer; graphics researcher and QA | **Blocked:** ask Neil the decisions flagged in `CLASS_WEAPONS_ARMOUR.md`. |
+| 15 | J16 phone shortcuts graft | Graphics QA for remaining evidence; Nox for integration | PR #6 merged the v72 correction; do not repeat the graft. A07 verdict remains open. |
 
 ## Return block additions for allocated chunks
 
@@ -298,3 +356,5 @@ Files touched outside claim: none / <list + why>
 | 2026-12-30 | GitHub Copilot / Claude lane | MIDDLE | C4 East Sussex Act I pack | COUNTY_EAST_SUSSEX_ACT1.md, slice/packs/east-sussex-act1/, slice/packs/county-pack-runtime.js | JSON parse, silence/door/budget validation, route gates, return block | delivered 2026-12-30; designed/data/runtime proof only, not grafted or hosted |
 | 2026-12-30 | GitHub Copilot / Claude lane | MIDDLE | C5 Shires/Midlands pack | COUNTY_SHIRE_MIDLANDS.md, slice/packs/shire-midlands/, slice/packs/county-pack-runtime.js | JSON parse, silence/door/budget validation, mayor/route contracts, return block | delivered 2026-12-30; designed/data/runtime proof only, not grafted or hosted |
 | 2026-12-30 | ChatGPT (25%, rev 4; was Grok, was Gemini) | MIDDLE/cross | **G1 Beacon Wire county notices QA** (next unstarted pack, assigned by Nox; audits L5's 233 notices, does not rewrite them; dialogue graft data not chosen — FRONT-owned/graft-ready) | returns QA_BEACON_WIRE_COUNTY_NOTICES.md via Neil; brief GEMINI_NEXT_CLAIM_G1.md | counts reconcile to 233, satire/canon/schema gates, apply-ready fix list | **active claim — ChatGPT to work, one claim at a time (reassigned Gemini→Grok→ChatGPT by Neil 2026-12-30)** |
+| 2026-12-30 | GitHub Copilot (10% Shared Pool quota) | FRONT / QA | J2 — headless v69/v70 test pass + caption overlap fixes (Neil-approved) | `tests/test-j2-caption-overlap.mjs`, `docs/team/developer/J2_CAPTION_OVERLAP_FIX.css`, `docs/team/qa/shots/j2-v{69,70}-740x360.png` | Delivered: 20 PASS / 0 FAIL across both builds; CSS patch separates caption from heckle/Hastings and hides it in portrait. Build HTML remains untouched for Nox to graft. |
+| 2026-12-30 | GitHub Copilot (10% Shared Pool quota) | FRONT / HUD | Neil follow-up — move Packs, Town Hall, History+, 1066, Old Town and Old Town 3D launchers into Beacon Phone | `docs/team/developer/HUD_PHONE_SHORTCUTS.js`, `tests/test-hud-phone-shortcuts.mjs`, `docs/team/qa/shots/hud-phone-shortcuts-740x360.png` | Delivered: 12 PASS / 0 FAIL; all six shortcuts render in phone home, each opens its existing destination, and no original floating launcher remains visible. Build HTML untouched for Nox to graft into a new version. |

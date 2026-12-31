@@ -20,6 +20,97 @@ too — especially failed sessions.
 - Docs updated: WORK_ALLOCATION, TODO, CHANGELOG, and this SESSION_LOG.
 - Next: Nox/team reviews/grafts the data and runtime only into a new base
   untouched build after Neil/Nox acceptance. Hosting remains Neil-gated.
+## 2026-12-30 — GitHub Copilot — J16 HUD correction from Neil's screenshot
+- Task: Neil showed Packs, History+, 1066 and other right-side launchers
+  covering attacks, and Old Town, Old Town 3D and armband controls over
+  the left direction control; all belong in the Beacon Phone.
+- Built: `game/Crusade_Britain_v72_PhoneHUD.html` derives from unchanged
+  v71. Existing phone shortcuts retain those actions. Hid the missed Kent
+  launcher and Build dock button; Kent already has a phone tile. Added a
+  Dot phone tile with the existing recruitment/proximity availability gate
+  and hid its contextual floating button. Repaired the malformed inherited
+  HTML boundary in v72 itself: earlier v71 tests had repaired only fixtures,
+  so their green results do not prove the unmodified v71 works.
+- Evidence: exact v72 source, without fixture rewrite:
+  `node tests/test-v72-phone-hud.mjs` **26 PASS / 0 FAIL**, including actual
+  touch dispatch for the content shortcuts, and 740×360, 915×412 and
+  portrait checks; `node tests/test-v72-caption-overlap.mjs` **13 PASS /
+  0 FAIL**, including Silence suppression. Screenshots:
+  `docs/team/qa/shots/hud-lite-v72-740x360.png` and
+  `docs/team/qa/shots/hud-phone-shortcuts-v72-740x360.png`.
+- Limits / handoff: Nox to review v72 instead of v71 in PR #6; neither build
+  hosted. A07 verdict on this exact build pending. Neil requested J7 next.
+
+## 2026-12-30 — GitHub Copilot — J16 v71 phone HUD follow-up
+- Task/approval: Neil asked to move Build and all tappable controls above the
+  left direction control into the Beacon Phone; Neil clarified this meant all
+  tappable controls in that position. Identified the lower-left clickable
+  control as the Resistance trust/armband pill. v70 remains untouched.
+- Built: Added a Resistance tile that invokes the existing armband toggle;
+  Build remains the existing Beacon Phone app and opens its existing panel.
+  Hid the floating Resistance pill and standalone Build button, leaving
+  movement and combat controls unchanged.
+- Evidence: `node tests/test-hud-phone-shortcuts.mjs` — **17 PASS / 0 FAIL**;
+  `node tests/test-j2-caption-overlap.mjs` — **33 PASS / 0 FAIL** across
+  v69–v71. Refreshed `docs/team/qa/shots/hud-phone-shortcuts-v71-740x360.png`.
+- Limits / handoff: Headless browser only; Samsung A07 result not verified
+  against v71. Submitted as PR #6 for Nox review. Not hosted; live remains v59.
+- Lane/claim: FRONT / HUD — J16 follow-up. Integration requested: Nox review
+  and integration; no hosting.
+
+## 2026-12-30 — GitHub Copilot — Neil HUD follow-up
+- Task/approval: Neil directed that the right-side blue launch buttons and
+  two lower-left Old Town buttons be moved into the game phone. Chain of
+  command remains Neil (final decision) → Nox (integrator/version owner) →
+  Copilot (co-producer). This is a graft-ready overlay; no version was minted,
+  no build HTML changed, and nothing was hosted.
+- Built: `docs/team/developer/HUD_PHONE_SHORTCUTS.js` adds six shortcut tiles
+  at the start of the Beacon Phone home grid: Packs, Town Hall, History+,
+  1066 Trail, Old Town, and Old Town 3D. The six original floating launchers
+  are hidden and removed from keyboard focus. Tiles call the existing module
+  APIs and close the phone before opening the destination. Existing game-phone
+  scroll handles the longer app grid.
+- Evidence: `node tests/test-hud-phone-shortcuts.mjs` — **12 PASS / 0 FAIL**
+  in headless Chrome/SwiftShader at 740×360. Verified all six tiles render
+  before the standard apps, floating launchers stay hidden, all six existing
+  destinations open, and tiles survive phone re-render. Screenshot:
+  `docs/team/qa/shots/hud-phone-shortcuts-740x360.png`.
+- Limits / handoff: Test fixture repairs the pre-existing stray body-text
+  fragment; that source issue remains outside this task. Visual/performance
+  verdict on Neil's Samsung A07 remains pending. Nox to review/graft the
+  overlay into a new build, then Neil makes the final phone verdict.
+- Lane/claim: FRONT / HUD — Neil follow-up (2026-12-30). Integration
+  requested: Nox graft into a new version and review; no hosting requested.
+  Files touched outside claim: none.
+
+## 2026-12-30 — GitHub Copilot — J2 v69/v70 caption QA
+- Task/claim: Neil selected J2 and approved progression; claimed one 10%
+  Shared Pool quota chunk. Test v69 StadeHUDQueue and v70 FreeCoders at
+  740×360; resolve heckle pill / Hastings panel caption overlap and portrait
+  risks. Only J2 test, CSS handoff, screenshots and this handoff documentation
+  changed; build HTML was not edited or overwritten.
+- Built: `tests/test-j2-caption-overlap.mjs` (Chrome CDP + SwiftShader,
+  applies the proposed CSS in an isolated test fixture),
+  `docs/team/developer/J2_CAPTION_OVERLAP_FIX.css`, and screenshots
+  `docs/team/qa/shots/j2-v69-740x360.png` /
+  `docs/team/qa/shots/j2-v70-740x360.png`.
+- Evidence: `node tests/test-j2-caption-overlap.mjs` — **20 PASS / 0 FAIL**
+  across both versions. Each build boots with CB69, retains its silence API
+  (v70 also retains CB70), and passes landscape caption visibility, zero
+  intersection with a displayed CB24 heckle warning and populated Hastings
+  panel, portrait caption hidden while the rotate gate is visible, and
+  automatic caption suppression/clear during Silence. The pre-fix fixture
+  overlaps both elements in both versions. Patch moves CB69 caption to the
+  top HUD lane at `top:76px`, bounded to the viewport, and keeps it hidden in
+  portrait; no text/timing or Silence logic changed.
+- Limit / follow-up: The checked-in v69/v70 HTML has a pre-existing stray
+  `</body>, either inlined...` fragment that displays following source text.
+  For isolated QA only, the test fixture wraps that fragment in a comment;
+  no build correction is included. CSS is a graft-ready proposal, not yet in a
+  game build. Need Nox to graft into a newly versioned build and rerun; Neil's
+  Samsung A07 visual/performance verdict remains outstanding. Nothing hosted.
+- Lane/claim: FRONT / QA — J2 (2026-12-30). Integration requested: graft CSS
+  into a new version, review-only handoff. Files touched outside claim: none.
 
 ## 2026-12-30 — Nox team — old pubs: Rested +5, sleep, drink
 - Task/ask: Neil — old pubs give a buff (+5 all stats) and you feel
@@ -662,3 +753,9 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 ## 2026-12-30 — Final save to GitHub (Neil: save everything and upload)
 
 - Final local build v66 EnemyVoice + all docs + allocation rev5 staged and pushed to HubthouGit/crusade-britain (docs/, game/, root start files). Live hosted game unchanged v59 ShortlistComplete; v66 hosting still needs Neil approval + A07 verdict. Excluded: sync metadata, licence-unverified art/, old build archive, X_POST.md.
+
+- 2026-12-30 Nox: verified Grok v67 zip (SHA256SUMS OK, main 0124f7c, diff 6 lines), merged slice/Crusade_Britain_v67_HUDTidy.html, test-v67 17 PASS, pushed 7 files to GitHub. Live v59 unchanged.
+
+- 2026-12-30 Nox: v67 GitHub push verified be814997; allocation rev6 Shared Pool reset, v68 SharedPool built, docs+GitHub updated. Live v59.
+
+- 2026-12-30 Nox: Neil added Copilot/Antigravity/Jules/OpenCode to quota (Gemini out of usage). Allocation rev7, ALLOCATION_REV7_FREE_CODERS.md, README/AGENTS/WORK_ALLOCATION/STATE updated, v70 FreeCoders built on v69, GitHub push. Live v68 unchanged.

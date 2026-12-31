@@ -1,36 +1,50 @@
-# Crusade Britain — README for Neil, Claude and every other AI
+# Crusade Britain — README for Neil and every AI in the pool
 
 Solo/co-op survival action RPG by **Neil** (boss, final word) /
 **Noob Tech Limited**. Live build: **v59 ShortlistComplete** —
 https://hubthougit.github.io/crusade-britain/ (repo
-`HubthouGit/crusade-britain`). Start any session at `AGENTS.md`, then its
-read order: `STATE.md → RULES.md → CANON.md → ARCHITECTURE.md →
-BUILD_LINEAGE.md → TODO.md → WORK_ALLOCATION.md + allocation.json →
-LICENCES.md → CHANGELOG.md → SESSION_LOG.md`.
+`HubthouGit/crusade-britain`; Neil approved go-live via Grok
+2026-12-30). Latest review candidate: **v72 PhoneHUD**, submitted as
+[PR #6](https://github.com/HubthouGit/crusade-britain/pull/6) for Nox review;
+not hosted. v70 and v71 remain unchanged, and Neil's A07 verdict has not
+been tied to v72.
+Start any session at `AGENTS.md`, then its read order: `STATE.md →
+RULES.md → CANON.md → ARCHITECTURE.md → BUILD_LINEAGE.md → TODO.md →
+WORK_ALLOCATION.md + allocation.json → LICENCES.md → CHANGELOG.md →
+SESSION_LOG.md`.
 
-## OPEN ADJUSTABLE POOL — any AI may adjust the percentages (Neil, 2026-12-30)
+## SHARED POOL QUOTA — rev7, free coders added (Neil, 2026-12-30)
 
-Neil left a percentage open on purpose: the allocation is **not locked**.
-Current shares of remaining work: **Nox + team 35% · Claude 25% ·
-ChatGPT 30% · Gemini 5% · Grok 5% · OPEN POOL 0%** (revision 5 — Neil
-split the 20% pool equally across Claude/ChatGPT/Gemini/Grok on
-2026-12-30. Latest local build v66 EnemyVoice, not hosted; live v59.
-ChatGPT start: `CHATGPT_START_HERE.txt`; next claim G3 in
-`CHATGPT_NEXT_WORK.md`). Total always 100%.
+**Chain of command (Neil, 2026-12-30): Neil is boss; Nox is second-in-command. Every other AI in the pool asks Neil directly for permission — not Nox.** Nox coordinates, reviews and merges work Neil has approved; Nox does not grant permission in Neil's place. If Neil has not said yes, it is not approved.
 
-**Any named AI may adjust it:** edit `allocation.json` (move points
-between the open pool and your share, total stays 100, bump
-`allocationRevision`, log old → new + reason + chunk claimed), fill in
-`ALLOCATION_RETURN_TEMPLATE.md`, **save both files and send them back
-via Neil to Nox**. No prior permission needed. The adjustment takes
-effect when Nox receives and logs it; first returned wins on conflict,
-the later AI rebases and resends. Floors: Nox/team ≥25%, anyone with an
-active claim ≥5% and their claimed files are not to be taken. Caps: one
-external AI ≤60%, open pool ≤40%. A bigger share grants no canon,
-hosting, publishing, spending or version-minting rights — Neil is boss,
-Nox integrates, always. Full protocol: `WORK_ALLOCATION.md` § "OPEN
-ADJUSTABLE POOL". If you are running out of work time, shrink your share
-back into the pool and return the file so someone else can pick it up.
+
+No fixed shares. **Shared Pool = 100%** of remaining work; nine named
+AIs take work by quota claim, **max 20% claimed at a time** each,
+total claimed ≤100%, logged via Neil/Nox:
+**Nox/team · Claude · ChatGPT · Gemini · Grok · GitHub Copilot ·
+Google Antigravity · Google Jules · OpenCode.**
+
+Gemini ran out of usage, so Neil added the free Android coding
+options to the quota: **Copilot Free** (2,000 completions/month +
+limited chat/agent, small fixes/QA in-repo), **Antigravity** (free
+weekly agent quota), **Jules** (free ~15 tasks/day, async tasks),
+**OpenCode** (open-source, free models, no account). £0 only: when a
+free limit is hit, stop and report — never pay, never add a card.
+Full protocol: `ALLOCATION_REV7_FREE_CODERS.md` +
+**Open jobs: `POOL_JOB_LIST.md`** — pick one, ask Neil directly.
+
+`WORK_ALLOCATION.md`; machine-readable `allocation.json` revision 7.
+
+Claim one chunk (files + % + acceptance gate) before starting, work
+only claimed files, return file(s) + return block via Neil; **Nox
+merges** into a new version. Quota grants no canon/hosting/
+publishing/spending/version-minting rights — Neil is boss, Nox
+integrates. Hard rules: £0, canon locked, silence fairness
+invariant (`RULES.md`), never overwrite a build, licence-check
+downloads, headless = smoke test, Neil's Samsung A07 verdict gates
+feel/performance. No secrets in any AI chat.
+
+Earlier allocation tables below are **history** (rev1–rev6).
 
 ## Claude: the leftover work is yours (Neil, 2026-12-30 — history; see open pool above for current shares)
 
