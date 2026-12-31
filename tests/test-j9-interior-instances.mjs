@@ -1,0 +1,219 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const game = process.env.CB_GAME_PATH;
+assert(game, "Set CB_GAME_PATH to the exact HTML build being tested");
+const source = path.resolve(game);
+readFileSync(source);
+const overlay = readFileSync(path.join(root, "docs/team/developer/J9_INTERIOR_INSTANCES.js"), "utf8");
+const profile = mkdtempSync(path.join(tmpdir(), "cb-j9-interior-"));
+let browser, socket, chromeStderr = "", step = "launch";
+const errors = [], consoleErrors = [];
+try {
+  browser = spawn(process.env.CHROME_BIN || "google-chrome", [
+    "--headless=new", "--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader",
+    "--enable-webgl", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader",
+    "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"
+  ], { stdio: ["ignore", "ignore", "pipe"], env: { ...process.env,
+    TMPDIR: profile, XDG_CACHE_HOME: profile, XDG_CONFIG_HOME: profile } });
+  browser.stderr.on("data", (chunk) => { chromeStderr = (chromeStderr + chunk).slice(-6000); });
+  let port;
+  for (let i = 0; i < 150 && !port; i++) {
+    try { [port] = readFileSync(path.join(profile, "DevToolsActivePort"), "utf8").trim().split("\n"); }
+    catch {
+      if (browser.exitCode !== null) throw new Error(`Chrome exited: ${browser.exitCode}`);
+      await delay(100);
+    }
+  }
+  assert(port, `Chrome DevTools did not start: ${chromeStderr}`);
+  const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+  const page = targets.find((target) => target.type === "page");
+  assert(page, "Chrome page not found");
+  socket = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    socket.addEventListener("open", resolve, { once: true });
+    socket.addEventListener("error", reject, { once: true });
+  });
+  let id = 0;
+  const pending = new Map();
+  socket.addEventListener("message", (event) => {
+    const message = JSON.parse(event.data);
+    if (message.method === "Runtime.exceptionThrown")
+      errors.push({ step, error: message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text });
+    if (message.method === "Runtime.consoleAPICalled" && message.params.type === "error")
+      consoleErrors.push({ step, error: message.params.args.map((a) => a.value ?? a.description).join(" ") });
+    const entry = pending.get(message.id);
+    if (entry) {
+      pending.delete(message.id);
+      clearTimeout(entry.timer);
+      if (message.error) entry.reject(new Error(message.error.message));
+      else entry.resolve(message.result);
+    }
+  });
+  function command(method, params = {}) {
+    return new Promise((resolve, reject) => {
+      const requestId = ++id;
+      const timer = setTimeout(() => {
+        pending.delete(requestId);
+        reject(new Error(`CDP timeout: ${method}`));
+      }, 30000);
+      pending.set(requestId, { resolve, reject, timer });
+      socket.send(JSON.stringify({ id: requestId, method, params }));
+    });
+  }
+  async function evaluate(expression) {
+    let result;
+    try {
+      result = await command("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+    } catch (error) {
+      throw new Error(`${error.message} evaluating ${expression.slice(0, 180)}`);
+    }
+    if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+    return result.result.value;
+  }
+  async function until(expression, label) {
+    for (let i = 0; i < 150; i++) {
+      if (await evaluate(expression)) return;
+      await delay(200);
+    }
+    throw new Error(`Timed out: ${label}`);
+  }
+  async function boot(url, width, height) {
+    await command("Emulation.setDeviceMetricsOverride", {
+      width, height, deviceScaleFactor: 1, mobile: true
+    });
+    await command("Page.navigate", { url });
+    await until(`location.href === ${JSON.stringify(url)} && document.readyState === "complete"`, "HTML load");
+    await until("!!(window.CB18 && window.CB19 && window.CBDistrictTemplate && window.CBInteriors && window.CB30Doors)", "game APIs");
+    await until("window.CB31InteriorProof && CB31InteriorProof.state.mounted", "J9 overlay");
+    await evaluate("document.getElementById('start').click()");
+    await until("CB18.state().started", "game start");
+  }
+  await command("Runtime.enable");
+  await command("Page.enable");
+  await command("Network.enable");
+  await command("Network.setBlockedURLs", { urls: ["http://*", "https://*"] });
+  await command("Page.addScriptToEvaluateOnNewDocument", { source: overlay });
+  const url = `${pathToFileURL(source).href}?tier=medium&j9-test=1`;
+  await boot(url, 740, 360);
+
+  step = "definition validation and district gate";
+  const initial = await evaluate(`(() => ({
+    validate: CB31InteriorProof.validate(),
+    zone: CBDistrictTemplate.state().activeId,
+    home: CB31InteriorProof.enter("j9-dot-home")
+  }))()`);
+  assert.equal(initial.validate.ok, true, JSON.stringify(initial.validate));
+  assert.equal(initial.zone, "zone1-st-leonards");
+  assert.equal(initial.home.ok, false, "Home must not open outside Hastings Old Town");
+  assert.equal(await evaluate("CBInteriors.current()"), null);
+
+  step = "home wary threshold and interior rendering";
+  const swap = await evaluate("CBDistrictTemplate.swapTo('hastings-old-town', null, Date.now() + 2000).ok");
+  assert.equal(swap, true, "Could not activate Hastings Old Town");
+  await evaluate("CB18.setHeroPos(-31.5, 14)");
+  const threshold = await evaluate("CB31InteriorProof.enter('j9-dot-home')");
+  assert.equal(threshold.ok, false);
+  assert.match(threshold.reason, /wary threshold/i);
+  const card = await evaluate(`(() => ({
+    width: document.getElementById('cb31-threshold').getBoundingClientRect().width,
+    buttons: [...document.querySelectorAll('#cb31-threshold button')].map(b => b.getBoundingClientRect().height)
+  }))()`);
+  assert.equal(card.buttons.length, 2);
+  assert(card.width <= 740);
+  assert(card.buttons.every((height) => height >= 44));
+  await evaluate("document.querySelector('#cb31-threshold [data-choice=enter]').click()");
+  await until("CB31InteriorProof.state.current === 'j9-dot-home' && CB31InteriorProof.state.rooms['j9-dot-home']?.visible", "home room entry");
+  await delay(400);
+  const inside = await evaluate(`(() => ({
+    manager: CBInteriors.current(),
+    room: CBInteriors.room(),
+    visibleMeshes: (() => { let n = 0; CB31InteriorProof.state.rooms['j9-dot-home'].traverse(o => { if (o.isMesh && o.visible) n++; }); return n; })(),
+    pausedEnemies: CB18.enemies().filter(e => !e.dead && e.active).length,
+    hiddenExterior: CB31InteriorProof.state.roots.filter(r => r.object.visible === false).length,
+    saved: !!localStorage.getItem('cb31-interior-instance-v1'),
+    fade: document.getElementById('cb31-fade').style.opacity,
+    cardWidth: document.getElementById('cb31-threshold').getBoundingClientRect().width,
+    cardButtonHeight: [...document.querySelectorAll('#cb31-threshold button')].map(b => b.getBoundingClientRect().height)
+  }))()`);
+  assert.equal(inside.manager, "j9-dot-home");
+  assert.equal(inside.room, "front-room");
+  assert(inside.visibleMeshes > 0, "Interior room has no visible 3D meshes");
+  assert.equal(inside.pausedEnemies, 0, "Enemies remain active indoors");
+  assert(inside.hiddenExterior > 0, "Exterior scene roots were not culled");
+  assert.equal(inside.saved, true, "Interior entry was not persisted");
+  assert.equal(inside.fade, "0", "Fade did not return to clear");
+  await evaluate("window.__j9Visibility = CB31InteriorProof.state.roots.map(r => [r.object, r.visible]); true");
+  const shot = await command("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+  const shotDir = process.env.CB_SCREENSHOT_DIR || path.join(root, "docs/team/qa/shots");
+  mkdirSync(shotDir, { recursive: true });
+  writeFileSync(path.join(shotDir, "j9-home-740x360.png"), Buffer.from(shot.data, "base64"), { flag: "wx" });
+
+  step = "interior exit and exact culling restoration";
+  await evaluate("CB31InteriorProof.exit()");
+  await until("CB31InteriorProof.state.current === null && CBInteriors.current() === null && !CB31InteriorProof.state.transition", "interior exit");
+  const visibilityMismatches = await evaluate(`window.__j9Visibility
+    .filter(([object, visible]) => object.visible !== visible)
+    .map(([object, visible]) => ({ uuid: object.uuid, name: object.name || object.type,
+      data: object.userData, children: object.children.length, expected: visible, actual: object.visible }))`);
+  assert.deepEqual(visibilityMismatches, [], "Exterior visibility was not restored exactly");
+  assert.equal(await evaluate("localStorage.getItem('cb31-interior-instance-v1')"), null);
+
+  step = "prepare persisted reload case";
+  await evaluate("CB31InteriorProof.state.swayed = true; CB18.setHeroPos(-31.5, 14); CB31InteriorProof.enter('j9-dot-home').ok");
+  await until("CB31InteriorProof.state.current === 'j9-dot-home' && CB31InteriorProof.state.rooms['j9-dot-home']?.visible", "second home entry");
+  await delay(400);
+
+  step = "reload and restore";
+  await boot(url, 915, 412);
+  await until("CB31InteriorProof.state.current === 'j9-dot-home' && CB31InteriorProof.state.rooms['j9-dot-home']?.visible", "saved interior restore");
+  await delay(350);
+  const restored = await evaluate(`({
+    district: CBDistrictTemplate.state().activeId,
+    inside: CBInteriors.current(),
+    visible: CB31InteriorProof.state.rooms['j9-dot-home'].visible,
+    saveErrors: CB31InteriorProof.state.errors
+  })`);
+  assert.equal(restored.district, "hastings-old-town");
+  assert.equal(restored.inside, "j9-dot-home");
+  assert.equal(restored.visible, true);
+  assert.deepEqual(restored.saveErrors, []);
+  const responsive = await evaluate(`({
+    width: document.getElementById('cb31-threshold').getBoundingClientRect().width,
+    fade: getComputedStyle(document.getElementById('cb31-fade')).transitionDuration
+  })`);
+  assert(responsive.width <= 915);
+  assert.match(responsive.fade, /0.16s/);
+
+  step = "exit and visibility restoration";
+  await evaluate("window.__j9Visibility = CB31InteriorProof.state.roots.map(r => [r.object, r.visible]); true");
+  await evaluate("CB31InteriorProof.exit()");
+  await until("CB31InteriorProof.state.current === null && CBInteriors.current() === null && !CB31InteriorProof.state.transition", "interior exit");
+  assert.equal(await evaluate("localStorage.getItem('cb31-interior-instance-v1')"), null);
+  const restoredVisibilityMismatches = await evaluate(`window.__j9Visibility
+    .filter(([object, visible]) => object.visible !== visible)
+    .map(([object, visible]) => ({ uuid: object.uuid, name: object.name || object.type,
+      data: object.userData, children: object.children.length, expected: visible, actual: object.visible }))`);
+  assert.deepEqual(restoredVisibilityMismatches, [], "Exterior visibility was not restored exactly");
+  assert.deepEqual(errors, [], "Browser page exceptions");
+  assert.deepEqual(consoleErrors, [], "Browser console errors");
+  console.log("PASS J9 definitions, Hastings gate, wary entry, procedural 3D room, culling, enemy pause, save/reload, fade, responsive sizing and exit");
+} catch (error) {
+  console.error(`FAIL ${step}: ${error.stack || error}`);
+  process.exitCode = 1;
+} finally {
+  console.log("Browser page errors:", JSON.stringify(errors));
+  console.log("Browser console errors:", JSON.stringify(consoleErrors));
+  socket?.close();
+  if (browser) {
+    browser.kill("SIGTERM");
+    await Promise.race([new Promise((resolve) => browser.once("close", resolve)), delay(3000)]);
+  }
+  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+}
