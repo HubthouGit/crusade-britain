@@ -6,6 +6,8 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
 ## Unreleased
 
+- **J1 enemy bark captions (2026-12-31, v73 EnemyBarkCaptions; not hosted):** Built from untouched v72 Mood and Startup Preview by appending `docs/team/developer/J1_ENEMY_BARK_CAPTIONS.js`. A chasing shambler, heckler or official now fires one CB66 faction bark, shown in the single CB69 caption slot; CB66 captions and the CB24 pill are rerouted into the same slot (no overlap). Barks are dropped and the queue cleared during Silence lock, grace or telegraph and during Talk Screen, Beacon Phone and cutscenes; Silence values are only read. `node tests/test-j1-bark-captions.mjs`: 18 PASS / 0 FAIL (3 runs); `test-j8-silence.mjs` on v73: 11 PASS. Screenshot `docs/team/qa/shots/j1-live-bark-740x360.png`. Not covered: serious beats outside Talk (e.g. Dot's Bell scene flag), finale, Samsung A07 verdict.
+
 - **C4/C5 county pack code and data (2026-12-30, designed-only; live
   v59):** East Sussex Act I and Shires/Midlands packs added with JSON
   contracts, a standalone `CBCountyPacks` runtime proof, and route/silence/

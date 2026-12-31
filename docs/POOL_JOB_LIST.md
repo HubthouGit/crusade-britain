@@ -16,7 +16,7 @@ overwrite a build, hosting needs Neil, A07 phone verdict gates feel.
 
 | ID | Job | Good for | Quota | Acceptance gate |
 |---|---|---|---:|---|
-| J1 | Route live CB66/CB24 enemy barks into CB69 caption queue (captions currently API-only) | Copilot, Jules, OpenCode | 10% | Barks caption in-game, silence/serious suppression held, headless test + screenshot |
+| J1 | ~~Route live CB66/CB24 enemy barks into CB69 caption queue~~ — DELIVERED 2026-12-31 as v73 EnemyBarkCaptions (PR for Nox review; not hosted; A07 verdict pending) | Copilot | 10% | 18 headless checks PASS, screenshot `j1-live-bark-740x360.png` |
 | J3 | G3 Helper Voice Data Pack (helper barks/dialogue data, like G2 enemy pack) | ChatGPT, Claude, Gemini | 15% | JSON validator pass, regional voice, no canon change, serious beats plain |
 | J4 | Apply Stade recipe data + morphAttributes guard in-game (currently data/helper only) | Jules, OpenCode, Copilot | 10% | Visible Stade identity, Potato tier no morph crash, budgets stated |
 | J5 | Hastings full-pocket doors + spawn actors wiring (data exists, unwired) | Claude, Grok, Antigravity | 20% | Seamless doors no bottom prompt, spawns in district, silence held |
