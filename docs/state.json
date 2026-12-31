@@ -202,5 +202,13 @@
     "phoneVerdict": "pending for v72",
     "review": "Nox pending, PR #6",
     "tests": "raw v72: 26 phone HUD PASS / 0 FAIL; 13 caption/Silence PASS / 0 FAIL"
+  },
+  "v73": {
+    "build": "game/Crusade_Britain_v73_EnemyBarkCaptions.html",
+    "base": "v72 MoodStartup_Preview (untouched)",
+    "job": "J1",
+    "hosted": false,
+    "phoneVerdict": "pending for v73",
+    "tests": "test-j1-bark-captions 18 PASS / 0 FAIL; test-j8-silence 11 PASS"
   }
 }
