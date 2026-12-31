@@ -299,12 +299,47 @@ Estimates, not measurements — update with date and basis, never inflate.
 
 | Date | AI | Lane | Chunk | Files | Gate | Status |
 |---|---|---|---|---|---|---|
+| 2026-12-30 | GitHub Copilot (20% Shared Pool quota; Neil-approved) | FRONT / graphics | J8 — Potato-tier rendering budget | `docs/team/developer/J8*`, `tests/test-j8*`, handoff docs | Measured headless draw-call and triangle ledger; A07 verdict requested; base build untouched | partial; no graft recommended because the 40-call target still fails in sampled locations; startup morph fix patch + regression delivered for Nox review; Neil redirected to J9 |
+| 2026-12-30 | GitHub Copilot (20% Shared Pool quota; Neil-approved) | FRONT / interiors | J9 — real pub, Dot's home and church instances | `docs/team/developer/J9*`, `tests/test-j9*`, handoff docs | Brief fade per Neil; pocket-instance lifecycle/culling/save and exit; zero indoor Silence casters; no build overwrite | prototype headless lifecycle now passes after render isolation and culling-aware restore checks; not integrated or accepted; A07 pending |
+| 2026-12-30 | GitHub Copilot (20% Shared Pool quota; Neil-approved) | FRONT / graphics | Mood pass — blue-hour grade, wet-ground sheen and silhouette readability | `docs/team/developer/GRAPHICS_MOOD_PASS.js`, `tests/test-graphics-mood.mjs`, handoff docs | Global grade weather-only; per-area liberation remains local; preserve material/core hooks; v72 headless evidence plus visual and A07 gates | prototype; headless smoke passed, but local warmth, sheen, silhouette, combat and A07 checks remain unverified; see `docs/team/developer/GRAPHICS_MOOD_PASS.md` |
 | 2026-12-30 | Nox + team (25%, incl. integration) | FRONT | v26 framework proof → potato LOD, real CC0, Hastings Old Town | slice/v26–v27*, STATE/TODO | test-v26 tier subset green; Neil phone verdict | active |
 | 2026-12-30 | GitHub Copilot (5% Shared Pool quota) | QA / cross-doc | J13 — licence register, credits accuracy, and documentation-drift audit | `docs/WORK_ALLOCATION.md`, `docs/J13_QA_AUDIT.md`, `docs/CHANGELOG.md`, `docs/SESSION_LOG.md` | Evidence-based audit report; no build edits | delivered 2026-12-30; 5% quota released |
+| 2026-12-30 | GitHub Copilot (10% Shared Pool quota; Neil-approved) | FRONT / HUD | J16 — v72 HUD correction from Neil's screenshot, based on v71 | `game/Crusade_Britain_v72_PhoneHUD.html`, v72 tests and screenshots | Exact v72 HTML: 26 phone/HUD + 13 caption/Silence checks PASS; v70 and v71 unchanged. Prior v71 checks used a repaired fixture. A07 verdict unspecified | PR #6 merged into main; not hosted; quota released |
 | 2026-12-30 | Claude (25%) | MIDDLE | Kent county pack spec + district data (first chunk of its 25%; reassigned from Grok, removed for the moment) | COUNTY_KENT.md, slice/packs/kent/ | identity brief + budgets + return block | delivered 2026-12-30, reviewed PARKED, then Neil signed off and Nox grafted Kent into v27 (live in v29); C3 hardening queued |
 | 2026-12-30 | Claude (leftover pool) | END | C1 London finale contracts worked backwards (was ChatGPT, not started; reallocated to Claude by Neil 2026-12-30) | ENDGAME_LONDON.md, slice/packs/london/ | fairness/canon contracts + return block | delivered 2026-12-30, reviewed + grafted into v31 (not hosted); see CLAUDE_C1_C9_REVIEW.md |
 | 2026-12-30 | Claude (leftover pool) | MIDDLE/cross | C2 Hastings Town Hall/Mayor Stronghold, then C3–C9 queue above (was Gemini/Others, not started; reallocated to Claude by Neil 2026-12-30) | STRONGHOLD_*.md, slice/packs/ | contracts/budgets + return block | C2 delivered + grafted v31; C3–C9 delivered as rough drafts, PARKED in claude-parked/ pending revision (review points 10–15) |
 | — | ChatGPT / Gemini / Grok / Others | — | superseded by OPEN ADJUSTABLE POOL above (Neil 2026-12-30): ChatGPT 10%, Gemini 15% (rev 2), open pool 20% any named AI may draw from by editing allocation.json and returning it via Neil; Grok 0% until Neil re-adds | allocation.json | total = 100, floors/caps in open-pool section | open |
+
+## Copilot helper queue — 2026-12-30
+
+Neil asked for all remaining pool jobs to be distributed as a queue within
+the existing limits. These are **planned internal assignments, not active
+claims**: Copilot's helpers are not separate pool AIs. Finish or pause the
+current mood pass before claiming the next job, verify its current status
+and file ownership, then claim and return one job at a time under rev7.
+Queued assignments do not start themselves or grant publishing, spending,
+canon, version-minting or other decision-gated authority.
+
+The active mood pass is distinct from **pool J10**, the character-model job
+in `POOL_JOB_LIST.md`; the shared label does not mean that job is done.
+
+| Order | Pool job | Planned lead and support | Gate / dependency |
+|---:|---|---|---|
+| 1 | J8 Potato LOD | J8 graphics developer; graphics QA | Resume partial work; measured budget and A07 verdict remain open. |
+| 2 | J9 interiors | J8 startup developer; graphics QA | Resume paused proof; fix reload visibility and preserve indoor Silence rule. Neil chose a brief fade. |
+| 3 | J7 enemy timer | J8 startup developer; graphics QA | Preserve Talk, boss-intro and Silence fairness. |
+| 4 | J1 enemy captions | J8 startup developer; graphics QA | Live barks, suppression, headless test and screenshot. |
+| 5 | J6 Beacon Wire gate | J8 startup developer; graphics QA | Suppression and seeded-bag tests. |
+| 6 | J4 Stade and morph guard | J8 graphics developer; J8 startup developer | Check existing partial J8 fix and current build before duplicating work. |
+| 7 | J10 character/NPC modelling | Graphics developer; graphics researcher and QA | Pool J10, not the current mood pass; licence, scale and budget gates. |
+| 8 | J3 helper voice data | J8 startup developer; graphics researcher | Validate data; canon remains locked and placements need Neil. |
+| 9 | J5 Hastings doors and actors | J8 startup developer; graphics QA | Check J9 integration and existing claims; Nox integrates. |
+| 10 | J11 county district pack | Graphics researcher and J8 startup developer | One county per claim; identity, attribution and Neil-gated choices. |
+| 11 | J12 Stronghold slice | J8 startup developer; graphics researcher and QA | Confirm the next location and relevant Neil decisions; fairness gates apply. |
+| 12 | J13 licence and drift audit | Graphics QA; graphics researcher | Evidence-based audit only; no build edits. |
+| 13 | J14 photo quest and map | J8 startup developer; graphics QA | No device-camera permission; scene-verified quests. |
+| 14 | J15 class kits | Graphics developer; graphics researcher and QA | **Blocked:** ask Neil the decisions flagged in `CLASS_WEAPONS_ARMOUR.md`. |
+| 15 | J16 phone shortcuts graft | Graphics QA for remaining evidence; Nox for integration | PR #6 merged the v72 correction; do not repeat the graft. A07 verdict remains open. |
 
 ## Return block additions for allocated chunks
 
