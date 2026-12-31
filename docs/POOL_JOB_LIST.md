@@ -21,7 +21,7 @@ overwrite a build, hosting needs Neil, A07 phone verdict gates feel.
 | J4 | Apply Stade recipe data + morphAttributes guard in-game (currently data/helper only) | Jules, OpenCode, Copilot | 10% | Visible Stade identity, Potato tier no morph crash, budgets stated |
 | J5 | Hastings full-pocket doors + spawn actors wiring (data exists, unwired) | Claude, Grok, Antigravity | 20% | Seamless doors no bottom prompt, spawns in district, silence held |
 | J6 | Route v47 Beacon Wire timer through CB62/CB65 gate (suppression/caps) | Copilot, Jules | 10% | No Wire pop-ups in combat/Talk/silence/serious, seeded bag tests |
-| J7 | Enemy timer reactivation between watcher polls — fix + regression | OpenCode, Copilot | 5% | No enemy acts during Talk/boss intro/silence telegraph |
+| J7 | ~~Enemy timer reactivation between watcher polls — fix + regression~~ — DELIVERED 2026-12-31 as v76 EnemyFreeze (PR; not hosted) | OpenCode, Copilot | 5% | No enemy acts during Talk/boss intro/silence telegraph |
 | J8 | Potato tier LOD: get ≤40 draw calls / ≤60k tris (currently ~55/~124k) | Grok, Claude, Antigravity | 20% | Measured headless ledger in budget, A07 verdict requested |
 | J9 | Interior instance proof: pub/Dot's home/church as real instances (fade policy = Neil decision first) | Claude, ChatGPT | 20% | Ask Neil fade policy first; seamless surface, zero indoor silence casters |
 | J10 | Character/NPC modelling next rung: named helper (Dot) skinned model + enemy family | Grok, Gemini, Antigravity | 20% | Rounded, true-metre, screenshots, licence-logged, budgets |

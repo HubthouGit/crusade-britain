@@ -5,7 +5,7 @@ import { open } from "./lib/cdp-game.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const game = process.env.CB_GAME_PATH ? path.resolve(process.env.CB_GAME_PATH)
-  : path.join(root, "game/Crusade_Britain_v75_CleanTitle.html");
+  : path.join(root, "game/Crusade_Britain_v76_EnemyFreeze.html");
 const shots = path.join(root, "docs/team/qa/shots");
 mkdirSync(shots, { recursive: true });
 let pass = 0, fail = 0;
@@ -24,7 +24,7 @@ for (const [w, h] of [[740, 360], [915, 412]]) {
   const b = await open(game, w, h, { start: false });
   try {
     await b.until("!!(window.CBUX1&&document.getElementById('cbux-title-btn'))", "UX overlay");
-    check(`[${w}x${h}] title version line is current`, await b.evaluate(`document.querySelector('#menu h2').textContent.includes('v75')`));
+    check(`[${w}x${h}] title version line is current`, await b.evaluate(`document.querySelector('#menu h2').textContent.includes('${process.env.CB_EXPECT_VER || "v76"}')`));
     check(`[${w}x${h}] title has How to play & Settings button >=44px`, await b.evaluate(`(()=>{const r=document.getElementById('cbux-title-btn').getBoundingClientRect();return r.height>=44&&r.width>=44})()`));
     await new Promise(r => setTimeout(r, 400));
     const over = await b.evaluate(`(()=>{const cards=[...document.querySelectorAll('#menu .classRow > *, #menu h1, #menu h2, #start, #cbux-title-btn')];
