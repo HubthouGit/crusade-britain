@@ -759,3 +759,27 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 - 2026-12-30 Nox: v67 GitHub push verified be814997; allocation rev6 Shared Pool reset, v68 SharedPool built, docs+GitHub updated. Live v59.
 
 - 2026-12-30 Nox: Neil added Copilot/Antigravity/Jules/OpenCode to quota (Gemini out of usage). Allocation rev7, ALLOCATION_REV7_FREE_CODERS.md, README/AGENTS/WORK_ALLOCATION/STATE updated, v70 FreeCoders built on v69, GitHub push. Live v68 unchanged.
+
+## J13 licence, credits, and documentation audit — 2026-12-30
+
+- Claimed J13 at 5% Shared Pool quota with Neil's approval. Scope:
+  `docs/J13_QA_AUDIT.md`, `docs/WORK_ALLOCATION.md`,
+  `docs/CHANGELOG.md`, and this log. No game build or asset edits.
+- Audited `origin/main` revision `3876403`. Findings filed with repository
+  evidence: the v70 visible Software Build panel still labels itself v47
+  and is not wired to the newer CB58 credits dataset; build-status sources
+  conflict (root README/job list/session log report live v68 and latest
+  v70, while STATE/state.json/docs README/TODO retain v59–v68-era values);
+  J2 is marked merged in the pool list but still looks pending in CHANGELOG
+  and WORK_ALLOCATION; and LICENCES.md points to `slice/` provenance files
+  absent from the tracked tree.
+- Required 100STYLE CC BY 4.0, game-icons.net CC BY 3.0, and OpenStreetMap
+  ODbL credits are present in v70 text. Explicit source records could not be
+  independently reviewed because the linked `slice/` files are untracked.
+- Checks: `allocation.json` valid at revision 7 with shares totaling 100;
+  `state.json` parses but is stale against current handoff documents.
+  No game tests, external licence research, asset downloads, browser
+  rendering verification, or Samsung A07 test run. No build edits.
+- J13 delivered; 5% quota released. Recommended follow-up: Nox reconciles
+  the status records and wires current credits into the v71 phone view as
+  part of J16.
