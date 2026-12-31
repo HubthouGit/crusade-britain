@@ -1,44 +1,70 @@
-# Crusade Britain QA runner
+# QA Runner
 
-This is for Nox and her team. Ask CB Tester if anything is unclear; you don't need to change the tests yourselves.
+Runs the Crusade Britain headless QA suite against a build file. This is for
+Nox and her team — run it to check a new build before handoff.
 
 ## What it does
 
-`run_qa.sh` starts CB Tester's QA suite. It checks that Node.js is available, and Playwright too if the suite uses it. Then it passes your arguments to the suite, returns the suite's own exit code, and tells you where the report was saved. It contains no separate game tests and installs nothing (£0).
+`run_qa.sh` runs the repo's own CDP-based test suite in `tests/` (every
+`tests/test-*.mjs` file) against a build you specify. It:
 
-The suite belongs to CB Tester. Exit codes and the JSON report schema are documented in CB Tester's suite README: `/workspace/cb-qa-suite/README.md`. A missing or unusable suite, or a missing dependency, makes this wrapper exit with code 2.
+1. Checks that Node.js (22+) is available.
+2. Checks that a Chrome/Chromium binary is on `PATH` (or `$CHROME_BIN`).
+3. Points the suite at your build file via `CB_GAME_PATH`.
+4. Runs the full suite (or just the smoke test with `--quick`) and returns
+   the suite's own exit code.
 
-## How to run it
+It installs nothing and spends nothing (£0). The tests use only Node.js
+built-ins; a local Chrome/Chromium drives the game via the CDP harness in
+`tests/lib/cdp-game.mjs`. There is no external suite or third-party
+dependency to fetch.
 
-From the root of the repository (`/workspace/cb-repo`), after creating your new version:
+## Usage
 
-```bash
-tools/qa/run_qa.sh game/NEW.html --baseline game/PREVIOUS.html
+From the root of the repository:
+
+```
+docs/team/developer/qa-runner/run_qa.sh game/Crusade_Britain_v76_EnemyFreeze.html
 ```
 
-Replace those names with the real files. For example, to compare v67 with v66:
+Add `--quick` to run only the live-build smoke test:
 
-```bash
-tools/qa/run_qa.sh game/Crusade_Britain_v67_HUDTidy.html --baseline game/Crusade_Britain_v66_EnemyVoice.html --quick
+```
+docs/team/developer/qa-runner/run_qa.sh index.html --quick
 ```
 
-`--quick` asks the suite for a shorter run. Use the full run without `--quick` before handing off a version. A copy of the script is in `/workspace/cb-qa-runner/run_qa.sh`; if you change one, update the other.
+### Options
 
-The default suite is `/workspace/cb-qa-suite/run.cjs`. To use the suite from another location, set `CB_QA_SUITE`:
+- `<build.html>` — the build file to test (required). Any file the
+  `tests/` harness can load via `file://` works.
+- `--quick` — run only `tests/test-v75-live-smoke.mjs` instead of the full
+  suite. Faster; use it for a quick sanity check after a build.
+- `--baseline <older.html>` — accepted for compatibility but ignored; this
+  harness has no baseline-diff mode.
 
-```bash
-CB_QA_SUITE=/path/to/run.cjs tools/qa/run_qa.sh game/NEW.html --baseline game/PREVIOUS.html
+## Environment
+
+- `CHROME_BIN` — path to the Chrome/Chromium binary. Defaults to
+  `google-chrome`. Set it if Chrome lives elsewhere:
+  `CHROME_BIN=/usr/bin/chromium-browser docs/team/developer/qa-runner/run_qa.sh index.html`
+- `CB_GAME_PATH` — set automatically by the script to your `<build.html>`.
+  You can also set it yourself to override which file the tests target.
+
+## Exit codes
+
+- `0` — all tests passed.
+- non-zero — one or more tests failed (the suite's own exit code is passed
+  through). A missing Node, Node < 22, or missing Chrome exits with code 2.
+
+## Running the suite directly
+
+You can skip the wrapper and run the harness yourself:
+
+```
+npm test                       # full suite (all tests/test-*.mjs)
+npm run test:smoke             # live-build smoke test only
+node tests/test-j7-freeze.mjs  # a single test
 ```
 
-The wrapper looks for report paths in the suite's output and for changed report files in common locations. If it can't find one, open the suite output or CB Tester's README.
-
-## Version workflow
-
-1. Copy the base to a **new** version file. Never overwrite an existing build.
-2. Apply the approved patches to the new file.
-3. Run `tools/qa/run_qa.sh new.html --baseline previous.html` with the actual paths.
-4. Fix problems and rerun until the result is green. If a frozen test build needs a fix, make another new version.
-5. Before finalising or uploading, update `README.md`, `docs/CHANGELOG.md`, `docs/STATE.md`, `docs/TODO.md` and `docs/SESSION_LOG.md` for Nox, and record the QA result and suite version.
-6. Hand off to Neil with notes for Nox to merge. Uploading still needs Neil's explicit approval.
-
-Keep the project at £0, keep canon locked, and preserve the Silence fairness rules. Suggested places for future test hooks are in [HOOKS.md](HOOKS.md); they are notes only.
+See `tests/run-all.sh` for the runner and `tests/lib/cdp-game.mjs` for the
+CDP harness details.
