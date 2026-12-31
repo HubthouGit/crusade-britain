@@ -436,3 +436,8 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
 - Overlay `docs/team/developer/UX2_TITLE_CLEAN.js` on v74. Fixes Neil's A07 "pass with fixes" overlaps: HUD, minimap, bottom dock and day/night button are hidden while the title menu shows (minimap no longer covers the Street Medic card, bottom bar no longer covers credits). OSM credit stays visible. Display-only; Silence untouched.
 - Tests: `tests/test-ux1-onboarding.mjs` 36 PASS (adds title-overlap check); J1 18 PASS; Silence PASS. Shot: `docs/team/qa/shots/ux2-title-clean-740x360.png`.
 - Not yet checked: the "· Low FX" label in the stats panel; A07 verdict on v75.
+
+## v76 Enemy Freeze / J7 (candidate, not hosted)
+- Overlay `docs/team/developer/J7_ENEMY_FREEZE.js` on v75. During Talk and boss intros (4.3s) all live enemies are parked far away (core update skips them) and restored exactly; during Silence other enemies' special timers are held so no second cast/summon starts. Silence values never written.
+- Tests: `tests/test-j7-freeze.mjs` 10 PASS; UX 36 PASS; J1 18 PASS.
+- Limits: freeze reacts within ~50ms of Talk opening; covers core Zone 1 enemies only (not Hastings pocket or Stronghold actors); in-flight enemy projectiles still land.

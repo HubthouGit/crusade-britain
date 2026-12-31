@@ -19,7 +19,7 @@ stays open. Older sections are kept where they still describe unfinished work.
 - [ ] **J16 review gate:** Nox review of the corrected v72 candidate in PR #6
       and Neil's Samsung A07 verdict for v72 remain pending; earlier A07 pass
       did not identify the tested build.
-- [ ] **J7, Neil requested next:** prevent enemy timer reactivation during
+- [x] **J7 DONE (v76 EnemyFreeze, not hosted):** prevent enemy timer reactivation during
       Talk, boss introductions and Silence telegraphs; add regression tests.
 - [ ] **Standing gate before every upload:** update README, STATE.md,
       state.json, CHANGELOG.md, TODO.md and the handoff for Nox, in plain
