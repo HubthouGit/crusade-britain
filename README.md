@@ -1,13 +1,10 @@
 # Crusade Britain — README for Neil and every AI in the pool
 
 Solo/co-op survival action RPG by **Neil** (boss, final word) /
-**Noob Tech Limited**. Live build: **v59 ShortlistComplete** —
+**Noob Tech Limited**. Live build: **v74 UX & Onboarding** —
 https://hubthougit.github.io/crusade-britain/ (repo
-`HubthouGit/crusade-britain`; Neil approved go-live via Grok
-2026-12-30). Latest review candidate: **v72 PhoneHUD**, submitted as
-[PR #6](https://github.com/HubthouGit/crusade-britain/pull/6) for Nox review;
-not hosted. v70 and v71 remain unchanged, and Neil's A07 verdict has not
-been tied to v72.
+`HubthouGit/crusade-britain`; Neil approved go-live 2026-12-31). Latest build
+on `main` is v74. Neil's A07 phone verdict has not yet been tied to v73 or v74.
 Start any session at `AGENTS.md`, then its read order: `STATE.md →
 RULES.md → CANON.md → ARCHITECTURE.md → BUILD_LINEAGE.md → TODO.md →
 WORK_ALLOCATION.md + allocation.json → LICENCES.md → CHANGELOG.md →
