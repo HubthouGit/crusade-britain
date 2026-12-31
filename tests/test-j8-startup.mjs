@@ -129,6 +129,50 @@ try {
   await delay(1500);
   const started = await snapshot("start");
   assert.equal(started.started, true, "Game did not start");
+  if (process.env.CB_EXPECT_INTEGRATED_MOOD === "1") {
+    step = "integrated mood";
+    await until("!!(window.CB32WorldMood && CB32WorldMood.state.ready)", "built-in mood overlay");
+    const mood = await evaluate(`(() => {
+      const scene=CB19.scene, grade0=CB29Graphics.gradeAt(0), grade1=CB29Graphics.gradeAt(1);
+      return { title:document.title, active:CB32WorldMood.state.active,
+        grade0, grade1, fog:scene.fog.color.getHex(),
+        exposure:CB19.renderer.toneMappingExposure, errors:CB32WorldMood.state.errors };
+    })()`);
+    assert.match(mood.title, /Mood and Startup Preview/);
+    assert.equal(mood.active, true);
+    for (const key of ["exposure", "hemiSky", "hemiGround", "hemiInt", "dirColour",
+      "dirInt", "fogColour", "fogNear", "fogFar", "bg", "heroInt", "windowEmissive"])
+      assert.deepEqual(mood.grade0[key], mood.grade1[key], `Global grade differs for ${key}`);
+    assert.equal(mood.fog, 0x323f4f);
+    assert.equal(mood.exposure, 1.14);
+    assert.deepEqual(mood.errors, []);
+    await evaluate("CB18.liberate('norman')");
+    await until("CB18.liberation().norman.amount > 0.99", "settled Norman liberation");
+    const liberated = await evaluate(`({
+      norman:CB18.liberation().norman.amount, mercatoria:CB18.liberation().mercatoria.amount,
+      fog:CB19.scene.fog.color.getHex(), exposure:CB19.renderer.toneMappingExposure,
+      grade0:CB29Graphics.gradeAt(0), grade1:CB29Graphics.gradeAt(1)
+    })`);
+    assert(liberated.norman > 0.99 && liberated.mercatoria < 0.01,
+      "Expected Norman freed and Mercatoria occupied");
+    assert.equal(liberated.fog, 0x323f4f);
+    assert.equal(liberated.exposure, 1.14);
+    for (const key of ["exposure", "hemiSky", "hemiGround", "hemiInt", "dirColour",
+      "dirInt", "fogColour", "fogNear", "fogFar", "bg", "heroInt", "windowEmissive"])
+      assert.deepEqual(liberated.grade0[key], liberated.grade1[key], `Global grade changed for ${key}`);
+    const disabled = await evaluate(`(() => {
+      CB29Graphics.setEnabled(false);
+      return { active:CB32WorldMood.state.active, enabled:CB29Graphics.state().enabled,
+        exposure:CB19.renderer.toneMappingExposure };
+    })()`);
+    assert.equal(disabled.active, false);
+    assert.equal(disabled.enabled, false);
+    assert.equal(disabled.exposure, 1.28);
+    await evaluate("CB29Graphics.setEnabled(true)");
+    assert.equal(await evaluate("CB32WorldMood.start()"), true, "Mood failed to restart");
+    assert.equal(await evaluate("CB32WorldMood.state.active"), true);
+    console.log("PASS integrated mood boot, local liberation data, global grade and disable/restart");
+  }
   const watched = await evaluate(`(() => {
     window.__j8Disposal = { disposed: 0, replacements: [] };
     let count = 0;
