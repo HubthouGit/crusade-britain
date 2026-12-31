@@ -6,6 +6,13 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
 ## Unreleased
 
+- **C4/C5 county pack code and data (2026-12-30, designed-only; live
+  v59):** East Sussex Act I and Shires/Midlands packs added with JSON
+  contracts, a standalone `CBCountyPacks` runtime proof, and route/silence/
+  door/budget validators. `node slice/packs/validate-packs.mjs`:
+  2 PASS / 0 FAIL. `node slice/packs/test-county-pack-runtime.mjs`:
+  11 PASS / 0 FAIL. No existing build HTML changed, no version minted,
+  no assets downloaded, and no build hosted.
 - **J13 QA/audit sweep (2026-12-30, docs only):** Filed `docs/J13_QA_AUDIT.md` with evidence of v70 Software Build credits drift, conflicting live/latest build records, J2 merge-status drift, and untracked licence-provenance references. `allocation.json` validated at rev7 / 100%; no game build, assets, or licence data changed. Nox follow-up is required for record reconciliation and v71 credits integration.
 - **J16 v72 HUD correction (2026-12-30, PR #6; not hosted):** Based on unchanged v71, hides the Kent and contextual Dot launchers and Build dock button; Kent's existing phone icon and a gated Dot phone icon preserve access. The blue Packs, History+, 1066 and Town Hall launchers and left Old Town/Old Town 3D/Resistance launchers remain phone-only. Repairs the inherited malformed HTML boundary in the actual v72 file; prior v71 tests repaired only their fixture. `node tests/test-v72-phone-hud.mjs`: 26 PASS / 0 FAIL, including touch scroll and touch-dispatched shortcut actions and 740×360 / 915×412 / portrait checks. `node tests/test-v72-caption-overlap.mjs`: 13 PASS / 0 FAIL including Silence suppression. Nox review and v72 A07 verdict pending.
 

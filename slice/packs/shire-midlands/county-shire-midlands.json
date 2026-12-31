@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "county-shire-midlands",
+  "county": "Shires / Midlands",
+  "lane": "MIDDLE",
+  "status": "designed",
+  "canon": "locked",
+  "currency": "GBP",
+  "cost": 0,
+  "levelBand": [5, 8],
+  "districtOrder": ["warwick", "coventry", "birmingham"],
+  "districts": [
+    {
+      "id": "warwick",
+      "name": "Warwick",
+      "identity": ["red_sandstone", "castle_silhouette", "market_close"],
+      "objective": "Recover the Warwickshire evidence facet",
+      "stronghold": "Warwickshire Filing Office",
+      "silenceCasters": 1,
+      "arena": {
+        "location": "open_market_square",
+        "minimumClearRadiusM": 8,
+        "noneIn": ["lanes", "castle", "interiors"]
+      }
+    },
+    {
+      "id": "coventry",
+      "name": "Coventry",
+      "identity": ["phoenix_rebuild", "cathedral_ruins", "ring_road"],
+      "objective": "Reopen the rota workshops",
+      "stronghold": "Phoenix Relay Stronghold",
+      "silenceCasters": 1,
+      "arena": {
+        "location": "open_cathedral_apron",
+        "minimumClearRadiusM": 8,
+        "noneIn": ["ruins_lanes", "interiors"]
+      }
+    },
+    {
+      "id": "birmingham",
+      "name": "Birmingham",
+      "identity": ["canals", "brick_arches", "rail_interchange"],
+      "objective": "Protect the canal ring and carrier route",
+      "stronghold": "Exchange Hall Stronghold",
+      "silenceCasters": 1,
+      "arena": {
+        "location": "open_canal_apron",
+        "minimumClearWidthM": 12,
+        "noneIn": ["canal_tunnels", "interiors"]
+      }
+    }
+  ],
+  "mayor": {
+    "chosenMandate": true,
+    "fightType": "argument_then_playable_answer",
+    "townDecision": true
+  },
+  "silence": {
+    "hpLoss": 0,
+    "movementSlow": 0,
+    "mainWeapon": true,
+    "skill1": true,
+    "movement": true,
+    "potion": true,
+    "skills2And3LockSeconds": 2,
+    "ringSeconds": 0.9,
+    "ringRadiusM": 2,
+    "casterCooldownSeconds": 8,
+    "graceSeconds": 3
+  },
+  "fairness": {
+    "soloClear": true,
+    "damageRace": false,
+    "enrage": false,
+    "timedPuzzles": false,
+    "skills2Or3Required": false
+  },
+  "doors": {
+    "bottomPrompts": false,
+    "fadeForOrdinaryDoors": false,
+    "approachM": 3.2,
+    "cooldownMs": 900
+  },
+  "perf": {
+    "mediumMaxCalls": 60,
+    "mediumMaxTris": 150000,
+    "districtMaxCalls": 14,
+    "districtMaxTris": 60000,
+    "potatoMaxCalls": 40,
+    "potatoMaxTris": 60000
+  },
+  "attribution": {
+    "osm": "© OpenStreetMap contributors",
+    "odbl": true,
+    "noTilesOrImagery": true
+  },
+  "buildStatus": "not_grafted",
+  "phoneVerdict": "pending"
+}
