@@ -1,0 +1,37 @@
+name: QA CI
+
+# Runs the headless QA suite (tests/test-*.mjs) on every push and PR to
+# main. Drives the game in headless Chrome via CDP; no network needed
+# (the harness blocks all network and loads the game from file://).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends chromium-browser
+          echo "CHROME_BIN=/usr/bin/chromium-browser" >> "$GITHUB_ENV"
+
+      - name: Verify Chromium
+        run: |
+          test -x "$CHROME_BIN"
+          "$CHROME_BIN" --version || true
+
+      - name: Run QA suite
+        run: npm test
+        env:
+          CHROME_BIN: ${{ env.CHROME_BIN }}

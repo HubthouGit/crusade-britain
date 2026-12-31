@@ -1,0 +1,18 @@
+{
+  "name": "crusade-britain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Headless QA harness for the Crusade Britain single-file Three.js browser game. No npm runtime dependencies — tests use Node.js built-ins only; a headless Chrome/Chromium binary is required to drive the CDP harness.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "bash tests/run-all.sh",
+    "test:smoke": "node tests/test-v75-live-smoke.mjs",
+    "test:j7": "node tests/test-j7-freeze.mjs",
+    "test:v72": "node tests/test-v72-caption-overlap.mjs"
+  },
+  "keywords": ["game", "qa", "cdp", "headless", "three.js"],
+  "license": "MIT"
+}
