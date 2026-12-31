@@ -55,7 +55,7 @@
     "commit": "789c26be553ec23f50b17c45b8063c24fc99e606",
     "hostedSizeBytes": 2869419,
     "name": "UXOnboarding",
-    "phoneVerdict": "pending (Neil approved hosting 2026-12-30: wait for shortlist build then host; A07 look/FPS verdict still gate)",
+    "phoneVerdict": "v74: pass with fixes (Neil, 2026-12-31) - title-screen overlaps to fix in v75",
     "repo": "HubthouGit/crusade-britain",
     "swCache": "crusade-britain-v74-uxonboarding",
     "title": "Crusade Britain — v74 UX and Onboarding",
