@@ -125,6 +125,115 @@ feedback. Here: phone-first (Samsung A07) HUD, controls, settings,
 accessibility (text size, reduced motion, 44px targets) and first-run
 onboarding. Headless checks are only smoke tests; Neil's phone verdict decides.
 
+## Programming job roles — what each one does (for every AI in the pool)
+
+Same rules as the design roles above: name the role you are acting as in your
+commit/PR and in `SESSION_LOG.md`. "Here" notes how it applies to this game
+(a single-file Three.js browser game, hosted on GitHub Pages).
+
+### Gameplay programmer
+Codes player actions, abilities and interactive systems: movement, combat,
+skills, items, quests and their rules. Here: hero, skills, enemies, Silence
+fairness invariant, quests and dialogue hooks.
+
+### Engine and graphics programmer
+Builds the rendering pipeline, shaders and core engine technology, and keeps
+it inside performance budgets. Here: Three.js rendering, materials, LOD,
+draw-call and triangle budgets (Potato/Medium/High tiers).
+
+### AI programmer
+Develops NPC decision-making, pathfinding and behaviours. Here: enemy aggro,
+leash, telegraphs, casts, barks and helper/NPC behaviour.
+
+### Physics and network programmer
+Handles simulation, collisions, multiplayer sync and servers. Here: movement
+collision and hit tests today; co-op/network is future work and must stay
+£0 (no paid servers).
+
+### Tools, build and DevOps engineer
+Creates internal editors, pipelines, CI/CD and live-ops infrastructure. Here:
+build overlays, headless Chrome test scripts in `tests/`, GitHub Pages
+hosting, the service worker cache, and the state/docs files. Never overwrite a
+build; mint a new version.
+
+### Audio, UI, data, web, VR and platform programmers
+Specialists: audio programmers integrate sound and music; UI programmers
+build interfaces and HUD; data programmers handle saves, telemetry and
+content data; web programmers handle browser, hosting and stores; VR and
+platform programmers handle headsets and console/PC ports. Here: WebAudio,
+HUD/Beacon Phone, localStorage saves and JSON packs, the PWA/web build. VR
+and console ports are not planned.
+
+## Art, audio, QA, management and business roles (for every AI in the pool)
+
+Same rules as above: name your role in commits/PRs and `SESSION_LOG.md`.
+"Here" notes how it applies to this £0, single-file browser game. Roles that
+need real people, money or paid services are listed for completeness only;
+nothing here may spend money or break the licence-check rule.
+
+### Art
+- **Concept artist** – sketches early characters, outfits, props and moods.
+  Here: Neil's flat-cap, modern-hooligan look and class kits.
+- **2D / pixel / UI artist** – draws sprites, illustrations, icons and 2D
+  assets. Here: icons, HUD, Beacon Phone art (original, no logos).
+- **3D modelling and environment artist** – builds characters, hard-surface
+  props, architecture and worlds. Here: procedural models and OSM-based streets.
+- **Texturing and lighting artist** – applies surface materials, UVs and mood
+  lighting. Here: materials, rain/amber mood, grade and vignette.
+- **Rigger and animator** – creates skeletons and keyframe/procedural
+  movement. Here: procedural walk, attack and telegraph poses.
+- **VFX and cinematic artist** – makes particles, magic, destruction and
+  cutscenes. Here: skill effects and the Talk/boss-intro cutscenes.
+- **Technical artist** – bridges art and engineering with shaders, tools and
+  performance budgets. Here: LOD and draw-call/triangle budgets per tier.
+
+### Audio
+- **Music composer and musician** – writes and records scores and adaptive
+  tracks. Here: the procedural/adaptive music system.
+- **Sound designer and Foley artist** – crafts effects, ambience and tactile
+  recorded sounds. Here: WebAudio effects and ambience.
+- **Audio engineer / technician** – mixes, masters and manages recording
+  setups. Here: mix levels and loudness balance.
+- **Voice actor and motion-capture actor** – performs dialogue, grunts and
+  physical acting. Here: text and captions only today; no paid or cloned voices.
+
+### Quality and support
+- **QA tester / playtester** – finds bugs, soft-locks, typos and balance
+  issues. Here: Neil's Samsung A07 verdict is the gate; headless tests are
+  smoke tests only.
+- **Specialist QA** (compatibility, performance, certification, accessibility,
+  automation / SDET) – tests specific hardware, frame rates, ratings and
+  compliance, and automated builds. Here: `tests/*.mjs` headless checks,
+  accessibility settings, Potato-tier performance.
+- **Customer support and player relations** – helps players with accounts,
+  tickets and outages. Here: not applicable yet (no accounts); Neil handles it.
+
+### Direction and management
+- **Creative / game / art / technical director** – sets vision and high-level
+  standards. Here: Neil is the boss with the final word; canon is locked.
+- **Producer / associate producer / project manager / scrum master** – owns
+  schedules, budgets, scope and team coordination. Here: the job pool,
+  `TODO.md`, `WORK_ALLOCATION.md`, `STATE.md`; budget is £0.
+
+### Business and operations
+- **Publisher, biz-dev and sales** – funds, distributes, negotiates
+  storefronts and handles partnerships. Here: self-hosted on GitHub Pages; no
+  publisher.
+- **Marketing, trailer editor and social media specialist** – runs campaigns,
+  store pages and launch hype. Here: not started.
+- **Community manager** – moderates forums/Discord and feeds player sentiment
+  back to the studio. Here: not started.
+- **Localisation and translation specialists** – adapt text, voice and
+  cultural references for global regions. Here: British English only; regional
+  voice is canon.
+- **Data scientist / BI analyst / monetisation analyst** – studies retention,
+  funnels and live-service economies. Here: not applicable; no telemetry and
+  no monetisation (everything is £0).
+- **Legal, IP, finance, HR, recruiting and ops/IT** – cover contracts,
+  ratings, payroll, hiring, security and office/remote systems. Here: licence
+  register (`LICENCES.md`), attribution credits (OSM, three.js) and keeping
+  secrets out of the repo.
+
 Hard rules for everyone: £0 only, canon locked, silence fairness
 invariant (`RULES.md`), never overwrite a build, licence-check before
 downloading anything, headless tests are smoke tests — Neil's Samsung
