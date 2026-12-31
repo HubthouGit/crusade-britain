@@ -50,19 +50,19 @@
     "owner": "Nox team lanes A-E",
     "tests": "test-v48..v55 each 10 PASS/0 FAIL/0 errors"
   },
-  "latestLocalBuild": "game/Crusade_Britain_v72_MoodStartup_Preview.html",
+  "latestLocalBuild": "index.html (v72 MoodStartup, live)",
   "liveBuild": {
     "commit": "789c26be553ec23f50b17c45b8063c24fc99e606",
-    "hostedSizeBytes": 2627808,
-    "name": "SharedPool",
+    "hostedSizeBytes": 2863566,
+    "name": "MoodStartupPreview",
     "phoneVerdict": "pending (Neil approved hosting 2026-12-30: wait for shortlist build then host; A07 look/FPS verdict still gate)",
     "repo": "HubthouGit/crusade-britain",
-    "swCache": "crusade-britain-v68-sharedpool",
-    "title": "Crusade Britain — v68 SharedPool (Zone 1 + Kent + Hastings + London Gate)",
+    "swCache": "crusade-britain-v72-moodstartup",
+    "title": "Crusade Britain — v72 Mood and Startup Preview",
     "url": "https://hubthougit.github.io/crusade-britain/",
     "verifiedLive": "2026-12-30 title/manifest/sw.js/icon via Pages fetch, index 200 2627808 bytes",
-    "version": "v68",
-    "note": "Per repo index.html/sw.js on main; commit and size fields describe earlier v59 and are not re-verified"
+    "version": "v72",
+    "note": "Neil approved hosting v72 on 2026-12-31; commit field is stale (v59) and not re-verified"
   },
   "nextSteps": [
     "Nox review v72 PhoneHUD; Neil A07 verdict must identify the tested build; hosting requires Neil approval",

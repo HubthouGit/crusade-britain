@@ -1,9 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151c">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Crusade Britain — v68 SharedPool (Zone 1 + Kent + Hastings + London Gate)</title>
+<title>Crusade Britain — v72 Mood and Startup Preview</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#10151c;font-family:Georgia,'Times New Roman',serif;color:#f2ead8;touch-action:none;overscroll-behavior:none}
@@ -60,6 +58,121 @@ html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#10151c;
 #rotate small{font-size:14px;color:#b9c8da}
 @media(orientation:portrait){#rotate{display:flex}}
 @media(max-height:400px){#menu p.story{display:none}#menu h1{font-size:32px}#objective{font-size:11px;max-width:38vw}#bars{width:142px}}
+</style><style id="cb71-j2-caption-overlap">
+#cb69-caption-slot {
+  top: calc(76px + env(safe-area-inset-top, 0px)) !important;
+  bottom: auto !important;
+  max-width: min(440px, calc(100vw - 24px)) !important;
+  z-index: 8 !important;
+}
+
+@media (orientation: portrait) {
+  #cb69-caption-slot {
+    top: calc(184px + env(safe-area-inset-top, 0px)) !important;
+    max-width: calc(100vw - 24px) !important;
+    display: none !important;
+  }
+}
+
+</style><style id="cb71-hud-lite-reference">
+#bars {
+  left: 10px !important;
+  top: calc(10px + env(safe-area-inset-top)) !important;
+  width: min(196px, 30vw) !important;
+  padding: 8px 10px !important;
+  border: 1px solid rgba(207, 220, 231, 0.42);
+  border-radius: 12px !important;
+  background: rgba(10, 15, 22, 0.78) !important;
+  line-height: 1.25;
+}
+
+#loc {
+  left: 10px !important;
+  top: auto !important;
+  bottom: calc(132px + env(safe-area-inset-bottom)) !important;
+  max-width: min(30vw, 190px) !important;
+  padding: 5px 9px !important;
+  border: 1px solid rgba(207, 220, 231, 0.3);
+  border-left: 3px solid #ffb84d !important;
+  border-radius: 10px !important;
+  background: rgba(10, 15, 22, 0.72) !important;
+  letter-spacing: 0.6px !important;
+}
+
+#loc small {
+  display: none !important;
+}
+
+#stats {
+  right: 10px !important;
+  top: calc(10px + env(safe-area-inset-top)) !important;
+  max-width: min(25vw, 180px) !important;
+  padding: 6px 9px !important;
+  border: 1px solid rgba(207, 220, 231, 0.34);
+  border-radius: 10px !important;
+  background: rgba(10, 15, 22, 0.76) !important;
+}
+
+body #objective.hud {
+  display: block !important;
+  top: calc(10px + env(safe-area-inset-top)) !important;
+  max-width: min(40vw, 320px) !important;
+  padding: 6px 12px !important;
+  border: 1px solid rgba(255, 184, 77, 0.45) !important;
+  border-radius: 10px !important;
+  background: rgba(10, 15, 22, 0.76) !important;
+  color: #f2ead8;
+  font: 600 11px/1.3 system-ui, sans-serif !important;
+  letter-spacing: 0.2px !important;
+}
+
+body #objective.hud::before {
+  content: "OBJECTIVE · ";
+  color: #ffd27a;
+  font-size: 9px;
+  letter-spacing: 0.7px;
+}
+
+#map22 {
+  top: calc(54px + env(safe-area-inset-top)) !important;
+  border-color: rgba(207, 220, 231, 0.54) !important;
+  border-radius: 10px !important;
+  background: rgba(10, 15, 22, 0.82) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+#dock22 {
+  bottom: calc(6px + env(safe-area-inset-bottom)) !important;
+  gap: 5px !important;
+  padding: 4px !important;
+  border: 1px solid rgba(207, 220, 231, 0.32);
+  border-radius: 14px;
+  background: rgba(10, 15, 22, 0.84);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(6px);
+}
+
+#dock22 button {
+  border-color: rgba(207, 220, 231, 0.42) !important;
+  border-radius: 10px !important;
+  background: rgba(35, 48, 60, 0.82) !important;
+}
+
+#joy {
+  border-color: rgba(207, 220, 231, 0.48) !important;
+  background: radial-gradient(circle, rgba(207, 220, 231, 0.09), rgba(10, 15, 22, 0.38)) !important;
+}
+
+@media (max-height: 400px) {
+  #bars {
+    top: calc(7px + env(safe-area-inset-top)) !important;
+  }
+
+  #loc {
+    bottom: calc(132px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="rotate"><div>⟳&nbsp; Landscape only, Crusader.</div><small>Turn your phone sideways — Norman Road is wide and the shamblers are coming.</small></div>
@@ -10003,20 +10116,257 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 </script>
 <script>
-/* Crusade Britain v68 SharedPool: allocation rev6 reset. Neil 2026-12-30 reset all AI allocations; Shared Pool 100%, per-AI quota cap 20% claimed. Base v67 untouched, DOM only, 0 new draw calls, not hosted (live v59). */
+/* Crusade Britain v69 StadeHUDQueue: allocation rev6 reset. Neil 2026-12-30 reset all AI allocations; Shared Pool 100%, per-AI quota cap 20% claimed. Base v67 untouched, DOM only, 0 new draw calls, not hosted (live v59). */
 (function(){"use strict";var root=window;if(root.CB68)return;
-document.title="Crusade Britain \u2014 v68 SharedPool (Zone 1 + Kent + Hastings + London Gate)";
+document.title="Crusade Britain \u2014 v69 StadeHUDQueue (Zone 1 + Kent + Hastings + London Gate)";
 var SHARES={noxTeam:0,claude:0,chatgpt:0,gemini:0,grok:0,openAdjustablePool:100,othersUnnamed:0};
 var QUOTA={poolPercent:100,perAiQuotaCapPercent:20,namedAis:["noxTeam","claude","chatgpt","gemini","grok"]};
 var NOTE='<div id="cb68AllocationNote"><h5>Dev note \u2014 AI allocation rev 6 (Shared Pool reset)</h5><p>Neil reset all AI allocations 2026-12-30. <b>Shared Pool 100%</b> of remaining work; Nox/team, Claude, ChatGPT, Gemini and Grok each take work by quota claim, <b>max 20% claimed at a time</b> per AI, logged via Neil/Nox. No fixed shares. Read README.md \u2192 AGENTS.md \u2192 ALLOCATION_REV6_SHARED_POOL.md \u2192 allocation.json in repo https://github.com/HubthouGit/crusade-britain</p></div>';
-function inject(){if(document.title.indexOf("v68")<0)document.title="Crusade Britain \u2014 v68 SharedPool (Zone 1 + Kent + Hastings + London Gate)";var card=document.getElementById("cb46Credits");if(!card)return false;["cb60AllocationNote","cb63AllocationNote","cb64AllocationNote","cb66AllocationNote"].forEach(function(id){var o=document.getElementById(id);if(o)o.remove();});if(!document.getElementById("cb68AllocationNote")){var f=card.querySelector(".cb46Foot");if(f)f.insertAdjacentHTML("beforebegin",NOTE);else card.insertAdjacentHTML("beforeend",NOTE);}return true;}
+function inject(){if(document.title.indexOf("v68")<0)document.title="Crusade Britain \u2014 v69 StadeHUDQueue (Zone 1 + Kent + Hastings + London Gate)";var card=document.getElementById("cb46Credits");if(!card)return false;["cb60AllocationNote","cb63AllocationNote","cb64AllocationNote","cb66AllocationNote"].forEach(function(id){var o=document.getElementById(id);if(o)o.remove();});if(!document.getElementById("cb68AllocationNote")){var f=card.querySelector(".cb46Foot");if(f)f.insertAdjacentHTML("beforebegin",NOTE);else card.insertAdjacentHTML("beforeend",NOTE);}return true;}
 function assertSilence(){return !!((root.CB66&&root.CB66.assertSilence&&root.CB66.assertSilence())||(root.CB59&&root.CB59.assertSilence&&root.CB59.assertSilence()));}
 function validate(){var t=Object.keys(SHARES).reduce(function(a,k){return a+SHARES[k];},0);var c=[{name:"silence",pass:assertSilence()},{name:"pool100 total100",pass:t===100&&SHARES.openAdjustablePool===100},{name:"quota20 five named",pass:QUOTA.perAiQuotaCapPercent===20&&QUOTA.namedAis.length===5},{name:"fixed shares reset",pass:SHARES.noxTeam===0&&SHARES.claude===0&&SHARES.chatgpt===0&&SHARES.gemini===0&&SHARES.grok===0}];var p=c.filter(function(x){return x.pass;}).length;return{pass:p,fail:c.length-p,checks:c,ok:p===c.length};}
 function boot(){inject();new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});}
 root.CB68={version:"v68-shared-pool",shares:SHARES,quota:QUOTA,allocationRevision:6,noteHTML:NOTE,injectNote:inject,assertSilence:assertSilence,validate:validate};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();})();
 </script>
-</body>, either inlined in a script tag or loaded from this
+
+<script>
+/*
+ * Crusade Britain — v69 Stade Graphics, Shared Caption Queue & HUD Tidy Overlay
+ * Generated: 2026-12-30 | Author: Gemini (Shared Pool 10% Quota Claim, Rev 6)
+ * Cost: £0 | Canon: locked (untouched) | Silence Fairness Invariant: enforced
+ *
+ * Implements (from HANDOFF_v67_FOR_NOX.md & GRAPHICS_STADE_V68_SPEC.md):
+ *  1. Shared single-slot caption & boss-intro queue (prevents overlaps with #cb24bark & #cb29panel)
+ *  2. Automatic Silence suppression & clear (CB Audio S2 contract)
+ *  3. HUD safe-corner CSS fixes (minimap clear of Fullscreen/Low FX, location chip clear of tracker, portrait gate)
+ *  4. Wet shingle & rationed amber Stade lighting/material helper (zero extra shadow passes)
+ *  5. Potato-tier morphAttributes defensive guard
+ */
+(function (global) {
+  'use strict';
+
+  var VERSION = 'v69-stade-hud-queue';
+
+  var STATE = {
+    silenceActive: false,
+    queue: [],
+    activeItem: null,
+    activeTimer: null,
+    displayMs: 3400,
+    styleInjected: false,
+    initialized: false
+  };
+
+  var HUD_CSS = [
+    '/* v69 HUD Tidy & Safe-Corner Layout */',
+    '#cb69-caption-slot {',
+    '  position: fixed;',
+    '  left: 50%;',
+    '  bottom: 14px;',
+    '  transform: translateX(-50%);',
+    '  max-width: min(680px, 64vw);',
+    '  padding: 6px 14px;',
+    '  background: rgba(15, 22, 26, 0.86);',
+    '  border: 1px solid rgba(235, 224, 198, 0.35);',
+    '  border-radius: 6px;',
+    '  color: #f4efe3;',
+    '  font: 600 13px/1.35 system-ui, -apple-system, sans-serif;',
+    '  text-align: center;',
+    '  z-index: 950;',
+    '  pointer-events: none;',
+    '  display: none;',
+    '}',
+    '#cb69-caption-slot.visible { display: block; }',
+    '#cb69-caption-slot .cb69-speaker { color: #f5b041; margin-right: 6px; }',
+    '/* Keep #cb24bark and #cb29panel from overlapping the shared caption slot */',
+    '#cb24bark { bottom: 58px !important; z-index: 940 !important; }',
+    '#cb29panel { bottom: 62px !important; max-height: calc(100vh - 110px) !important; z-index: 930 !important; }',
+    '/* Keep minimap clear of Fullscreen / Low FX toggles on compact landscape */',
+    '@media (max-height: 420px) {',
+    '  #minimap, .cb-minimap { width: 104px !important; height: 82px !important; right: 10px !important; bottom: 10px !important; }',
+    '  .cb-top-controls, #cb-fullscreen-btn, #cb-lowfx-btn { top: 10px !important; bottom: auto !important; }',
+    '  #cb-location-chip { top: 44px !important; }',
+    '}',
+    '/* Hide touch controls & caption behind portrait rotation gate */',
+    '@media (orientation: portrait) {',
+    '  #cb69-caption-slot { display: none !important; }',
+    '}'
+  ].join('\n');
+
+  function injectStyles() {
+    if (STATE.styleInjected || typeof document === 'undefined') return;
+    var style = document.createElement('style');
+    style.id = 'cb69-hud-styles';
+    style.textContent = HUD_CSS;
+    (document.head || document.documentElement).appendChild(style);
+    STATE.styleInjected = true;
+  }
+
+  function ensureCaptionElement() {
+    if (typeof document === 'undefined') return null;
+    var el = document.getElementById('cb69-caption-slot');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'cb69-caption-slot';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      (document.body || document.documentElement).appendChild(el);
+    }
+    return el;
+  }
+
+  function escapeText(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function renderActive() {
+    var el = ensureCaptionElement();
+    if (!el) return;
+    if (!STATE.activeItem || STATE.silenceActive) {
+      el.className = '';
+      el.style.display = 'none';
+      el.innerHTML = '';
+      return;
+    }
+    el.innerHTML =
+      (STATE.activeItem.speaker
+        ? '<span class="cb69-speaker">[' + escapeText(STATE.activeItem.speaker) + ']:</span>'
+        : '') +
+      escapeText(STATE.activeItem.text);
+    el.className = 'visible';
+    el.style.display = 'block';
+  }
+
+  function pumpQueue() {
+    if (STATE.silenceActive || STATE.activeItem || STATE.queue.length === 0) {
+      renderActive();
+      return;
+    }
+    var next = STATE.queue.shift();
+    STATE.activeItem = next;
+    renderActive();
+    if (STATE.activeTimer) clearTimeout(STATE.activeTimer);
+    var ms = typeof next.durationMs === 'number' && next.durationMs > 0 ? next.durationMs : STATE.displayMs;
+    STATE.activeTimer = setTimeout(function () {
+      STATE.activeItem = null;
+      STATE.activeTimer = null;
+      pumpQueue();
+    }, ms);
+  }
+
+  function clearActive(reason) {
+    if (STATE.activeTimer) {
+      clearTimeout(STATE.activeTimer);
+      STATE.activeTimer = null;
+    }
+    STATE.activeItem = null;
+    if (reason === 'silence') {
+      STATE.queue = [];
+    }
+    renderActive();
+  }
+
+  function enqueueCaption(item) {
+    if (!item || !item.text) return { ok: false, reason: 'empty-text' };
+    // Enforce S2: block captions automatically during Silence
+    if (STATE.silenceActive && !item.isSilenceTelegraph) {
+      return { ok: false, reason: 'suppressed-during-silence' };
+    }
+    // High priority (boss-intro or heckle warning) clears queue front
+    if (item.priority === 'high') {
+      STATE.queue.unshift(item);
+      if (STATE.activeItem && STATE.activeItem.priority !== 'high') {
+        clearActive('preempted');
+      }
+    } else {
+      STATE.queue.push(item);
+    }
+    pumpQueue();
+    return { ok: true, queued: STATE.queue.length, active: !!STATE.activeItem };
+  }
+
+  function setSilenceActive(active) {
+    STATE.silenceActive = !!active;
+    if (STATE.silenceActive) {
+      clearActive('silence');
+    } else {
+      pumpQueue();
+    }
+    return STATE.silenceActive;
+  }
+
+  /* Stade wet-shingle & rationed amber material recipe helper (zero extra shadow passes) */
+  var STADE_GRAPHICS_RECIPE = {
+    palette: {
+      skySlate: '#3d4c56',
+      wetShingleBase: '#3a3b3c',
+      amberBeacon: '#f59e0b',
+      chalkGlyph: '#e8e2d5'
+    },
+    fog: {
+      type: 'FogExp2',
+      color: '#3d4c56',
+      density: 0.018
+    },
+    wetGround: {
+      puddleRoughness: 0.14,
+      shingleCrestRoughness: 0.86,
+      metalness: 0.06
+    },
+    lightingBudget: {
+      extraShadowPasses: 0,
+      emissiveOnly: ['beacon-cage', 'hero-torch', 'hero-lantern', 'freed-window-glyph']
+    }
+  };
+
+  /* Defensive guard against Potato-tier morphAttributes undefined crash */
+  function safeGuardMorphAttributes(geometry) {
+    if (!geometry || typeof geometry !== 'object') return false;
+    if (!geometry.morphAttributes || typeof geometry.morphAttributes !== 'object') {
+      geometry.morphAttributes = {};
+    }
+    return true;
+  }
+
+  function init() {
+    if (STATE.initialized) return api;
+    injectStyles();
+    ensureCaptionElement();
+    STATE.initialized = true;
+    return api;
+  }
+
+  var api = {
+    version: VERSION,
+    init: init,
+    enqueueCaption: enqueueCaption,
+    setSilenceActive: setSilenceActive,
+    clearActive: clearActive,
+    getState: function () {
+      return {
+        silenceActive: STATE.silenceActive,
+        activeItem: STATE.activeItem,
+        queueLength: STATE.queue.length,
+        initialized: STATE.initialized
+      };
+    },
+    stadeRecipe: STADE_GRAPHICS_RECIPE,
+    safeGuardMorphAttributes: safeGuardMorphAttributes
+  };
+
+  global.CB69 = api;
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+try{window.CB69&&CB69.init();document.title='Crusade Britain \u2014 v69 StadeHUDQueue (Zone 1 + Kent + Hastings + London Gate)';}catch(e){}
+</script>
+<script>/* Either inlined in a script tag or loaded from this
    same folder as a local script file (no external references).
    Content follows slice/packs/kent/*.json (proposal): districts in order
    Dungeness -> Dover -> Canterbury, quests Lamps on the Shingle /
@@ -13976,7 +14326,9 @@ if(S.mode==="cc0"){
         mat.vertexColors = true;
         if (mat.color && mat.color.setRGB) mat.color.setRGB(1, 1, 1);
         var mesh = template.clone();
-        mesh.geometry = geometryFromArrays(template.geometry, l0);
+        var l0geo = geometryFromArrays(template.geometry, l0);
+        var placeholderGeo = l0geo ? null : new template.geometry.constructor();
+        mesh.geometry = l0geo || placeholderGeo;
         mesh.material = mat;
         mesh.position.set(0, 0, 0);
         if (mesh.rotation) mesh.rotation.set(0, 0, 0);
@@ -13993,7 +14345,8 @@ if(S.mode==="cc0"){
         S.chunks.push({
           mesh: mesh, cellX: bucket.cellX, cellZ: bucket.cellZ,
           cellSize: bucket.cellSize, cls: bucket.cls,
-          geos: [mesh.geometry,
+          placeholderGeo: placeholderGeo,
+          geos: [l0geo,
                  geometryFromArrays(template.geometry, l1),
                  geometryFromArrays(template.geometry, l2)],
           tris: [l0.tris, l1.tris, l2.tris], band: 0,
@@ -14069,6 +14422,7 @@ if(S.mode==="cc0"){
       if (scene && chunk.mesh.parent === scene) scene.remove(chunk.mesh);
       else if (chunk.mesh.parent) chunk.mesh.parent.remove(chunk.mesh);
       chunk.geos.forEach(function (g) { if (g && g.dispose) g.dispose(); });
+      if (chunk.placeholderGeo && chunk.placeholderGeo.dispose) chunk.placeholderGeo.dispose();
       if (chunk.mesh.material && chunk.mesh.material.dispose) chunk.mesh.material.dispose();
     });
     S.chunks = [];
@@ -29838,8 +30192,505 @@ function assertSilence(){try{return !!(root.CB65&&root.CB65.assertSilence());}ca
 root.CB66={version:'v66-enemy-voice',allocation:{revision:5,noxTeam:35,claude:25,chatgpt:30,gemini:5,grok:5,openAdjustablePool:0,othersUnnamed:0,total:100},pack:PACK,bark:bark,bossIntro:bossIntro,validate:validate,
  assertSilence:assertSilence,state:function(){return JSON.parse(JSON.stringify(state));},
  reset:function(){state={bags:{},weaponised:{},lastEnemy:{},lastGlobal:0,seed:20261230,drawn:0};save();}};
-try{document.title='Crusade Britain \u2014 v67 HUDTidy (Zone 1 + Kent + Hastings + London Gate)';}catch(e){}
+try{document.title='Crusade Britain \u2014 v69 StadeHUDQueue (Zone 1 + Kent + Hastings + London Gate)';}catch(e){}
 })();
 
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
-</body></html>
+</script>
+<script>
+/* Crusade Britain v70 FreeCoders: allocation rev7. Neil 2026-12-30 added Copilot, Antigravity, Jules, OpenCode as free-coder Shared Pool quota claimants. Base v69 untouched, DOM only, 0 new draw calls, not hosted (live v68). */
+(function(){"use strict";var root=window;if(root.CB70)return;
+var TITLE="Crusade Britain \u2014 v70 FreeCoders (Zone 1 + Kent + Hastings + London Gate)";
+document.title=TITLE;
+var SHARES={noxTeam:0,claude:0,chatgpt:0,gemini:0,grok:0,copilot:0,antigravity:0,jules:0,opencode:0,openAdjustablePool:100,othersUnnamed:0};
+var QUOTA={poolPercent:100,perAiQuotaCapPercent:20,namedAis:["noxTeam","claude","chatgpt","gemini","grok","copilot","antigravity","jules","opencode"],freeCoders:["copilot","antigravity","jules","opencode"]};
+var NOTE='<div id="cb70AllocationNote"><h5>Dev note \u2014 AI allocation rev 7 (free coders in the pool)</h5><p>Neil added the free Android coding options to the quota 2026-12-30. <b>Shared Pool 100%</b>; nine named AIs claim work, <b>max 20% claimed at a time</b> each, permission from <b>Neil directly (boss; Nox is second-in-command, not the permission-giver)</b>: Nox/team, Claude, ChatGPT, Gemini, Grok, <b>GitHub Copilot, Google Antigravity, Google Jules, OpenCode</b>. Free coders are <b>\u00a30 free tier only \u2014 stop at the limit, never pay/add a card</b>. Read README.md \u2192 AGENTS.md \u2192 ALLOCATION_REV7_FREE_CODERS.md \u2192 allocation.json in repo https://github.com/HubthouGit/crusade-britain</p></div>';
+function inject(){if(document.title!==TITLE)document.title=TITLE;var card=document.getElementById("cb46Credits");if(!card)return false;["cb60AllocationNote","cb63AllocationNote","cb64AllocationNote","cb66AllocationNote","cb68AllocationNote"].forEach(function(id){var o=document.getElementById(id);if(o)o.remove();});if(!document.getElementById("cb70AllocationNote")){var f=card.querySelector(".cb46Foot");if(f)f.insertAdjacentHTML("beforebegin",NOTE);else card.insertAdjacentHTML("beforeend",NOTE);}return true;}
+function assertSilence(){return !!((root.CB66&&root.CB66.assertSilence&&root.CB66.assertSilence())||(root.CB59&&root.CB59.assertSilence&&root.CB59.assertSilence()));}
+function validate(){var t=Object.keys(SHARES).reduce(function(a,k){return a+SHARES[k];},0);var c=[{name:"silence",pass:assertSilence()},{name:"pool100 total100",pass:t===100&&SHARES.openAdjustablePool===100},{name:"quota20 nine named",pass:QUOTA.perAiQuotaCapPercent===20&&QUOTA.namedAis.length===9},{name:"free coders named",pass:["copilot","antigravity","jules","opencode"].every(function(k){return QUOTA.namedAis.indexOf(k)>=0;})},{name:"fixed shares reset",pass:QUOTA.namedAis.every(function(k){return SHARES[k]===0;})}];var p=c.filter(function(x){return x.pass;}).length;return{pass:p,fail:c.length-p,checks:c,ok:p===c.length};}
+function boot(){inject();new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});}
+root.CB70={version:"v70-free-coders",shares:SHARES,quota:QUOTA,allocationRevision:7,noteHTML:NOTE,injectNote:inject,assertSilence:assertSilence,validate:validate};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();})();
+</script>
+<script id="cb71-phone-shortcuts">
+/* Beacon Phone shortcut graft for the floating content launchers.
+   Coordinator integrates this into a newly versioned build; never patch a
+   released build in place. */
+(function (root) {
+  "use strict";
+  if (root.CBPhoneShortcuts) return;
+
+  var SHORTCUTS = [
+    { id: "packs", icon: "📦", label: "Packs", api: "CBPacks", method: "open" },
+    { id: "shop", icon: "🏪", label: "Shop", api: "CB26World", method: "enterShop" },
+    { id: "townhall", icon: "🏛️", label: "Town Hall", api: "CB31", method: "open" },
+    { id: "history", icon: "📜", label: "History+", api: "CBShortWire", method: "openHistory" },
+    { id: "codex", icon: "🏰", label: "1066 Trail", api: "CB29Codex", method: "open" },
+    { id: "old-town", icon: "⚓", label: "Old Town", api: "CB28", method: "open" },
+    { id: "old-town-3d", icon: "🌊", label: "Old Town 3D", api: "CB29District", method: "enter" },
+    { id: "resistance", icon: "▦", label: "Resistance", api: "CBPhoneShortcuts", method: "toggleResistance" },
+    { id: "dot", icon: "👥", label: "Dot", api: "CBPhoneShortcuts", method: "toggleDot" }
+  ];
+  var FLOATING_IDS = [
+    "cbPacksBtn", "cb31Btn", "cbShortHistBtn",
+    "cb29CodexBtn", "cb28-launch", "cb29-launch", "cb26door",
+    "cb26pill", "buildBtn", "cb27-launch", "cb24dot", "dBuild"
+  ];
+  var observer = null;
+
+  function hideFloatingButtons() {
+    FLOATING_IDS.forEach(function (id) {
+      var button = root.document.getElementById(id);
+      if (button) {
+        button.setAttribute("aria-hidden", "true");
+        button.tabIndex = -1;
+      }
+    });
+  }
+
+  function reportUnavailable(shortcut) {
+    var body = root.document.getElementById("bpBody");
+    if (!body) return;
+    var error = root.document.createElement("div");
+    error.className = "bpCard";
+    error.setAttribute("role", "alert");
+    error.textContent = shortcut.label + " is not available yet. Close the phone and try again.";
+    body.insertBefore(error, body.firstChild);
+  }
+
+  function openShortcut(shortcut) {
+    var api = root[shortcut.api];
+    if (!api || typeof api[shortcut.method] !== "function") {
+      reportUnavailable(shortcut);
+      return false;
+    }
+    if (shortcut.id === "dot") {
+      var dot = root.document.getElementById("cb24dot");
+      if (!dot || dot.style.display !== "block") {
+        var body = root.document.getElementById("bpBody");
+        var error = root.document.createElement("div");
+        error.className = "bpCard";
+        error.setAttribute("role", "alert");
+        error.textContent = "Dot's follow control is available when she is recruited and nearby.";
+        body.insertBefore(error, body.firstChild);
+        return false;
+      }
+    }
+    root.CB23.close();
+    api[shortcut.method]();
+    return true;
+  }
+
+  function toggleResistance() {
+    var button = root.document.getElementById("cb26pill");
+    if (!button) return false;
+    button.click();
+    return true;
+  }
+
+  function toggleDot() {
+    var button = root.document.getElementById("cb24dot");
+    if (!button || button.style.display !== "block") return false;
+    button.click();
+    return true;
+  }
+
+  function injectTiles() {
+    var grid = root.document.getElementById("bpGrid");
+    if (!grid) return;
+
+    for (var i = SHORTCUTS.length - 1; i >= 0; i -= 1) {
+      var shortcut = SHORTCUTS[i];
+      if (grid.querySelector('[data-cb-phone-shortcut="' + shortcut.id + '"]')) continue;
+
+      var tile = root.document.createElement("button");
+      tile.type = "button";
+      tile.className = "bpApp";
+      tile.setAttribute("data-cb-phone-shortcut", shortcut.id);
+      tile.setAttribute("aria-label", shortcut.label);
+      tile.innerHTML = '<span class="ic" aria-hidden="true">' + shortcut.icon +
+        '</span><span>' + shortcut.label + "</span>";
+      tile.addEventListener("click", function (item) {
+        return function () { openShortcut(item); };
+      }(shortcut));
+      grid.insertBefore(tile, grid.firstChild);
+    }
+  }
+
+  function init() {
+    if (!root.document || !root.CB23 || !root.CB23.isOpen) return false;
+
+    var style = root.document.createElement("style");
+    style.id = "cb-phone-shortcuts-css";
+    style.textContent = FLOATING_IDS.map(function (id) {
+      return "#" + id + "{display:none!important;pointer-events:none!important}";
+    }).join("\n");
+    root.document.head.appendChild(style);
+
+    hideFloatingButtons();
+    if (typeof MutationObserver !== "undefined") {
+      observer = new MutationObserver(function () {
+        hideFloatingButtons();
+        injectTiles();
+      });
+      observer.observe(root.document.body, { childList: true, subtree: true });
+    }
+    injectTiles();
+    return true;
+  }
+
+  root.CBPhoneShortcuts = {
+    version: "beacon-phone-shortcuts",
+    shortcuts: SHORTCUTS.map(function (shortcut) { return shortcut.id; }),
+    toggleResistance: toggleResistance,
+    toggleDot: toggleDot,
+    init: init,
+    refresh: injectTiles,
+    state: function () {
+      return {
+        injected: SHORTCUTS.filter(function (shortcut) {
+          return !!root.document.querySelector(
+            '[data-cb-phone-shortcut="' + shortcut.id + '"]');
+        }).map(function (shortcut) { return shortcut.id; }),
+        floatingVisible: FLOATING_IDS.filter(function (id) {
+          var button = root.document.getElementById(id);
+          return !!button && root.getComputedStyle(button).display !== "none";
+        })
+      };
+    },
+    disconnect: function () {
+      if (!observer) return false;
+      observer.disconnect();
+      observer = null;
+      return true;
+    }
+  };
+  init();
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script id="cb71-hud-lite-objective">
+(function (root) {
+  "use strict";
+  if (root.CB71HUDObjective) return;
+
+  function update() {
+    var target = root.document.getElementById("objective");
+    if (!target) return false;
+
+    var questApi = root.CB19Q;
+    var quest = questApi && typeof questApi.quest === "function" ? questApi.quest() : null;
+    var step = questApi && typeof questApi.step === "function" ? questApi.step() : null;
+    var label = step && step.label || quest && quest.title || "Follow the marker";
+    target.textContent = String(label).replace(/\s+/g, " ").trim();
+    return true;
+  }
+
+  root.CB71HUDObjective = { version: "v71-hud-lite-objective", update: update };
+  update();
+  root.setInterval(update, 1000);
+})(window);
+
+</script>
+<script id="cb71-build-marker">
+(function(root){
+  "use strict";
+  var title = "Crusade Britain \u2014 v72 Mood and Startup Preview";
+  document.title = title;
+  var titleNode = document.querySelector("title");
+  if (titleNode && typeof MutationObserver === "function") {
+    new MutationObserver(function(){ if (document.title !== title) document.title = title; })
+      .observe(titleNode, {childList:true, characterData:true, subtree:true});
+  }
+  function assertSilence(){
+    return !!(root.CB70 && root.CB70.assertSilence && root.CB70.assertSilence());
+  }
+  function validate(){
+    var phone = root.CBPhoneShortcuts && root.CBPhoneShortcuts.state();
+    var objective = root.CB71HUDObjective && root.CB71HUDObjective.update();
+    var objectiveText = document.getElementById("objective");
+    var objectiveLabel = objectiveText && getComputedStyle(objectiveText, "::before").content;
+    var checks = [
+      {name:"phone shortcut graft", pass:!!(phone && phone.injected.length === 9 && phone.floatingVisible.length === 0)},
+      {name:"caption overlap CSS", pass:!!document.getElementById("cb71-j2-caption-overlap")},
+      {name:"HUD-lite reference CSS", pass:!!document.getElementById("cb71-hud-lite-reference")},
+      {name:"objective populated", pass:!!(objective && objectiveText && objectiveText.textContent.trim() && objectiveLabel.indexOf("OBJECTIVE") >= 0)},
+      {name:"silence invariant", pass:assertSilence()}
+    ];
+    var passed = checks.filter(function(check){return check.pass;}).length;
+    return {pass:passed, fail:checks.length-passed, checks:checks, ok:passed===checks.length};
+  }
+  root.CB72 = {version:"v72-phone-hud", base:"v71-BeaconPhoneHUD", assertSilence:assertSilence, validate:validate};
+})(window);
+</script>
+<script>
+/* Weather-only blue-hour grade; graft after CB29Graphics. */
+(function () {
+  "use strict";
+  var root = typeof window !== "undefined" ? window : globalThis;
+  if (root.CB32WorldMood) return;
+
+  var PRESET = {
+    exposure: [1.14, 1.14],
+    hemiSky: [0x5c6f84, 0x5c6f84],
+    hemiGround: [0x262a2e, 0x262a2e],
+    hemiInt: [1.35, 1.35],
+    dirColour: [0xb4c2cf, 0xb4c2cf],
+    dirInt: [2.6, 2.6],
+    fogColour: [0x323f4f, 0x323f4f],
+    fogNear: [38, 38],
+    fogFar: [122, 122],
+    bg: [0x1f2a38, 0x1f2a38],
+    heroInt: [9, 9],
+    windowEmissive: [0.95, 0.95]
+  };
+  var state = {
+    active: false, ready: false, errors: [],
+    addedDrawCalls: 0, addedTextures: 0, addedLights: 0,
+    healthChecks: 0, layerScans: 0
+  };
+  var gradeOriginal = null, sceneOriginal = null, cssOriginal = [];
+  var frameHandle = null, bootTimer = null, autoBoot = true;
+  var amberElement = null, liftElement = null, nextHealthCheck = 0;
+  var renderTarget = null, renderOriginal = null, renderWrapper = null;
+  var graphicsApi = null, setEnabledOriginal = null, setEnabledWrapper = null;
+
+  function gameReady() {
+    state.healthChecks++;
+    return !!(root.CB18 && root.CB19 && root.CB19.scene &&
+      root.CB29Graphics && root.CB29Graphics.GRADE && root.CB29Graphics.state().enabled);
+  }
+  function rememberOriginals() {
+    gradeOriginal = {};
+    Object.keys(PRESET).forEach(function (key) {
+      var value = root.CB29Graphics.GRADE[key];
+      if (Array.isArray(value)) gradeOriginal[key] = value.slice();
+    });
+    var scene = root.CB19.scene, hemi = null, dir = null;
+    scene.traverse(function (object) {
+      if (object.isHemisphereLight && !hemi) hemi = object;
+      if (object.isDirectionalLight && !dir) dir = object;
+    });
+    sceneOriginal = {
+      fog: scene.fog ? { color: scene.fog.color.getHex(),
+        near: scene.fog.near, far: scene.fog.far } : null,
+      background: scene.background && scene.background.getHex
+        ? scene.background.getHex() : null,
+      hemi: hemi ? { object: hemi, sky: hemi.color.getHex(),
+        ground: hemi.groundColor && hemi.groundColor.getHex(),
+        intensity: hemi.intensity } : null,
+      dir: dir ? { object: dir, color: dir.color.getHex(),
+        intensity: dir.intensity } : null,
+      exposure: root.CB19.renderer ? root.CB19.renderer.toneMappingExposure : null
+    };
+    amberElement = root.document && root.document.getElementById("amber21");
+    liftElement = root.document && Array.prototype.slice.call(root.document.body.children).find(function (element) {
+      var style = element.style;
+      return style && style.position === "fixed" && style.pointerEvents === "none" &&
+        style.mixBlendMode === "screen" && style.zIndex === "3" &&
+        style.backgroundImage.indexOf("radial-gradient") >= 0 &&
+        style.backgroundImage.indexOf("255, 205, 140") >= 0;
+    });
+    state.layerScans++;
+    if (amberElement) cssOriginal.push({ element: amberElement, property: "opacity", applied: "0.18",
+      value: amberElement.style.getPropertyValue("opacity"),
+      priority: amberElement.style.getPropertyPriority("opacity") });
+    if (liftElement) cssOriginal.push({ element: liftElement, property: "opacity", applied: "0",
+      value: liftElement.style.opacity, priority: "" });
+  }
+  function tuneGrade() {
+    var grade = root.CB29Graphics.GRADE;
+    Object.keys(PRESET).forEach(function (key) {
+      if (!grade[key] || !Array.isArray(grade[key])) return;
+      grade[key][0] = PRESET[key][0];
+      grade[key][1] = PRESET[key][1];
+    });
+  }
+  function setHex(color, value) {
+    if (color && color.getHex() !== value) color.setHex(value);
+  }
+  function tuneScreenLayers() {
+    if (amberElement && (amberElement.style.opacity !== "0.18" ||
+        amberElement.style.getPropertyPriority("opacity") !== "important"))
+      amberElement.style.setProperty("opacity", "0.18", "important");
+    if (liftElement && liftElement.style.opacity !== "0") liftElement.style.opacity = "0";
+  }
+  function applyFrame() {
+    if (!state.active) return;
+    tuneScreenLayers();
+    var scene = root.CB19.scene, grade = PRESET;
+    var hemi = sceneOriginal && sceneOriginal.hemi && sceneOriginal.hemi.object;
+    var dir = sceneOriginal && sceneOriginal.dir && sceneOriginal.dir.object;
+    if (hemi) {
+      setHex(hemi.color, grade.hemiSky[0]);
+      if (hemi.groundColor) setHex(hemi.groundColor, grade.hemiGround[0]);
+      if (hemi.intensity !== grade.hemiInt[0]) hemi.intensity = grade.hemiInt[0];
+    }
+    if (dir) {
+      setHex(dir.color, grade.dirColour[0]);
+      if (dir.intensity !== grade.dirInt[0]) dir.intensity = grade.dirInt[0];
+    }
+    if (scene.fog) {
+      setHex(scene.fog.color, grade.fogColour[0]);
+      if (scene.fog.near !== grade.fogNear[0]) scene.fog.near = grade.fogNear[0];
+      if (scene.fog.far !== grade.fogFar[0]) scene.fog.far = grade.fogFar[0];
+    }
+    if (scene.background && scene.background.setHex)
+      setHex(scene.background, grade.bg[0]);
+    if (root.CB19.renderer &&
+        root.CB19.renderer.toneMappingExposure !== grade.exposure[0])
+      root.CB19.renderer.toneMappingExposure = grade.exposure[0];
+  }
+  function guardRenderOrder() {
+    renderTarget = root.CB19.renderer;
+    if (!renderTarget || typeof renderTarget.render !== "function") return false;
+    renderOriginal = renderTarget.render;
+    renderWrapper = function () {
+      if (state.active) applyFrame();
+      return renderOriginal.apply(this, arguments);
+    };
+    renderTarget.render = renderWrapper;
+    return true;
+  }
+  function guardGraphicsLifecycle() {
+    graphicsApi = root.CB29Graphics;
+    if (!graphicsApi || typeof graphicsApi.setEnabled !== "function") return;
+    setEnabledOriginal = graphicsApi.setEnabled;
+    setEnabledWrapper = function (enabled) {
+      var result = setEnabledOriginal.apply(this, arguments);
+      if (!enabled && state.active) {
+        if (sceneOriginal && root.CB19.renderer)
+          sceneOriginal.exposure = root.CB19.renderer.toneMappingExposure;
+        stop();
+      }
+      return result;
+    };
+    graphicsApi.setEnabled = setEnabledWrapper;
+  }
+  function tick(now) {
+    if (!state.active) return;
+    if (now >= nextHealthCheck) {
+      nextHealthCheck = now + 250;
+      if (!gameReady()) {
+        stop();
+        return;
+      }
+    }
+    applyFrame();
+    frameHandle = root.requestAnimationFrame(tick);
+  }
+  function start() {
+    if (state.active) return true;
+    if (!gameReady()) return false;
+    try {
+      rememberOriginals();
+      tuneGrade();
+      state.active = true;
+      state.ready = true;
+      nextHealthCheck = 0;
+      if (!guardRenderOrder()) throw new Error("Renderer render hook unavailable");
+      guardGraphicsLifecycle();
+      applyFrame();
+      frameHandle = root.requestAnimationFrame(tick);
+      return true;
+    } catch (error) {
+      state.errors.push(String(error && error.message || error));
+      stop();
+      return false;
+    }
+  }
+  function stop() {
+    autoBoot = false;
+    if (bootTimer !== null) root.clearTimeout(bootTimer);
+    bootTimer = null;
+    if (!state.active && !gradeOriginal && !sceneOriginal && cssOriginal.length === 0)
+      return true;
+    state.active = false;
+    state.ready = false;
+    if (frameHandle) root.cancelAnimationFrame(frameHandle);
+    frameHandle = null;
+    if (renderTarget && renderWrapper && renderTarget.render === renderWrapper)
+      renderTarget.render = renderOriginal;
+    renderTarget = null;
+    renderOriginal = null;
+    renderWrapper = null;
+    if (graphicsApi && setEnabledWrapper && graphicsApi.setEnabled === setEnabledWrapper)
+      graphicsApi.setEnabled = setEnabledOriginal;
+    graphicsApi = null;
+    setEnabledOriginal = null;
+    setEnabledWrapper = null;
+    if (gradeOriginal && root.CB29Graphics) {
+      Object.keys(gradeOriginal).forEach(function (key) {
+        var current = root.CB29Graphics.GRADE[key], expected = PRESET[key];
+        if (current && expected && current[0] === expected[0] && current[1] === expected[1]) {
+          current[0] = gradeOriginal[key][0];
+          current[1] = gradeOriginal[key][1];
+        }
+      });
+    }
+    cssOriginal.forEach(function (record) {
+      var current = record.element.style.getPropertyValue(record.property);
+      var priority = record.element.style.getPropertyPriority(record.property);
+      if (current !== record.applied ||
+          (record.element === amberElement && priority !== "important")) return;
+      if (record.value)
+        record.element.style.setProperty(record.property, record.value, record.priority);
+      else record.element.style.removeProperty(record.property);
+    });
+    cssOriginal = [];
+    amberElement = null;
+    liftElement = null;
+    if (sceneOriginal) {
+      var scene = root.CB19.scene;
+      if (sceneOriginal.fog && scene.fog) {
+        if (scene.fog.color.getHex() === PRESET.fogColour[0])
+          scene.fog.color.setHex(sceneOriginal.fog.color);
+        if (scene.fog.near === PRESET.fogNear[0]) scene.fog.near = sceneOriginal.fog.near;
+        if (scene.fog.far === PRESET.fogFar[0]) scene.fog.far = sceneOriginal.fog.far;
+      }
+      if (sceneOriginal.background !== null && scene.background && scene.background.setHex &&
+          scene.background.getHex() === PRESET.bg[0])
+        scene.background.setHex(sceneOriginal.background);
+      if (sceneOriginal.hemi) {
+        if (sceneOriginal.hemi.object.color.getHex() === PRESET.hemiSky[0])
+          sceneOriginal.hemi.object.color.setHex(sceneOriginal.hemi.sky);
+        if (sceneOriginal.hemi.ground !== null &&
+            sceneOriginal.hemi.object.groundColor.getHex() === PRESET.hemiGround[0])
+          sceneOriginal.hemi.object.groundColor.setHex(sceneOriginal.hemi.ground);
+        if (sceneOriginal.hemi.object.intensity === PRESET.hemiInt[0])
+          sceneOriginal.hemi.object.intensity = sceneOriginal.hemi.intensity;
+      }
+      if (sceneOriginal.dir) {
+        if (sceneOriginal.dir.object.color.getHex() === PRESET.dirColour[0])
+          sceneOriginal.dir.object.color.setHex(sceneOriginal.dir.color);
+        if (sceneOriginal.dir.object.intensity === PRESET.dirInt[0])
+          sceneOriginal.dir.object.intensity = sceneOriginal.dir.intensity;
+      }
+      if (sceneOriginal.exposure !== null && root.CB19.renderer &&
+          root.CB19.renderer.toneMappingExposure === PRESET.exposure[0])
+        root.CB19.renderer.toneMappingExposure = sceneOriginal.exposure;
+    }
+    gradeOriginal = null;
+    sceneOriginal = null;
+    return true;
+  }
+  function boot() {
+    if (!autoBoot) return;
+    bootTimer = null;
+    if (start()) return;
+    if (typeof document !== "undefined" && autoBoot && !state.active)
+      bootTimer = root.setTimeout(boot, 200);
+  }
+  root.CB32WorldMood = {
+    version: "world-mood-pass-2",
+    PRESET: PRESET, state: state, start: start, stop: stop,
+    assertSilence: function () {
+      return !!(root.CB18 && root.CB18.state &&
+        root.CB18.state().silenceT >= 0 &&
+        root.CB29Graphics && root.CB29Graphics.assertSilence());
+    }
+  };
+  if (typeof document !== "undefined") boot();
+})();
+
+document.title = "Crusade Britain — v72 Mood and Startup Preview";
+</script></body></html>

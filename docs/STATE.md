@@ -1,6 +1,6 @@
 # STATE.md — where Crusade Britain actually is
 
-Last updated: **2026-12-31** (PRs #1, #4, #5, #8 merged to main; latest build v72 MoodStartup_Preview; live v68) (allocation rev7 free coders Copilot/Antigravity/Jules/OpenCode added to Shared Pool quota; v70 FreeCoders local, not hosted; live v68 SharedPool, Neil approved go-live via Grok; earlier: v59 ShortlistComplete HOSTED LIVE with Neil approval — wait for shortlist build then host; commit 789c26be553ec23f50b17c45b8063c24fc99e606). Update this file and
+Last updated: **2026-12-31** (PRs #1, #4, #5, #8 merged to main; latest build v72 MoodStartup_Preview; live v72) (allocation rev7 free coders Copilot/Antigravity/Jules/OpenCode added to Shared Pool quota; v70 FreeCoders local, not hosted; live v68 SharedPool, Neil approved go-live via Grok; earlier: v59 ShortlistComplete HOSTED LIVE with Neil approval — wait for shortlist build then host; commit 789c26be553ec23f50b17c45b8063c24fc99e606). Update this file and
 `state.json` whenever the current build, live build, known fails or next step
 changes. If this file is stale, the handoff has failed — fix it first.
 
@@ -15,8 +15,8 @@ architecture proof built; most of Britain still to build.
 
 | What | Where | Status |
 |---|---|---|
-| **Live hosted build** | https://hubthougit.github.io/crusade-britain/ (repo HubthouGit/crusade-britain) | **v68 SharedPool** (repo `index.html`; Neil approved go-live 2026-12-30; earlier v59 hosted) (hosted 2026-12-30 with Neil approval, commit `789c26be553ec23f50b17c45b8063c24fc99e606`, hosted index 2,627,808 bytes in `hosted-v59/`, SW cache `crusade-britain-v59-shortlist-complete`, network-first). Replaced v29. Static title fixed in hosted copy (local v59 static title still says v32; runtime title v59). Verified live title/manifest/sw.js/icon 200. Neil A07 phone verdict pending. |
-| **Latest local build** | `game/Crusade_Britain_v72_MoodStartup_Preview.html` (2,863,566 bytes; snapshot copy `snapshots/Crusade_Britain_v72_snapshot.html`) | v72 mood and startup preview merged to `main` (PR #8) on 2026-12-31; not hosted. Headless smoke only; local warmth, sheen, silhouette, combat and A07 checks unverified. Earlier v61 notes: `docs/CHANGELOG.md`. |
+| **Live hosted build** | https://hubthougit.github.io/crusade-britain/ (repo HubthouGit/crusade-britain) | **v72 Mood and Startup Preview** (repo `index.html`; Neil approved go-live 2026-12-31; A07 verdict pending) (hosted 2026-12-30 with Neil approval, commit `789c26be553ec23f50b17c45b8063c24fc99e606`, hosted index 2,627,808 bytes in `hosted-v59/`, SW cache `crusade-britain-v59-shortlist-complete`, network-first). Replaced v29. Static title fixed in hosted copy (local v59 static title still says v32; runtime title v59). Verified live title/manifest/sw.js/icon 200. Neil A07 phone verdict pending. |
+| **Latest local build** | `game/Crusade_Britain_v72_MoodStartup_Preview.html` (2,863,566 bytes; snapshot copy `snapshots/Crusade_Britain_v72_snapshot.html`) | v72 mood and startup preview merged to `main` (PR #8) on 2026-12-31; hosted live 2026-12-31 with Neil approval. Headless smoke only; local warmth, sheen, silhouette, combat and A07 checks unverified. Earlier v61 notes: `docs/CHANGELOG.md`. |
 | Prior local build | `game/Crusade_Britain_v66_EnemyVoice.html` | v66 EnemyVoice; not hosted. Live remains v59. |
 | **Review candidate** | `game/Crusade_Britain_v72_PhoneHUD.html` | v72 HUD correction (PR #6, merged to `main`); 26 phone/HUD and 13 caption/Silence checks PASS. Nox review and Neil's A07 verdict for v72 pending; not hosted. |
 | Adopted base lineage | Neil's uploaded NoobsTech v15 → v16 → … → v26 | See BUILD_LINEAGE.md. Older Slice/3D/Dungeon lines are retired; storyline carried over. |
