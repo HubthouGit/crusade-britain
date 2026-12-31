@@ -6,10 +6,10 @@ https://hubthougit.github.io/crusade-britain/ (repo
 `HubthouGit/crusade-britain`; Neil approved go-live 2026-12-31). Latest build
 on `main` is v76 Enemy Freeze (candidate; **not hosted** - live stays v75).
 Neil's A07 phone verdict for v75: **approved**.
-Start any session at `AGENTS.md`, then its read order: `STATE.md →
-RULES.md → CANON.md → ARCHITECTURE.md → BUILD_LINEAGE.md → TODO.md →
-WORK_ALLOCATION.md + allocation.json → LICENCES.md → CHANGELOG.md →
-SESSION_LOG.md`.
+Start any session at `docs/AGENTS.md`, then its read order: `docs/STATE.md →
+docs/RULES.md → docs/CANON.md → docs/ARCHITECTURE.md → docs/BUILD_LINEAGE.md → docs/TODO.md →
+docs/WORK_ALLOCATION.md + docs/allocation.json → docs/LICENCES.md → docs/CHANGELOG.md →
+docs/SESSION_LOG.md`.
 
 ## SHARED POOL QUOTA — rev7, free coders added (Neil, 2026-12-30)
 
@@ -28,17 +28,17 @@ limited chat/agent, small fixes/QA in-repo), **Antigravity** (free
 weekly agent quota), **Jules** (free ~15 tasks/day, async tasks),
 **OpenCode** (open-source, free models, no account). £0 only: when a
 free limit is hit, stop and report — never pay, never add a card.
-Full protocol: `ALLOCATION_REV7_FREE_CODERS.md` +
-**Open jobs: `POOL_JOB_LIST.md`** — pick one, ask Neil directly.
+Full protocol: `docs/ALLOCATION_REV7_FREE_CODERS.md` +
+**Open jobs: `docs/POOL_JOB_LIST.md`** — pick one, ask Neil directly.
 
-`WORK_ALLOCATION.md`; machine-readable `allocation.json` revision 7.
+`docs/WORK_ALLOCATION.md`; machine-readable `docs/allocation.json` revision 7.
 
 Claim one chunk (files + % + acceptance gate) before starting, work
 only claimed files, return file(s) + return block via Neil; **Nox
 merges** into a new version. Quota grants no canon/hosting/
 publishing/spending/version-minting rights — Neil is boss, Nox
 integrates. Hard rules: £0, canon locked, silence fairness
-invariant (`RULES.md`), never overwrite a build, licence-check
+invariant (`docs/RULES.md`), never overwrite a build, licence-check
 downloads, headless = smoke test, Neil's Samsung A07 verdict gates
 feel/performance. No secrets in any AI chat.
 
@@ -49,11 +49,11 @@ Earlier allocation tables below are **history** (rev1–rev6).
 Neil allocated **anything left over to Claude**: 100% of the leftover
 allocatable pool — every unstarted/unclaimed/placeholder external chunk
 (the former ChatGPT END, Gemini MIDDLE/cross and Others work). Work the
-queue in `WORK_ALLOCATION.md` **one claimed chunk at a time, in order**,
+queue in `docs/WORK_ALLOCATION.md` **one claimed chunk at a time, in order**,
 finish it, pass the file(s) + return block back via Neil, and **Nox
 merges** each chunk into a new build version before you claim the next.
 
-Queue: **C1** London finale contracts (`ENDGAME_LONDON.md`,
+Queue: **C1** London finale contracts (`docs/ENDGAME_LONDON.md`,
 `slice/packs/london/`) → **C2** Hastings Town Hall/Mayor Stronghold →
 **C3** Kent 3D-district hardening (Canterbury lane/main-street junction
 and on-foot distances, beach material, seamless doors) → **C4** Act I
@@ -63,13 +63,13 @@ one per claim (Shires/Midlands, Gwynedd, Yorkshire, Cumbria, Edinburgh)
 **C7** progression/onboarding/accessibility/save-portability →
 **C8** NG+/£0 release wrapper/co-op design → **C9** leftover
 QA/audit/licence chunks. Full deliverables + acceptance gates:
-`WORK_ALLOCATION.md` § "Neil update 2026-12-30".
+`docs/WORK_ALLOCATION.md` § "Neil update 2026-12-30".
 
 Merge protocol: claim the chunk in the WORK_ALLOCATION claims table
 before starting → work only claimed pack/spec/data files → return
-file(s) + the `PROMPT_TEMPLATE.md` return block (built vs designed,
+file(s) + the `docs/PROMPT_TEMPLATE.md` return block (built vs designed,
 validator/test evidence incl. failures, honest limits, Neil decisions
-flagged) via Neil → Nox reviews against `RULES.md`, grafts into a new
+flagged) via Neil → Nox reviews against `docs/RULES.md`, grafts into a new
 version (base untouched) or parks/rejects with reasons, screenshots,
 updates the handoff docs, reports to Neil. A pack is not "in the game"
 until Nox records a grafted verdict with a version number. Hosting a
@@ -78,8 +78,8 @@ merged build always needs Neil's explicit approval.
 Not yours: the FRONT build line/version minting (Nox/team; v59 live),
 integration itself, in-flight graphics/character-modelling work, canon
 files, hosting/publishing, spending, and Neil-blocked decisions in
-`TODO.md`. ChatGPT/Grok shares and the 20% open pool are in the
-open-pool section above — any named AI may adjust `allocation.json`,
+`docs/TODO.md`. ChatGPT/Grok shares and the 20% open pool are in the
+open-pool section above — any named AI may adjust `docs/allocation.json`,
 save it, and send it back via Neil.
 
 ## Design job roles — what each one does (for every AI in the pool)
@@ -87,7 +87,7 @@ save it, and send it back via Neil.
 Based on standard games-industry role definitions. In this project every role
 still obeys the hard rules below (£0, canon locked, Silence fairness, Neil has
 the final word, A07 phone verdict gates feel). Name the role you are acting as
-in your commit/PR and in `SESSION_LOG.md`.
+in your commit/PR and in `docs/SESSION_LOG.md`.
 
 ### Gameplay designer
 Shapes the rules, core loops, mechanics and systems: how combat, skills,
@@ -129,7 +129,7 @@ onboarding. Headless checks are only smoke tests; Neil's phone verdict decides.
 ## Programming job roles — what each one does (for every AI in the pool)
 
 Same rules as the design roles above: name the role you are acting as in your
-commit/PR and in `SESSION_LOG.md`. "Here" notes how it applies to this game
+commit/PR and in `docs/SESSION_LOG.md`. "Here" notes how it applies to this game
 (a single-file Three.js browser game, hosted on GitHub Pages).
 
 ### Gameplay programmer
@@ -167,7 +167,7 @@ and console ports are not planned.
 
 ## Art, audio, QA, management and business roles (for every AI in the pool)
 
-Same rules as above: name your role in commits/PRs and `SESSION_LOG.md`.
+Same rules as above: name your role in commits/PRs and `docs/SESSION_LOG.md`.
 "Here" notes how it applies to this £0, single-file browser game. Roles that
 need real people, money or paid services are listed for completeness only;
 nothing here may spend money or break the licence-check rule.
@@ -214,7 +214,7 @@ nothing here may spend money or break the licence-check rule.
   standards. Here: Neil is the boss with the final word; canon is locked.
 - **Producer / associate producer / project manager / scrum master** – owns
   schedules, budgets, scope and team coordination. Here: the job pool,
-  `TODO.md`, `WORK_ALLOCATION.md`, `STATE.md`; budget is £0.
+  `docs/TODO.md`, `docs/WORK_ALLOCATION.md`, `docs/STATE.md`; budget is £0.
 
 ### Business and operations
 - **Publisher, biz-dev and sales** – funds, distributes, negotiates
@@ -232,10 +232,10 @@ nothing here may spend money or break the licence-check rule.
   no monetisation (everything is £0).
 - **Legal, IP, finance, HR, recruiting and ops/IT** – cover contracts,
   ratings, payroll, hiring, security and office/remote systems. Here: licence
-  register (`LICENCES.md`), attribution credits (OSM, three.js) and keeping
+  register (`docs/LICENCES.md`), attribution credits (OSM, three.js) and keeping
   secrets out of the repo.
 
 Hard rules for everyone: £0 only, canon locked, silence fairness
-invariant (`RULES.md`), never overwrite a build, licence-check before
+invariant (`docs/RULES.md`), never overwrite a build, licence-check before
 downloading anything, headless tests are smoke tests — Neil's Samsung
 A07 phone verdict is the gate for feel/performance.
