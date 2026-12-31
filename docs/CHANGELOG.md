@@ -431,3 +431,8 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
 - Fixes: Fullscreen/Low FX were covered by the minimap and untappable; touch targets under 44px; stale title subtitle.
 - Not covered: pause, camera-shake reduction, L7 12-beat tutorial, A07 phone verdict.
 - Tests: `tests/test-ux1-onboarding.mjs` 34 PASS; J1 18 PASS.
+
+## v75 Clean Title Screen (candidate, not hosted)
+- Overlay `docs/team/developer/UX2_TITLE_CLEAN.js` on v74. Fixes Neil's A07 "pass with fixes" overlaps: HUD, minimap, bottom dock and day/night button are hidden while the title menu shows (minimap no longer covers the Street Medic card, bottom bar no longer covers credits). OSM credit stays visible. Display-only; Silence untouched.
+- Tests: `tests/test-ux1-onboarding.mjs` 36 PASS (adds title-overlap check); J1 18 PASS; Silence PASS. Shot: `docs/team/qa/shots/ux2-title-clean-740x360.png`.
+- Not yet checked: the "· Low FX" label in the stats panel; A07 verdict on v75.

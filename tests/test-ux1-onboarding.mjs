@@ -5,7 +5,7 @@ import { open } from "./lib/cdp-game.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const game = process.env.CB_GAME_PATH ? path.resolve(process.env.CB_GAME_PATH)
-  : path.join(root, "game/Crusade_Britain_v74_UXOnboarding.html");
+  : path.join(root, "game/Crusade_Britain_v75_CleanTitle.html");
 const shots = path.join(root, "docs/team/qa/shots");
 mkdirSync(shots, { recursive: true });
 let pass = 0, fail = 0;
@@ -24,8 +24,13 @@ for (const [w, h] of [[740, 360], [915, 412]]) {
   const b = await open(game, w, h, { start: false });
   try {
     await b.until("!!(window.CBUX1&&document.getElementById('cbux-title-btn'))", "UX overlay");
-    check(`[${w}x${h}] title version line is current`, await b.evaluate(`document.querySelector('#menu h2').textContent.includes('v74')`));
+    check(`[${w}x${h}] title version line is current`, await b.evaluate(`document.querySelector('#menu h2').textContent.includes('v75')`));
     check(`[${w}x${h}] title has How to play & Settings button >=44px`, await b.evaluate(`(()=>{const r=document.getElementById('cbux-title-btn').getBoundingClientRect();return r.height>=44&&r.width>=44})()`));
+    await new Promise(r => setTimeout(r, 400));
+    const over = await b.evaluate(`(()=>{const cards=[...document.querySelectorAll('#menu .classRow > *, #menu h1, #menu h2, #start, #cbux-title-btn')];
+      return [...document.body.querySelectorAll('*')].filter(e=>!e.closest('#menu')&&!e.closest('#cbux-panel')&&e.id!=='cbOsmCredit'&&e.tagName!=='CANVAS'&&e.tagName!=='svg'&&!e.closest('svg')).filter(e=>{const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0&&['fixed','absolute'].includes(s.position)&&e.getBoundingClientRect().width>20&&e.getBoundingClientRect().height>20&&!/^(grade|amber|vig|grain|hurt)21$|^floaters$|fade$/.test(e.id)}).filter(e=>{const a=e.getBoundingClientRect();return cards.some(c=>{const r=c.getBoundingClientRect();return a.left<r.right&&a.right>r.left&&a.top<r.bottom&&a.bottom>r.top})}).map(e=>e.id||e.className||e.tagName)})()`);
+    check(`[${w}x${h}] nothing overlaps title cards/logo/buttons`, over.length === 0, JSON.stringify(over));
+    if (w === 740) await shot(b, "ux2-title-clean-740x360.png");
     await b.evaluate("document.getElementById('cbux-title-btn').click()");
     check(`[${w}x${h}] settings open from title`, await b.evaluate(`document.getElementById('cbux-panel').className==='open'`));
     if (w === 740) await shot(b, "ux1-settings-740x360.png");
