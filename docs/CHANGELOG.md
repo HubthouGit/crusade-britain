@@ -425,3 +425,9 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
 - v66 EnemyVoice (2026-12-30, unhosted): ChatGPT G2 graft CB66, allocation rev5 note. test-v66 17 PASS/0 FAIL.
 
 - 2026-12-30: allocation rev7 — Copilot, Antigravity, Jules, OpenCode added as free-coder Shared Pool quota claimants (pool 100%, cap 20% each, £0 stop-at-limit); README/AGENTS/WORK_ALLOCATION updated; v70 FreeCoders note build on v69, not hosted, live v68.
+
+## v74 UX & Onboarding (candidate, not hosted)
+- Overlay `docs/team/developer/UX1_ONBOARDING_SETTINGS.js` on v73: title "How to play & Settings", gear button, settings (text size 85-150%, reduced motion, bigger touch targets, Fullscreen, Low FX), first-run How to play card.
+- Fixes: Fullscreen/Low FX were covered by the minimap and untappable; touch targets under 44px; stale title subtitle.
+- Not covered: pause, camera-shake reduction, L7 12-beat tutorial, A07 phone verdict.
+- Tests: `tests/test-ux1-onboarding.mjs` 34 PASS; J1 18 PASS.
