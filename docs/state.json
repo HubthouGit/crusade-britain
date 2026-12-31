@@ -50,19 +50,19 @@
     "owner": "Nox team lanes A-E",
     "tests": "test-v48..v55 each 10 PASS/0 FAIL/0 errors"
   },
-  "latestLocalBuild": "index.html (v72 MoodStartup, live)",
+  "latestLocalBuild": "index.html (v73 EnemyBarkCaptions, live)",
   "liveBuild": {
     "commit": "789c26be553ec23f50b17c45b8063c24fc99e606",
-    "hostedSizeBytes": 2863566,
-    "name": "MoodStartupPreview",
+    "hostedSizeBytes": 2869419,
+    "name": "EnemyBarkCaptions",
     "phoneVerdict": "pending (Neil approved hosting 2026-12-30: wait for shortlist build then host; A07 look/FPS verdict still gate)",
     "repo": "HubthouGit/crusade-britain",
-    "swCache": "crusade-britain-v72-moodstartup",
-    "title": "Crusade Britain — v72 Mood and Startup Preview",
+    "swCache": "crusade-britain-v73-enemybarkcaptions",
+    "title": "Crusade Britain — v73 Enemy Bark Captions",
     "url": "https://hubthougit.github.io/crusade-britain/",
     "verifiedLive": "2026-12-30 title/manifest/sw.js/icon via Pages fetch, index 200 2627808 bytes",
-    "version": "v72",
-    "note": "Neil approved hosting v72 on 2026-12-31; commit field is stale (v59) and not re-verified"
+    "version": "v73",
+    "note": "Neil approved hosting v73 on 2026-12-31; commit field is stale (v59) and not re-verified"
   },
   "nextSteps": [
     "Nox review v72 PhoneHUD; Neil A07 verdict must identify the tested build; hosting requires Neil approval",
@@ -207,7 +207,7 @@
     "build": "game/Crusade_Britain_v73_EnemyBarkCaptions.html",
     "base": "v72 MoodStartup_Preview (untouched)",
     "job": "J1",
-    "hosted": false,
+    "hosted": true,
     "phoneVerdict": "pending for v73",
     "tests": "test-j1-bark-captions 18 PASS / 0 FAIL; test-j8-silence 11 PASS"
   }
