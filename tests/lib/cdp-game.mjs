@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
-export async function open(game, w = 740, h = 360) {
+export async function open(game, w = 740, h = 360, opts = {}) {
   const profile = mkdtempSync(path.join(tmpdir(), "cb-j1-"));
   const browser = spawn(process.env.CHROME_BIN||"google-chrome",["--headless=new","--no-sandbox","--use-gl=angle","--use-angle=swiftshader","--enable-webgl","--ignore-gpu-blocklist","--enable-unsafe-swiftshader","--remote-debugging-port=0",`--user-data-dir=${profile}`,"about:blank"],{stdio:["ignore","ignore","ignore"]});
   let port; for(let i=0;i<150&&!port;i++){try{[port]=readFileSync(path.join(profile,"DevToolsActivePort"),"utf8").trim().split("\n");}catch{await delay(100);}}
@@ -22,6 +22,6 @@ export async function open(game, w = 740, h = 360) {
   await command("Page.navigate",{url});
   await until(`document.readyState==="complete"`,"load");
   await until("!!(window.CB18&&window.CB19&&window.CB66&&window.CB69&&document.getElementById('start'))","apis");
-  await evaluate("document.getElementById('start').click()"); await until("CB18.state().started","start");
+  if (opts.start !== false) { await evaluate("document.getElementById('start').click()"); await until("CB18.state().started","start"); }
   return {evaluate,until,command,errors,close:()=>{socket.close();browser.kill();}};
 }
