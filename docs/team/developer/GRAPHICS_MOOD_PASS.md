@@ -35,7 +35,11 @@ required. No graft or release is recommended until visual review and those
 gates are resolved.
 
 Related work remains incomplete: J8's startup graft passed its temporary-v72
-startup check, but its Silence render-submission check failed in Medium on
-one warning frame in two runs. J9's paused interior prototype failed its
-post-reload exterior-visibility restoration check. Neither is an approved
-game build.
+startup check. Its Silence test now passes in Medium and Potato: the ring and
+caster body render on every warning frame; all caster limbs render after the
+first post-teleport culling frame. That first frame can show stale distance
+culling and is explicitly checked as a transition. J9's interior prototype
+now guards exterior scene roots during rendering and checks figure visibility
+against v72's distance-culling rules after exit; its lifecycle test passes on
+the saved v72 build. These are overlay/test prototypes, not integrated or
+approved game changes; A07 and broader visual checks remain open.

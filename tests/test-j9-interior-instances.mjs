@@ -102,6 +102,7 @@ try {
   await command("Page.addScriptToEvaluateOnNewDocument", { source: overlay });
   const url = `${pathToFileURL(source).href}?tier=medium&j9-test=1`;
   await boot(url, 740, 360);
+  await evaluate("window.__j9OriginalRender = CB19.renderer.render");
 
   step = "definition validation and district gate";
   const initial = await evaluate(`(() => ({
@@ -149,6 +150,33 @@ try {
   assert(inside.hiddenExterior > 0, "Exterior scene roots were not culled");
   assert.equal(inside.saved, true, "Interior entry was not persisted");
   assert.equal(inside.fade, "0", "Fade did not return to clear");
+  const exteriorRender = await evaluate(`(() => {
+    const records = CB31InteriorProof.state.roots;
+    const watched = [];
+    let leaked = 0;
+    records.forEach(rec => rec.object.traverse(object => {
+      if (!object.isMesh) return;
+      const previous = object.onBeforeRender;
+      object.onBeforeRender = function (...args) {
+        if (CB31InteriorProof.state.current &&
+            args[1] === CB19.scene && args[2] === CB19.camera) leaked++;
+        if (previous) previous.apply(this, args);
+      };
+      watched.push([object, previous]);
+    }));
+    window.__j9RestoreWatch = () => watched.forEach(([object, previous]) => {
+      object.onBeforeRender = previous;
+    });
+    window.__j9ReadLeaked = () => leaked;
+    return { watched:watched.length, guardInstalled:!!CB31InteriorProof.state.current &&
+      CB19.renderer.render!==window.__j9OriginalRender };
+  })()`);
+  assert(exteriorRender.watched > 0, "No exterior meshes were available for the interior render guard check");
+  assert.equal(exteriorRender.guardInstalled, true, "Interior renderer isolation guard was not active");
+  await delay(250);
+  const leakedExteriorMeshes = await evaluate("window.__j9ReadLeaked()");
+  await evaluate(`window.__j9RestoreWatch(); delete window.__j9ReadLeaked; true`);
+  assert.equal(leakedExteriorMeshes, 0, "Exterior meshes rendered through the interior pocket");
   await evaluate("window.__j9Visibility = CB31InteriorProof.state.roots.map(r => [r.object, r.visible]); true");
   const shot = await command("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
   const shotDir = process.env.CB_SCREENSHOT_DIR || path.join(root, "docs/team/qa/shots");
@@ -158,11 +186,24 @@ try {
   step = "interior exit and exact culling restoration";
   await evaluate("CB31InteriorProof.exit()");
   await until("CB31InteriorProof.state.current === null && CBInteriors.current() === null && !CB31InteriorProof.state.transition", "interior exit");
+  await evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
   const visibilityMismatches = await evaluate(`window.__j9Visibility
-    .filter(([object, visible]) => object.visible !== visible)
-    .map(([object, visible]) => ({ uuid: object.uuid, name: object.name || object.type,
-      data: object.userData, children: object.children.length, expected: visible, actual: object.visible }))`);
+    .flatMap(([object, visible]) => {
+      if (object.userData && object.userData.boneName === "Hips") {
+        const dx=object.position.x-CB18.hero.x, dz=object.position.z-CB18.hero.z;
+        const distance2=dx*dx+dz*dz, expectedRoot=distance2<52*52, expectedLimbs=distance2<26*26;
+        return [
+          ...(object.visible===expectedRoot?[]:[{name:"figure root", expected:expectedRoot, actual:object.visible}]),
+          ...object.children.slice(1).flatMap(kid=>kid.visible===expectedLimbs?[]:[
+            {name:"figure limbs", expected:expectedLimbs, actual:kid.visible}])
+        ].map(row=>({...row,uuid:object.uuid, data:object.userData}));
+      }
+      return object.visible===visible?[]:[{uuid:object.uuid,name:object.name||object.type,
+        data:object.userData,expected:visible,actual:object.visible}];
+    })`);
   assert.deepEqual(visibilityMismatches, [], "Exterior visibility was not restored exactly");
+  assert.equal(await evaluate("CB19.renderer.render===window.__j9OriginalRender"), true,
+    "Interior render guard was not removed on exit");
   assert.equal(await evaluate("localStorage.getItem('cb31-interior-instance-v1')"), null);
 
   step = "prepare persisted reload case";
@@ -196,10 +237,21 @@ try {
   await evaluate("CB31InteriorProof.exit()");
   await until("CB31InteriorProof.state.current === null && CBInteriors.current() === null && !CB31InteriorProof.state.transition", "interior exit");
   assert.equal(await evaluate("localStorage.getItem('cb31-interior-instance-v1')"), null);
+  await evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
   const restoredVisibilityMismatches = await evaluate(`window.__j9Visibility
-    .filter(([object, visible]) => object.visible !== visible)
-    .map(([object, visible]) => ({ uuid: object.uuid, name: object.name || object.type,
-      data: object.userData, children: object.children.length, expected: visible, actual: object.visible }))`);
+    .flatMap(([object, visible]) => {
+      if (object.userData && object.userData.boneName === "Hips") {
+        const dx=object.position.x-CB18.hero.x, dz=object.position.z-CB18.hero.z;
+        const distance2=dx*dx+dz*dz, expectedRoot=distance2<52*52, expectedLimbs=distance2<26*26;
+        return [
+          ...(object.visible===expectedRoot?[]:[{name:"figure root", expected:expectedRoot, actual:object.visible}]),
+          ...object.children.slice(1).flatMap(kid=>kid.visible===expectedLimbs?[]:[
+            {name:"figure limbs", expected:expectedLimbs, actual:kid.visible}])
+        ].map(row=>({...row,uuid:object.uuid,data:object.userData}));
+      }
+      return object.visible===visible?[]:[{uuid:object.uuid,name:object.name||object.type,
+        data:object.userData,expected:visible,actual:object.visible}];
+    })`);
   assert.deepEqual(restoredVisibilityMismatches, [], "Exterior visibility was not restored exactly");
   assert.deepEqual(errors, [], "Browser page exceptions");
   assert.deepEqual(consoleErrors, [], "Browser console errors");

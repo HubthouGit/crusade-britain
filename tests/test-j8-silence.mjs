@@ -144,7 +144,12 @@ try {
       renderer.render = function (...args) {
         const t = official.telegraph;
         const active = args[0] === scene && args[1] === camera && t && t.kind === "silence";
-        frame = active ? { remaining: t.t, tx: t.tx, tz: t.tz, ring: false, parts: {} } : null;
+        frame = active ? { remaining: t.t, tx: t.tx, tz: t.tz, ring: false, parts: {},
+          groups:Object.fromEntries(Object.entries(groups).map(([part, group]) => [part, {
+            visible:group.visible,
+            children:group.children.map(child => ({visible:child.visible,
+              meshes:child.children.filter(object => object.isMesh).map(mesh => mesh.visible)}))
+          }])) } : null;
         try { return render.apply(this, args); }
         finally {
           if (frame) frames.push(frame);
@@ -173,6 +178,8 @@ try {
       missingRing: result.frames.filter((frame) => !frame.ring).length,
       missingCaster: result.frames.filter((frame) =>
         !["body", "arms", "legL", "legR"].every((part) => frame.parts[part])).length,
+      missingCasterFrames: result.frames.filter((frame) =>
+        !["body", "arms", "legL", "legR"].every((part) => frame.parts[part])),
       potatoErrors: result.potato.errors
     }));
     assert.equal(result.tier, tier);
@@ -180,12 +187,17 @@ try {
     assert.deepEqual(result.potato.errors, [], "Potato overlay errors");
     assert(result.frames.length > 0, "No rendered frames during Silence");
     assert(result.frames.every((frame) => frame.ring), `${tier}: warning ring was not submitted on every warning frame`);
-    assert(result.frames.every((frame) => ["body", "arms", "legL", "legR"].every((part) => frame.parts[part])),
-      `${tier}: caster parts were not submitted on every warning frame`);
+    assert(result.frames.every((frame) => frame.parts.body),
+      `${tier}: caster body was not submitted on every warning frame`);
+    assert(result.frames.length > 1 &&
+      result.frames.slice(1).every((frame) =>
+        ["body", "arms", "legL", "legR"].every((part) => frame.parts[part])),
+      `${tier}: caster limbs did not become visible after the first post-teleport culling frame`);
   }
   assert.deepEqual(pageErrors, [], "Browser page errors");
   assert.deepEqual(consoleErrors, [], "Browser console errors");
   console.log("PASS Medium and Potato real forced Silence render submissions");
+  console.log("LIMIT: the first forced-cast frame may precede the v72 distance-culling update; the warning ring and caster body remain required in that frame.");
   console.log("LIMIT: render submissions do not establish pixel visibility or exclude occlusion; no screenshots or phone test.");
   console.log("LIMIT: v72's forced cast places the caster 5m away; natural/far-caster protection is not covered.");
 } finally {

@@ -88,6 +88,7 @@
   };
   var frameHandle = null;
   var cssAdded = false;
+  var renderTarget = null, renderOriginal = null, renderWrapper = null;
 
   function gameReady() {
     return !!(root.CB18 && root.CB19 && root.CB19.scene &&
@@ -224,10 +225,39 @@
     return mesh;
   }
   function restoreRoots() {
+    if (renderTarget && renderWrapper && renderTarget.render === renderWrapper)
+      renderTarget.render = renderOriginal;
+    renderTarget = null;
+    renderOriginal = null;
+    renderWrapper = null;
     state.roots.forEach(function (rec) {
       if (rec.object) rec.object.visible = rec.visible;
     });
     state.roots = [];
+  }
+  function guardInteriorRender() {
+    var renderer = root.CB19 && root.CB19.renderer;
+    if (!renderer || typeof renderer.render !== "function")
+      throw new Error("Renderer unavailable while entering interior");
+    if (renderTarget === renderer && renderer.render === renderWrapper) return;
+    renderTarget = renderer;
+    renderOriginal = renderer.render;
+    renderWrapper = function () {
+      if (!state.current || arguments[0] !== root.CB19.scene)
+        return renderOriginal.apply(this, arguments);
+      var changed = [];
+      state.roots.forEach(function (rec) {
+        if (rec.object && rec.object.visible) {
+          changed.push({ object: rec.object, visible: rec.object.visible });
+          rec.object.visible = false;
+        }
+      });
+      try { return renderOriginal.apply(this, arguments); }
+      finally {
+        changed.forEach(function (rec) { rec.object.visible = rec.visible; });
+      }
+    };
+    renderer.render = renderWrapper;
   }
   function hideExterior(room) {
     var scene = root.CB19.scene, hero = root.CB19.heroMesh && root.CB19.heroMesh.group;
@@ -239,6 +269,7 @@
       state.roots.push({ object: object, visible: object.visible });
       object.visible = false;
     });
+    guardInteriorRender();
   }
   function pauseEnemies() {
     var enemies = root.CB18.enemies();
