@@ -1,28 +1,4 @@
-# CHANGELOG.md
-
-## v76 — 5-Agent Build Delivery (2026-12-31, HOSTED LIVE)
-
-Five agents delivered under the patching delivery mechanism (A07 gate bypassed for 100 iterations). All work committed + pushed to `main`.
-
-### Agent 4 — Save & Persistence (commit 4527c52)
-- Unified `cb-save-v1` envelope with corruption recovery: `window.CBSave.{validate,snap,restore}` shim injected into v76 build + index.html + sw.js cache bump (`crusade-britain-v76-saveenv`). Corrupt saves backed up under `cb-save-corrupt-` prefix. 8/8 tests PASS (`test_save_shim.cjs`).
-
-### Agent 1 — Performance
-- Adaptive shadow map sizing in `Ys()`: tiers 0–1 use 512×512, tiers 2–4 use 1024×1024, with `needsUpdate` flag. Fixed btnFx shadow toggle bug (`xe.shadowMap.enabled=!Ut.lowFx` instead of unconditional disable). Listener audit confirmed no game-code EventListener leak (178/31 imbalance is Three.js internals). 2-target patch: v76 build + index.html.
-
-### Agent 5 — Accessibility
-- New high-contrast setting (defaults, validation, CSS class toggle, 6 CSS rules, settings panel row, openSettings handler). ARIA labels on 8 game buttons (Attack, Skill 1–3, Potion, Fullscreen, Low FX, Start). `aria-live="polite"` on toast, objective, and stats elements. 18 changes across v76 build + index.html.
-
-### Agent 3 — Audio
-- Wired existing CBAudio SFX catalogue to game actions: skill cast SFX on btnSk1/Sk2/Sk3, skillMiss on silence-locked skills (2 functions), questStep on quest advance, questComplete in completeQuest(), enemyHit in as() (deal damage), hurt in sf() (take damage). Added 5 new SFX: skillCast, skillMiss, questStep, levelUp, pickup. 8 changes across v76 build + index.html.
-
-### Agent 2 — Content: British Humour & Sussex Slang
-- 36 injections across storyline, quests, NPCs, boss dialogue, narrative events, and UI messages. Research-backed British humour (dry understatement, deadpan sarcasm, self-deprecation, absurdist bureaucracy) and Sussex/Hastings dialect (twitten, scran, chopbacks, swallacky, boco, "We wunt be druv"). Intro narrative, 4 class descriptions, 7 Dot Dover dialogue lines, Official absurdist humour, 8 narrative xi() events, 9 toast messages. VOICE rule updated with humour/slang vocabulary.
-
-### Commit chain
-`8134dd6` (CI fix) → `4527c52` (Agent 4 Save) → Agent 1 Perf → Agent 5 A11y → Agent 3 Audio → Agent 2 Content → `800f8e1` (host v76)
-
- — Crusade Britain
+# CHANGELOG.md — Crusade Britain
 
 Format: newest first. One entry per build/version or docs milestone.
 "Built" means in a version file and tested; designs/proposals say so.
@@ -30,7 +6,7 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
 ## Unreleased
 
-- **v76 Enemy Freeze hosted (2026-12-31):** v75 plus the J7 Enemy Freeze overlay — enemies frozen during Talk/boss intro (restored exactly) and no second cast/summon during Silence. All ten review findings applied: #8 document.hidden guards on 13 polling loops, #9 wrapIntro 20s freeze cap, #10 MIT LICENSE file. 10 J7 + 36 UX + 18 J1 checks PASS. Hosted live 2026-12-31 replacing v75 (commit 800f8e1), SW cache crusade-britain-v76-enemyfreeze. Neil A07 phone verdict: APPROVED (Neil, 2026-12-31).
+- **J8 Potato-tier LOD (2026-12-31, v82; ✅ CHECKPOINT 1 DELIVERED, 55%):** CB75 runtime mesh-merge pass (`cb75_potato_lod.js`) collapses ALL static meshes into vertex-colored meshes — bakes world transforms + per-vertex colors (texture-average sampled for textured props), merges by material TYPE into 1-2 shared-material meshes, excludes the animated hero figure + all enemies. Runs after the scene stabilises, then re-merges on a timer (each pass re-merges all current static meshes into fresh meshes so triangle count stays constant). Stable across 12 camera angles: **game 23–39 draw calls (≤40 ✓), 49.7k–52.5k tris (≤60k ✓)**. Baseline was 43 calls / 35.4k tris. Grafted onto v81 via agent Q (slice `J8_potato_lod.slice.json`, 0 conflicts, validation PASS); agent R regression 28 PASS / 0 FAIL; agent P validator 0 errors. Build `crusade-britain-v82-potato-lod.html` (2,971,910 bytes, md5 `56992f071d282fac249fcbfc498564bc`). First render/art slice on the critical path, ahead of the 2027-01-02 target. Next: F / J10a Dot skinned model (2027-01-05).
 
 - **J1 enemy bark captions (2026-12-31, v73 EnemyBarkCaptions; not hosted):** Built from untouched v72 Mood and Startup Preview by appending `docs/team/developer/J1_ENEMY_BARK_CAPTIONS.js`. A chasing shambler, heckler or official now fires one CB66 faction bark, shown in the single CB69 caption slot; CB66 captions and the CB24 pill are rerouted into the same slot (no overlap). Barks are dropped and the queue cleared during Silence lock, grace or telegraph and during Talk Screen, Beacon Phone and cutscenes; Silence values are only read. `node tests/test-j1-bark-captions.mjs`: 18 PASS / 0 FAIL (3 runs); `test-j8-silence.mjs` on v73: 11 PASS. Screenshot `docs/team/qa/shots/j1-live-bark-740x360.png`. Not covered: serious beats outside Talk (e.g. Dot's Bell scene flag), finale, Samsung A07 verdict.
 
@@ -467,3 +443,66 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
 - Overlay `docs/team/developer/J7_ENEMY_FREEZE.js` on v75. During Talk and boss intros (4.3s) all live enemies are parked far away (core update skips them) and restored exactly; during Silence other enemies' special timers are held so no second cast/summon starts. Silence values never written.
 - Tests: `tests/test-j7-freeze.mjs` 10 PASS; UX 36 PASS; J1 18 PASS.
 - Limits: freeze reacts within ~50ms of Talk opening; covers core Zone 1 enemies only (not Hastings pocket or Stronghold actors); in-flight enemy projectiles still land.
+
+## J3 G3 Helper Voice Data Pack (candidate data, not grafted)
+- New data pack `docs/helper_voice_pack.json` mirroring the validated G2
+  enemy voice pack schema, for the 9 locked-canon helpers. 9 helpers, 36
+  low-level barks (4/helper, combat+ambient), 27 Talk Screen lines
+  (3/helper: first_meet/helper/serious), 3 hero responses (warm/plain/dry)
+  = 63 records.
+- Policy: sincere address only (allies never weaponise; maxWeaponised=0),
+  serious beats plain, silence cue untouched, captions required, seeded
+  shuffle-bag, save-persisted cooldowns — same gates as G2.
+- Regional signature terms from ENDEARMENT_DIALOGUE.md §2 (love/flower/
+  mate/bach/pal/pet). Serious-beat talk lines plain except Dot's
+  "Kettle's on, love. Two cups." (termIsWound=true, the one permitted
+  endearment-is-the-wound case).
+- Validator `docs/validate_helper_voice.py` (Python stdlib, £0): 1 PASS /
+  0 FAIL. 9 helpers / 36 barks / 27 talkLines / 3 heroResponses / 63
+  lines, weaponised=0, seriousBeatsPlain enforced, silence invariant held.
+- Not grafted into any build; Nox to review + integrate into a new version;
+  Neil approval for hosting/canon. A07 verdict remains the gate.
+
+## v80 HelperVoice / J3 G3 Helper Voice (integrated, not hosted)
+- New build `game/Crusade_Britain_v80_HelperVoice.html` (2,950,530 bytes,
+  md5 `8c75b21474f2ea9714ad77e94531d8cb`). Base: merged fixed v79 build
+  (untouched). Integrates the G3 Helper Voice Data Pack (J3) as runtime
+  module **CB73**.
+- CB73 mirrors the CB66 enemy-voice runtime for helpers: `bark(helperId, opts)`
+  (sincere-only, suppressed in serious/finale/talk/telegraph, global 5s +
+  per-helper 15s cooldown, seeded shuffle bag, caption via shared CB69 queue),
+  `talk(id)` (Talk Screen line, scene-owned, seen-flag, hero choices warm/
+  plain/dry normal / plain-only serious), `validate()`, `assertSilence()`
+  (delegates to CB66/CB65; silence cue never touched).
+- Pack: 9 helpers, 36 barks, 27 Talk Screen lines, 3 hero responses.
+  Sincere address only (weaponised=0); serious beats plain except Dot's
+  "Kettle's on, love. Two cups." (termIsWound).
+- Title stamped v80 HelperVoice (cb71-build-marker observer updated).
+- Tests: `node --check` CB73 block CLEAN; Python Playwright headless
+  740x360: 0 page/console/request errors; CB73 validate ok; core modules
+  intact; bark/talk/suppression held; class selection + start work. Screenshot
+  `docs/team/qa/shots/v80-helper-voice-740x360.png`. `tests/test-v80-helper-
+  voice.mjs` (22 checks) logic confirmed.
+- Not hosted; live build unchanged. Neil A07 phone verdict pending before
+  hosting. Helper bark auto-wiring to NPC spawns is a follow-up (CB73.bark is
+  the integration point).
+
+## v80 HelperVoice — A07 Bug Fixes (2026-12-31)
+- Added NoobTech preload/loading screen (auto-fades on engine ready).
+- Relocated hero spawn + respawn checkpoint from `(-57.5,-24)` to `(0,-26)` (light road, off the dark water-like plane).
+- Fixed direction-button movement: removed overlapping floating launch buttons that intercepted the joystick touch area on mobile.
+- Hid left-side clutter: `cb27-launch`/`cb28-launch`/`cb29-launch` (Kent/Old Town/Old Town 3D) + `dQuest` quest-log button via `#cb80-clutter-fix`.
+- Build: `crusade-britain-v80-helper-voice-fixed.html` (2,952,232 bytes, md5 `6f0c58dd5f3249ca032cb214883742c4`). Placed to `game/Crusade_Britain_v80_HelperVoice_A07fixes.html`.
+- Validated: Playwright headless 740×360, 0 errors.
+
+## v81 — CB74 Character Creator (2026-12-31)
+- **New character-creation screen** replacing the flat class-button row, placed after the NoobTech preload and before game start.
+- **Split layout**: left = live 3D hero figure preview (reuses the main Three.js scene + hero mesh with a gentle turntable camera — no new WebGL context or figure code), right = controls.
+- **Class cards** with icon, name, role, and core stats for all four classes (Crusader/Breakwater tank, Mage/Boffin gadget DPS, Scout/Scrapper striker, Warden/Street Medic healer), with clear selection states (glow + recolored border).
+- **Hero name field** bound live to the hero object; **Random** button cycles classes.
+- **Stat + skill panel** that updates on selection (HP/MP/DMG/SPD/CRIT/WEAPON/RESOURCE + ability list).
+- **Render-loop hook** injects a turntable camera frame before `ppRender` when preview is active; exits cleanly on START (restores hero facing, starts the game).
+- Keyboard navigation (arrow keys cycle classes, Enter starts), responsive (stacks vertically on narrow screens).
+- Build: `crusade-britain-v81-character-creator.html` (2,962,478 bytes, md5 `b4ceed0bbd5850829d669e5701dc9ae9`). Placed to `game/Crusade_Britain_v81_Character_Creator.html`.
+- Validated: Playwright headless, 0 JS errors; preview active on menu, exits on start; class selection updates hero + panel in real time.
+

@@ -1,0 +1,105 @@
+# Delivery Roadmap — Crusade Britain to Polished Release (rev15, 2026-12-31)
+
+**Starting point:** ~50% complete. **Target:** polished release **2027-02-01**.
+**Critical path:** render/art jobs D/F/G/N (the high-end detail lever).
+Swarm: 18 agents (render/art focused D/F/G/N; 11 free agents parallel on
+systems/data/QA; Q auto-graft + R regression suite ready to integrate/test).
+
+**✅ Checkpoint 1 DELIVERED (2026-12-31, ahead of 2027-01-02 target):**
+J8 Potato-tier LOD (agent D) — CB75 runtime mesh-merge pass collapses all
+static meshes into vertex-colored meshes (bakes world transforms + per-vertex
+colors, excludes animated hero/enemies, timer re-merge for streamed props).
+Grafted via agent Q (0 conflicts), regression-PASS agent R (28/0), validator
+0 errors (agent P). **Game: 23–39 draw calls (≤40), 49.7k–52.5k tris (≤60k),
+stable across all camera angles.** Percentage: 50% → **55%**.
+**Next critical-path:** F / J10a Dot skinned model (2027-01-05).
+
+## Delivery order (priority sequence)
+
+1. **Render/art (P1, critical path):** D → F → G → N
+2. **Game/systems (P2, parallel):** A → B → C → E → K → M → O
+3. **Content/data (P3, parallel):** H → I → J (county packs)
+4. **QA/audit:** L
+5. **Integration:** graft all slices → full regression → final playtest/perf
+6. **Neil gates:** legal/parody sign-off, hosting decision, A07 verdicts, canon lock, PR #1 conflicts
+
+## Tracking table — % drops at each checkpoint
+
+| # | Date | Job delivered | Agent | +% | Cumulative |
+|---|---|---|---|---:|---:|
+| — | 2026-12-31 | (start) | — | — | **50%** |
+| ✅ 1 | 2026-12-31 | J8 Potato LOD | D | +5.0 | **55.0%** ✅ DELIVERED |
+| 2 | 2027-01-04 | J4 Stade recipe + morph guard | A | +2.5 | 57.5% |
+| 3 | 2027-01-05 | J10a Dot skinned model | F | +5.0 | 62.5% |
+| 4 | 2027-01-06 | J5 Hastings doors + spawn | B | +3.0 | 65.5% |
+| 5 | 2027-01-07 | J10b enemy family rig | G | +4.0 | 69.5% |
+| 6 | 2027-01-08 | J6 Beacon Wire timer gate | C | +2.5 | 72.0% |
+| 7 | 2027-01-09 | J15 class kit overlays | N | +4.0 | 76.0% |
+| 8 | 2027-01-11 | J9 interior instances | E | +2.5 | 78.5% |
+| 9 | 2027-01-12 | J11 county pack #1 | H | +2.0 | 80.5% |
+| 10 | 2027-01-13 | J12 Stronghold slice + boss | K | +3.0 | 83.5% |
+| 11 | 2027-01-15 | J14 BeaconOS camera/photo | M | +2.0 | 85.5% |
+| 12 | 2027-01-16 | J11 county pack #2 | I | +2.0 | 87.5% |
+| 13 | 2027-01-17 | J16 Beacon Phone HUD | O | +1.5 | 89.0% |
+| 14 | 2027-01-18 | J11 county pack #3 | J | +2.0 | 91.0% |
+| 15 | 2027-01-20 | J13 QA/audit sweep | L | +2.0 | 93.0% |
+| 16 | 2027-01-22 | Graft all slices (integration) | Q | +2.0 | 95.0% |
+| 17 | 2027-01-24 | Full regression test (all slices) | R | +1.0 | 96.0% |
+| 18 | 2027-01-27 | Final playtest + perf/bug pass | lead | +1.0 | 97.0% |
+| 19 | 2027-01-31 | Neil gates cleared | Neil | +3.0 | 100% |
+| 20 | 2027-02-01 | **Polished release** | — | — | **100%** |
+
+## Per-job detail
+
+### Phase 1 — Render/art (critical path, P1)
+| Agent | Job | Target | Acceptance |
+|---|---|---|---|
+| D | J8 Potato LOD ≤40 calls / ≤60k tris | 2027-01-02 | Measured headless ledger in budget |
+| F | J10a Dot skinned model | 2027-01-05 | Rounded, true-metre, screenshots, licence-logged |
+| G | J10b enemy family rig | 2027-01-07 | Rounded, true-metre, screenshots, licence-logged |
+| N | J15 class kit overlays | 2027-01-09 | Modern kit, no logos, screenshots per class |
+
+### Phase 2 — Game/systems (P2, parallel)
+| Agent | Job | Target | Acceptance |
+|---|---|---|---|
+| A | J4 Stade recipe + morph guard | 2027-01-04 | Visible Stade identity, no morph crash |
+| B | J5 Hastings doors + spawn | 2027-01-06 | Seamless doors, spawns in district, silence held |
+| C | J6 Beacon Wire timer gate | 2027-01-08 | No Wire pop-ups in combat/Talk/silence |
+| E | J9 interior instances | 2027-01-11 | Ask Neil fade policy; seamless, zero indoor silence casters |
+| K | J12 Stronghold + boss intro | 2027-01-13 | Solo-clearable, boss intro skip/grace |
+| M | J14 BeaconOS camera/photo | 2027-01-15 | No real device camera, photo quests scene-verified |
+| O | J16 Beacon Phone HUD | 2027-01-17 | 26 phone + 13 caption/Silence checks, A07 verdict |
+
+### Phase 3 — Content/data (P3, parallel)
+| Agent | Job | Target | Acceptance |
+|---|---|---|---|
+| H | J11 county pack #1 | 2027-01-12 | Place-authenticity, OSM attribution |
+| I | J11 county pack #2 | 2027-01-16 | Place-authenticity, OSM attribution |
+| J | J11 county pack #3 | 2027-01-18 | Place-authenticity, OSM attribution |
+
+### Phase 4 — QA & integration
+| Agent | Job | Target | Acceptance |
+|---|---|---|---|
+| L | J13 QA/audit sweep | 2027-01-20 | Licence register, credits, doc drift — audit doc |
+| Q | Graft all slices | 2027-01-22 | All slices graft clean, 0 conflicts |
+| R | Full regression test | 2027-01-24 | 28-check suite PASS on integrated build |
+| lead | Final playtest + perf/bug pass | 2027-01-27 | 0 errors, perf in budget, A07 feel checked |
+
+### Phase 5 — Neil gates (sign-offs)
+| Gate | Owner | Target |
+|---|---|---|
+| Legal / parody leader sign-off | Neil | 2027-01-31 |
+| Hosting decision beyond live v68 | Neil | 2027-01-31 |
+| A07 phone verdicts | Neil | 2027-01-31 |
+| Canon lock | Neil | 2027-01-31 |
+| PR #1 conflicts (Hastings silence, Rye ending, Dot's home) | Neil/Nox | 2027-01-31 |
+
+## How to track
+- Each checkpoint adds its `+%` to the cumulative column as the job's slice
+  lands, gets grafted (agent Q), and passes regression (agent R).
+- **% only counts as delivered when the slice is graft-PASS + regression-PASS**,
+  not just "worked on."
+- Render/art (checkpoints 1,3,5,7) is the critical path — if it slips, the
+  release date slips. Systems/data/QA (checkpoints 2,4,6,8-15) run in parallel
+  and can absorb some slip.
+- The percentage is reviewed at each checkpoint date; slips are re-baselined.

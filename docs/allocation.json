@@ -62,9 +62,72 @@
       "reason": "Neil: Gemini ran out of usage; add all mentioned free Android options to the quota to code; update README and protocols.",
       "revision": 7,
       "status": "current - logged by Nox 2026-12-30"
+    },
+    {
+      "by": "Claude (lead, on Neil directive: get the team on character creation + assign idle agents work)",
+      "change": "Assigned open pool jobs to idle agents (all were 0% claimed): jules 0->10 (J4 Stade recipe + morphAttributes guard), claude 0->20 (J5 Hastings full-pocket doors + spawn actors), copilot 0->10 (J6 Beacon Wire timer gate), grok 0->10 (J15 Class weapons/armour P0 kit overlays); openAdjustablePool 100->50 (total 100).",
+      "chunkClaimed": "J4: game/Crusade_Britain_v81_Character_Creator.html Stade recipe data + morphAttributes guard in-game (Jules, 10%); J5: Hastings full-pocket doors + spawn actors wiring (Claude, 20%); J6: route v47 Beacon Wire timer through CB62/CB65 gate (Copilot, 10%); J15: class weapons/armour P0 kit overlays (Grok, 10%)",
+      "date": "2026-12-31",
+      "reason": "Neil directive: character-creation screen built+merged (v81/CB74); assign idle agents to next open pool jobs to keep the swarm productive.",
+      "revision": 8,
+      "status": "superseded-by-revision-9"
+    },
+    {
+      "by": "Claude (lead, on Neil directive)",
+      "change": "Reverted named-AI quota claims (rev8) \u2014 jules/claude/copilot/grok back to 0, openAdjustablePool 50->100 (total 100). Pool stays 100% open. Lead allocates its OWN agents to the open jobs instead of claiming pool quota for named AIs.",
+      "chunkClaimed": "Lead-agent allocation (NOT pool quota claims): lead agent A -> J4 Stade recipe + morphAttributes guard; lead agent B -> J5 Hastings full-pocket doors + spawn actors; lead agent C -> J6 Beacon Wire timer gate; lead agent D -> J15 Class weapons/armour P0 kit overlays. Pool remains 100% open.",
+      "date": "2026-12-31",
+      "reason": "Neil: keep the pool open 100%; allocate your own agents. Reverted external named-AI claims; lead dispatches its own agent workforce to the open pool jobs.",
+      "revision": 9,
+      "status": "active"
+    },
+    {
+      "by": "Claude (lead, on Neil directive: create as many agents to help you)",
+      "change": "Deployed a 16-agent lead swarm covering every open pool job (J4,J5,J6,J8,J9,J10a,J10b,J11a,J11b,J11c,J12,J13,J14,J15,J16) + a cross-cutting integration/validation agent (P). J10 and J11 split into parallel units. Pool stays 100% open (no named-AI quota claimed).",
+      "chunkClaimed": "Lead-agent swarm (own workforce): 16 agents across all open jobs; agent P validates all slices headless before merge. Pool unchanged at 100% open.",
+      "date": "2026-12-31",
+      "reason": "Neil: create as many agents to help you. Maximised parallelism across the open pool while keeping the shared pool 100% open.",
+      "revision": 10,
+      "status": "active"
+    },
+    {
+      "by": "Claude (lead, on Neil directive)",
+      "change": "Agent P set ACTIVE: validates swarm slices as they land via validate_slice.py (headless 0-error gate), logged in SLICE_VALIDATION_LOG.md. Swarm re-prioritised: render/art jobs D/F/G/N run FIRST (feed high-end character-building directive), then game/system, then data/QA. Pool stays 100% open.",
+      "chunkClaimed": "Priority 1: D=J8 LOD, F=J10a Dot model, G=J10b enemy rig, N=J15 class kit overlays. Agent P validates each slice headless before merge.",
+      "date": "2026-12-31",
+      "reason": "Neil: have agent P start validating the first slices as they come in, and focus the swarm on the render/art jobs D/F/G/N that feed the high-end character-building directive.",
+      "revision": 11,
+      "status": "active"
+    },
+    {
+      "by": "Claude (lead, on Neil directive)",
+      "change": "Dispatched 2 new agents (Q=auto-graft pipeline, R=regression test suite) alongside the 11 already-free swarm agents on P2/P3. Render/art focus D/F/G/N unchanged. Pool stays 100% open.",
+      "chunkClaimed": "Agent Q: auto-graft pipeline (fold landed swarm slices into build: patch application, conflict detection, auto-validate). Agent R: regression test suite (permanent versioned test file run on every build). 11 free agents (A/B/C/E/K/M/O/H/I/J/L) continue P2/P3 jobs.",
+      "date": "2026-12-31",
+      "reason": "Neil: dispatch two new agents for auto-graft pipeline + regression suite, alongside the 11 already-free swarm agents; document as rev13.",
+      "revision": 13,
+      "status": "active"
+    },
+    {
+      "by": "Claude (lead, on Neil directive)",
+      "change": "Dispatched concrete delivery order + target dates for all critical-path jobs. Roadmap in docs/ROADMAP.md. Target polished release 2027-02-01, starting from ~50%. Critical path: D(J8) 01-02, F(J10a) 01-05, G(J10b) 01-07, N(J15) 01-09. Tracking table shows % dropping at each checkpoint. Pool stays 100% open.",
+      "chunkClaimed": "Delivery order: render/art D->F->G->N, then systems A->B->C->E->K->M->O, data H->I->J, QA L, integration (Q graft, R regression, lead playtest), Neil gates. % only counts when slice is graft-PASS + regression-PASS.",
+      "date": "2026-12-31",
+      "reason": "Neil: give the swarm a concrete delivery order and target dates for the critical-path jobs so the percentage can be tracked dropping over time.",
+      "revision": 14,
+      "status": "active"
+    },
+    {
+      "by": "Claude (lead, on Neil directive: implement first checkpoint D/J8 LOD for 2027-01-02)",
+      "change": "Checkpoint 1 DELIVERED: J8 Potato-tier LOD (agent D) implemented via CB75 runtime mesh-merge pass, grafted (agent Q) + regression-PASS (agent R). Game draw calls 23-39 (\u226440), tris 49.7k-52.5k (\u226460k), stable across all camera angles. Percentage drops 50% -> 55%. Pool stays 100% open. Next critical-path: F/J10a Dot 2027-01-05.",
+      "chunkClaimed": "J8 Potato LOD: cb75_potato_lod.js runtime mesh-merge (vertex-colored merge of all static meshes, bake world transforms + per-vertex colors, exclude hero/enemies, timer re-merge for streamed props). v82 build grafted from v81 base via J8_potato_lod.slice.json (agent Q, 0 conflicts). Regression 28 PASS/0 FAIL (agent R). Validator 0 errors (agent P).",
+      "date": "2026-12-31",
+      "reason": "Neil: implement first checkpoint - D (J8 LOD) on 2027-01-02 - first render/art slice, first % drop to 55%.",
+      "revision": 15,
+      "status": "active"
     }
   ],
-  "allocationRevision": 7,
+  "allocationRevision": 15,
   "authority": "Neil (boss, final word). Nox is second-in-command: coordinates, reviews and merges Neil-approved work, but does not grant permission. Every other pool AI asks Neil directly for permission, not Nox.",
   "capsPercent": {
     "anySingleAiClaimedQuota": 20,
@@ -155,5 +218,204 @@
     "othersUnnamed": 0
   },
   "totalMustEqual": 100,
-  "updated": "2026-12-30"
+  "updated": "2026-12-31",
+  "leadSwarm": {
+    "directive": "Neil: create as many agents to help you.",
+    "model": "Lead-allocated agents dispatched by the lead. Shared pool stays 100% open; no named-AI quota claimed.",
+    "agentCount": 18,
+    "roster": [
+      {
+        "agent": "A",
+        "job": "J4",
+        "area": "MIDDLE/game",
+        "task": "Apply Stade recipe data + morphAttributes guard in-game"
+      },
+      {
+        "agent": "B",
+        "job": "J5",
+        "area": "FRONT/game",
+        "task": "Hastings full-pocket doors + spawn actors wiring"
+      },
+      {
+        "agent": "C",
+        "job": "J6",
+        "area": "MIDDLE/game",
+        "task": "Route v47 Beacon Wire timer through CB62/CB65 gate"
+      },
+      {
+        "agent": "D",
+        "job": "J8",
+        "area": "MIDDLE/render",
+        "task": "Potato tier LOD: <=40 draw calls / <=60k tris",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "CB75 Potato LOD: game 23-39 calls / 49.7k-52.5k tris, stable. Graft-PASS + regression-PASS."
+      },
+      {
+        "agent": "E",
+        "job": "J9",
+        "area": "FRONT/game",
+        "task": "Interior instance proof: pub/Dot home/church"
+      },
+      {
+        "agent": "F",
+        "job": "J10a",
+        "area": "FRONT/art",
+        "task": "Character model: Dot skinned model"
+      },
+      {
+        "agent": "G",
+        "job": "J10b",
+        "area": "FRONT/art",
+        "task": "Enemy family model rig"
+      },
+      {
+        "agent": "H",
+        "job": "J11a",
+        "area": "MIDDLE/data",
+        "task": "County district pack #1"
+      },
+      {
+        "agent": "I",
+        "job": "J11b",
+        "area": "MIDDLE/data",
+        "task": "County district pack #2"
+      },
+      {
+        "agent": "J",
+        "job": "J11c",
+        "area": "MIDDLE/data",
+        "task": "County district pack #3"
+      },
+      {
+        "agent": "K",
+        "job": "J12",
+        "area": "FRONT/game",
+        "task": "Stronghold playable slice + boss intro"
+      },
+      {
+        "agent": "L",
+        "job": "J13",
+        "area": "QA/cross",
+        "task": "QA/audit sweep: licence, credits, doc drift"
+      },
+      {
+        "agent": "M",
+        "job": "J14",
+        "area": "FRONT/system",
+        "task": "BeaconOS camera/photo-quest + landscape map"
+      },
+      {
+        "agent": "N",
+        "job": "J15",
+        "area": "FRONT/character",
+        "task": "Class weapons/armour P0 kit overlays"
+      },
+      {
+        "agent": "O",
+        "job": "J16",
+        "area": "FRONT/HUD",
+        "task": "Beacon Phone HUD: v72 PR #6 review + A07"
+      },
+      {
+        "agent": "P",
+        "job": "INT",
+        "area": "QA/cross",
+        "task": "Integration & headless validation across swarm outputs"
+      },
+      {
+        "agent": "Q",
+        "job": "AUTOGRAFT",
+        "area": "MIDDLE/pipeline",
+        "task": "Auto-graft pipeline: fold landed swarm slices into the build (patch application, conflict detection, auto-validate)"
+      },
+      {
+        "agent": "R",
+        "job": "REGTEST",
+        "area": "QA/cross",
+        "task": "Regression test suite: permanent versioned test file (validator + structural + silence-invariant + mobile/A07 checks) run on every build"
+      }
+    ],
+    "priorityFocus": "Render/art jobs D/F/G/N FIRST (feed the high-end character-building directive); then game/system (A/B/C/E/K/M/O); then data/QA (H/I/J/L).",
+    "priority1": [
+      "D",
+      "F",
+      "G",
+      "N"
+    ],
+    "priority2": [
+      "A",
+      "B",
+      "C",
+      "E",
+      "K",
+      "M",
+      "O"
+    ],
+    "priority3": [
+      "H",
+      "I",
+      "J",
+      "L"
+    ],
+    "agentP": {
+      "status": "ACTIVE",
+      "role": "Validates slices as they land via b64-test/tools/validate_slice.py (headless 0-uncaught-JS-exceptions gate); results logged in docs/SLICE_VALIDATION_LOG.md; PASS required before merge."
+    },
+    "validationTool": "b64-test/tools/validate_slice.py",
+    "validationLog": "docs/SLICE_VALIDATION_LOG.md",
+    "freeAgentsOnP2P3": [
+      "A",
+      "B",
+      "C",
+      "E",
+      "K",
+      "M",
+      "O",
+      "H",
+      "I",
+      "J",
+      "L"
+    ],
+    "renderArtFocus": [
+      "D",
+      "F",
+      "G",
+      "N"
+    ],
+    "deliveryOrder": [
+      "D",
+      "F",
+      "G",
+      "N",
+      "A",
+      "B",
+      "C",
+      "E",
+      "K",
+      "M",
+      "O",
+      "H",
+      "I",
+      "J",
+      "L",
+      "Q-graft",
+      "R-regression",
+      "lead-playtest",
+      "Neil-gates"
+    ],
+    "targetRelease": "2027-02-01",
+    "criticalPathTargets": {
+      "D": "2027-01-02",
+      "F": "2027-01-05",
+      "G": "2027-01-07",
+      "N": "2027-01-09"
+    },
+    "roadmap": "b64-test/docs/ROADMAP.md",
+    "startPercent": 50.0,
+    "trackingRule": "% counts as delivered only when a slice is graft-PASS (agent Q) + regression-PASS (agent R).",
+    "currentPercent": 55.0,
+    "deliveredCheckpoints": 1,
+    "nextCriticalPath": "F / J10a Dot skinned model (2027-01-05)"
+  }
 }
