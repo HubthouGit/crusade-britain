@@ -9,7 +9,7 @@
   },
   "scripts": {
     "test": "bash tests/run-all.sh",
-    "test:smoke": "node tests/test-v75-live-smoke.mjs",
+    "test:smoke": "node tests/test-live-smoke.mjs",
     "test:j7": "node tests/test-j7-freeze.mjs",
     "test:v72": "node tests/test-v72-caption-overlap.mjs"
   },

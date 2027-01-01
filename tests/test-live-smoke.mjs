@@ -2,14 +2,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { open } from "./lib/cdp-game.mjs";
 // Smoke test for the LIVE build. The live build is the repo-root index.html,
-// which is byte-identical to game/Crusade_Britain_v75_CleanTitle.html. This
-// test guards it against the most basic breakage (API load, start flow,
-// title version, core invariants) so a regression in the served build is
-// caught before it ships. Override the target with CB_GAME_PATH if needed.
+// which is the currently-hosted game build. This test guards it against the
+// most basic breakage (API load, start flow, title version, core invariants)
+// so a regression in the served build is caught before it ships. Override the
+// target with CB_GAME_PATH and the expected version with CB_EXPECT_VER.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const game = process.env.CB_GAME_PATH ? path.resolve(process.env.CB_GAME_PATH)
   : path.join(root, "index.html");
-const expectVer = process.env.CB_EXPECT_VER || "v75";
+const expectVer = process.env.CB_EXPECT_VER || "v76";
 let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { ok ? pass++ : fail++; console.log(`${ok ? "PASS" : "FAIL"} ${n}${d ? " — " + d : ""}`); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
