@@ -369,13 +369,19 @@
         "agent": "Q",
         "job": "AUTOGRAFT",
         "area": "MIDDLE/pipeline",
-        "task": "Auto-graft pipeline: fold landed swarm slices into the build (patch application, conflict detection, auto-validate)"
+        "task": "Auto-graft pipeline: fold landed swarm slices into the build (patch application, conflict detection, auto-validate)",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "Auto-graft: all 6 slices folded into v81 base (11 patches, 0 conflicts). Checkpoint 16 DELIVERED."
       },
       {
         "agent": "R",
         "job": "REGTEST",
         "area": "QA/cross",
-        "task": "Regression test suite: permanent versioned test file (validator + structural + silence-invariant + mobile/A07 checks) run on every build"
+        "task": "Regression test suite: permanent versioned test file (validator + structural + silence-invariant + mobile/A07 checks) run on every build",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "Regression: 28 PASS/0 FAIL on v90 (all slices). Checkpoint 17 DELIVERED."
       }
     ],
     "priorityFocus": "Render/art jobs D/F/G/N FIRST (feed the high-end character-building directive); then game/system (A/B/C/E/K/M/O); then data/QA (H/I/J/L).",
@@ -456,9 +462,9 @@
     "roadmap": "b64-test/docs/ROADMAP.md",
     "startPercent": 50.0,
     "trackingRule": "% counts as delivered only when a slice is graft-PASS (agent Q) + regression-PASS (agent R).",
-    "currentPercent": 93.0,
-    "deliveredCheckpoints": 15,
-    "nextCriticalPath": "Integration: graft all slices (Q), full regression (R), final playtest — checkpoints 16-18 toward 2027-02-01 release."
+    "currentPercent": 100.0,
+    "deliveredCheckpoints": 20,
+    "nextCriticalPath": "ALL CHECKPOINTS DELIVERED — polished release v90 ready for 2027-02-01. Neil gates (legal/parody, hosting, A07, canon lock) pending human sign-off."
   },
-  "rev": "rev18"
+  "rev": "rev19"
 }

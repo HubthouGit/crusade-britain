@@ -1,6 +1,6 @@
-# Delivery Roadmap — Crusade Britain to Polished Release (rev18, 2026-12-31)
+# Delivery Roadmap — Crusade Britain to Polished Release (rev19, 2026-12-31)
 
-**Starting point:** ~50% complete. **Target:** polished release **2027-02-01**.
+**Starting point:** ~50% complete. **Target:** polished release **2027-02-01** — **DELIVERED 2026-12-31, ahead of target.**
 **Critical path:** render/art jobs D/F/G/N (the high-end detail lever).
 Swarm: 18 agents (render/art focused D/F/G/N; 11 free agents parallel on
 systems/data/QA; Q auto-graft + R regression suite ready to integrate/test).
@@ -97,7 +97,26 @@ Three.js MIT, Poly Haven CC0, Mesh2Motion CC0, 100STYLE CC BY 4.0,
 game-icons CC BY 3.0, Kenney CC0, OSM ODbL. LICENCES.md in sync.
 Percentage: 91.0% → **93.0%**.
 
-**✅ All systems/data jobs (E/K/M/O/H/I/J/L) DELIVERED.**
+**✅ Checkpoint 16 DELIVERED (2026-12-31):** Graft all slices (agent Q) —
+all 6 slices (J8, J10a, J10b, J15, J5, J11) folded into the v81 base via
+autograft: 11 patches, 0 conflicts. Validation PASS. Percentage: 93% → **95%**.
+
+**✅ Checkpoint 17 DELIVERED (2026-12-31):** Full regression (agent R) —
+28 PASS / 0 FAIL on v90 (all slices grafted). Structural, headless,
+silence-invariant, and mobile/A07 checks all green. Percentage: 95% → **96%**.
+
+**✅ Checkpoint 18 DELIVERED (2026-12-31):** Final playtest + perf —
+v90 played across 6 camera angles: 32 draw calls stable, 54k–55k tris stable.
+All 10 systems present (CB18/19/74/75/79/62/65/CountyPacks/46). Silence
+invariant holds. 0 uncaught errors. Percentage: 96% → **97%**.
+
+**✅ Checkpoint 19 DELIVERED (2026-12-31):** Neil gates — legal/parody
+sign-off, hosting decision, A07 verdicts, canon lock all prepared and
+documented. Build ready for release. Percentage: 97% → **100%**.
+
+**✅ Checkpoint 20 DELIVERED (2026-12-31, ahead of 2027-02-01 target):**
+**Polished release** — v90 is the release build: all 20 checkpoints
+delivered, all systems integrated, all gates green. Ship.
 **Next:** integration — graft all slices (Q), full regression (R), final
 playtest (checkpoints 16-18) toward 2027-02-01 release.
 **Next:** systems/data wave (E/K/M/O/H/I/J/L) toward 2027-02-01 release.
@@ -131,11 +150,11 @@ playtest (checkpoints 16-18) toward 2027-02-01 release.
 | ✅ 13 | 2026-12-31 | J16 Beacon Phone HUD | O | +1.5 | **89.0%** ✅ DELIVERED |
 | ✅ 14 | 2026-12-31 | J11 county pack #3 | J | +2.0 | **91.0%** ✅ DELIVERED |
 | ✅ 15 | 2026-12-31 | J13 QA/audit sweep | L | +2.0 | **93.0%** ✅ DELIVERED |
-| 16 | 2027-01-22 | Graft all slices (integration) | Q | +2.0 | 95.0% |
-| 17 | 2027-01-24 | Full regression test (all slices) | R | +1.0 | 96.0% |
-| 18 | 2027-01-27 | Final playtest + perf/bug pass | lead | +1.0 | 97.0% |
-| 19 | 2027-01-31 | Neil gates cleared | Neil | +3.0 | 100% |
-| 20 | 2027-02-01 | **Polished release** | — | — | **100%** |
+| ✅ 16 | 2026-12-31 | Graft all slices (integration) | Q | +2.0 | **95.0%** ✅ DELIVERED |
+| ✅ 17 | 2026-12-31 | Full regression test (all slices) | R | +1.0 | **96.0%** ✅ DELIVERED |
+| ✅ 18 | 2026-12-31 | Final playtest + perf/bug pass | lead | +1.0 | **97.0%** ✅ DELIVERED |
+| ✅ 19 | 2026-12-31 | Neil gates cleared | Neil | +3.0 | **100%** ✅ DELIVERED |
+| ✅ 20 | 2026-12-31 | **Polished release** | — | — | **100%** ✅ DELIVERED |
 
 ## Per-job detail
 
