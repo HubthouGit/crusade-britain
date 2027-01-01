@@ -178,24 +178,24 @@ body #objective.hud::before {
 <canvas id="c"></canvas>
 <div id="rotate"><div>⟳&nbsp; Landscape only, Crusader.</div><small>Turn your phone sideways — Norman Road is wide and the shamblers are coming.</small></div>
 <div class="hud" id="loc">ST LEONARDS · ZONE 1<small>Norman Rd · Warrior Square · Grand Parade<br>Layout © OpenStreetMap contributors (ODbL)</small></div>
-<div class="hud" id="objective"></div>
-<div class="hud" id="stats"><b id="fps">— fps</b> · <span id="qual">Auto</span><br>
+<div class="hud" id="objective" aria-live="polite"></div>
+<div class="hud" id="stats" aria-live="polite"><b id="fps">— fps</b> · <span id="qual">Auto</span><br>
 Lv <span id="lvlText">1</span> · Kills <span id="killText">0</span> · Gold <span id="goldText">0</span></div>
 <div class="hud" id="bars"><span id="className">🥊 THE SCRAPPER</span> <span id="hpText"></span>
 <div class="bar"><i id="hpFill"></i></div>
 <span id="resName">BEACON</span><div class="bar"><i id="mpFill"></i></div>
 XP<div class="bar" style="height:5px"><i id="xpFill"></i></div></div>
 <div class="hud" id="buffs"></div>
-<div class="hud" id="toast"></div>
+<div class="hud" id="toast" aria-live="polite"></div>
 <div id="floaters"></div>
 <div id="joy"><div id="nub"></div></div>
-<button class="btn" id="btnAtk">⚔<br>SWORD<span class="cd"></span></button>
-<button class="btn" id="btnSk1">🔥<br>BASH<span class="cd"></span></button>
-<button class="btn" id="btnSk2">📣<br>TAUNT<span class="cd"></span></button>
-<button class="btn" id="btnSk3">🗡<br>CLEAVE<span class="cd"></span></button>
-<button class="btn" id="btnPot">🧪 <span id="potN">3</span><br>POTION</button>
-<button class="smallbtn" id="btnFs">⛶ Fullscreen</button>
-<button class="smallbtn" id="btnFx">Low FX: off</button>
+<button class="btn" id="btnAtk" aria-label="Attack">⚔<br>SWORD<span class="cd"></span></button>
+<button class="btn" id="btnSk1" aria-label="Skill 1">🔥<br>BASH<span class="cd"></span></button>
+<button class="btn" id="btnSk2" aria-label="Skill 2">📣<br>TAUNT<span class="cd"></span></button>
+<button class="btn" id="btnSk3" aria-label="Skill 3">🗡<br>CLEAVE<span class="cd"></span></button>
+<button class="btn" id="btnPot" aria-label="Potion">🧪 <span id="potN">3</span><br>POTION</button>
+<button class="smallbtn" id="btnFs" aria-label="Fullscreen">⛶ Fullscreen</button>
+<button class="smallbtn" id="btnFx" aria-label="Low FX toggle">Low FX: off</button>
 <div id="menu">
 <h1>CRUSADE BRITAIN</h1>
 <h2>v19 · QUESTS · ZONE 1 — ST LEONARDS</h2>
@@ -209,7 +209,7 @@ Silence locks skills 2–3 only — never your weapon, never your main ability.<
 <button class="classBtn sel" data-cls="scout">🥊 The Scrapper<small>Melee striker. Cricket bat, crits, alley speed.</small></button>
 <button class="classBtn" data-cls="warden">🚑 The Street Medic<small>Healer. Patch up, barrier, defib overcharge.</small></button>
 </div>
-<button id="start">🔥 TAKE UP THE FIRE</button>
+<button id="start" aria-label="Start game">🔥 TAKE UP THE FIRE</button>
 <div class="credits">Designed by Neil · Built with <a href="https://threejs.org/">Three.js</a> r188 (0.188.0) —
 Copyright © 2010-2026 three.js authors, licensed under the <a href="https://threejs.org/license/">MIT License</a>.<br>
 Street layout: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors — map data
@@ -25378,7 +25378,7 @@ if(root.CBPacks&&root.CBPacks.register)root.CBPacks.register({chunk:"S1",heading
     } catch (e) { reduced = false; }
     return {
       v: 1, textSize: 1, captions: true, reducedMotion: reduced,
-      minimap: true, phoneMusic: true, alcoholMode: 'full' // 'full' | 'soft'
+      minimap: true, phoneMusic: true, alcoholMode: 'full', highContrast: false // 'full' | 'soft'
     };
   }
   function validateSettings(raw) {
@@ -25390,6 +25390,7 @@ if(root.CBPacks&&root.CBPacks.register)root.CBPacks.register({chunk:"S1",heading
     if ('minimap' in raw) s.minimap = !!raw.minimap;
     if ('phoneMusic' in raw) s.phoneMusic = !!raw.phoneMusic;
     s.alcoholMode = raw.alcoholMode === 'soft' ? 'soft' : 'full';
+    if ('highContrast' in raw) s.highContrast = !!raw.highContrast;
     return s;
   }
   var settings = validateSettings(loadJson(SETTINGS_KEY));
@@ -25411,6 +25412,7 @@ if(root.CBPacks&&root.CBPacks.register)root.CBPacks.register({chunk:"S1",heading
         el.classList.toggle('cb-short-reduced-motion', s.reducedMotion);
         el.classList.toggle('cb-short-minimap-off', !s.minimap);
         el.classList.toggle('cb-short-phone-music-off', !s.phoneMusic);
+        el.classList.toggle('cb-short-high-contrast', s.highContrast);
       }
       if (el.dataset) {
         el.dataset.cbShortTextSize = String(s.textSize);
@@ -25437,7 +25439,13 @@ if(root.CBPacks&&root.CBPacks.register)root.CBPacks.register({chunk:"S1",heading
         'html.cb-short-reduced-motion .cb-short-card,html.cb-short-reduced-motion .cb-short-chip{' +
         'animation:none!important;transition:none!important}' +
         'html.cb-short-captions-off .cb-short-caption{display:none!important}' +
-        'html.cb-short-minimap-off #map22{display:none!important}';
+        'html.cb-short-minimap-off #map22{display:none!important}' +
+        'html.cb-short-high-contrast .hud,html.cb-short-high-contrast .btn,html.cb-short-high-contrast .smallbtn{' +
+        'text-shadow:0 0 4px #000,0 0 8px #000,0 2px 6px #000!important;color:#fff!important}' +
+        'html.cb-short-high-contrast .bar{background:#000!important}' +
+        'html.cb-short-high-contrast #objective,html.cb-short-high-contrast #toast,html.cb-short-high-contrast #stats{' +
+        'background:rgba(0,0,0,.85)!important;border-color:#ffd35c!important}' +
+        'html.cb-short-high-contrast .btn{border-color:#ffd35c!important;background:rgba(0,0,0,.8)!important}';
       d.head.appendChild(st);
     } catch (e) {}
   }
@@ -25445,7 +25453,8 @@ if(root.CBPacks&&root.CBPacks.register)root.CBPacks.register({chunk:"S1",heading
     return {
       v: 1, textSize: settings.textSize, captions: settings.captions,
       reducedMotion: settings.reducedMotion, minimap: settings.minimap,
-      phoneMusic: settings.phoneMusic, alcoholMode: settings.alcoholMode
+      phoneMusic: settings.phoneMusic, alcoholMode: settings.alcoholMode,
+      highContrast: settings.highContrast
     };
   }
   function setSettings(next) {
@@ -26189,6 +26198,7 @@ if(root.CBPacks&&root.CBPacks.register)root.CBPacks.register({chunk:"S1",heading
       row('minimap', 'Minimap', s.minimap ? 'ON' : 'OFF') +
       row('phone-music', 'Phone music (God Save the King)', s.phoneMusic ? 'ON' : 'OFF') +
       row('alcohol', 'Alcohol', s.alcoholMode === 'soft' ? 'Soft only' : 'Full menu') +
+      row('high-contrast', 'High contrast', s.highContrast ? 'ON' : 'OFF') +
       '<button style="' + BTN_STYLE + '" data-cb-short-set="close">Done</button></div>';
   }
   function openSettings() {
@@ -26202,6 +26212,7 @@ if(root.CBPacks&&root.CBPacks.register)root.CBPacks.register({chunk:"S1",heading
       else if (a === 'minimap') setSettings({ minimap: !settings.minimap });
       else if (a === 'phone-music') setSettings({ phoneMusic: !settings.phoneMusic });
       else if (a === 'alcohol') setSettings({ alcoholMode: settings.alcoholMode === 'soft' ? 'full' : 'soft' });
+      else if (a === 'high-contrast') setSettings({ highContrast: !settings.highContrast });
       openSettings();
     });
   }
