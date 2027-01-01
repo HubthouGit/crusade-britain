@@ -1,6 +1,6 @@
 # STATE.md — where Crusade Britain actually is
 
-Last updated: **2026-12-31** (PRs #1, #4, #5, #8 merged to main; latest build v75 CleanTitle; live v75) (allocation rev7 free coders Copilot/Antigravity/Jules/OpenCode added to Shared Pool quota; v70 FreeCoders local, not hosted; live v68 SharedPool, Neil approved go-live via Grok; earlier: v59 ShortlistComplete HOSTED LIVE with Neil approval — wait for shortlist build then host; commit 789c26be553ec23f50b17c45b8063c24fc99e606). Update this file and
+Last updated: **2026-12-31** (PRs #1, #4, #5, #8 merged to main; v76 hosted LIVE with 5-agent build delivery: Save/Performance/Accessibility/Audio/Content; live v76) (allocation rev7 free coders Copilot/Antigravity/Jules/OpenCode added to Shared Pool quota; v70 FreeCoders local, not hosted; live v68 SharedPool, Neil approved go-live via Grok; earlier: v59 ShortlistComplete HOSTED LIVE with Neil approval — wait for shortlist build then host; commit 789c26be553ec23f50b17c45b8063c24fc99e606). Update this file and
 `state.json` whenever the current build, live build, known fails or next step
 changes. If this file is stale, the handoff has failed — fix it first.
 

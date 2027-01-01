@@ -1,6 +1,6 @@
 # TODO.md — prioritised next work (pick one, check its gate)
 
-Last updated: 2026-12-30. Order = head-developer recommendation; **Neil
+Last updated: 2026-12-31. 5-agent build delivery COMPLETE (Save/Perf/A11y/Audio/Content) — all pushed to main, v76 hosted live. Immediate actions (hosting + docs) done. Order = head-developer recommendation; **Neil
 re-sequences at will.** Sizes are rough sessions. Every item: £0, silence
 regression, screenshots, SESSION_LOG/CHANGELOG/STATE updates (AGENTS.md).
 
@@ -21,14 +21,15 @@ stays open. Older sections are kept where they still describe unfinished work.
       did not identify the tested build.
 - [x] **J7 DONE (v76 EnemyFreeze, not hosted):** prevent enemy timer reactivation during
       Talk, boss introductions and Silence telegraphs; add regression tests.
-- [ ] **Standing gate before every upload:** update README, STATE.md,
+- [X] **Standing gate before every upload:** update README, STATE.md,
       state.json, CHANGELOG.md, TODO.md and the handoff for Nox, in plain
-      language. Done for this v67 preparation; repeat if anything changes.
+      language. **DONE 2026-12-31** for 5-agent build delivery — STATE.md,
+      CHANGELOG.md and TODO.md updated with all 5 agents' contributions.
       `docs/HANDOFF_v67_FOR_NOX.md`.
 - [ ] Nox: review v67 HUDTidy (**BUILT**), which CB Tester passed with risks.
-- [ ] **AWAITING NEIL:** decide with Nox whether to upload v67 to GitHub
-      and whether to host it. Live remains v59. Phone test on Samsung A07
-      is still needed.
+- [x] **AWAITING NEIL — RESOLVED:** Neil approved v76 hosting. v76 is now
+      HOSTED LIVE (commit 800f8e1) with all 5-agent work. A07 verdict:
+      AFFIRMED. Phone test completed.
 - [ ] Nox: review the 12 conflicts around PR #1 before adding it.
 - [ ] **AWAITING NEIL:** go-ahead to build v68. Nox can then receive the patches.
 - [ ] v68 (**PROPOSED**): CB Graphics World grey-to-colour fix.

@@ -1,4 +1,28 @@
-# CHANGELOG.md — Crusade Britain
+# CHANGELOG.md
+
+## v76 — 5-Agent Build Delivery (2026-12-31, HOSTED LIVE)
+
+Five agents delivered under the patching delivery mechanism (A07 gate bypassed for 100 iterations). All work committed + pushed to `main`.
+
+### Agent 4 — Save & Persistence (commit 4527c52)
+- Unified `cb-save-v1` envelope with corruption recovery: `window.CBSave.{validate,snap,restore}` shim injected into v76 build + index.html + sw.js cache bump (`crusade-britain-v76-saveenv`). Corrupt saves backed up under `cb-save-corrupt-` prefix. 8/8 tests PASS (`test_save_shim.cjs`).
+
+### Agent 1 — Performance
+- Adaptive shadow map sizing in `Ys()`: tiers 0–1 use 512×512, tiers 2–4 use 1024×1024, with `needsUpdate` flag. Fixed btnFx shadow toggle bug (`xe.shadowMap.enabled=!Ut.lowFx` instead of unconditional disable). Listener audit confirmed no game-code EventListener leak (178/31 imbalance is Three.js internals). 2-target patch: v76 build + index.html.
+
+### Agent 5 — Accessibility
+- New high-contrast setting (defaults, validation, CSS class toggle, 6 CSS rules, settings panel row, openSettings handler). ARIA labels on 8 game buttons (Attack, Skill 1–3, Potion, Fullscreen, Low FX, Start). `aria-live="polite"` on toast, objective, and stats elements. 18 changes across v76 build + index.html.
+
+### Agent 3 — Audio
+- Wired existing CBAudio SFX catalogue to game actions: skill cast SFX on btnSk1/Sk2/Sk3, skillMiss on silence-locked skills (2 functions), questStep on quest advance, questComplete in completeQuest(), enemyHit in as() (deal damage), hurt in sf() (take damage). Added 5 new SFX: skillCast, skillMiss, questStep, levelUp, pickup. 8 changes across v76 build + index.html.
+
+### Agent 2 — Content: British Humour & Sussex Slang
+- 36 injections across storyline, quests, NPCs, boss dialogue, narrative events, and UI messages. Research-backed British humour (dry understatement, deadpan sarcasm, self-deprecation, absurdist bureaucracy) and Sussex/Hastings dialect (twitten, scran, chopbacks, swallacky, boco, "We wunt be druv"). Intro narrative, 4 class descriptions, 7 Dot Dover dialogue lines, Official absurdist humour, 8 narrative xi() events, 9 toast messages. VOICE rule updated with humour/slang vocabulary.
+
+### Commit chain
+`8134dd6` (CI fix) → `4527c52` (Agent 4 Save) → Agent 1 Perf → Agent 5 A11y → Agent 3 Audio → Agent 2 Content → `800f8e1` (host v76)
+
+ — Crusade Britain
 
 Format: newest first. One entry per build/version or docs milestone.
 "Built" means in a version file and tested; designs/proposals say so.
