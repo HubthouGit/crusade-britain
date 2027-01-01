@@ -174,6 +174,28 @@ npcBreath field present), agent R 28 PASS / 0 FAIL, flow test 48 PASS / 0 FAIL
 (all 4 archetypes verified: idle + walk, enemy branch preserved). **Build
 v95 (3,023,784 bytes) — committed.**
 
+**✅ Checkpoint 25 DELIVERED (2027-01-01, v96):** J26 Mini-bosses ×3 (agent
+lead) — CB86 adds `PP_miniBossFigure(kind)` building 3 distinct mini-boss
+figures via rounded `PP_pi` primitives, per CHARACTER_MODELS.md §6 (character
+by mass/posture/palette/props — never angular geometry). **QUEUE WARDEN**
+(dungeon #1, tutorial): official body, hi-vis vest shell, queue rope (torus
+ring) at waist, clipboard/form prop, upright authoritative posture +0.1,
+placeless grey palette + amber queue accent. **SCREECHER MATRIARCH**
+(dungeon #3): hunched shambler variant — head thrown back, dropped jaw,
+inflated chest, ragged torn coat shell, longer hanging arms, pallor skin +
+dark sockets; posture -0.35, horror by posture. **CASTLE BINDER** (dungeon
+#4, first silence boss): official body, upright rooted cast pose +0.12,
+form-shield on chest, binder/clipboard prop, grey-form body + violet accent.
+Each returns `{group, body, arms, legL, legR, mat}` (arms non-null so the
+enemy animation branch targets them). `on()` routes mini-boss kinds to
+`PP_miniBossFigure`; 3 demo mini-bosses spawned in-scene. All procedural
+(£0), silence-invariant, no new draw calls. Vert counts: queuewarden 5,136 /
+screechermatriarch 5,100 / castlebinder 4,864 tris. Grafted via agent Q (3
+patches, 0 conflicts), agent P 21 PASS / 0 FAIL (0 pageerrors, all 3 meshes
+valid), agent R 28 PASS / 0 FAIL, flow test 40 PASS / 0 FAIL (all 3
+verified: idle + walk + telegraph, NPC regression intact). **Build v96
+(3,031,029 bytes) — committed.**
+
 ## Wave 2 — High-end graphics swarm (checkpoints 21–40, ~1,500 iterations)
 
 Directive: players, NPCs, mini bosses, big bosses, end-game boss must look
@@ -206,7 +228,7 @@ before it counts.
 
 **Starting point:** 100% (v90 delivered). Wave 2 tracks **visual-fidelity
 progress** against the high-end directive, not structural completion.
-**Status:** Wave 2 — Checkpoints 21 (hero anatomy, v91) + 22 (hero animation set, v93) + 23 (NPC archetypes, v94) + 24 (NPC animations, v95) DELIVERED. Next: CP25 mini-bosses ×3.
+**Status:** Wave 2 — Checkpoints 21 (hero anatomy, v91) + 22 (hero animation set, v93) + 23 (NPC archetypes, v94) + 24 (NPC animations, v95) + 25 (mini-bosses ×3, v96) DELIVERED. Next: CP26 mini-boss anims/VFX.
 
 ## Delivery order (priority sequence)
 
@@ -246,6 +268,7 @@ progress** against the high-end directive, not structural completion.
 | ✅ 22 | 2027-01-01 | J23 Hero animation set | lead | — | **v93** ✅ DELIVERED |
 | ✅ 23 | 2027-01-01 | J24 NPC archetypes | lead | — | **v94** ✅ DELIVERED |
 | ✅ 24 | 2027-01-01 | J25 NPC animations | lead | — | **v95** ✅ DELIVERED |
+| ✅ 25 | 2027-01-01 | J26 Mini-bosses ×3 | lead | — | **v96** ✅ DELIVERED |
 
 ## Per-job detail
 
