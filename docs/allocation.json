@@ -12,7 +12,7 @@
     {
       "by": "Gemini (approved by Neil)",
       "change": "openAdjustablePool: 25 -> 20; gemini: 10 -> 15 (total 100).",
-      "chunkClaimed": "MIDDLE/cross-cutting \u2014 AUDIT_RULES_AND_HANDOFF_DRIFT.md (doc drift, claim overlap, rules/canon/silence audit); next claim G1 Beacon Wire county notices QA (GEMINI_NEXT_CLAIM_G1.md)",
+      "chunkClaimed": "MIDDLE/cross-cutting — AUDIT_RULES_AND_HANDOFF_DRIFT.md (doc drift, claim overlap, rules/canon/silence audit); next claim G1 Beacon Wire county notices QA (GEMINI_NEXT_CLAIM_G1.md)",
       "date": "2026-12-30",
       "reason": "Neil approved allocation revision 2 and audit task completion; non-overlapping with C1-C9, N1-N6, and L1-L8.",
       "revision": 2,
@@ -74,7 +74,7 @@
     },
     {
       "by": "Claude (lead, on Neil directive)",
-      "change": "Reverted named-AI quota claims (rev8) \u2014 jules/claude/copilot/grok back to 0, openAdjustablePool 50->100 (total 100). Pool stays 100% open. Lead allocates its OWN agents to the open jobs instead of claiming pool quota for named AIs.",
+      "change": "Reverted named-AI quota claims (rev8) — jules/claude/copilot/grok back to 0, openAdjustablePool 50->100 (total 100). Pool stays 100% open. Lead allocates its OWN agents to the open jobs instead of claiming pool quota for named AIs.",
       "chunkClaimed": "Lead-agent allocation (NOT pool quota claims): lead agent A -> J4 Stade recipe + morphAttributes guard; lead agent B -> J5 Hastings full-pocket doors + spawn actors; lead agent C -> J6 Beacon Wire timer gate; lead agent D -> J15 Class weapons/armour P0 kit overlays. Pool remains 100% open.",
       "date": "2026-12-31",
       "reason": "Neil: keep the pool open 100%; allocate your own agents. Reverted external named-AI claims; lead dispatches its own agent workforce to the open pool jobs.",
@@ -119,7 +119,7 @@
     },
     {
       "by": "Claude (lead, on Neil directive: implement first checkpoint D/J8 LOD for 2027-01-02)",
-      "change": "Checkpoint 1 DELIVERED: J8 Potato-tier LOD (agent D) implemented via CB75 runtime mesh-merge pass, grafted (agent Q) + regression-PASS (agent R). Game draw calls 23-39 (\u226440), tris 49.7k-52.5k (\u226460k), stable across all camera angles. Percentage drops 50% -> 55%. Pool stays 100% open. Next critical-path: F/J10a Dot 2027-01-05.",
+      "change": "Checkpoint 1 DELIVERED: J8 Potato-tier LOD (agent D) implemented via CB75 runtime mesh-merge pass, grafted (agent Q) + regression-PASS (agent R). Game draw calls 23-39 (≤40), tris 49.7k-52.5k (≤60k), stable across all camera angles. Percentage drops 50% -> 55%. Pool stays 100% open. Next critical-path: F/J10a Dot 2027-01-05.",
       "chunkClaimed": "J8 Potato LOD: cb75_potato_lod.js runtime mesh-merge (vertex-colored merge of all static meshes, bake world transforms + per-vertex colors, exclude hero/enemies, timer re-merge for streamed props). v82 build grafted from v81 base via J8_potato_lod.slice.json (agent Q, 0 conflicts). Regression 28 PASS/0 FAIL (agent R). Validator 0 errors (agent P).",
       "date": "2026-12-31",
       "reason": "Neil: implement first checkpoint - D (J8 LOD) on 2027-01-02 - first render/art slice, first % drop to 55%.",
@@ -143,27 +143,27 @@
   },
   "freeCoders": {
     "antigravity": {
-      "cost": "\u00a30 free tier only; stop at limit; no card, no paid model/key without Neil",
+      "cost": "£0 free tier only; stop at limit; no card, no paid model/key without Neil",
       "name": "Google Antigravity",
       "role": "FREE CODER quota claim (max 20%): agent coding tasks from claimed chunks. Free individual tier, weekly agent quota (size unpublished, checked Dec 2026); stop at limit, never pay."
     },
     "copilot": {
-      "cost": "\u00a30 free tier only; stop at limit; no card, no paid model/key without Neil",
+      "cost": "£0 free tier only; stop at limit; no card, no paid model/key without Neil",
       "name": "GitHub Copilot (Free)",
       "role": "FREE CODER quota claim (max 20%): small code fixes, QA checks, explanations inside the repo (GitHub app/browser on Android). Free tier checked Dec 2026: 2,000 completions/month + limited chat/agent; stop at limit, never pay/add card."
     },
     "jules": {
-      "cost": "\u00a30 free tier only; stop at limit; no card, no paid model/key without Neil",
+      "cost": "£0 free tier only; stop at limit; no card, no paid model/key without Neil",
       "name": "Google Jules",
       "role": "FREE CODER quota claim (max 20%): async coding tasks / PR-style returns. Free tier checked Dec 2026: ~15 tasks/day; stop at limit, never pay."
     },
     "opencode": {
-      "cost": "\u00a30 free tier only; stop at limit; no card, no paid model/key without Neil",
+      "cost": "£0 free tier only; stop at limit; no card, no paid model/key without Neil",
       "name": "OpenCode",
       "role": "FREE CODER quota claim (max 20%): open-source coding agent with free models, no account needed for free models (checked Dec 2026); free-model list can change; never connect a paid model/key without Neil."
     }
   },
-  "instruction": "Rev7: Shared Pool = 100% of remaining work, no fixed shares. Nine named AIs (Nox/team, Claude, ChatGPT, Gemini, Grok, GitHub Copilot, Google Antigravity, Google Jules, OpenCode) may claim chunks up to 20% quota at a time, permission from Neil directly (not Nox); logged by Nox; total claimed must not exceed 100. Free coders: \u00a30 free tiers only - stop at the free limit, never pay, never add a card. Neil boss/final word; Nox merges.",
+  "instruction": "Rev7: Shared Pool = 100% of remaining work, no fixed shares. Nine named AIs (Nox/team, Claude, ChatGPT, Gemini, Grok, GitHub Copilot, Google Antigravity, Google Jules, OpenCode) may claim chunks up to 20% quota at a time, permission from Neil directly (not Nox); logged by Nox; total claimed must not exceed 100. Free coders: £0 free tiers only - stop at the free limit, never pay, never add a card. Neil boss/final word; Nox merges.",
   "lanes": {
     "antigravity": "FREE CODER quota claim (max 20%): agent coding tasks from claimed chunks. Free individual tier, weekly agent quota (size unpublished, checked Dec 2026); stop at limit, never pay.",
     "chatgpt": "Shared Pool quota claim (max 20% claimed at a time) via Neil/Nox",
@@ -261,7 +261,10 @@
         "agent": "F",
         "job": "J10a",
         "area": "FRONT/art",
-        "task": "Character model: Dot skinned model"
+        "task": "Character model: Dot skinned model",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "CB76 Dot skinned model (J10a): CPU linear-blend skinning, 5 bone pivots, 14,784-vert merged geometry, per-figure RAF deform loop. Graft-PASS + regression-PASS (28/0)."
       },
       {
         "agent": "G",
@@ -414,8 +417,9 @@
     "roadmap": "b64-test/docs/ROADMAP.md",
     "startPercent": 50.0,
     "trackingRule": "% counts as delivered only when a slice is graft-PASS (agent Q) + regression-PASS (agent R).",
-    "currentPercent": 55.0,
-    "deliveredCheckpoints": 1,
-    "nextCriticalPath": "F / J10a Dot skinned model (2027-01-05)"
-  }
+    "currentPercent": 60.0,
+    "deliveredCheckpoints": 2,
+    "nextCriticalPath": "G / J10b Enemy family model rig (2027-01-07)"
+  },
+  "rev": "rev16"
 }

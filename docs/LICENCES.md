@@ -38,6 +38,7 @@ third-party item gets a row here *and* a line there before it ships.
 | HUD icons | game-icons.net (Lorc, Delapouite) | CC BY 3.0 | **Required** (Beacon Phone → Software Build) |
 | Key glyphs | Kenney Input Prompts | CC0 | Optional |
 | Street layout facts | OpenStreetMap contributors | ODbL | "© OpenStreetMap contributors" |
+| CB76 Dot skinned model (J10a) | Original/procedural code (CPU linear-blend skinning, rounded geometry via PP_pi) | Project-owned | — |
 | Everything else | Original/procedural (code, atlas, audio, icons identity) | Project-owned | — |
 
 ## Hold / unverified — do not ship further until cleared

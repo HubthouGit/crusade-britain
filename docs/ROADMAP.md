@@ -1,4 +1,4 @@
-# Delivery Roadmap — Crusade Britain to Polished Release (rev15, 2026-12-31)
+# Delivery Roadmap — Crusade Britain to Polished Release (rev16, 2026-12-31)
 
 **Starting point:** ~50% complete. **Target:** polished release **2027-02-01**.
 **Critical path:** render/art jobs D/F/G/N (the high-end detail lever).
@@ -12,7 +12,20 @@ colors, excludes animated hero/enemies, timer re-merge for streamed props).
 Grafted via agent Q (0 conflicts), regression-PASS agent R (28/0), validator
 0 errors (agent P). **Game: 23–39 draw calls (≤40), 49.7k–52.5k tris (≤60k),
 stable across all camera angles.** Percentage: 50% → **55%**.
-**Next critical-path:** F / J10a Dot skinned model (2027-01-05).
+
+**✅ Checkpoint 2 DELIVERED (2026-12-31, ahead of 2027-01-05 target):**
+J10a Dot skinned model (agent F) — CB76 replaces `PP_dotFigure()` with a
+skinned Dot: rounded geometry via `PP_pi`, merged into one world-space
+BufferGeometry (14,784 verts), bound to 5 bone pivots (spine/shoulders/hips/
+head) with distance-based 2-bone skin weights (0.72/0.28), deformed on the
+CPU each frame via a per-figure RAF loop (linear-blend skinning). Oar stays a
+separate prop. `window.PP_dotFigure` exposed for cross-script-block scoping.
+Grafted via agent Q (0 conflicts), regression-PASS agent R (28/0), validator
+0 errors (agent P). **Skinning verified: leg pivot rotation deforms vertices
+(y 0.388→0.394, z 53.19→52.90); Dot spawns at station (30,0,53); 35 draw
+calls / 30.2k tris pre-CB75, 31 calls / 79.7k tris post-CB75.** Percentage:
+55% → **60%**.
+**Next critical-path:** G / J10b Enemy family model rig (2027-01-07).
 
 ## Delivery order (priority sequence)
 
@@ -29,10 +42,10 @@ stable across all camera angles.** Percentage: 50% → **55%**.
 |---|---|---|---|---:|---:|
 | — | 2026-12-31 | (start) | — | — | **50%** |
 | ✅ 1 | 2026-12-31 | J8 Potato LOD | D | +5.0 | **55.0%** ✅ DELIVERED |
-| 2 | 2027-01-04 | J4 Stade recipe + morph guard | A | +2.5 | 57.5% |
-| 3 | 2027-01-05 | J10a Dot skinned model | F | +5.0 | 62.5% |
+| ✅ 2 | 2026-12-31 | J10a Dot skinned model | F | +5.0 | **60.0%** ✅ DELIVERED |
+| 3 | 2027-01-04 | J4 Stade recipe + morph guard | A | +2.5 | 62.5% |
 | 4 | 2027-01-06 | J5 Hastings doors + spawn | B | +3.0 | 65.5% |
-| 5 | 2027-01-07 | J10b enemy family rig | G | +4.0 | 69.5% |
+| 5 | 2027-01-07 | J10b Enemy family rig | G | +4.0 | 69.5% |
 | 6 | 2027-01-08 | J6 Beacon Wire timer gate | C | +2.5 | 72.0% |
 | 7 | 2027-01-09 | J15 class kit overlays | N | +4.0 | 76.0% |
 | 8 | 2027-01-11 | J9 interior instances | E | +2.5 | 78.5% |

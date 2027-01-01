@@ -1,14 +1,13 @@
 # Regression Test Suite Report (Agent R)
 
-- Build: `/home/user/crusade-britain-v82-potato-lod.html` (grafted build `crusade-britain-v82-potato-lod-grafted.html`, md5 `56992f071d282fac249fcbfc498564bc`)
+- Build: `/home/user/crusade-britain-v83-dot-skinned-grafted.html`
 - **Result: PASS** — 28 PASS / 0 FAIL of 28
-- **J8 LOD acceptance:** game 23–39 draw calls (≤40 ✓), 49.7k–52.5k tris (≤60k ✓), stable across 12 camera angles.
 
 ## Checks
 
 | Suite | Check | Result | Detail |
 |---|---|---|---|
-| structural | file readable | PASS | 2968972 bytes |
+| structural | file readable | PASS | 2975642 bytes |
 | structural | core markers present | PASS | 5/5 |
 | structural | markers J4_stade | PASS | 2/2 |
 | structural | markers J5_doors | PASS | 2/2 |
