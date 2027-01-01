@@ -39,6 +39,9 @@ third-party item gets a row here *and* a line there before it ships.
 | Key glyphs | Kenney Input Prompts | CC0 | Optional |
 | Street layout facts | OpenStreetMap contributors | ODbL | "© OpenStreetMap contributors" |
 | CB76 Dot skinned model (J10a) | Original/procedural code (CPU linear-blend skinning, rounded geometry via PP_pi) | Project-owned | — |
+| CB77 Enemy family skinned model (J10b) | Original/procedural code (CPU linear-blend skinning, rounded geometry via PP_pi) | Project-owned | — |
+| CB78 Class kit overlays (J15) | Original/procedural code (rounded per-class weapon/armour overlays via PP_pi) | Project-owned | — |
+| CB79 Door spawn wiring (J5) | Original/procedural code (door spawn-actor logic) | Project-owned | — |
 | Everything else | Original/procedural (code, atlas, audio, icons identity) | Project-owned | — |
 
 ## Hold / unverified — do not ship further until cleared

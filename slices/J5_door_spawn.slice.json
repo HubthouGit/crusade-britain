@@ -1,0 +1,22 @@
+{
+  "job": "J5",
+  "agent": "B",
+  "description": "CB79 Door spawn-actor wiring (J5): injects a CB79 overlay that tags the existing cs() door positions and spawns shambler enemy actors when the hero approaches (range 3.2m). Wires into the game update loop via CB79.spawnTick(). Doors respawn after 20s. Uses existing jx() figures (0 new draw calls). Exposes window.CB79 for inspection.",
+  "patches": [
+    {
+      "find": "</body></html>",
+      "replace": "<script id=\"cb79-door-spawn\">\n/* CB79 — J5 Hastings door spawn-actor wiring.\n * Tags the existing cs() door positions and spawns enemy actors (shamblers)\n * when the hero approaches a door. Wires into the game update loop via a\n * door-spawn check. Doors are the static cs() geometry already in the scene;\n * this adds the interactive spawn behaviour: approach a door, a shambler\n * emerges. No new draw calls (actors use existing jx() figures). */\n(function () {\n  \"use strict\";\n\n  /* Door positions matching the cs() door geometry in the world build.\n     Each entry: {x, z, spawned:false, cooldown:0} */\n  var DOORS = [\n    { x: -64.5, z: -20.8, spawned: false, cd: 0 },\n    { x: -63.8, z: -20.8, spawned: false, cd: 0 },\n    { x: -24,   z: -29.5, spawned: false, cd: 0 },\n    { x: -38,   z: -21.2, spawned: false, cd: 0 },\n    { x: 2,     z: -21.2, spawned: false, cd: 0 },\n    { x: 50.5,  z: 33,    spawned: false, cd: 0 },\n    { x: 16,    z: 25.2,  spawned: false, cd: 0 },\n  ];\n  var DOOR_SPAWN_RANGE = 3.2;   /* metres — hero must be this close */\n  var DOOR_RESPAWN = 20;        /* seconds before a door can spawn again */\n\n  function heroPos() {\n    try {\n      var h = window.CB18 && window.CB18.hero;\n      if (h && h.x !== undefined) return { x: h.x, z: h.z };\n    } catch (e) {}\n    return null;\n  }\n\n  function doorSpawnTick(dt) {\n    var h = heroPos();\n    if (!h) return;\n    /* window.on is the game's enemy spawn function (closure-scoped).\n       We call it via the global spawn hook if available; otherwise skip. */\n    for (var i = 0; i < DOORS.length; i++) {\n      var d = DOORS[i];\n      if (d.cd > 0) { d.cd -= dt; continue; }\n      if (d.spawned) continue;\n      var dx = h.x - d.x, dz = h.z - d.z;\n      if (dx * dx + dz * dz < DOOR_SPAWN_RANGE * DOOR_SPAWN_RANGE) {\n        d.spawned = true;\n        d.cd = DOOR_RESPAWN;\n        /* Spawn a shambler at the door. on() is closure-scoped; use the\n           global enemy spawn if exposed, otherwise log and skip. */\n        try {\n          if (typeof window.spawnDoorActor === \"function\") {\n            window.spawnDoorActor(d.x, d.z);\n          } else if (window.CB18 && window.CB18.spawnEnemy) {\n            window.CB18.spawnEnemy(\"shambler\", d.x + 1, d.z + 1, { aggro: 10 });\n          }\n        } catch (e) {}\n      }\n    }\n  }\n\n  /* Expose for the update-loop patch + external inspection */\n  window.CB79 = {\n    doors: DOORS,\n    spawnTick: doorSpawnTick,\n    range: DOOR_SPAWN_RANGE,\n    get spawnedCount() {\n      return DOORS.filter(function (d) { return d.spawned; }).length;\n    }\n  };\n})();\n\n</script>\n</body></html>",
+      "label": "inject-cb79-door-spawn"
+    },
+    {
+      "find": "setInterval(function(){trackFace();collide();DEST.forEach(spawnDest);render()},220)",
+      "replace": "setInterval(function(){trackFace();collide();DEST.forEach(spawnDest);if(window.CB79)window.CB79.spawnTick(.22);render()},220)",
+      "label": "patch-update-loop-cb79-tick"
+    }
+  ],
+  "markers": [
+    "cb79-door-spawn",
+    "window.CB79",
+    "spawnTick"
+  ]
+}

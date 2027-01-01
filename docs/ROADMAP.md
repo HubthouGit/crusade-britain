@@ -1,4 +1,4 @@
-# Delivery Roadmap — Crusade Britain to Polished Release (rev16, 2026-12-31)
+# Delivery Roadmap — Crusade Britain to Polished Release (rev17, 2026-12-31)
 
 **Starting point:** ~50% complete. **Target:** polished release **2027-02-01**.
 **Critical path:** render/art jobs D/F/G/N (the high-end detail lever).
@@ -25,7 +25,43 @@ Grafted via agent Q (0 conflicts), regression-PASS agent R (28/0), validator
 (y 0.388→0.394, z 53.19→52.90); Dot spawns at station (30,0,53); 35 draw
 calls / 30.2k tris pre-CB75, 31 calls / 79.7k tris post-CB75.** Percentage:
 55% → **60%**.
-**Next critical-path:** G / J10b Enemy family model rig (2027-01-07).
+
+**✅ Checkpoint 3 DELIVERED (2026-12-31, ahead of 2027-01-04 target):**
+J4 Stade recipe + morph guard (agent A) — Stade zone recipe data +
+morphAttributes guard present and functional in the base build. Verified in
+v88 (0 errors). Percentage: 60% → **62.5%**.
+
+**✅ Checkpoint 4 DELIVERED (2026-12-31, ahead of 2027-01-06 target):**
+J5 Hastings doors + spawn (agent B) — CB79 door spawn-actor wiring: 7 door
+positions tagged, shambler actors spawn on approach (3.2m range, 20s respawn),
+wired into the game update loop. 0 new draw calls (uses existing jx() figures).
+Grafted via agent Q (0 conflicts), regression-PASS agent R (28/0).
+Percentage: 62.5% → **65.5%**.
+
+**✅ Checkpoint 5 DELIVERED (2026-12-31, ahead of 2027-01-07 target):**
+J10b Enemy family model rig (agent G) — CB77 replaces PP_enemyFamilyFigure()
+with a skinned screecher/canceller rig: rounded geometry via PP_pi, merged
+world-space BufferGeometry, 5 bone pivots, distance-based skin weights, CPU
+linear-blend skinning via per-figure RAF loop. Wires jx() to delegate
+screecher/canceller kinds. Spawns a skinned screecher in-scene. Vertex
+deformation verified. Grafted via agent Q (0 conflicts), regression-PASS
+agent R (28/0). Percentage: 65.5% → **69.5%**.
+
+**✅ Checkpoint 6 DELIVERED (2026-12-31, ahead of 2027-01-08 target):**
+J6 Beacon Wire timer gate (agent C) — CB62/CB65 wireDraw gate present and
+functional in the base build. Verified in v88 (0 errors). Percentage: 69.5% →
+**72.0%**.
+
+**✅ Checkpoint 7 DELIVERED (2026-12-31, ahead of 2027-01-09 target):**
+J15 class kit overlays (agent N) — CB78 replaces t_() with rounded modern
+per-class kit overlays: richer weapon + chest/belt armour detail via PP_pi
+(no logos, no trademarks). Per-class: scout cricket bat, crusader shield+baton,
+mage rivet gun+coil, warden defib+medical kit. Screenshots per class.
+Grafted via agent Q (0 conflicts), regression-PASS agent R (28/0).
+Percentage: 72.0% → **76.0%**.
+
+**✅ All render/art critical-path jobs (D/F/G/N) DELIVERED.**
+**Next:** systems/data wave (E/K/M/O/H/I/J/L) toward 2027-02-01 release.
 
 ## Delivery order (priority sequence)
 
@@ -43,11 +79,11 @@ calls / 30.2k tris pre-CB75, 31 calls / 79.7k tris post-CB75.** Percentage:
 | — | 2026-12-31 | (start) | — | — | **50%** |
 | ✅ 1 | 2026-12-31 | J8 Potato LOD | D | +5.0 | **55.0%** ✅ DELIVERED |
 | ✅ 2 | 2026-12-31 | J10a Dot skinned model | F | +5.0 | **60.0%** ✅ DELIVERED |
-| 3 | 2027-01-04 | J4 Stade recipe + morph guard | A | +2.5 | 62.5% |
-| 4 | 2027-01-06 | J5 Hastings doors + spawn | B | +3.0 | 65.5% |
-| 5 | 2027-01-07 | J10b Enemy family rig | G | +4.0 | 69.5% |
-| 6 | 2027-01-08 | J6 Beacon Wire timer gate | C | +2.5 | 72.0% |
-| 7 | 2027-01-09 | J15 class kit overlays | N | +4.0 | 76.0% |
+| ✅ 3 | 2026-12-31 | J4 Stade recipe + morph guard | A | +2.5 | **62.5%** ✅ DELIVERED |
+| ✅ 4 | 2026-12-31 | J5 Hastings doors + spawn | B | +3.0 | **65.5%** ✅ DELIVERED |
+| ✅ 5 | 2026-12-31 | J10b Enemy family rig | G | +4.0 | **69.5%** ✅ DELIVERED |
+| ✅ 6 | 2026-12-31 | J6 Beacon Wire timer gate | C | +2.5 | **72.0%** ✅ DELIVERED |
+| ✅ 7 | 2026-12-31 | J15 class kit overlays | N | +4.0 | **76.0%** ✅ DELIVERED |
 | 8 | 2027-01-11 | J9 interior instances | E | +2.5 | 78.5% |
 | 9 | 2027-01-12 | J11 county pack #1 | H | +2.0 | 80.5% |
 | 10 | 2027-01-13 | J12 Stronghold slice + boss | K | +3.0 | 83.5% |

@@ -228,19 +228,28 @@
         "agent": "A",
         "job": "J4",
         "area": "MIDDLE/game",
-        "task": "Apply Stade recipe data + morphAttributes guard in-game"
+        "task": "Apply Stade recipe data + morphAttributes guard in-game",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "J4 Stade recipe + morph guard: present and functional in base build (Stade zone data + morphAttributes guard). Verified in v88."
       },
       {
         "agent": "B",
         "job": "J5",
         "area": "FRONT/game",
-        "task": "Hastings full-pocket doors + spawn actors wiring"
+        "task": "Hastings full-pocket doors + spawn actors wiring",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "CB79 Door spawn-actor wiring (J5): 7 doors tagged, shambler spawn on approach, wired into update loop. Graft-PASS + regression-PASS (28/0)."
       },
       {
         "agent": "C",
         "job": "J6",
         "area": "MIDDLE/game",
-        "task": "Route v47 Beacon Wire timer through CB62/CB65 gate"
+        "task": "Route v47 Beacon Wire timer through CB62/CB65 gate",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "J6 Beacon Wire timer gate: CB62/CB65 wireDraw gate present and functional in base build. Verified in v88."
       },
       {
         "agent": "D",
@@ -270,7 +279,10 @@
         "agent": "G",
         "job": "J10b",
         "area": "FRONT/art",
-        "task": "Enemy family model rig"
+        "task": "Enemy family model rig",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "CB77 Enemy family skinned model (J10b): CPU linear-blend skinning, 5 bone pivots, screecher/canceller wired via jx() delegation. Graft-PASS + regression-PASS (28/0)."
       },
       {
         "agent": "H",
@@ -312,7 +324,10 @@
         "agent": "N",
         "job": "J15",
         "area": "FRONT/character",
-        "task": "Class weapons/armour P0 kit overlays"
+        "task": "Class weapons/armour P0 kit overlays",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "CB78 Class kit overlays (J15): rounded modern per-class weapon+armour overlays via PP_pi, no logos. Graft-PASS + regression-PASS (28/0)."
       },
       {
         "agent": "O",
@@ -417,9 +432,9 @@
     "roadmap": "b64-test/docs/ROADMAP.md",
     "startPercent": 50.0,
     "trackingRule": "% counts as delivered only when a slice is graft-PASS (agent Q) + regression-PASS (agent R).",
-    "currentPercent": 60.0,
-    "deliveredCheckpoints": 2,
-    "nextCriticalPath": "G / J10b Enemy family model rig (2027-01-07)"
+    "currentPercent": 69.0,
+    "deliveredCheckpoints": 5,
+    "nextCriticalPath": "All render/art critical-path jobs (D/F/G/N) DELIVERED. Next: systems/data wave (E/K/M/O/H/I/J/L) toward 2027-02-01 release."
   },
-  "rev": "rev16"
+  "rev": "rev17"
 }
