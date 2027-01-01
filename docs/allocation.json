@@ -432,8 +432,8 @@
     "roadmap": "b64-test/docs/ROADMAP.md",
     "startPercent": 50.0,
     "trackingRule": "% counts as delivered only when a slice is graft-PASS (agent Q) + regression-PASS (agent R).",
-    "currentPercent": 69.0,
-    "deliveredCheckpoints": 5,
+    "currentPercent": 76.0,
+    "deliveredCheckpoints": 7,
     "nextCriticalPath": "All render/art critical-path jobs (D/F/G/N) DELIVERED. Next: systems/data wave (E/K/M/O/H/I/J/L) toward 2027-02-01 release."
   },
   "rev": "rev17"
