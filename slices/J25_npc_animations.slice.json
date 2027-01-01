@@ -1,0 +1,25 @@
+{
+  "job": "J25",
+  "agent": "lead",
+  "checkpoint": 24,
+  "description": "CB85 NPC animations (J25, CP24): adds a dedicated NPC animation branch to the a_(n,t) per-entity update function, replacing the generic enemy walk block with an NPC-aware version. NPC kinds (citizen/merchant/clergy/guard) get: IDLE — breathing chest bob (group position.y + rotation.x via npcBreath timer), per-archetype arm base posture (clergy hands-folded -.18, guard alert -.1, citizen/merchant relaxed -.12) + arm sway (merchant more active .08, others .05), torso sway, leg micro-shift; WALK — leg swing, arm counter-swing, torso roll, step bob. Enemy kinds get the unchanged generic animation. New state field: npcBreath (breathing timer). All procedural (£0), silence-invariant, no new draw calls (reuses NPC pivot structure {group, body, arms, legL, legR, mat}).",
+  "patches": [
+    {
+      "find": "atk:0,walk:Math.random()*6,flash:0",
+      "replace": "atk:0,walk:Math.random()*6,npcBreath:0,flash:0",
+      "label": "add-npcBreath-state"
+    },
+    {
+      "find": "n.walk+=t*(a?7:1.6);let o=Math.sin(n.walk)*(a?.55:.08);e.legL.rotation.x=o,e.legR.rotation.x=-o,e.arms.rotation.x=n.telegraph?-2.2:-.55+Math.sin(n.walk*.7)*.14,e.group.position.set(n.x,Math.abs(Math.sin(n.walk))*(a?.05:.015),n.z),e.group.rotation.y=n.yaw,e.group.rotation.z=n.kind===\"shambler\"?Math.sin(n.walk*.5)*.06:0",
+      "replace": "n.walk+=t*(a?7:1.6);\nvar npcK=n.kind===\"citizen\"||n.kind===\"merchant\"||n.kind===\"clergy\"||n.kind===\"guard\";\nif(npcK){\n  /* CB85 J25: NPC animations — idle breathing/sway + walk cycle */\n  n.npcBreath=(n.npcBreath||0)+t;\n  var br=Math.sin(n.npcBreath*2.1)*.018,mv=a?1:0;\n  if(mv){\n    /* WALK: leg swing, arm counter-swing, torso roll, step bob */\n    var rr=Math.sin(n.walk)*.55;\n    e.legL.rotation.x=rr,e.legR.rotation.x=-rr;\n    e.arms.rotation.x=-.45+Math.sin(n.walk*.7)*.25;\n    e.arms.rotation.z=Math.sin(n.walk*.5)*.06;\n    e.group.rotation.z=Math.sin(n.walk*.5)*.04;\n    e.group.position.set(n.x,Math.abs(Math.sin(n.walk))*.04,n.z);\n  }else{\n    /* IDLE: breathing chest bob, per-archetype arm posture + sway, torso sway */\n    var armBase=n.kind===\"clergy\"?-.18:n.kind===\"guard\"?-.1:-.12;\n    var armSway=n.kind===\"merchant\"?.08:.05;\n    e.legL.rotation.x=Math.sin(n.walk)*.03;\n    e.legR.rotation.x=-Math.sin(n.walk)*.03;\n    e.arms.rotation.x=armBase+br*.6+Math.sin(n.npcBreath*1.3)*armSway;\n    e.arms.rotation.z=Math.sin(n.npcBreath*.9)*.02;\n    e.group.rotation.x=br*.4;\n    e.group.rotation.z=Math.sin(n.npcBreath*.7)*.015;\n    e.group.position.set(n.x,br*.5,n.z);\n  }\n  e.group.rotation.y=n.yaw;\n}else{\n  /* enemy animation (unchanged) */\n  let o=Math.sin(n.walk)*(a?.55:.08);\n  e.legL.rotation.x=o,e.legR.rotation.x=-o;\n  e.arms.rotation.x=n.telegraph?-2.2:-.55+Math.sin(n.walk*.7)*.14;\n  e.group.position.set(n.x,Math.abs(Math.sin(n.walk))*(a?.05:.015),n.z);\n  e.group.rotation.y=n.yaw;\n  e.group.rotation.z=n.kind===\"shambler\"?Math.sin(n.walk*.5)*.06:0\n}",
+      "label": "replace-anim-with-npc-branch"
+    }
+  ],
+  "markers": [
+    "CB85 J25",
+    "npcBreath",
+    "npcK",
+    "armBase",
+    "armSway"
+  ]
+}

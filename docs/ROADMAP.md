@@ -158,6 +158,22 @@ agent P 17 PASS / 0 FAIL (0 pageerrors, all 4 meshes valid), agent R 28 PASS /
 0 FAIL, flow test 18 PASS / 0 FAIL (all 4 archetypes verified distinct +
 positioned + routed). **Build v94 (3,025,522 bytes) — committed.**
 
+**✅ Checkpoint 24 DELIVERED (2027-01-01, v95):** J25 NPC animations (agent
+lead) — CB85 adds a dedicated NPC animation branch to the `a_(n,t)`
+per-entity update function, replacing the generic enemy walk-animation block
+with an NPC-aware version. NPC kinds (citizen/merchant/clergy/guard) get:
+**IDLE** — breathing chest bob (group position.y + rotation.x via `npcBreath`
+timer), per-archetype arm base posture (clergy hands-folded, guard alert,
+citizen/merchant relaxed) + arm sway (merchant more active), torso sway, leg
+micro-shift; **WALK** — leg swing, arm counter-swing, torso roll, step bob.
+Enemy kinds get the unchanged generic animation (shambler torso roll
+preserved). New state field: `npcBreath`. All procedural (£0),
+silence-invariant, no new draw calls. Grafted via agent Q (2 patches, 0
+conflicts), agent P 22 PASS / 0 FAIL (0 pageerrors, all 4 meshes valid,
+npcBreath field present), agent R 28 PASS / 0 FAIL, flow test 48 PASS / 0 FAIL
+(all 4 archetypes verified: idle + walk, enemy branch preserved). **Build
+v95 (3,023,784 bytes) — committed.**
+
 ## Wave 2 — High-end graphics swarm (checkpoints 21–40, ~1,500 iterations)
 
 Directive: players, NPCs, mini bosses, big bosses, end-game boss must look
@@ -190,7 +206,7 @@ before it counts.
 
 **Starting point:** 100% (v90 delivered). Wave 2 tracks **visual-fidelity
 progress** against the high-end directive, not structural completion.
-**Status:** Wave 2 — Checkpoints 21 (hero anatomy, v91) + 22 (hero animation set, v93) + 23 (NPC archetypes, v94) DELIVERED. Next: CP24 NPC animations.
+**Status:** Wave 2 — Checkpoints 21 (hero anatomy, v91) + 22 (hero animation set, v93) + 23 (NPC archetypes, v94) + 24 (NPC animations, v95) DELIVERED. Next: CP25 mini-bosses ×3.
 
 ## Delivery order (priority sequence)
 
@@ -229,6 +245,7 @@ progress** against the high-end directive, not structural completion.
 | ✅ 21 | 2027-01-01 | J21 Hero anatomy pass | lead | — | **v91** ✅ DELIVERED |
 | ✅ 22 | 2027-01-01 | J23 Hero animation set | lead | — | **v93** ✅ DELIVERED |
 | ✅ 23 | 2027-01-01 | J24 NPC archetypes | lead | — | **v94** ✅ DELIVERED |
+| ✅ 24 | 2027-01-01 | J25 NPC animations | lead | — | **v95** ✅ DELIVERED |
 
 ## Per-job detail
 
