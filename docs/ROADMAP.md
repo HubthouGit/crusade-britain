@@ -196,6 +196,28 @@ valid), agent R 28 PASS / 0 FAIL, flow test 40 PASS / 0 FAIL (all 3
 verified: idle + walk + telegraph, NPC regression intact). **Build v96
 (3,031,029 bytes) — committed.**
 
+**✅ Checkpoint 26 DELIVERED (2027-01-01, v97):** J27 Mini-boss animations +
+hit/death VFX (agent lead) — CB86 adds a dedicated **mini-boss animation
+branch** to `a_(n,t)` (between the NPC and enemy branches), giving all 3
+mini-bosses distinct idle/walk/attack/hurt animation. **IDLE** — per-mini-boss
+breathing/sway: Queue Warden authoritative stillness + subtle bob + firm
+clipboard arms; Screecher Matriarch menacing chest heave + head bob + ragged
+coat sway; Castle Binder rooted stance + tense arm tension + steady breathing.
+**WALK** — heavy deliberate walk with larger leg swing, torso sway, arm
+counter-swing. **ATTACK** — windup→strike→recovery arc via `n.atk` phase,
+arm thrust + lean + leg brace. **HURT** — recoil lean-back + arm flail via
+`n.flash` phase. Branch priority: attack > hurt > walk > idle. **Enhanced hit
+VFX** in `as(n,t)`: bigger particle burst, ground ring, screen shake, amber
+accent for mini-boss hits. **Enhanced death VFX**: big particle burst, double
+ground ring, screen shake, "MINI-BOSS DEFEATED" text, low death sound. New
+state field: `mbT`. All procedural (£0), silence-invariant, no new draw calls
+(reuses `os`/`gi`/`fi`/`Kt`/`pe` VFX pools). Grafted via agent Q (3 patches,
+0 conflicts), agent P 30 PASS / 0 FAIL (0 pageerrors, all 3 meshes valid,
+hit/death VFX markers present), agent R 28 PASS / 0 FAIL, flow test 68 PASS
+/ 0 FAIL (all 3 verified: idle + walk + attack + hurt + branch priority +
+non-mb exclusion + NPC regression). **Build v97 (3,034,212 bytes) —
+committed.**
+
 ## Wave 2 — High-end graphics swarm (checkpoints 21–40, ~1,500 iterations)
 
 Directive: players, NPCs, mini bosses, big bosses, end-game boss must look
@@ -228,7 +250,7 @@ before it counts.
 
 **Starting point:** 100% (v90 delivered). Wave 2 tracks **visual-fidelity
 progress** against the high-end directive, not structural completion.
-**Status:** Wave 2 — Checkpoints 21 (hero anatomy, v91) + 22 (hero animation set, v93) + 23 (NPC archetypes, v94) + 24 (NPC animations, v95) + 25 (mini-bosses ×3, v96) DELIVERED. Next: CP26 mini-boss anims/VFX.
+**Status:** Wave 2 — Checkpoints 21 (hero anatomy, v91) + 22 (hero animation set, v93) + 23 (NPC archetypes, v94) + 24 (NPC animations, v95) + 25 (mini-bosses ×3, v96) + 26 (mini-boss anims + hit/death VFX, v97) DELIVERED. Next: CP27 Big boss #1.
 
 ## Delivery order (priority sequence)
 
@@ -269,6 +291,7 @@ progress** against the high-end directive, not structural completion.
 | ✅ 23 | 2027-01-01 | J24 NPC archetypes | lead | — | **v94** ✅ DELIVERED |
 | ✅ 24 | 2027-01-01 | J25 NPC animations | lead | — | **v95** ✅ DELIVERED |
 | ✅ 25 | 2027-01-01 | J26 Mini-bosses ×3 | lead | — | **v96** ✅ DELIVERED |
+| ✅ 26 | 2027-01-01 | J27 Mini-boss anims + hit/death VFX | lead | — | **v97** ✅ DELIVERED |
 
 ## Per-job detail
 

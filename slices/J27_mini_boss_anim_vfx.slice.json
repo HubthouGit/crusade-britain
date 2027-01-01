@@ -1,0 +1,30 @@
+{
+  "job": "J27",
+  "agent": "lead",
+  "checkpoint": 26,
+  "description": "CB86 mini-boss animations + hit/death VFX (J27, CP26): adds a dedicated mini-boss animation branch to a_(n,t) (between NPC and enemy branches), giving all 3 mini-bosses distinct idle/walk/attack/hurt animation. IDLE: per-mini-boss breathing/sway — Queue Warden authoritative stillness + subtle bob + firm clipboard arms; Screecher Matriarch menacing chest heave + head bob + ragged coat sway; Castle Binder rooted stance + tense arm tension + steady breathing. WALK: heavy deliberate walk with larger leg swing, torso sway, arm counter-swing. ATTACK: windup→strike→recovery arc via n.atk phase, arm thrust + lean. HURT: recoil lean-back + arm flail via n.flash phase. Enhanced hit VFX in as(n,t): when a mini-boss is hit, bigger particle burst (os), ground ring (gi), screen shake (fi), amber accent. Enhanced death VFX: big particle burst, double ground ring, screen shake, MINI-BOSS DEFEATED text, low death sound. New state field: mbT. All procedural (£0), silence-invariant, no new draw calls (reuses os/gi/fi/Kt/pe VFX pools).",
+  "patches": [
+    {
+      "find": "var npcK=n.kind===\"citizen\"||n.kind===\"merchant\"||n.kind===\"clergy\"||n.kind===\"guard\";\nif(npcK){",
+      "replace": "var mbK=n.kind===\"queuewarden\"||n.kind===\"screechermatriarch\"||n.kind===\"castlebinder\";\nvar npcK=n.kind===\"citizen\"||n.kind===\"merchant\"||n.kind===\"clergy\"||n.kind===\"guard\";\nif(mbK){\n  /* CB86 J27: mini-boss animations — idle/walk/attack/hurt */\n  n.mbT=(n.mbT||0)+t;\n  var mv=a?1:0,atk=n.atk>0?1:0,hurt=n.flash>0?1:0;\n  if(atk){\n    /* ATTACK: windup→strike→recovery arc via n.atk phase (1.05s) */\n    var ph=1-n.atk/1.05,sw=Math.sin(Math.min(1,ph*1.6)*Math.PI);\n    e.arms.rotation.x=-.3-sw*1.4;\n    e.arms.rotation.z=sw*.3;\n    e.group.rotation.x=-sw*.12;\n    e.group.rotation.z=0;\n    e.legL.rotation.x=-sw*.2;\n    e.legR.rotation.x=sw*.15;\n    e.group.position.set(n.x,0,n.z);\n  }else if(hurt){\n    /* HURT: recoil lean-back + arm flail via n.flash phase (.18s) */\n    var hk=Math.sin((1-n.flash/.18)*Math.PI);\n    e.arms.rotation.x=-.5-hk*.8;\n    e.arms.rotation.z=hk*.2;\n    e.group.rotation.x=-hk*.2;\n    e.group.rotation.z=0;\n    e.legL.rotation.x=hk*.1;\n    e.legR.rotation.x=-hk*.1;\n    e.group.position.set(n.x,0,n.z);\n  }else if(mv){\n    /* WALK: heavy deliberate — larger leg swing, torso sway, arm counter */\n    var rr=Math.sin(n.walk)*.5,sway=Math.sin(n.walk*.5)*.05;\n    e.legL.rotation.x=rr;\n    e.legR.rotation.x=-rr;\n    e.arms.rotation.x=-.5+Math.sin(n.walk*.6)*.25;\n    e.arms.rotation.z=Math.sin(n.walk*.4)*.06;\n    e.group.rotation.x=0;\n    e.group.rotation.z=sway;\n    e.group.position.set(n.x,Math.abs(Math.sin(n.walk))*.05,n.z);\n  }else{\n    /* IDLE: per-mini-boss breathing/sway */\n    var br=Math.sin(n.mbT*2.1)*.02;\n    if(n.kind===\"screechermatriarch\"){\n      /* menacing chest heave + head bob + ragged coat sway */\n      e.arms.rotation.x=-.6+Math.sin(n.mbT*2.5)*.04;\n      e.arms.rotation.z=Math.sin(n.mbT*1.7)*.03;\n      e.group.rotation.x=br*1.2;\n      e.group.rotation.z=Math.sin(n.mbT*1.1)*.02;\n      e.legL.rotation.x=Math.sin(n.walk)*.03;\n      e.legR.rotation.x=-Math.sin(n.walk)*.03;\n      e.group.position.set(n.x,br*1.2,n.z);\n    }else if(n.kind===\"castlebinder\"){\n      /* rooted stance, tense arm tension, steady breathing */\n      e.arms.rotation.x=-.4+Math.sin(n.mbT*2)*.03;\n      e.arms.rotation.z=Math.sin(n.mbT*1.4)*.02;\n      e.group.rotation.x=br*.7;\n      e.group.rotation.z=Math.sin(n.mbT*1)*.01;\n      e.legL.rotation.x=Math.sin(n.walk)*.03;\n      e.legR.rotation.x=-Math.sin(n.walk)*.03;\n      e.group.position.set(n.x,br*.7,n.z);\n    }else{\n      /* queuewarden: authoritative stillness, subtle bob, firm arms */\n      e.arms.rotation.x=-.2+Math.sin(n.mbT*1.8)*.02;\n      e.arms.rotation.z=Math.sin(n.mbT*1.3)*.015;\n      e.group.rotation.x=br*.5;\n      e.group.rotation.z=Math.sin(n.mbT*.9)*.01;\n      e.legL.rotation.x=Math.sin(n.walk)*.03;\n      e.legR.rotation.x=-Math.sin(n.walk)*.03;\n      e.group.position.set(n.x,br*.5,n.z);\n    }\n  }\n  e.group.rotation.y=n.yaw;\n}else if(npcK){",
+      "label": "insert-mb-anim-branch"
+    },
+    {
+      "find": "pe(i?220:170,.12,\"square\",.035),n.hp<=0&&!n.dead)",
+      "replace": "pe(i?220:170,.12,\"square\",.035),(n.kind===\"queuewarden\"||n.kind===\"screechermatriarch\"||n.kind===\"castlebinder\")&&(os(n.x,1.4,n.z,i?24:14,4,3),gi(n.x,n.z,2.5,i?16751164:14209728,.4),fi=Math.min(.4,fi+.12)),n.hp<=0&&!n.dead)",
+      "label": "enhance-hit-vfx"
+    },
+    {
+      "find": "os(n.x,1.1,n.z,26,4.5,3.4),pe(90,.3,\"sawtooth\",.05),i_(),s_()",
+      "replace": "os(n.x,1.1,n.z,26,4.5,3.4),pe(90,.3,\"sawtooth\",.05),(n.kind===\"queuewarden\"||n.kind===\"screechermatriarch\"||n.kind===\"castlebinder\")&&(os(n.x,1.3,n.z,40,5.5,4),gi(n.x,n.z,3.5,16751164,.7),gi(n.x,n.z,2.8,14209728,.5),fi=Math.min(.5,fi+.2),Kt(n.x,n.z,\"MINI-BOSS DEFEATED\",\"#ffd35c\",3.2),pe(70,.4,\"sawtooth\",.06)),i_(),s_()",
+      "label": "enhance-death-vfx"
+    }
+  ],
+  "markers": [
+    "CB86 J27",
+    "mbK",
+    "mbT",
+    "MINI-BOSS DEFEATED",
+    "mbT*2.1"
+  ]
+}
