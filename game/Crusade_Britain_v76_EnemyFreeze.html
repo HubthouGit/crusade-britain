@@ -31085,7 +31085,7 @@ document.title="Crusade Britain — v75 Clean Title Screen";
     var orig = c.bossIntro;
     c.bossIntro = function (id) {
       var res = orig.apply(c, arguments);
-      if (res && res.status === "boss-intro") { S.introUntil = Date.now() + INTRO_MS; sync(); }
+      if (res && res.status === "boss-intro") { S.introUntil = Date.now() + Math.min(INTRO_MS, 20000); sync(); }
       return res;
     };
     c._j7 = true;
