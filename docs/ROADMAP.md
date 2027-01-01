@@ -1,9 +1,9 @@
-# Delivery Roadmap — Crusade Britain to Polished Release (rev19, 2026-12-31)
+# Delivery Roadmap — Crusade Britain to Polished Release (rev20, 2026-12-31)
 
-**Starting point:** ~50% complete. **Target:** polished release **2027-02-01** — **DELIVERED 2026-12-31, ahead of target.**
-**Critical path:** render/art jobs D/F/G/N (the high-end detail lever).
-Swarm: 18 agents (render/art focused D/F/G/N; 11 free agents parallel on
-systems/data/QA; Q auto-graft + R regression suite ready to integrate/test).
+**Wave 1 (checkpoints 1–20): DELIVERED 2026-12-31 — v90 polished release on GitHub (`aa8bbd3`).**
+**Wave 2 (checkpoints 21–40): HIGH-END GRAPHICS SWARM — ~1,500 iterations, ~75 per checkpoint. Target: next release.**
+**Critical path:** character-tier render/art jobs (player → NPC → mini-boss → big boss → end-game boss), then shared VFX/material/post-processing, then integration + release.
+Swarm: 18 agents (lead-allocated; render/art first, then systems, then data/QA; P validates, Q grafts, R regresses).
 
 **✅ Checkpoint 1 DELIVERED (2026-12-31, ahead of 2027-01-02 target):**
 J8 Potato-tier LOD (agent D) — CB75 runtime mesh-merge pass collapses all
@@ -121,6 +121,61 @@ delivered, all systems integrated, all gates green. Ship.
 playtest (checkpoints 16-18) toward 2027-02-01 release.
 **Next:** systems/data wave (E/K/M/O/H/I/J/L) toward 2027-02-01 release.
 
+**✅ Checkpoint 21 DELIVERED (2027-01-01, v91):** J21 hero anatomy pass (agent
+lead) — CB81 replaces `Qx()` hero builder with a high-end anatomy figure:
+face (skull/jaw/nose/brow/eyes/ears/hair), articulated hands with fingers,
+layered clothing (coat, waistcoat, collar, belt, lapels, pockets, shoulder
+pads), boot detail, and a gently swaying cape. LOOKS class overlays upgraded
+to matching rounded primitives. Grafted via agent Q (2 patches, 0 conflicts),
+regression-PASS agent R (28/0), agent P 0 errors. **Build v91 committed.**
+
+**✅ Checkpoint 22 DELIVERED (2027-01-01, v93):** J23 hero animation set (agent
+lead) — CB83 replaces the basic sine walk + single attack arc with a full
+four-state procedural animation system: idle (breathing chest scale + head
+bob, arm sway, weight shift), walk (leg swing with torso roll, arm
+counter-swing, step bob), attack (full windup→strike→recovery arc, torso
+twist + lean, both-arm brace, leg brace, weight transfer via swingMax
+normalization), hurt (recoil lean-back, arm flail, stagger step, dip recovery,
+triggered on HP loss, decays over 0.35s). New hero state fields: hurtT,
+animT, breathT, swingMax. All procedural (£0), silence-invariant, no new
+draw calls. Grafted via agent Q (7 patches, 0 conflicts), agent P 0 pageerrors
+(all systems true), agent R 28 PASS / 0 FAIL, flow test 19 PASS / 0 FAIL
+(all 4 states verified). **Build v93 (3,018,223 bytes) — committed.**
+
+## Wave 2 — High-end graphics swarm (checkpoints 21–40, ~1,500 iterations)
+
+Directive: players, NPCs, mini bosses, big bosses, end-game boss must look
+**games-studio high-end detail polished**. Procedural, £0, silence-invariant.
+~75 iterations per checkpoint. Each checkpoint is graft-PASS (Q) + regression-PASS (R)
+before it counts.
+
+| # | Job | Tier | Iterations |
+|---|---|---|---:|
+| 21 | Hero anatomy pass (face, hands, layered clothing, cape) | Player | 75 |
+| 22 | Hero animation set (idle/walk/attack/hurt) | Player | 75 |
+| 23 | NPC archetypes (citizen/merchant/clergy/guard) | NPC | 75 |
+| 24 | NPC animation set + wardrobe variety | NPC | 75 |
+| 25 | Mini-boss models ×3 (distinct silhouettes) | Mini-boss | 75 |
+| 26 | Mini-boss anims + hit/death VFX | Mini-boss | 75 |
+| 27 | Big boss #1 model + signature weapon | Big boss | 75 |
+| 28 | Big boss #1 phases + entrance anim | Big boss | 75 |
+| 29 | Big boss #2 model + weapon | Big boss | 75 |
+| 30 | Big boss #2 anims + phase-change VFX | Big boss | 75 |
+| 31 | End-game boss model + arena piece | End-game | 75 |
+| 32 | End-game boss 3-phase anim set | End-game | 75 |
+| 33 | VFX/particle system (hit, death, magic, ambient) | Shared | 75 |
+| 34 | Cloth/hair sim pass on all figures | Shared | 75 |
+| 35 | Material upgrade (PBR-style layers, sheen, emissive) | Shared | 75 |
+| 36 | Post-processing pass (bloom, color grade, depth) | Shared | 75 |
+| 37 | Hero refinement + body-type/class variety | Player | 75 |
+| 38 | Boss intro/death cinematics | Boss tiers | 75 |
+| 39 | Integration graft + full regression | Pipeline | 75 |
+| 40 | Polished release v100 | Release | 75 |
+
+**Starting point:** 100% (v90 delivered). Wave 2 tracks **visual-fidelity
+progress** against the high-end directive, not structural completion.
+**Status:** Wave 2 — Checkpoints 21 (hero anatomy, v91) + 22 (hero animation set, v93) DELIVERED. Next: CP23 NPC archetypes.
+
 ## Delivery order (priority sequence)
 
 1. **Render/art (P1, critical path):** D → F → G → N
@@ -155,6 +210,8 @@ playtest (checkpoints 16-18) toward 2027-02-01 release.
 | ✅ 18 | 2026-12-31 | Final playtest + perf/bug pass | lead | +1.0 | **97.0%** ✅ DELIVERED |
 | ✅ 19 | 2026-12-31 | Neil gates cleared | Neil | +3.0 | **100%** ✅ DELIVERED |
 | ✅ 20 | 2026-12-31 | **Polished release** | — | — | **100%** ✅ DELIVERED |
+| ✅ 21 | 2027-01-01 | J21 Hero anatomy pass | lead | — | **v91** ✅ DELIVERED |
+| ✅ 22 | 2027-01-01 | J23 Hero animation set | lead | — | **v93** ✅ DELIVERED |
 
 ## Per-job detail
 

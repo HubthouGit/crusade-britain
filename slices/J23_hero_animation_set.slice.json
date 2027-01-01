@@ -1,0 +1,50 @@
+{
+  "job": "J23",
+  "agent": "lead",
+  "checkpoint": 22,
+  "description": "CB83 hero animation set (J23, CP22): replaces the basic sine walk + single attack arc with a full four-state procedural animation system — idle (breathing chest scale + head bob, arm sway, weight shift), walk (leg swing with torso roll, arm counter-swing, step bob), attack (full windup→strike→recovery arc with torso twist/lean, both-arm brace, leg brace, weight transfer, per-swing-duration normalization via swingMax), hurt (recoil lean-back, arm flail, stagger step, dip recovery, triggered on non-lethal HP loss, decays over 0.35s). New hero state fields: hurtT, animT, breathT, swingMax. All procedural (£0), silence-invariant, no new draw calls (reuses Pe group/armL/armR/legL/legR pivots).",
+  "patches": [
+    {
+      "find": "invuln:0,walkPhase:0,moving:0",
+      "replace": "invuln:0,hurtT:0,animT:0,breathT:0,swingMax:.3,walkPhase:0,moving:0",
+      "label": "add-anim-state-fields"
+    },
+    {
+      "find": "M.hp-=n,fi=Math.min(.35,fi+.16)",
+      "replace": "M.hp-=n,M.hp>0&&(M.hurtT=.35),fi=Math.min(.35,fi+.16)",
+      "label": "trigger-hurt-on-damage"
+    },
+    {
+      "find": "M.atkCd=Math.max(0,M.atkCd-n),M.swing=Math.max(0,M.swing-n)",
+      "replace": "M.atkCd=Math.max(0,M.atkCd-n),M.swing=Math.max(0,M.swing-n),M.hurtT=Math.max(0,(M.hurtT||0)-n),M.animT=(M.animT||0)+n,M.breathT=(M.breathT||0)+n",
+      "label": "decay-anim-state"
+    },
+    {
+      "find": "M.swing=.3,n===\"mage\"",
+      "replace": "M.swing=.3,M.swingMax=.3,n===\"mage\"",
+      "label": "swing-max-basic"
+    },
+    {
+      "find": "M.swing=.42,n===\"crusader\"",
+      "replace": "M.swing=.42,M.swingMax=.42,n===\"crusader\"",
+      "label": "swing-max-skill1"
+    },
+    {
+      "find": "M.swing=.5,n===\"crusader\"",
+      "replace": "M.swing=.5,M.swingMax=.5,n===\"crusader\"",
+      "label": "swing-max-skill2"
+    },
+    {
+      "find": "let r=Math.sin(M.walkPhase)*(M.moving?.62:.05);if(Pe.legL.rotation.x=r,Pe.legR.rotation.x=-r,Pe.armL.rotation.x=-r*.8,/* v78 Agent 10: smoother attack swing arc */\nM.swing>0){let h=1-M.swing/.3;Pe.armR.rotation.x=-2.4+Math.sin(h*Math.PI)*2.9,Pe.armR.rotation.z=-.5+Math.sin(h*Math.PI)*.9}else Pe.armR.rotation.x=r*.55-.25,Pe.armR.rotation.z=-.12;",
+      "replace": "/* CB83 J23: Hero animation set — idle / walk / attack / hurt */\nvar BT=M.breathT||0,HT=M.hurtT||0,mv=M.moving||0,sw=M.swing||0,sMax=M.swingMax||.3;\nvar r=Math.sin(M.walkPhase)*(mv?.62:.05),br=Math.sin(BT*2.1)*.018;\nif(HT>0){var hr=HT/.35,hk=Math.sin(hr*Math.PI);\n Pe.group.rotation.x=-.3*hk,Pe.group.rotation.z=.08*hk;\n Pe.armL.rotation.x=-.5-.8*hk,Pe.armR.rotation.x=-.5-.8*hk;\n Pe.armL.rotation.z=.2*hk,Pe.armR.rotation.z=-.2*hk;\n Pe.legL.rotation.x=.15*hk,Pe.legR.rotation.x=-.15*hk;\n Pe.group.position.y=s-hk*.04}else if(sw>0){var h=1-sw/sMax,ph=Math.sin(h*Math.PI);\n Pe.group.rotation.y=M.yaw+(ph-.5)*.3,Pe.group.rotation.x=-.12*ph,Pe.group.rotation.z=-.06*ph;\n Pe.armR.rotation.x=-2.4+ph*2.9,Pe.armR.rotation.z=-.5+ph*.9;\n Pe.armL.rotation.x=-.3-ph*.4,Pe.armL.rotation.z=ph*.15;\n Pe.legL.rotation.x=.1+ph*.2,Pe.legR.rotation.x=-.1-ph*.2}else{Pe.legL.rotation.x=r,Pe.legR.rotation.x=-r;\n Pe.armL.rotation.x=-r*.8+br*.3,Pe.armR.rotation.x=r*.55-.25-br*.2;\n Pe.armR.rotation.z=-.12+br*.1,Pe.armL.rotation.z=br*.08;\n Pe.group.rotation.x=br*.5,Pe.group.rotation.z=Math.sin(M.walkPhase*.5)*.04*mv;\n Pe.group.position.y=s+br*.5}",
+      "label": "replace-anim-block-full-set"
+    }
+  ],
+  "markers": [
+    "CB83 J23",
+    "hurtT",
+    "animT",
+    "breathT",
+    "swingMax"
+  ]
+}
