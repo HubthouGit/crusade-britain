@@ -4,8 +4,8 @@ Solo/co-op survival action RPG by **Neil** (boss, final word) /
 **Noob Tech Limited**. Live build: **v75 Clean Title Screen** —
 https://hubthougit.github.io/crusade-britain/ (repo
 `HubthouGit/crusade-britain`; Neil approved go-live 2026-12-31). Latest build
-on `main` is v76 Enemy Freeze (candidate; **not hosted** - live stays v75).
-Neil's A07 phone verdict for v75: **approved**.
+on `main` is v76 Enemy Freeze (candidate; **hosted live** - replaces v75, commit 800f8e1).
+Neil's A07 phone verdict for v76: **approved**.
 Start any session at `docs/AGENTS.md`, then its read order: `docs/STATE.md →
 docs/RULES.md → docs/CANON.md → docs/ARCHITECTURE.md → docs/BUILD_LINEAGE.md → docs/TODO.md →
 docs/WORK_ALLOCATION.md + docs/allocation.json → docs/LICENCES.md → docs/CHANGELOG.md →
