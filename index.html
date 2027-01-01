@@ -4805,7 +4805,7 @@ function boot(){
  buildWorld();
  var h2=document.querySelector("#menu h2");if(h2)h2.textContent="v19 · QUESTS · ZONE 1 — ST LEONARDS";
  document.title="Crusade Britain — v19 Quests (Zone 1: St Leonards)";
- setInterval(function(){render();applyLook()},180);render();applyLook();
+ setInterval(function(){if(document.hidden)return;render();applyLook()},180);render();applyLook();
  window.CB19Q={state:function(){return JSON.parse(JSON.stringify(S))},
   quest:quest,step:step,advance:advance,near:nearStep,
   teleportToStep:function(){var st=step();if(st)window.CB18.setHeroPos(st.x+1.5,st.z+1.5);render()},
@@ -4979,7 +4979,7 @@ function boot(){
  DEST.forEach(spawnDest);rebuildBars();drawRepair();drawStation();
  var h2=document.querySelector("#menu h2");if(h2)h2.textContent="v20 · SANDBOX-LITE · ZONE 1 — ST LEONARDS";
  document.title="Crusade Britain — v20 Sandbox-lite (Zone 1: St Leonards)";
- setInterval(function(){trackFace();collide();DEST.forEach(spawnDest);render()},220);render();
+ setInterval(function(){if(document.hidden)return;trackFace();collide();DEST.forEach(spawnDest);render()},220);render();
  window.CB20={state:function(){return JSON.parse(JSON.stringify(S))},
   smash:smashNearest,place:placeBarricade,remove:removeNearest,repair:repairHouse,station:useStation,
   setFace:function(x,z){face={x:x,z:z}},blocked:blocked,destructibles:DEST,
@@ -6330,7 +6330,7 @@ function rebind(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn}
 rebind("dPhone",function(){openPhone("home")});
 rebind("dBag",function(){openPhone("bag")});
 rebind("dQuest",function(){openPhone("quests")});
-setInterval(function(){if(open)refreshStatus()},1000);
+setInterval(function(){if(document.hidden)return;if(open)refreshStatus()},1000);
 var h2=document.querySelector("#menu h2");
 if(h2)h2.textContent="v23 · BEACON PHONE · ZONE 1 — ST LEONARDS";
 document.title="Crusade Britain — v23 Beacon Phone (Zone 1: St Leonards)";
@@ -6452,7 +6452,7 @@ function sync(force){if(!dlg)return;
  if(active&&!aside){cutWho.textContent=who?who.textContent:"";cutText.textContent=txt?txt.textContent:""}
  if(force&&active&&!aside){cutWho.textContent=who?who.textContent:"";cutText.textContent=txt?txt.textContent:""}}
 function endCut(){active=false;aside=false;cut.classList.remove("on");if(dlg)dlg.style.visibility=""}
-setInterval(sync,160);
+setInterval(function(){if(document.hidden)return;sync()},160);
 window.CB23Cutscene={isActive:function(){return active},end:endCut,
  note:"letterbox NPC cut screen, choices, fade to world; canon dialogue text unchanged"};
 }
@@ -8208,7 +8208,7 @@ function frame(now) {
 }
 if (typeof document !== "undefined") {
   injectCredits(); bootPoll();
-  setInterval(injectSettings, 600);
+  setInterval(function(){if(document.hidden)return;injectSettings()},600);
   if (typeof requestAnimationFrame !== "undefined") requestAnimationFrame(frame);
 }
 
@@ -9377,7 +9377,7 @@ root.CB26Systems = {
     buildDom();
     refreshWorldDressing(); refreshArmbandMesh();
     syncFromGame();
-    if (hasDom) setInterval(poll, CFG.pollMs);
+    if (hasDom) setInterval(function(){if(document.hidden)return;poll()},CFG.pollMs);
     if (!hasDom) return; // headless: no timers keeping Node alive
     /* CB19/CB18 may graft after us in some builds: retry dressing. */
     var tries = 0;
@@ -15865,7 +15865,7 @@ if(S.mode==="cc0"){
         buildDom();
       });
     else buildDom();
-    setInterval(poll, CFG.pollMs);
+    setInterval(function(){if(document.hidden)return;poll()},CFG.pollMs);
     if (typeof requestAnimationFrame !== "undefined")
       requestAnimationFrame(frame);
   }
@@ -18655,7 +18655,7 @@ window.CB29Codex={cards:cards,open:open,close:close,
     if (document.readyState === "loading")
       document.addEventListener("DOMContentLoaded", buildCss);
     else buildCss();
-    setInterval(poll, CFG.pollMs);
+    setInterval(function(){if(document.hidden)return;poll()},CFG.pollMs);
     if (typeof requestAnimationFrame !== "undefined")
       requestAnimationFrame(frame);
   }
@@ -25841,7 +25841,7 @@ if(root.CBPacks&&root.CBPacks.register)root.CBPacks.register({chunk:"S1",heading
         watcher.observer = new MutationObserver(function () { pollPhone(); });
         watcher.observer.observe(d.body, { attributes: true, subtree: true, attributeFilter: ['style', 'class', 'hidden'] });
       }
-      if (typeof setInterval !== 'undefined') watcher.timer = setInterval(pollPhone, 350);
+      if (typeof setInterval !== 'undefined') watcher.timer = setInterval(function(){if(document.hidden)return;pollPhone()},350);
     } catch (e) { return false; }
     return true;
   }
@@ -30033,7 +30033,7 @@ if(root.CBPacks&&root.CBPacks.register)root.CBPacks.register({chunk:"S4",heading
     registerInteriors();
     injectNote();
     renderChip();
-    setInterval(watch, 150);
+    setInterval(function(){if(document.hidden)return;watch()},150);
     var q = new URLSearchParams(location.search);
     setTimeout(function () {
       if (q.get("district") === "hastings") swapToHastings();
@@ -30387,7 +30387,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
   root.CB71HUDObjective = { version: "v71-hud-lite-objective", update: update };
   update();
-  root.setInterval(update, 1000);
+  root.setInterval(function(){if(document.hidden)return;update()},1000);
 })(window);
 
 </script>
@@ -30965,7 +30965,7 @@ document.title="Crusade Britain — v73 Enemy Bark Captions";
     }, true);
     apply();
   }
-  function boot() { build(); setInterval(applyZoom, 1000); }
+  function boot() { build(); setInterval(function(){if(document.hidden)return;applyZoom()},1000); }
 
   root.CBUX1 = {
     version: "ux1-onboarding-settings",
@@ -30998,7 +30998,7 @@ document.title="Crusade Britain — v74 UX and Onboarding";
     if (h2 && /v74/.test(h2.textContent)) h2.textContent = h2.textContent.replace("v74", "v75");
   }
   sync();
-  setInterval(sync, 150);
+  setInterval(function(){if(document.hidden)return;sync()},150);
   window.CBUX2 = { sync: sync };
 })();
 
