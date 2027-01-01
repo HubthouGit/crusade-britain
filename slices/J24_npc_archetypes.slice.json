@@ -1,0 +1,31 @@
+{
+  "job": "J24",
+  "agent": "lead",
+  "checkpoint": 23,
+  "description": "CB84 NPC archetypes (J24, CP23): adds PP_npcFigure(kind) building 4 distinct friendly-NPC archetypes via rounded PP_pi primitives — citizen (jumper + trousers, relaxed stoop, neutral palette), merchant (apron + waistcoat + crate prop, warm palette), clergy (cassock collar + cross + flared robe lower silhouette, muted palette), guard (cap + chest rig + baton, upright authoritative posture, cool palette). Character by mass/posture/palette/props per CHARACTER_MODELS.md §6 — never angular geometry. Each returns {group, body, arms, legL, legR, mat}, compatible with on() spawn system. Wired into on() so NPC kinds route to PP_npcFigure. 5 demo NPCs spawned in-scene. All procedural (£0), silence-invariant.",
+  "patches": [
+    {
+      "find": "let u=c(-1),f=c(1);return ce.add(e),{group:e,body:o,arms:l,legL:u,legR:f,mat:t}}\nvar ef=new Ar(.55,18)",
+      "replace": "let u=c(-1),f=c(1);return ce.add(e),{group:e,body:o,arms:l,legL:u,legR:f,mat:t}}\n/* CB84 J24: NPC archetypes — citizen / merchant / clergy / guard\n   Four distinct friendly-NPC figures via rounded PP_pi primitives.\n   Character by mass/posture/palette/props (CHARACTER_MODELS.md §6). */\nfunction PP_npcFigure(kind){\n  var t=uh.clone(),e=new Ve;\n  var skin=13146232, joint=3752269, dark=0x1c1f26, linen=1512207, boot=1841686;\n  var coat,accent,hair,prop=null,posture=0,torsoR=.16,lowerR=.14;\n  if(kind===\"citizen\"){coat=9315378;accent=12621944;hair=6188626;posture=-.04;}\n  else if(kind===\"merchant\"){coat=11545124;accent=14209728;hair=3814440;posture=.02;}\n  else if(kind===\"clergy\"){coat=5922403;accent=16765788;hair=8900361;posture=.06;torsoR=.17;lowerR=.18;}\n  else {coat=4863328;accent=6975091;hair=2303532;posture=.08;}\n  var o=PP_pi([\n    /* Torso: rounded ellipsoid stack, archetype-scaled */\n    [\"ell\",0,1.16,0,0,coat,0,0,torsoR,.24,.17,14,10],\n    [\"ell\",0,1.3,0,0,coat,0,0,torsoR+.01,.22,.16,14,10],\n    [\"ball\",0,1.5,0,0,skin,0,0,.17,10],\n    /* Head */\n    [\"ell\",0,1.72,0,0,skin,0,0,.105,.125,.11,18,14],\n    [\"ell\",0,1.62,.02,0,skin,0,0,.085,.065,.075,14,10],\n    [\"taper\",0,1.68,.12,0,skin,0,0,.028,.02,.13,8],\n    /* eyes */\n    [\"ell\",-.045,1.75,.1,0,0x101418,0,0,.026,.02,.026,10,8],\n    [\"ell\",.045,1.75,.1,0,0x101418,0,0,.026,.02,.026,10,8],\n    [\"ball\",-.045,1.75,.103,0,0xf2f2f0,0,0,.013,8],\n    [\"ball\",.045,1.75,.103,0,0xf2f2f0,0,0,.013,8],\n    /* ears */\n    [\"ell\",-.108,1.73,0,0,skin,0,0,.02,.036,.018,8,6],\n    [\"ell\",.108,1.73,0,0,skin,0,0,.02,.036,.018,8,6],\n    /* hair cap */\n    [\"ell\",0,1.87,-.01,0,hair,0,0,.108,.06,.11,16,12],\n  ],t);\n  o.rotation.x=posture;\n  e.add(o);\n  /* Archetype-specific clothing overlays + props */\n  var overlays=PP_pi([],t);\n  if(kind===\"citizen\"){\n    /* jumper collar + trousers line */\n    overlays=PP_pi([\n      [\"ring\",0,1.4,.02,0,accent,0,0,.09,.022,12],\n      [\"ring\",0,.9,0,0,dark,0,0,.158,.024,14],\n    ],t);\n  } else if(kind===\"merchant\"){\n    /* apron + waistcoat + crate prop */\n    overlays=PP_pi([\n      [\"ring\",0,1.2,.01,0,accent,0,0,.11,.02,12],\n      [\"ell\",0,1.0,.14,0,12621944,0,0,.1,.14,.06,10,8],\n      /* crate at side */\n      [\"box\",.22,.7,.12,.14,.14,.14,0,10121296],\n      [\"box\",.22,.56,.12,.14,.14,.14,0,8900361],\n    ],t);\n  } else if(kind===\"clergy\"){\n    /* cassock collar + cross + flared robe lower */\n    overlays=PP_pi([\n      [\"ring\",0,1.42,.02,0,accent,0,0,.085,.024,12],\n      [\"ell\",0,.7,.04,0,coat,0,0,.2,.28,.12,14,10],\n      [\"ell\",0,.5,.06,0,coat,0,0,.18,.24,.1,12,10],\n      /* cross on chest */\n      [\"box\",0,1.3,.12,.012,.05,.012,0,accent],\n      [\"box\",0,1.27,.12,.05,.012,.012,0,accent],\n    ],t);\n  } else { /* guard */\n    /* cap + chest rig + baton */\n    overlays=PP_pi([\n      [\"ell\",0,1.95,-.02,0,accent,0,0,.11,.03,.11,14,10],\n      [\"ring\",0,1.4,.02,0,dark,0,0,.09,.022,12],\n      [\"box\",-.08,1.25,.1,.04,.12,.04,0,accent],\n      [\"box\",.08,1.25,.1,.04,.12,.04,0,accent],\n      /* baton in right hand area */\n      [\"cyl\",.34,.62,.38,.025,.28,.025,0x8a8f98,0,0],\n    ],t);\n  }\n  e.add(overlays);\n  /* Arms: tapered + joint balls (archetype-tinted) */\n  var l=new Ve;l.position.set(0,1.44,0),l.add(PP_pi([\n    [\"taper\",-.34,-.28,.12,0,coat,0,0,.08,.075,.55,10],\n    [\"taper\",.34,-.28,.12,0,coat,0,0,.08,.075,.55,10],\n    [\"ball\",-.34,-.5,.38,0,joint,0,0,.07,10],\n    [\"ball\",.34,-.5,.38,0,joint,0,0,.07,10],\n    /* hands */\n    [\"ell\",-.34,-.72,.38,0,skin,0,0,.04,.045,.02,10,8],\n    [\"ell\",.34,-.72,.38,0,skin,0,0,.04,.045,.02,10,8],\n  ],t)),e.add(l);\n  /* Legs with boot detail */\n  function c(d){let h=new Ve;return h.position.set(.14*d,.9,0),h.add(PP_pi([\n    [\"taper\",0,-.42,0,0,linen,0,0,.09,.07,.75,10],\n    [\"ball\",0,-.62,0,0,joint,0,0,.06,10],\n    [\"taper\",0,-.95,.06,0,linen,0,0,.065,.05,.6,10],\n    [\"ell\",0,-1.3,.02,0,boot,0,0,.05,.04,.07,12,10],\n  ],t)),e.add(h),h}\n  let u=c(-1),f=c(1);return ce.add(e),{group:e,body:o,arms:l,legL:u,legR:f,mat:t}}\nvar ef=new Ar(.55,18)",
+      "label": "insert-PP_npcFigure"
+    },
+    {
+      "find": "mesh:jx(n)}",
+      "replace": "mesh:(n===\"citizen\"||n===\"merchant\"||n===\"clergy\"||n===\"guard\"?PP_npcFigure(n):jx(n))}",
+      "label": "route-npc-kinds-in-on"
+    },
+    {
+      "find": "on(\"screecher\",-50,10,{aggro:14,yaw:Math.PI/2,active:!1});",
+      "replace": "on(\"screecher\",-50,10,{aggro:14,yaw:Math.PI/2,active:!1});\n/* CB84 J24: NPC archetypes spawned in-scene (citizen/merchant/clergy/guard) */\non(\"citizen\",-20,-22,{active:!1,yaw:Math.PI/2});\non(\"citizen\",18,10,{active:!1,yaw:-Math.PI/2});\non(\"merchant\",-44,4,{active:!1,yaw:Math.PI/2});\non(\"clergy\",10,-12,{active:!1,yaw:-Math.PI/2});\non(\"guard\",30,24,{active:!1,yaw:-Math.PI/2});",
+      "label": "spawn-demo-npcs"
+    }
+  ],
+  "markers": [
+    "CB84 J24",
+    "PP_npcFigure",
+    "citizen",
+    "merchant",
+    "clergy",
+    "guard"
+  ]
+}
