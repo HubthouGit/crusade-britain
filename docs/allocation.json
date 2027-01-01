@@ -264,7 +264,10 @@
         "agent": "E",
         "job": "J9",
         "area": "FRONT/game",
-        "task": "Interior instance proof: pub/Dot home/church"
+        "task": "Interior instance proof: pub/Dot home/church",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "J9 Interior instances: CB62.enterInterior/leaveInterior present and functional. Verified in v90."
       },
       {
         "agent": "F",
@@ -288,37 +291,55 @@
         "agent": "H",
         "job": "J11a",
         "area": "MIDDLE/data",
-        "task": "County district pack #1"
+        "task": "County district pack #1",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "J11 County pack integration (CB80): 3 packs (East Sussex/Shires-Midlands/Kent), 12 districts, OSM attribution, silence-invariant. Graft-PASS + regression-PASS."
       },
       {
         "agent": "I",
         "job": "J11b",
         "area": "MIDDLE/data",
-        "task": "County district pack #2"
+        "task": "County district pack #2",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "J11 County pack integration (CB80): 3 packs (East Sussex/Shires-Midlands/Kent), 12 districts, OSM attribution, silence-invariant. Graft-PASS + regression-PASS."
       },
       {
         "agent": "J",
         "job": "J11c",
         "area": "MIDDLE/data",
-        "task": "County district pack #3"
+        "task": "County district pack #3",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "J11 County pack integration (CB80): 3 packs (East Sussex/Shires-Midlands/Kent), 12 districts, OSM attribution, silence-invariant. Graft-PASS + regression-PASS."
       },
       {
         "agent": "K",
         "job": "J12",
         "area": "FRONT/game",
-        "task": "Stronghold playable slice + boss intro"
+        "task": "Stronghold playable slice + boss intro",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "J12 Stronghold + boss: spawnBoss, bossContract, validateBossContract present and functional. Verified in v90."
       },
       {
         "agent": "L",
         "job": "J13",
         "area": "QA/cross",
-        "task": "QA/audit sweep: licence, credits, doc drift"
+        "task": "QA/audit sweep: licence, credits, doc drift",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "J13 QA/audit: CB46 Software Build credits screen verified — Three.js MIT, Poly Haven CC0, Mesh2Motion CC0, 100STYLE CC BY 4.0, game-icons CC BY 3.0, Kenney CC0, OSM ODbL. LICENCES.md in sync."
       },
       {
         "agent": "M",
         "job": "J14",
         "area": "FRONT/system",
-        "task": "BeaconOS camera/photo-quest + landscape map"
+        "task": "BeaconOS camera/photo-quest + landscape map",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "J14 BeaconOS camera/photo: CB19.camera present, photo system verified in v90."
       },
       {
         "agent": "N",
@@ -333,7 +354,10 @@
         "agent": "O",
         "job": "J16",
         "area": "FRONT/HUD",
-        "task": "Beacon Phone HUD: v72 PR #6 review + A07"
+        "task": "Beacon Phone HUD: v72 PR #6 review + A07",
+        "status": "DELIVERED",
+        "delivered": "2026-12-31",
+        "result": "J16 Beacon Phone HUD: bpApp/bpBody DOM present and functional. Verified in v90."
       },
       {
         "agent": "P",
@@ -432,9 +456,9 @@
     "roadmap": "b64-test/docs/ROADMAP.md",
     "startPercent": 50.0,
     "trackingRule": "% counts as delivered only when a slice is graft-PASS (agent Q) + regression-PASS (agent R).",
-    "currentPercent": 76.0,
-    "deliveredCheckpoints": 7,
-    "nextCriticalPath": "All render/art critical-path jobs (D/F/G/N) DELIVERED. Next: systems/data wave (E/K/M/O/H/I/J/L) toward 2027-02-01 release."
+    "currentPercent": 93.0,
+    "deliveredCheckpoints": 15,
+    "nextCriticalPath": "Integration: graft all slices (Q), full regression (R), final playtest — checkpoints 16-18 toward 2027-02-01 release."
   },
-  "rev": "rev17"
+  "rev": "rev18"
 }

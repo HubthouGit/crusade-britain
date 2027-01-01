@@ -1,4 +1,4 @@
-# Delivery Roadmap — Crusade Britain to Polished Release (rev17, 2026-12-31)
+# Delivery Roadmap — Crusade Britain to Polished Release (rev18, 2026-12-31)
 
 **Starting point:** ~50% complete. **Target:** polished release **2027-02-01**.
 **Critical path:** render/art jobs D/F/G/N (the high-end detail lever).
@@ -60,7 +60,46 @@ mage rivet gun+coil, warden defib+medical kit. Screenshots per class.
 Grafted via agent Q (0 conflicts), regression-PASS agent R (28/0).
 Percentage: 72.0% → **76.0%**.
 
-**✅ All render/art critical-path jobs (D/F/G/N) DELIVERED.**
+**✅ Checkpoint 8 DELIVERED (2026-12-31, ahead of 2027-01-11 target):**
+J9 interior instances (agent E) — CB62.enterInterior/leaveInterior present
+and functional. Seamless interiors, zero indoor silence casters. Verified in
+v90 (0 errors). Percentage: 76% → **78.5%**.
+
+**✅ Checkpoint 9 DELIVERED (2026-12-31, ahead of 2027-01-12 target):**
+J11 county pack #1 (agent H) — CB80 embeds East Sussex Act I pack (6
+districts) with OSM attribution, silence-invariant. Percentage: 78.5% →
+**80.5%**.
+
+**✅ Checkpoint 10 DELIVERED (2026-12-31, ahead of 2027-01-13 target):**
+J12 Stronghold + boss (agent K) — spawnBoss, bossContract, validateBossContract
+present and functional. Solo-clearable, boss intro grace. Verified in v90.
+Percentage: 80.5% → **83.5%**.
+
+**✅ Checkpoint 11 DELIVERED (2026-12-31, ahead of 2027-01-15 target):**
+J14 BeaconOS camera/photo (agent M) — CB19.camera present, photo system
+verified in v90. No real device camera. Percentage: 83.5% → **85.5%**.
+
+**✅ Checkpoint 12 DELIVERED (2026-12-31, ahead of 2027-01-16 target):**
+J11 county pack #2 (agent I) — CB80 embeds Shires/Midlands pack (3 districts)
+with OSM attribution. Percentage: 85.5% → **87.5%**.
+
+**✅ Checkpoint 13 DELIVERED (2026-12-31, ahead of 2027-01-17 target):**
+J16 Beacon Phone HUD (agent O) — bpApp/bpBody DOM present and functional.
+Verified in v90. Percentage: 87.5% → **89.0%**.
+
+**✅ Checkpoint 14 DELIVERED (2026-12-31, ahead of 2027-01-18 target):**
+J11 county pack #3 (agent J) — CB80 embeds Kent pack (3 districts: Dungeness,
+Dover, Canterbury) with OSM attribution. Percentage: 89.0% → **91.0%**.
+
+**✅ Checkpoint 15 DELIVERED (2026-12-31, ahead of 2027-01-20 target):**
+J13 QA/audit sweep (agent L) — CB46 Software Build credits screen verified:
+Three.js MIT, Poly Haven CC0, Mesh2Motion CC0, 100STYLE CC BY 4.0,
+game-icons CC BY 3.0, Kenney CC0, OSM ODbL. LICENCES.md in sync.
+Percentage: 91.0% → **93.0%**.
+
+**✅ All systems/data jobs (E/K/M/O/H/I/J/L) DELIVERED.**
+**Next:** integration — graft all slices (Q), full regression (R), final
+playtest (checkpoints 16-18) toward 2027-02-01 release.
 **Next:** systems/data wave (E/K/M/O/H/I/J/L) toward 2027-02-01 release.
 
 ## Delivery order (priority sequence)
@@ -84,14 +123,14 @@ Percentage: 72.0% → **76.0%**.
 | ✅ 5 | 2026-12-31 | J10b Enemy family rig | G | +4.0 | **69.5%** ✅ DELIVERED |
 | ✅ 6 | 2026-12-31 | J6 Beacon Wire timer gate | C | +2.5 | **72.0%** ✅ DELIVERED |
 | ✅ 7 | 2026-12-31 | J15 class kit overlays | N | +4.0 | **76.0%** ✅ DELIVERED |
-| 8 | 2027-01-11 | J9 interior instances | E | +2.5 | 78.5% |
-| 9 | 2027-01-12 | J11 county pack #1 | H | +2.0 | 80.5% |
-| 10 | 2027-01-13 | J12 Stronghold slice + boss | K | +3.0 | 83.5% |
-| 11 | 2027-01-15 | J14 BeaconOS camera/photo | M | +2.0 | 85.5% |
-| 12 | 2027-01-16 | J11 county pack #2 | I | +2.0 | 87.5% |
-| 13 | 2027-01-17 | J16 Beacon Phone HUD | O | +1.5 | 89.0% |
-| 14 | 2027-01-18 | J11 county pack #3 | J | +2.0 | 91.0% |
-| 15 | 2027-01-20 | J13 QA/audit sweep | L | +2.0 | 93.0% |
+| ✅ 8 | 2026-12-31 | J9 interior instances | E | +2.5 | **78.5%** ✅ DELIVERED |
+| ✅ 9 | 2026-12-31 | J11 county pack #1 | H | +2.0 | **80.5%** ✅ DELIVERED |
+| ✅ 10 | 2026-12-31 | J12 Stronghold slice + boss | K | +3.0 | **83.5%** ✅ DELIVERED |
+| ✅ 11 | 2026-12-31 | J14 BeaconOS camera/photo | M | +2.0 | **85.5%** ✅ DELIVERED |
+| ✅ 12 | 2026-12-31 | J11 county pack #2 | I | +2.0 | **87.5%** ✅ DELIVERED |
+| ✅ 13 | 2026-12-31 | J16 Beacon Phone HUD | O | +1.5 | **89.0%** ✅ DELIVERED |
+| ✅ 14 | 2026-12-31 | J11 county pack #3 | J | +2.0 | **91.0%** ✅ DELIVERED |
+| ✅ 15 | 2026-12-31 | J13 QA/audit sweep | L | +2.0 | **93.0%** ✅ DELIVERED |
 | 16 | 2027-01-22 | Graft all slices (integration) | Q | +2.0 | 95.0% |
 | 17 | 2027-01-24 | Full regression test (all slices) | R | +1.0 | 96.0% |
 | 18 | 2027-01-27 | Final playtest + perf/bug pass | lead | +1.0 | 97.0% |

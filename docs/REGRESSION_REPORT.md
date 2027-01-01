@@ -1,13 +1,13 @@
 # Regression Test Suite Report (Agent R)
 
-- Build: `/home/user/crusade-britain-v88-all-grafted.html`
+- Build: `/home/user/crusade-britain-v90-all-slices.html`
 - **Result: PASS** — 28 PASS / 0 FAIL of 28
 
 ## Checks
 
 | Suite | Check | Result | Detail |
 |---|---|---|---|
-| structural | file readable | PASS | 2987844 bytes |
+| structural | file readable | PASS | 2997885 bytes |
 | structural | core markers present | PASS | 5/5 |
 | structural | markers J4_stade | PASS | 2/2 |
 | structural | markers J5_doors | PASS | 2/2 |
