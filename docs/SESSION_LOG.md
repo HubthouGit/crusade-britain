@@ -981,3 +981,18 @@ Q graft (0 conflicts) → P headless validation → R 28-check regression
 → log. Neil gates unchanged (hosting, county picks, class/co-op/
 pricing decisions). allocation.json rev20 (shares unchanged),
 WORK_ALLOCATION + STATE updated. Docs only; no build minted.
+
+## Hosting confirmed live — 2027-01-02 (deploy-key push)
+
+Neil added the sandbox deploy key (`crusade-britain-arena-deploy`,
+write access) in repo Settings → Deploy keys. Pushed `ef08afd` (v100)
++ `6927a4d` (rev20) over SSH: `fca141d..6927a4d main -> main`, remote
+verified equal to local. GitHub Pages deployment confirmed from the
+sandbox: live title flipped v99 → "Crusade Britain — v100 Ph Shadow
+Fix" and `sw.js` cache to `crusade-britain-v100-ph-shadow-fix` within
+~1 minute of push. https://hubthougit.github.io/crusade-britain/ now
+serves v100. The SSH deploy-key channel is the standing automatic
+hosting route from this sandbox (revoke anytime in repo settings);
+the `crusade-britain-v100-hosting.bundle` fallback is no longer needed.
+Next in queue: agent L lands `fix/qa-ci-harness` + QA CI rerun on v100;
+agent G starts CP28.
