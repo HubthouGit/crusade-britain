@@ -4,6 +4,31 @@ Newest at top. Template: PROMPT_TEMPLATE.md §4. Never edit another AI's
 entry; disagree in your own entry with evidence. Failed sessions get entries
 too — especially failed sessions.
 
+## 2027-01-02 — GitHub Copilot — v99 J7 park scope fix
+- Task/ask: Neil reported that v98 throws `park is not defined` in-game and
+  approved a v99 fix and publishing after noting the live site still displayed
+  v76.
+- Built: copied v98 unchanged to
+  `game/Crusade_Britain_v99_ParkScopeFix.html`; moved `park()` from inside
+  `freeze()` to the IIFE scope where `sync()` can call it. Updated the
+  visible menu/title to v99, made `index.html` serve the v99 file, and bumped
+  the network-first service-worker cache.
+- Tests: `npm run test:j7` — **14 PASS / 0 FAIL**, including late-spawn
+  parking/restoration, boss-intro freeze, Silence lock, and no page errors;
+  runtime title/menu identity is v99. Pages deployment run 53227187616
+  succeeded at commit `1e8cc44`.
+  Screenshot: `slice/shot-v99-740x360-in-game.png`.
+- Test fixes: wrapped a returned object literal in parentheses; capture the
+  late-spawn position synchronously on thaw to avoid a movement-tick race;
+  default J7 target now points to v99.
+- Limits: headless Chromium only; Samsung A07 verdict pending. v98 untouched.
+  Direct public URL verification was unavailable because this session could
+  not resolve the GitHub Pages hostname; the Pages workflow itself succeeded.
+  Push-triggered QA CI run 53227189436 remains `action_required` with no jobs
+  started; local targeted J7 suite passed.
+- Docs: CHANGELOG, STATE, state.json, TODO, and WORK_ALLOCATION updated.
+- Next: Neil's Samsung A07 verdict on the published v99.
+
 ## 2026-12-30 — GitHub Copilot / Claude lane — C4/C5 county pack code
 - Task/ask: Neil — proceed writing game code for the README work, while
   preserving his final authority on canon and publishing.

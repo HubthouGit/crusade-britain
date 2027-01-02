@@ -50,21 +50,22 @@
     "owner": "Nox team lanes A-E",
     "tests": "test-v48..v55 each 10 PASS/0 FAIL/0 errors"
   },
-  "latestLocalBuild": "game/Crusade_Britain_v76_EnemyFreeze.html (v76, candidate; not hosted)",
+  "latestLocalBuild": "game/Crusade_Britain_v99_ParkScopeFix.html (v99, based on v98; J7 park scope fix; 14 PASS / 0 FAIL; live)",
   "liveBuild": {
-    "commit": "789c26be553ec23f50b17c45b8063c24fc99e606",
-    "hostedSizeBytes": 2879628,
-    "name": "CleanTitle",
-    "phoneVerdict": "v75: approved (Neil, 2026-12-31)",
+    "commit": "1e8cc44c66e5e162f674f7ead6b0d35dcac8ae6f",
+    "hostedSizeBytes": 3040937,
+    "name": "ParkScopeFix",
+    "phoneVerdict": "v99: pending (Neil Samsung A07)",
     "repo": "HubthouGit/crusade-britain",
-    "swCache": "crusade-britain-v75-cleantitle",
-    "title": "Crusade Britain — v75 Clean Title Screen",
+    "swCache": "crusade-britain-v99-park-scope-fix",
+    "title": "Crusade Britain — v99 Park Scope Fix",
     "url": "https://hubthougit.github.io/crusade-britain/",
-    "verifiedLive": "2026-12-31 live v75 Clean Title Screen; index.html is byte-identical to game/Crusade_Britain_v75_CleanTitle.html",
-    "version": "v75",
-    "note": "Neil approved hosting v75 on 2026-12-31; v76 Enemy Freeze is the latest local build on main but is a candidate, not hosted"
+    "verifiedLive": "GitHub Pages deployment run 53227187616 succeeded for v99; direct URL verification unavailable from this session because the hostname did not resolve",
+    "version": "v99",
+    "note": "Neil approved publishing v99 on 2027-01-02; v98 is untouched"
   },
   "nextSteps": [
+    "Neil Samsung A07 verdict on published v99 Park Scope Fix",
     "Nox review v72 PhoneHUD; Neil A07 verdict must identify the tested build; hosting requires Neil approval",
     "Neil phone verdict on live v68 (A07 look/FPS/thermal, seamless doors, beach, Beacon Wire, pub, God Save phone music)",
     "Pass CLAUDE_N1_N6_REVIEW.md to Claude; map/beach/cast/geometry/save/audit fixes",

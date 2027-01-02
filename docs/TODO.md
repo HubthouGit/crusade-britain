@@ -1,6 +1,6 @@
 # TODO.md — prioritised next work (pick one, check its gate)
 
-Last updated: 2026-12-31. 5-agent build delivery COMPLETE (Save/Perf/A11y/Audio/Content) — all pushed to main, v76 hosted live. Immediate actions (hosting + docs) done. Order = head-developer recommendation; **Neil
+Last updated: 2027-01-02. Latest local and live build v99 Park Scope Fix; Pages deployment succeeded; Samsung A07 verdict pending. 5-agent build delivery COMPLETE (Save/Perf/A11y/Audio/Content). Order = head-developer recommendation; **Neil
 re-sequences at will.** Sizes are rough sessions. Every item: £0, silence
 regression, screenshots, SESSION_LOG/CHANGELOG/STATE updates (AGENTS.md).
 
@@ -21,6 +21,9 @@ stays open. Older sections are kept where they still describe unfinished work.
       did not identify the tested build.
 - [x] **J7 DONE (v76 EnemyFreeze, not hosted):** prevent enemy timer reactivation during
       Talk, boss introductions and Silence telegraphs; add regression tests.
+- [x] **v99 J7 park scope fix:** move `park()` to the scope shared with
+      `sync()`; `test-j7-freeze.mjs` passes 14/14. v98 remains untouched;
+      v99 is live; A07 verdict pending.
 - [X] **Standing gate before every upload:** update README, STATE.md,
       state.json, CHANGELOG.md, TODO.md and the handoff for Nox, in plain
       language. **DONE 2026-12-31** for 5-agent build delivery — STATE.md,

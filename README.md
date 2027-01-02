@@ -1,11 +1,12 @@
 # Crusade Britain — README for Neil and every AI in the pool
 
 Solo/co-op survival action RPG by **Neil** (boss, final word) /
-**Noob Tech Limited**. Live build: **v75 Clean Title Screen** —
+**Noob Tech Limited**. Live build: **v99 Park Scope Fix** —
 https://hubthougit.github.io/crusade-britain/ (repo
-`HubthouGit/crusade-britain`; Neil approved go-live 2026-12-31). Latest build
-on `main` is v76 Enemy Freeze (candidate; **hosted live** - replaces v75, commit 800f8e1).
-Neil's A07 phone verdict for v76: **approved**.
+`HubthouGit/crusade-britain`; Neil approved publishing 2027-01-02; GitHub
+Pages deployment succeeded at commit `1e8cc44`). Latest build on `main` is
+v99, derived from v98 without modifying it. Samsung A07 verdict for v99 is
+pending.
 Start any session at `docs/AGENTS.md`, then its read order: `docs/STATE.md →
 docs/RULES.md → docs/CANON.md → docs/ARCHITECTURE.md → docs/BUILD_LINEAGE.md → docs/TODO.md →
 docs/WORK_ALLOCATION.md + docs/allocation.json → docs/LICENCES.md → docs/CHANGELOG.md →
