@@ -218,6 +218,26 @@ hit/death VFX markers present), agent R 28 PASS / 0 FAIL, flow test 68 PASS
 non-mb exclusion + NPC regression). **Build v97 (3,034,212 bytes) —
 committed.**
 
+**✅ Checkpoint 27 DELIVERED (2027-01-02, v98):** J28 Big boss #1 model +
+signature weapon (agent lead) — CB87 adds `PP_bigBossFigure(kind)` building
+the **Mayor of Hastings** — the first mayor-boss — via rounded `PP_pi`
+primitives, per CHARACTER_MODELS.md §6 (mayors = breakwater-like coat,
+broader belly lathe, chain of office = tube + medallion ellipsoid,
+performative gestures; bigger silhouette, same roundness). **Scale 1.25** —
+imposing, broader than basic `PP_bossFigure` mayor (1.15). Breakwater-like
+coat: layered torso ellipsoids (coat shell + belly lathe + waistcoat). Chain
+of office: gold taper tube + medallion. **Signature weapon: Mayor's Mace of
+Office** — bevelled cylinder shaft (dark wood) + gold orb finial, held in
+right hand on the arms pivot. Performative lean (+0.08). Proper arms pivot
+(non-null) for CP28 animation — unlike `PP_bossFigure` (arms:null). Returns
+`{group, body, arms, legL, legR, mat, scale}`. `on()` routes
+`mayorofhastings` to `PP_bigBossFigure`; 1 demo big boss spawned (hp 400,
+aggro 20). All procedural (£0), silence-invariant, no new draw calls.
+5,832 tris, 4 meshes. Grafted via agent Q (3 patches, 0 conflicts), agent P
+21 PASS / 0 FAIL, agent R 28 PASS / 0 FAIL, flow test 22 PASS / 0 FAIL
+(spawned, arms pivot, scale 1.25, mace, stats, regression, anim safety).
+**Build v98 (3,037,932 bytes) — committed.**
+
 ## Wave 2 — High-end graphics swarm (checkpoints 21–40, ~1,500 iterations)
 
 Directive: players, NPCs, mini bosses, big bosses, end-game boss must look
@@ -250,7 +270,7 @@ before it counts.
 
 **Starting point:** 100% (v90 delivered). Wave 2 tracks **visual-fidelity
 progress** against the high-end directive, not structural completion.
-**Status:** Wave 2 — Checkpoints 21 (hero anatomy, v91) + 22 (hero animation set, v93) + 23 (NPC archetypes, v94) + 24 (NPC animations, v95) + 25 (mini-bosses ×3, v96) + 26 (mini-boss anims + hit/death VFX, v97) DELIVERED. Next: CP27 Big boss #1.
+**Status:** Wave 2 — Checkpoints 21 (hero anatomy, v91) + 22 (hero animation set, v93) + 23 (NPC archetypes, v94) + 24 (NPC animations, v95) + 25 (mini-bosses ×3, v96) + 26 (mini-boss anims + hit/death VFX, v97) + 27 (big boss #1 model + weapon, v98) DELIVERED. Next: CP28 Big boss #1 phases + entrance anim.
 
 ## Delivery order (priority sequence)
 
@@ -292,6 +312,7 @@ progress** against the high-end directive, not structural completion.
 | ✅ 24 | 2027-01-01 | J25 NPC animations | lead | — | **v95** ✅ DELIVERED |
 | ✅ 25 | 2027-01-01 | J26 Mini-bosses ×3 | lead | — | **v96** ✅ DELIVERED |
 | ✅ 26 | 2027-01-01 | J27 Mini-boss anims + hit/death VFX | lead | — | **v97** ✅ DELIVERED |
+| ✅ 27 | 2027-01-02 | J28 Big boss #1 model + weapon | lead | — | **v98** ✅ DELIVERED |
 
 ## Per-job detail
 
