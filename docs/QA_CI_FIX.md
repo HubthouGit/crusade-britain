@@ -77,3 +77,33 @@ change fixes that; until approved, "no result" must not be read as green.
 Do not merge to `main` until this PR's QA CI run is green, or remaining
 failures are named test-by-test with a decision on each. A red suite that
 is understood beats a green claim nobody verified.
+
+## Update after PR #17 CI runs (2 Jan 2027)
+
+Harness fix verified in CI: 9 of 15 tests pass, including live smoke,
+graphics mood, J1, J2, J7, HUD shortcuts and both v72 tests. Copilot
+review found two more harness issues (J9 screenshot exclusive-create
+collision; smoke version injection breaking overridden targets) — both
+fixed in the runner, plus failure-detail annotations.
+
+Remaining 6 failures are now named, and five share one real game bug:
+
+- **v99 render bug (J8 x4 + J9):** repeated
+  `render error: TypeError: ph is not iterable` at `index.html:6092`,
+  frames stuck at 0. Cause: in `Gd()`, the hero swing animation declares
+  `var ph = Math.sin(h*Math.PI)`, which shadows/overwrites the global
+  projectile array `ph`; the next frame `for (let h of ph)` throws.
+  **Fix:** rename that local to e.g. `swPh` in `index.html` and
+  `game/Crusade_Britain_v99_ParkScopeFix.html` (new build file per
+  versioning rules), then re-run. This needs a writer who can push the
+  2.8 MB single-file build; the Muse integration could not apply it
+  from its sandbox copy (execution-risk check on the cloned repo).
+- **UX1 onboarding:** `Timed out: apis` on its pinned v76 build —
+  no assertion detail yet; treat as suspected slow-runner flake until a
+  rerun says otherwise, but do not call it green without a pass.
+
+Until the `ph` rename lands and CI re-runs, QA CI correctly stays red:
+it is now catching a real live-build bug instead of failing on harness
+setup. Do not merge this PR to `main` as a "CI fixed" claim; merge it
+as the harness fix once Neil signs off, with the game fix following
+immediately so main goes green.
