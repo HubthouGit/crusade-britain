@@ -2,7 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { open } from "./lib/cdp-game.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const game = process.env.CB_GAME_PATH ? path.resolve(process.env.CB_GAME_PATH) : path.join(root, "game/Crusade_Britain_v76_EnemyFreeze.html");
+const game = process.env.CB_GAME_PATH ? path.resolve(process.env.CB_GAME_PATH) : path.join(root, "game/Crusade_Britain_v99_ParkScopeFix.html");
 let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { ok ? pass++ : fail++; console.log(`${ok ? "PASS" : "FAIL"} ${n}${d ? " — " + d : ""}`); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -40,14 +40,15 @@ try {
   // inject a brand-new enemy near the hero while the freeze is already active
   await b.evaluate(`(()=>{const e={kind:'shambler',dead:false,active:true,x:CB18.hero.x+3,z:CB18.hero.z,homeX:CB18.hero.x+3,homeZ:CB18.hero.z,hp:36,maxHp:36,special:4,atk:0,telegraph:null,aggro:12,yaw:0};CB18.enemies().push(e);window.__late=e;window.__lateOrig={x:e.x,z:e.z};return true})()`);
   await b.evaluate(`CBJ7.sync()`); await sleep(120);
-  check("enemy spawned during freeze is parked", await b.evaluate(`window.__late.x>5e4&&CBJ7.state().frozen`), JSON.stringify(await b.evaluate(`{x:window.__late.x,frozen:CBJ7.state().frozen}`)));
+  check("enemy spawned during freeze is parked", await b.evaluate(`window.__late.x>5e4&&CBJ7.state().frozen`), JSON.stringify(await b.evaluate(`({x:window.__late.x,frozen:CBJ7.state().frozen})`)));
   const lateSp1 = await b.evaluate(`window.__late.special`);
   await sleep(1200);
   const lateSp2 = await b.evaluate(`window.__late.special`);
   check("late-spawned enemy timer held during freeze", lateSp2===lateSp1, `${lateSp1}->${lateSp2}`);
+  await b.evaluate(`window.__lateCap=null;CBJ7.onThaw=()=>{window.__lateCap={x:window.__late.x,z:window.__late.z}}`);
   await b.evaluate(talkOff);
-  await b.until(`!CBJ7.state().frozen`, "thaw after late-spawn test");
-  const lateRest = await b.evaluate(`({x:window.__late.x,z:window.__late.z,ox:window.__lateOrig.x,oz:window.__lateOrig.z})`);
+  await b.until(`!!window.__lateCap`, "thaw after late-spawn test");
+  const lateRest = await b.evaluate(`({x:window.__lateCap.x,z:window.__lateCap.z,ox:window.__lateOrig.x,oz:window.__lateOrig.z})`);
   check("late-spawned enemy restored to spawn point on thaw", lateRest.x===lateRest.ox && lateRest.z===lateRest.oz, JSON.stringify(lateRest));
   await b.evaluate(`window.__late.dead=true`); // remove from further tests
 
