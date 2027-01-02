@@ -125,9 +125,18 @@
       "reason": "Neil: implement first checkpoint - D (J8 LOD) on 2027-01-02 - first render/art slice, first % drop to 55%.",
       "revision": 15,
       "status": "active"
+    },
+    {
+      "by": "Lead swarm coordination (Neil directive 2027-01-02: assign agents to the game's jobs)",
+      "change": "No share changes (Shared Pool still 100%, all named shares 0). Lead swarm re-tasked rev20: J1-J16 closed as delivered (v73-v100); agents A-R reassigned to CP28->CP40 + CI harness landing + Hastings/BeaconOS residuals; roster file docs/SWARM_ALLOCATION.md created (was referenced but missing).",
+      "chunkClaimed": "Lead swarm rev20 (agents A-R)",
+      "date": "2027-01-02",
+      "reason": "Neil asked for a team assigned to the game's jobs; swarm existed since rev10 but roster file was missing and assignments still pointed at delivered J-jobs.",
+      "revision": 16,
+      "status": "active"
     }
   ],
-  "allocationRevision": 15,
+  "allocationRevision": 16,
   "authority": "Neil (boss, final word). Nox is second-in-command: coordinates, reviews and merges Neil-approved work, but does not grant permission. Every other pool AI asks Neil directly for permission, not Nox.",
   "capsPercent": {
     "anySingleAiClaimedQuota": 20,
@@ -218,10 +227,12 @@
     "othersUnnamed": 0
   },
   "totalMustEqual": 100,
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "leadSwarm": {
     "directive": "Neil: create as many agents to help you.",
     "model": "Lead-allocated agents dispatched by the lead. Shared pool stays 100% open; no named-AI quota claimed.",
+    "rosterFile": "docs/SWARM_ALLOCATION.md",
+    "rev20": "2027-01-02: J1-J16 closed as delivered (v73-v100); A-R re-tasked to CP28->CP40 + CI harness + Hastings/BeaconOS queue. Critical path G(CP28)->F(CP29)->N(CP30)->K(CP31), each gated Q graft + P validation + R regression. Full roster: docs/SWARM_ALLOCATION.md.",
     "agentCount": 18,
     "roster": [
       {
@@ -466,5 +477,5 @@
     "deliveredCheckpoints": 20,
     "nextCriticalPath": "ALL CHECKPOINTS DELIVERED — polished release v90 ready for 2027-02-01. Neil gates (legal/parody, hosting, canon lock) pending human sign-off."
   },
-  "rev": "rev19"
+  "rev": "rev20"
 }

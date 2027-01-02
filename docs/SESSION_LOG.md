@@ -962,3 +962,22 @@ docs (README/STATE/state.json/TODO/BUILD_LINEAGE/CHANGELOG) record v100
 live; the A07-clause removal (154 files, from earlier today) rides in the
 same push. Next: Nox lands `fix/qa-ci-harness` + CI rerun on v100; then
 Wave 2 CP28 (Big Boss #1).
+
+## Swarm re-task rev20 — 2027-01-02 (Neil: assign a team of agents to the jobs)
+
+Neil asked for a team of agents assigned to the game's jobs. The lead
+swarm already existed (rev10: 16 agents A–P; rev13: +Q graft pipeline,
++R regression; rev15: D delivered J8) but its roster file
+`docs/SWARM_ALLOCATION.md` was referenced everywhere yet missing, and
+assignments still pointed at J-jobs delivered across v73–v100.
+Created the roster at rev20 and re-tasked A–R onto the open queue:
+critical path G=CP28 (Big Boss #1 phases + entrance anim, next slice)
+→ F=CP29 → N=CP30 → K=CP31, then CP32–CP40 per ROADMAP; D guards the
+potato budget and owns CP35/CP36 checks; L lands `fix/qa-ci-harness`
+and reruns QA CI on live v100; A/B/C/E/M/O take district, BeaconOS,
+interior, VFX and landscape-map residuals; H/I/J do county data prep
+only, standby for Neil's county picks. Pipeline unchanged: slice →
+Q graft (0 conflicts) → P headless validation → R 28-check regression
+→ log. Neil gates unchanged (hosting, county picks, class/co-op/
+pricing decisions). allocation.json rev20 (shares unchanged),
+WORK_ALLOCATION + STATE updated. Docs only; no build minted.
