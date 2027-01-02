@@ -1,5 +1,5 @@
 # Graphics swarm — stop-order handoff index (2026-12-30, ~15:35)
-v66/v67 untouched. v67 frozen (Tester PASS WITH RISKS). All below targets v68. A07 phone check pending on everything.
+v66/v67 untouched. v67 frozen (Tester PASS WITH RISKS). All below targets v68. reference phone phone check pending on everything.
 
 ## Ready for v68 (queued by CB Developer)
 - World liberation fix + junction trim: world/v67-rebase/cb_world_patch_v67.diff (copy: cb_world_patch_on_v67.html). Chip-label hunk dropped (v67 already fixed).

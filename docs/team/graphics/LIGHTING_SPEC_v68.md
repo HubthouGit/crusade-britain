@@ -2,7 +2,7 @@
 
 **From:** CB Graphics Lighting · **For:** CB Developer (v68 implementation) · **Review:** CB Graphics (lead)
 **Date:** 30 Dec 2026, ~15:35 GMT
-**Status:** SPEC ONLY. Nothing has been prototyped or applied. **Every value in this document is PROVISIONAL** until it has been checked against World's new atlas textures and on the Samsung Galaxy A07.
+**Status:** SPEC ONLY. Nothing has been prototyped or applied. **Every value in this document is PROVISIONAL** until it has been checked against World's new atlas textures and on the Samsung Galaxy reference phone.
 **Base audited:** CB Graphics World's v67-rebased liberation-fix file, \`/workspace/cb-graphics/world/v67-rebase/cb_world_patch_on_v67.html\` (SHA-256 \`78e275db…153778\`). Line numbers below refer to that file. They match v67 (\`Crusade_Britain_v67_HUDTidy.html\`, SHA-256 \`84b3f09d…d119\`) up to about line 5823; after World's street changes, later lines sit about 46 lower in v67.
 **Rules followed:** £0, procedural only, no external assets. v66, v67 and World's file were not edited, and no version number was minted. No patch HTML and no diff were produced (producer scope change). Per Neil's stop order, no prototype and no screenshots were made.
 
@@ -97,7 +97,7 @@ Target: overcast, rainy, dramatic; muted industrial blues, slates and greys; war
 
 | Parameter | Base grey (v29) | **Proposed base (all liberation states under option A)** | Notes |
 |---|---|---|---|
-| exposure | 1.18 | **1.14** | slightly darker, dramatic; check readability on a dim A07 |
+| exposure | 1.18 | **1.14** | slightly darker, dramatic; check readability on a dim reference phone |
 | fogColour | \`0x39434c\` | **\`0x323f4f\`** | World's proposed colder slate blue |
 | bg | \`0x232e3a\` | **\`0x1f2a38\`** | |
 | hemiSky | \`0x64788c\` | **\`0x5c6f84\`** | |
@@ -216,7 +216,7 @@ Material-value changes in v29 \`tuneMaterials()\` (~19660–19675), on top of Wo
 | Lightning (optional) | 0 | 0 | 0 | 0 | ~0 | 0 |
 | CSS amber/lift reduction | 0 | 0 | 0 | 0 | 0 | saves blend fill on low tier |
 
-**Low tier (A07 Low FX / Potato):** no flicker; no lightning; v29 hero light already off; CSS amber and lift layers 0; grain static; rain counts as set by VFX/Performance (Potato: rain off).
+**Low tier (reference phone):** no flicker; no lightning; v29 hero light already off; CSS amber and lift layers 0; grain static; rain counts as set by VFX/Performance (Potato: rain off).
 
 **Numbers CB Developer Performance should check (budgets from v67 tier table 7882–7888, as quoted in \`/workspace/cb-perf/PERF_BASELINE_v67.md\`):**
 - Draw calls at 800×360: baseline about **55**; must stay ≤ **60** (Medium). Potato ≤ **40** calls / **60,000** triangles; Low 50 / 100,000; Medium 60 / 150,000.
@@ -224,7 +224,7 @@ Material-value changes in v29 \`tuneMaterials()\` (~19660–19675), on top of Wo
 - Point light count unchanged (hemi, dir, \`ch\`, \`ll\`, v22 hero, v29 hero).
 - Triangles unchanged (132,186 at 800×360 baseline).
 - Liberation mesh count stays 13; \`assertSilence()\` true; 0 console/GLSL errors.
-- A07 ≥ 30 fps during rain + liberation + combat, including after 10 minutes. Headless SwiftShader timings are relative only.
+- reference phone ≥ 30 fps during rain + liberation + combat, including after 10 minutes. Headless SwiftShader timings are relative only.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Neil boss, £0, canon locked, silence fairness untouched, **not hosted**.
 2026-12-30. Base: v28 Framework (`slice/Crusade_Britain_v28_Framework.html`,
-**untouched**; Neil phone verdict: boot/Hastings/interior OK, ~90 FPS,
+**untouched**;: boot/Hastings/interior OK, ~90 FPS,
 graphics worst/unfinished). Spec: `GRAPHICS_BIBLE.md` §1/§3/§4/§9,
 `REF_GAP_ANALYSIS.md`. **No shared docs or build files edited by lane A.**
 
@@ -64,7 +64,7 @@ graphics worst/unfinished). Spec: `GRAPHICS_BIBLE.md` §1/§3/§4/§9,
   per-frame allocation. **Skipped on Potato/Low** (bible §9.4: Beacon
   light only) and in `?gfx=grade`.
 
-## Invariants / budgets (A07 design centre)
+## Invariants / budgets (reference phone)
 
 - **Silence fairness:** transparent/basic materials (telegraph rings,
   halos, markers, rain) and semantic emissives are never patched
@@ -137,7 +137,7 @@ No NC/ND/SA material. Three.js MIT notice already in build.
    blown at spawn (3 legacy point lights + hero light overlap there),
    silence/slam telegraphs on wet asphalt at liberation 0/0.5/1,
    minute-10 FPS/thermal. Kill criteria: if hero light costs >5 FPS
-   sustained on the A07, ship `?gfx=grade` values as default (hero
+   sustained on the reference phone, ship `?gfx=grade` values as default (hero
    light off) — CC0 default + grade + windows still stand.
 
 ## Verification done by lane A (headless, honest limits)
@@ -162,10 +162,9 @@ No NC/ND/SA material. Three.js MIT notice already in build.
   the Potato lane.
 - `?gfx=off`: CC0 stays opt-in (`requested:false`), no hero light,
   calls/tris identical to overlay-on (61 / 186,620) proving +0 cost.
-- **Not verified:** A07 look/FPS/thermal (SwiftShader ≠ Mali-G57),
+- **Not verified:** reference phone look/FPS/thermal (SwiftShader ≠ Mali-G57),
   exposure hook in a real graft (renderer not exposed in v28 — hook
   unit-path only), freed-state/night/interior/Hastings look, shader
   patch compile on Mali drivers (GLSL kept minimal, but only Neil's
   phone proves it), liberation-wave moment. **Not AAA/hyperreal** —
-  this is the bible's cinematic stylised-real step, and Neil's phone
-  verdict is the gate.
+  this is the bible's cinematic stylised-real step, and Neil's .

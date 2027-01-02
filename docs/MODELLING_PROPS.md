@@ -11,7 +11,7 @@ aware kit that fits a phone.
 
 **Binding parents:** `GRAPHICS_BIBLE.md` wins on any conflict (palette,
 liberation grey→colour, ≤60 draw calls, ≤150k visible tris, props =
-**10 draw calls**, 30fps floor on Samsung A07-class / Mali-G57, Style 1
+**10 draw calls**, 30fps floor on low-end phone-class / Mali-G57, Style 1
 gritty cinematic world), `ASSET_PIPELINE.md` (£0 sources and licence
 discipline), `CHARACTER_MODELS.md` (rounded, not blocky — this document
 extends that rule from bodies to street furniture), `PLACE_AUTHENTICITY.md`
@@ -225,12 +225,12 @@ lets a new town variant be a re-assembly, not a remodel.
 
 ```
 props/
-  kit_parts.blend            shared parts, one collection per part
-  veh_hatch.blend  veh_estate.blend  veh_van.blend  veh_bus.blend
-  prop_postbox.blend  prop_phonebox.blend  prop_busshelter.blend
-  prop_bench.blend  prop_bollard.blend  prop_bin_wheelie.blend ...
-  export/  *.glb  (LOD0/1/2 + COL proxy + DMG states in one file)
-  ASSET_LOG.md  licences/    (Quaternius downloads + licence copies)
+  kit_parts.blend shared parts, one collection per part
+  veh_hatch.blend veh_estate.blend veh_van.blend veh_bus.blend
+  prop_postbox.blend prop_phonebox.blend prop_busshelter.blend
+  prop_bench.blend prop_bollard.blend prop_bin_wheelie.blend ..
+  export/ *.glb (LOD0/1/2 + COL proxy + DMG states in one file)
+  ASSET_LOG.md licences/ (Quaternius downloads + licence copies)
 ```
 
 Naming in-engine: `prop_<type>_<variant>_lod<0|1|2>`,
@@ -694,7 +694,7 @@ the state swap persists.
    variant or clutter gap-fill, de-toyed per §3.5, licence logged.
    Gate: A/B screenshot vs modelled version; Neil's phone decides.
 6. **LOD/cull/perf pass** — chunk LOD distances, Low-tier early switch,
-   thermal soak 10 min on A07-class, worst-frame proof. Gate:
+   thermal soak 10 min on reference-phone-class, worst-frame proof. Gate:
    PERF_CHECKLIST QA protocol signed off with numbers.
 
 Nothing in this order authorises editing game files by itself; each
@@ -726,7 +726,7 @@ step lands when Neil approves it, per the boss rule.
       badges, readable plates or copied signage anywhere.
 - [ ] On-device: walk the dressed street, spin camera, combat among
       props, note FPS/frame-time + heat after 10 min. Headless
-      screenshots are a smoke test; Neil's phone is the verdict.
+      screenshots are a smoke test
 
 ---
 

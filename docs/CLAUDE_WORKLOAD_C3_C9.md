@@ -75,7 +75,7 @@ files only — never build HTML, canon files, or STATE.md's build line.
   never copy Google imagery/tiles/text.
 - **True scale**: 1 unit = 1 m; only distances between places compress.
   Room/street dimensions in metres, not "big/small".
-- **Budgets**: ≤60 draw calls / ≤150k visible tris (A07 design centre);
+- **Budgets**: ≤60 draw calls / ≤150k visible tris (reference phone);
   state caps vs measurements honestly — caps are not measurements.
 - **Fairness**: every class solo-clears; no enrage/DPS checks; no quest
   or puzzle requires skills 2–3; free hints + assist/skip; colour never

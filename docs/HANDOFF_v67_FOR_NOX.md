@@ -83,7 +83,7 @@ Carried over from v66:
 
 ## Not tested
 
-- Neil's Samsung A07 or any other real phone.
+- Neil's reference phone or any other real phone.
 - Performance on a real device. CB Developer Performance recorded separate computer-only measurements; these do not tell us how a phone will behave.
 - Live enemy AI, combat and boss integration.
 - CB Tester did not test 640×360. CB Developer reported checking that size separately.

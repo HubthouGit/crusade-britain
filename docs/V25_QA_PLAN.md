@@ -32,7 +32,7 @@ phone promise.
 
 ## 1. Gate summary — what "v25 done" means
 
-v25 ships to Neil for a phone verdict only when **all** of these hold:
+v25 ships to Neil for a only when **all** of these hold:
 
 1. **Motion gate (§3)** passed clip-by-clip at 740×360: every replaced
    clip passes the pass/fail gates and beats its procedural baseline
@@ -47,7 +47,7 @@ v25 ships to Neil for a phone verdict only when **all** of these hold:
    build, credits present in Settings, no raw `bvh/` published.
 5. **Screenshot pack (§4)** captured at 740×360 (+ 915×412 + portrait
    gate) and eyeballed by a human/agent, not just generated.
-6. Neil's phone verdict requested with the file/link in the same
+6. requested with the file/link in the same
    message. Nothing hosted/published without his approval.
 
 **Stop-ship (any one blocks the handoff):** a page error; silence
@@ -497,5 +497,5 @@ Motion gate passed per clip with scores recorded (procedural kept
 where it won), full v24 regression green with zero page errors,
 740×360 screenshot pack eyeballed, perf inside budgets incl. spawn
 spike, licences/credits clean, report + file delivered to Neil for
-the phone verdict that actually decides it. £0, nothing hosted,
+the that actually decides it. £0, nothing hosted,
 v24 untouched.

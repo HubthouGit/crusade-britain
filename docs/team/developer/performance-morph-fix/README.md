@@ -78,6 +78,6 @@ The placeholder chunks add no draws because they stay hidden. The differences ab
 Before the fix, the start handler also threw before `xe.shadowMap.needsUpdate = true`, so the "before" start frame is not strictly comparable.
 
 ## Limits
-- Headless SwiftShader only. This has not been checked on Neil's Samsung A07.
+- Headless SwiftShader only. This has not been checked on Neil's reference phone.
 - Potato draw calls reach 36–41 in places against the target of 40, while tris stay around 28–37k against the 60k target. The draw-call budget is separate LOD debt and is not addressed here.
 - The `slice/` test folder named in the brief is not present in the repo, so the harness was written fresh in this folder.

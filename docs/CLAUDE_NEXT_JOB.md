@@ -72,7 +72,7 @@ hosting/canon/spending.
   never copy Google imagery/tiles/text.
 - **True scale**: 1 unit = 1 m; only distances between places compress,
   and when you compress, state the ratio. Dimensions in metres.
-- **Budgets**: ≤60 draw calls / ≤150k visible tris (A07 design centre);
+- **Budgets**: ≤60 draw calls / ≤150k visible tris (reference phone);
   caps are not measurements — label which is which.
 - **Fairness**: every class solo-clears; no enrage/DPS checks; no quest
   or puzzle requires skills 2–3; free hints + assist/skip; colour never
@@ -285,7 +285,7 @@ them and keep going: identity brief sign-offs (C4 districts, seven C5
 counties); cast (Bet Deal, Bexhill helper, Cornwall/Hampshire
 stand-ins, Tomos/Finn placements, Oldest Beacon in Edinburgh);
 progression (level cap 40, branches, charm slot); release A/B/C
-pricing + co-op priority; hosting v33–v39 + phone verdict (Nox/Neil,
+pricing + co-op priority; hosting v33–v39 + (Nox/Neil,
 not your chunk — don't wait on it).
 
 ## Return format (every chunk)

@@ -73,14 +73,13 @@ Sources read: `INTERIOR_INSTANCES_RESEARCH.md`, `PUBS_REST_DRINK.md`,
    `null` (all low enemies) = straight into combat, no cutscene code path.
 6. Regression: this test + pub test + silence + seamless-door walk
    in/out at 740×360 / 915×412 / portrait; screenshots approach /
-   inside pub / inside Stronghold / back out. **Neil A07 verdict gates
-   feel** — headless ≠ phone.
+   inside pub / inside Stronghold / back out. **Neil reference phone ** — headless ≠ phone.
 
 ## Honest limits
 
 - Logic/data proof only: no 3D rooms, NPCs, audio crossfade or fade
   element built here — those are graft/kit work. Fade timing, swing
-  feel and culling wins are unverified until on Neil's A07.
+  feel and culling wins are unverified until on Neil's reference phone.
 - Co-op (host owns instance/trust) designed in the research doc, not
   built. Potato tier = fewer props/NPCs at graft, same services.
 - Open Neil decisions carried from source docs: fade-everywhere vs

@@ -147,17 +147,17 @@ the point: **one face, one voice, one choice at a time.**
 
 ```
 ┌────────────────────────────────────────────────────────────┐
-│  [place stamp: WARRIOR SQUARE · GREY]            [Skip ⏭] │
-│                                                            │
-│        NPC portrait/figure        Hero figure              │
-│        (left, large, lit)         (right, smaller,         │
-│                                    back-three-quarter)     │
-│                                                            │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │ DOT DOVER                                            │  │
-│  │ "Bell's been silent since the fog, love."            │  │
-│  │                                            [Tap ▸]   │  │
-│  └──────────────────────────────────────────────────────┘  │
+│ [place stamp: WARRIOR SQUARE · GREY] [Skip ⏭] │
+│ │
+│ NPC portrait/figure Hero figure │
+│ (left, large, lit) (right, smaller, │
+│ back-three-quarter) │
+│ │
+│ ┌──────────────────────────────────────────────────────┐ │
+│ │ DOT DOVER │ │
+│ │ "Bell's been silent since the fog, love." │ │
+│ │ [Tap ▸] │ │
+│ └──────────────────────────────────────────────────────┘ │
 └────────────────────────────────────────────────────────────┘
 ```
 
@@ -482,7 +482,7 @@ No separate scene, no loading, no new assets. On trigger:
 
 ---
 
-## 11. Test gates (before Neil's phone verdict)
+## 11. Test gates 
 
 - [ ] Dot's Bell accept: fade in, two-shot framing, landmark visible,
       choices work, quest card, fade out, tracker ◆ live, 1s grace.

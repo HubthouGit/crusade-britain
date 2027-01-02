@@ -78,22 +78,22 @@ HTML edited**. Neil decides; this is ready to graft, not grafted.
 ## API (`window.CB26World`)
 
 ```text
-state()                       full snapshot: areas, npcs, armband, marks, shop, contacts
-area(key) / areas()           {trust, stage, stageLabel, mood, moodLabel, liberation}
+state() full snapshot: areas, npcs, armband, marks, shop, contacts
+area(key) / areas() {trust, stage, stageLabel, mood, moodLabel, liberation}
 stageForTrust(t) moodForTrust(t) rumourTrust(adjacentFreedTrust)
-trustDelta(area, amount?, source, sourceId?)   authored, deduped, capped
-setAreaTrust(area, trust)     QA/integrator override only
-npc(id) setNpcStage(id, stage, {force})        one stage unless scripted force
-sway(id, listen|ask|offer|respect_no|vouch)    three-beat consent pattern
-contacts()                    Beacon Phone list, plain words, signal by liberation
+trustDelta(area, amount?, source, sourceId?) authored, deduped, capped
+setAreaTrust(area, trust) QA/integrator override only
+npc(id) setNpcStage(id, stage, {force}) one stage unless scripted force
+sway(id, listen|ask|offer|respect_no|vouch) three-beat consent pattern
+contacts() Beacon Phone list, plain words, signal by liberation
 marks() marksForMap() discoverMark(id)
 armband() earnArmband(from) setArmband(worn|pocketed, {manual|auto})
 recommendedArmband(area?)
 shop() doorState() nearDoor() enterShop({instant,force}) exitShop({instant})
 talkChoice(choice) buy(itemId) useSupply()
-syncFromGame() poll() on(event, fn)   events: trust, npcStage, mark, armband, door, trade
+syncFromGame() poll() on(event, fn) events: trust, npcStage, mark, armband, door, trade
 save() exportSave() importSave(raw) reset()
-test() fairnessCheck()        CFG, STAGES, AREAS, NPCS, MARKS, ITEMS, TRUST_SOURCES
+test() fairnessCheck() CFG, STAGES, AREAS, NPCS, MARKS, ITEMS, TRUST_SOURCES
 ```
 
 ## Integration notes (for the v26 graft)
@@ -136,6 +136,6 @@ test() fairnessCheck()        CFG, STAGES, AREAS, NPCS, MARKS, ITEMS, TRUST_SOUR
   (keeper Neutral, Norman trust 10→16), buy potion (60→45 gold,
   potions 3→4, save written), exit to closed, **zero page errors**,
   perf 56 draw calls / 123,246 tris (inside the ≤60 / ≤150k budget).
-- Not verified: Neil's phone verdict, armband mesh against every
+- Not verified:, armband mesh against every
   class look, shopfront read from every camera angle. The keeper is
   role-labelled only — no invented canon name; Neil may name them.

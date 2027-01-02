@@ -72,7 +72,7 @@ Neural/LLM AI is a narrow tool: useful offline (QA, generation, testing) or as a
 
 14. **AI upscaling / frame generation in browser**
     - Evidence: Arm Neural Super Sampling 540p→1080p ~4ms, Neural Frame Rate Upscaling; Qualcomm AI Frame Fusion; Apple MetalFX. Flagship/next-gen silicon first, native APIs, motion vectors/depth required, frame-gen adds latency and doesn't create simulation/input.
-    - Crusade: WebGL browser on Samsung A07-class Mali cannot access these. Use dynamic resolution + good AA/grade instead. Revisit if native app.
+    - Crusade: WebGL browser on low-end phone-class Mali cannot access these. Use dynamic resolution + good AA/grade instead. Revisit if native app.
 
 15. **Reinforcement-learning enemies that learn the player**
     - Evidence: research/OpenAI Five/Dota, AlphaStar — huge training compute, superhuman/unfair, unpredictable.
@@ -94,7 +94,7 @@ Neural/LLM AI is a narrow tool: useful offline (QA, generation, testing) or as a
 
 ## Budgets
 
-- AI total ≤1.5ms/frame average on A07-class, staggered; director 1Hz; pathfinding budgeted per frame with queue.
+- AI total ≤1.5ms/frame average on reference-phone-class, staggered; director 1Hz; pathfinding budgeted per frame with queue.
 - No network, no telemetry, no player data leaves device.
 - Every AI decision tunable in data, testable headless, fairness invariants asserted.
 

@@ -1,6 +1,6 @@
 # Crusade Britain — Graphics Verdict: Character Style + Real Streets, High-End
 
-For Neil (boss, final word). £0, phone browser, Three.js, Samsung A07-class
+For Neil (boss, final word). £0, phone browser, Three.js, low-end phone-class
 (Helio G99 / Mali-G57 MC2). Style references only — original character, no
 likeness/IP copying. Nothing published; no game files edited by this verdict.
 
@@ -81,7 +81,7 @@ lighting and grade are cheap; detail is expensive.
    enough to read, streets composed like the painting. Free rotating camera
    halves achievable realism on this GPU.
 
-## What "high-end" honestly means on an A07
+## What "high-end" honestly means on an reference phone
 
 Achievable, and it will look genuinely high-end *for a phone browser game*:
 - Stable 30fps (60 stretch) at dynamic resolution 0.7–1.25×, ≤60 draw calls,

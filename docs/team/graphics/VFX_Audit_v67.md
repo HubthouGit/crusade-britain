@@ -95,7 +95,7 @@ The brief describes canvas 2D, but the game renders in **Three.js / WebGL**. `sh
 | `03-floaters-clamp-stack.patch` | Clamps and stacks non-Silence floaters away from HUD and captions | clean | 86/86 pass | restores original |
 | `00-all-three-combined.patch` | All three grafts together | clean | 88/88 pass | restores original |
 
-The three single patches all insert at the same end-of-file spot, so applied one after another the second and third fail. Apply them separately, or use `00-all-three-combined.patch`. The unpatched v67 also passes `node --check` on 85/85 scripts. The patched copies booted headless in Chrome with 0 page errors. This was a smoke test only; the Samsung A07 is the real gate.
+The three single patches all insert at the same end-of-file spot, so applied one after another the second and third fail. Apply them separately, or use `00-all-three-combined.patch`. The unpatched v67 also passes `node --check` on 85/85 scripts. The patched copies booted headless in Chrome with 0 page errors. This was a smoke test only; the
 
 ## Questions for Neil / CB Graphics lead
 1. Spark colour: move hit sparks off amber `0xffc478`? If so, to bone/cool white for generic hits, with cyan for Boffin and green for Medic? Per-class tints need vertex colours or a second pool.

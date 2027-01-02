@@ -218,7 +218,7 @@ ring fits walkable band, quest markers reachable at every tide state
 
 Merged kit into ground/backdrop buckets; instanced groynes/huts;
 foam/waterline in existing sea material; gulls audio-first.
-Target: **≤60 draw calls / ≤150k tris** Medium (A07) unchanged,
+Target: **≤60 draw calls / ≤150k tris** Medium (reference phone) unchanged,
 beach adds ≤3 calls; Potato gets fewer huts/gulls, same walkable
 band, same quests, same fairness. No new textures beyond the
 Sussex-coast atlas family; CC0/procedural only, logged in LICENCES.

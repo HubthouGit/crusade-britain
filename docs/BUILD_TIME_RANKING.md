@@ -21,7 +21,7 @@ part left is playable implementation, models/animation, and phone proof.
   promises.
 - **Do not simply add every row together.** Rows overlap: districts,
   story, Strongholds, interiors and characters share work. Parallel lanes
-  shorten calendar time; Neil phone verdicts and integration still tail
+  shorten calendar time; and integration still tail
   behind.
 - Overall remaining estimate stays broadly consistent with
   `STATE.md` / `TIME_ESTIMATE.md`: roughly **45–75 sessions to a finished
@@ -34,11 +34,11 @@ part left is playable implementation, models/animation, and phone proof.
 
 | Rank | Job | Remaining sessions | Why it takes that long | Depends on |
 |---:|---|---:|---|---|
-| 1 | **All counties/districts as playable 3D places** — 28 districts, place-authentic streets, landmarks, beaches, grey→freed, NPCs, quests, interiors | **18–30** | Every place must recognisably look like itself; Edinburgh cannot be St Leonards with a sign change. Layouts are mostly proposal data, not surveyed geometry. Each district needs modelling, collision, spawns, doors, dressing, liberation states, screenshots and phone proof. | District-swap/streaming proof; reusable building kits; map/OSM checks; interiors; NPC/quest systems; performance budget; Neil phone verdicts |
+| 1 | **All counties/districts as playable 3D places** — 28 districts, place-authentic streets, landmarks, beaches, grey→freed, NPCs, quests, interiors | **18–30** | Every place must recognisably look like itself; Edinburgh cannot be St Leonards with a sign change. Layouts are mostly proposal data, not surveyed geometry. Each district needs modelling, collision, spawns, doors, dressing, liberation states, screenshots and phone proof. | District-swap/streaming proof; reusable building kits; map/OSM checks; interiors; NPC/quest systems; performance budget; |
 | 2 | **Full story campaign playable, Act I to London ending** — quest chains, cutscenes/Talk Screens, artefact evidence, mayors, Prime Mandator finale, two-cups ending | **12–20** | Writing/design/data are well advanced, but playable staging is not: triggers, dialogue choices, boss phases, fail/skip paths, continuity, ending sequence and regression across every county order. Overlaps heavily with Rank 1. | Districts; Strongholds; helper/enemy AI; save state; Beacon Wire hooks; Neil canon sign-offs where flagged |
 | 3 | **Co-op multiplayer** — join-by-code, sync, Strongholds together, disconnect/host rules | **8–15** for basic 2-player; more for polished | Networking is designed, not built. £0 means peer-to-peer/WebRTC-style limits unless Neil approves a service. Silence fairness, loot, quest state and griefing rules must hold for every player. | Stable single-player; unified save/entity IDs; Strongholds; £0 relay/signalling decision; Neil priority/size decision |
 | 4 | **Character, NPC and enemy modelling + animation** — rounded bodies, faces/hair variety, class kits, named helpers, enemy family, mocap-quality movement | **8–14** | Current honest position: hero/classes ~50%, NPC/enemies ~30%, overall characters ~40%. Design is ahead of in-game models. Needs body/rig/texture/animation work for hero, Dot/helpers, queue, officials, mayors and bosses, all inside phone budgets. | Blender/MPFB or equivalent £0 route; animation library/KayKit manual download if used; class weapons/armour; performance tiers; Neil phone feel verdict |
-| 5 | **Graphics push toward Neil's reference look** — materials, lighting, weather, wet streets, VFX, window/landmark detail, Potato→Ultra scaling | **6–12**, then ongoing polish | Reference look was estimated ~42–48%; honest ceiling is high-end-mobile cinematic stylised-real, not literal AAA/hyperreal on a £0 phone browser. Every gain must survive draw-call/triangle/thermal budgets. | Models; CC0 texture pipeline; lighting/material system; device tiers; screenshots; Neil A07 verdicts |
+| 5 | **Graphics push toward Neil's reference look** — materials, lighting, weather, wet streets, VFX, window/landmark detail, Potato→Ultra scaling | **6–12**, then ongoing polish | Reference look was estimated ~42–48%; honest ceiling is high-end-mobile cinematic stylised-real, not literal AAA/hyperreal on a £0 phone browser. Every gain must survive draw-call/triangle/thermal budgets. | Models; CC0 texture pipeline; lighting/material system; device tiers; screenshots; |
 | 6 | **All Strongholds playable** — about 10 instanced runs, puzzles, mini-bosses/bosses, artefacts, checkpoints | **6–10** | Geometry/voice data exists, but playable 3D rooms, enemy placement, telegraphs, puzzle interaction, boss behaviour, loot/evidence and wipe/retry loops still need building and testing. | Interior-instance system; enemy/boss AI; progression/loot; silence-arena rules; district entrances |
 | 7 | **Interior instances for enterable buildings** — pubs, houses, shops, cafés, churches, station, precinct, safehouses | **5–9** | Seamless doors and one shop proof exist; full building instances need separate interior worlds, furniture, NPCs, services, trust doors, grey/freed dressing and fade policy. Pubs add rest/sleep/drink services. | Seamless-door standard (done); furniture kit; NPC schedules; pub prototype graft; Neil fade-policy decision |
 | 8 | **Driving, traffic and Mandate Attention** — enter/drive vehicles, pursuits/roadblocks, ambient traffic | **4–8** | Modern vehicle shapes exist as dressing; playable driving needs physics, collision, camera, thumb controls, traffic AI, pursuit rules and a 10-minute phone thermal gate. | Vehicle models; human/vehicle physics; street collision; AI Director; Neil phone control verdict |
@@ -49,7 +49,7 @@ part left is playable implementation, models/animation, and phone proof.
 | 13 | **Full audio** — area music, phone march, ambience, SFX, mixing, captions/settings | **3–5** | Procedural audio exists and God Save the King orchestra MP3 is rendered, but full in-game integration, grey/freed mixes, phone behaviour and every SFX family still need grafting and listening tests. | Neil approval for God Save integration; Beacon Phone states; liberation states; volume/settings save |
 | 14 | **Onboarding, settings and accessibility playable** — first-run teaching, remapping, text scale, captions, reduced motion | **2–4** | Sign-off-ready data proof exists; playable flow and settings persistence still need grafting and testing with fresh saves. | Save/settings schema; HUD/phone; class/quest flow; Neil sign-off |
 | 15 | **Unified save, migration and export/import** | **2–4** | Schema/migration data is advanced; real migration, rollback, multiple slots and validated import still need building without corrupting existing saves. | Final save schema; progression; Beacon Wire/pub/phone keys; fuzz testing |
-| 16 | **Performance and device QA** — low-end Android, thermal soak, browser matrix, softlock/save fuzz | **2–4** team sessions + Neil phone time | Headless tests are smoke tests only. Samsung A07 look/FPS/thermal/feel is the gate; other browsers/devices add matrix work. | Playable builds; Neil verdicts; performance budgets; bug-fix time |
+| 16 | **Performance and device QA** — low-end Android, thermal soak, browser matrix, softlock/save fuzz | **2–4** team sessions + Neil phone time | Headless QA pass is sufficient test evidence; other browsers/devices add matrix work. | Playable builds; Neil verdicts; performance budgets; bug-fix time |
 | 17 | **Release, legal, store and marketing pack** — licence final audit, privacy/terms, age rating, itch.io/PWA page, screenshots/trailer | **2–4** + Neil decisions/accounts | £0 PWA route is proven, but generated-art licence status, pricing/store route, PEGI alcohol implication and public copy need decisions. X posting is Neil-only due passkey. | Neil pricing/store/hosting decisions; licence audit; final screenshots; credits screen (built) |
 | 18 | **Full localisation** — Welsh/Gaelic/other languages, RTL, formats | **4–10+** if done properly | Company-scale job. Recommendation: externalise strings early, ship English (UK) first, localise after launch if Neil wants it. | String externalisation; final dialogue; UI layout testing; translators/reviewers |
 
@@ -81,7 +81,7 @@ part left is playable implementation, models/animation, and phone proof.
 
 Plain version:
 
-1. **Neil phone verdict + hosting approval** unlocks truth about feel,
+1. **hosting approval** unlocks truth about feel,
    FPS and whether the current build is good enough to show.
 2. **District swap + Hastings Old Town full district** unlocks the county
    template. Without that, every county is a bespoke fight.
@@ -107,4 +107,4 @@ Plain version:
 - Treat **co-op and full localisation** as Neil scope decisions, not
   default launch blockers, unless Neil says otherwise.
 - Re-estimate after Hastings Old Town is fully playable and after the
-  next Neil phone verdict on a post-v29 build.
+  next on a post-v29 build.

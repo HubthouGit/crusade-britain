@@ -126,7 +126,7 @@ changes or fall back to original draws. Per-actor and per-part transforms,
 material/geometry changes, all actor and telegraph visibility, gameplay and
 non-Potato behavior require tests. Measure rendering and CPU cost at both
 viewports plus other locations and combat; capture screenshots and obtain
-Neil's phone verdict. Instancing is an investigation target, not a proven
+. Instancing is an investigation target, not a proven
 solution or an approved graft.
 
 Reproduce the diagnostic using an exact candidate placed in an owned path,

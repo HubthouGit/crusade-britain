@@ -30,7 +30,7 @@ headless test does not establish phone performance or live Silence fairness.
 The attempted same-camera comparison did not show both area centers, so
 screenshots were withheld. Blue-hour readability, wet sheen, silhouettes,
 local warm accents, combat and grayscale separation remain unverified.
-Samsung A07 gameplay and a 10-minute thermal check at at least 30 fps remain
+reference phone gameplay and a 10-minute thermal check at at least 30 fps remain
 required. No graft or release is recommended until visual review and those
 gates are resolved.
 
@@ -42,4 +42,4 @@ culling and is explicitly checked as a transition. J9's interior prototype
 now guards exterior scene roots during rendering and checks figure visibility
 against v72's distance-culling rules after exit; its lifecycle test passes on
 the saved v72 build. These are overlay/test prototypes, not integrated or
-approved game changes; A07 and broader visual checks remain open.
+approved game changes; reference phone and broader visual checks remain open.

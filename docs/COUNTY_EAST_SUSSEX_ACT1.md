@@ -67,5 +67,5 @@ with Rye as a late set-piece and a canon home for Dot's final two-cups ending.
 
 ## Honesty and limits
 
-Designed/data only. No 3D geometry, swap manager graft, or phone verdict.
+Designed/data only. No 3D geometry, swap manager graft, or .
 Geography links need OSM fact checks and Neil decisions before shipping.

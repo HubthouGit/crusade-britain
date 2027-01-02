@@ -75,6 +75,6 @@ leaf+state; quest titles 42/42 distinct.
 
 ## Gates open
 1. Nox graft into a new version (base untouched) + screenshots 740×360.
-2. Neil A07 verdict; Neil naming for helper stand-ins if any become cast.
+2.; Neil naming for helper stand-ins if any become cast.
 3. L1 beach-material sources + map verification (labels stay until then).
 4. Local-voice review, Cornwall + Hampshire/Dorset first.

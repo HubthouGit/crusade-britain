@@ -8,13 +8,13 @@ Read AGENTS, STATE, RULES, CANON, BUILD_LINEAGE, TODO and LICENCES before integr
 
 ## Ordered release work
 1. Reconcile actual version lineage, existing PR conflicts and deployment baseline. Preserve all prior builds; reserve new version only after confirming latest existing number.
-2. Integrate Potato morphAttributes fix and remaining merged-mesh LOD; run syntax, viewport, Silence, quest chain, draw-call/triangle checks. Target <=40 calls / <=60k triangles on Potato and <=60 / <=150k Medium. A07 phone measurements are separate from headless results.
+2. Integrate Potato morphAttributes fix and remaining merged-mesh LOD; run syntax, viewport, Silence, quest chain, draw-call/triangle checks. Target <=40 calls / <=60k triangles on Potato and <=60 / <=150k Medium. reference phone phone measurements are separate from headless results.
 3. Complete real texture atlas Phase A against V25_CC0_TEXTURES.md; check per-asset provenance and in-game credits, A/B grey/freed screenshots, procedural fallback. Do not treat search images as licensed assets.
 4. Complete rounded CPU-skinned hero pack, one draw call and fallback; verify walk speed and combat hitboxes.
 5. Complete Hastings Old Town staged geometry, doors, actors, rescue order and Dot's Bell wiring without changing canon.
 6. BeaconOS capture, Photos, evidence board, before/after and witness photo quests; landscape district map.
 7. Beacon Wire interval gate and duplicate delivery; endearment quest integration; pubs and 3D interiors; driving and Mandate Attention; county wrapper. Do not silently resolve canon decisions.
-8. Run release audit: all inline JS syntax, boot landscape 740x360 and 915x412, portrait gate, feature tests, Silence fairness, quest chain, accessibility, save migration, licence ledger, screenshot and A07 verdict. Record actual counts and failures. No claim of finished game until acceptance criteria met.
+8. Run release audit: all inline JS syntax, boot landscape 740x360 and 915x412, portrait gate, feature tests, Silence fairness, quest chain, accessibility, save migration, licence ledger, screenshot and. Record actual counts and failures. No claim of finished game until acceptance criteria met.
 9. Package single HTML, preserve versioned builds, update README, STATE.md, state.json, TODO, CHANGELOG, SESSION_LOG and release handoff. Verify uploaded bytes/hash, GitHub commit and Pages deployment if explicitly authorised for that exact build. Existing PR #1 conflicts require reconciliation, not force merge.
 
 ## Known release risks

@@ -24,7 +24,7 @@
   - Moving the hero 5.5 m out of the ring gives "SILENCE DODGED", and silence is not applied.
   - The official stays rooted at (63, 30) for the whole telegraph, then walks again.
 - `CB26Stronghold.test()` passes 9/9. All 44 overlay `assertSilence()` hooks that exist return true. **Caveat:** these hooks check frozen constants, not live core behaviour, so they would not catch a core regression.
-- Headless frame rate was about 1 fps (median frame 733 ms) because the box was heavily loaded (load average 30–50, other agents running). **Headless timing is not phone performance.** Neil's A07 remains the gate.
+- Headless frame rate was about 1 fps (median frame 733 ms) because the box was heavily loaded (load average 30–50, other agents running). **Headless timing is not phone performance.** Neil's reference phone remains the gate.
 - Not verified: real phone feel, co-op (not built), audio cue audibility, and the Stronghold DOM flow by hand.
 
 ---
@@ -178,7 +178,7 @@ Floating damage numbers (pool of 16 DOM divs, `Kt()`), enemy HP bars (pool of 14
   - `pe()` creates an oscillator and gain node per sound.
 - **Entity counts:** 12 authored enemies. Summons are capped at 14 alive, but **dead enemies are never removed from `Ce`**, so the array grows over a long session. The blob-shadow loop stops at 20 instances. Enemy logic is cheap at this size. Separation is O(n²) but n is small.
 - **Measured (headless, contended box):** in play, 56 draw calls / 134k tris, within the Medium budget of 60 / 150k. The governor dropped to "Low FX". About 1 fps here says nothing about the phone.
-- **Likely hotspots on the A07:** DOM writes every frame (floaters, enemy bars, `style.left/top`), many overlay rAF/interval callbacks, and shader/material churn from per-frame allocations causing GC spikes.
+- **Likely hotspots on the reference phone:** DOM writes every frame (floaters, enemy bars, `style.left/top`), many overlay rAF/interval callbacks, and shader/material churn from per-frame allocations causing GC spikes.
 
 ---
 

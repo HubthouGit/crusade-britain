@@ -11,6 +11,6 @@ Applied in v65 BeaconWireQA (CB65 adapter, base v64 untouched):
 - worldReaction honours act/family/stance/minTier, persisted drawn IDs + cooldown (no repeat after reload via CB65 path).
 - Extended validator: unique text, required fields, triggerMeta batch/interrupt, grey metadata vs badge, parody badgeText/stanceTag, total 233.
 - Rumour map: 30 rumour notices with witness-photo vs discovery-route-required, optional, never blocks progress.
-Tests: test-v65.mjs 16 PASS / 0 FAIL / 0 errors (740x360, 915x412, 360x740), silence invariant held. Headless only; Neil A07 verdict + hosting approval pending. Live remains v59.
+Tests: test-v65.mjs 16 PASS / 0 FAIL / 0 errors (740x360, 915x412, 360x740), silence invariant held. Headless only; hosting approval pending. Live remains v59.
 
 Still gated (not silently decided): parody roster/legal sign-off, helper placements/geography vs canon, local-voice review, v47 internal 120s timer not routed through CB65 (known limit), finale event wiring in campaign. G1 closed as review; G2 now ChatGPT's claim.

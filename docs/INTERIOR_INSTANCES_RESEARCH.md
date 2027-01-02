@@ -16,7 +16,7 @@ Neil's directive:
 Serves: `SEAMLESS_DOORS.md` (Neil's walk-in/walk-out standard, built
 v30), `INTERIORS.md` (tiered interiors, pocket rooms), 
 `DUNGEON_INSTANCES.md` (Strongholds), `WORLD_ARCHITECTURE.md`,
-`PERF_CHECKLIST.md` (A07 budgets), `RESISTANCE_PROGRESSION.md`
+`PERF_CHECKLIST.md` (reference phone), `RESISTANCE_PROGRESSION.md`
 (trust owns the lock), `AUDIO_DESIGN.md`.
 
 ---
@@ -294,7 +294,7 @@ spawns.
 instance state persisted, geometry kept warm in a small cache
 (last 2 instances) so re-entry is instant.
 
-### 4.3 Budgets (A07, unchanged ceilings)
+### 4.3 Budgets (reference phone)
 
 - Frame: ≤60 draw calls / ≤150k tris total; interior instance
   ≤45 calls / ≤60k tris; door leaf 1 merged call.
@@ -338,7 +338,7 @@ instancing rules in `DUNGEON_INSTANCES.md` apply unchanged.
       `SEAMLESS_DOORS.md` §4.
 - [ ] Silence regression green; zero casters indoors; enemies
       stop at the door.
-- [ ] Neil A07 phone verdict on crossing feel.
+- [ ] on crossing feel.
 
 ## 7. Decisions for Neil
 

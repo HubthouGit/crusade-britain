@@ -12,7 +12,7 @@ Serves: `WORLD_ARCHITECTURE.md` (data-driven zones, chunk culling, budgets),
 `WORLD_SCALE.md` (1 unit = 1 metre, true-metre doors/rooms),
 `RESISTANCE_IDENTITY.md` / `RESISTANCE_PROGRESSION.md` (Beacon Rota,
 chalk marks, trust earned street by street), `PUZZLES.md`,
-`CAMERA_HUD_PHONE.md`, `PERF_CHECKLIST.md` (A07 budgets),
+`CAMERA_HUD_PHONE.md`, `PERF_CHECKLIST.md` (reference phone),
 `GRAPHICS_BIBLE.md` (amber sacred, grey→colour liberation).
 
 ---
@@ -281,7 +281,7 @@ One `liberation` value per area drives interiors exactly as streets:
 ## 7. Loading, streaming and phone budgets
 
 Budgets inherit `PERF_CHECKLIST.md` / `WORLD_ARCHITECTURE.md` §2.10:
-≤60 draw calls, ≤150k visible tris, A07 30fps floor / 60 stretch,
+≤60 draw calls, ≤150k visible tris, reference phone 30fps floor / 60 stretch,
 dynamic resolution, one atlas family. Interiors must fit *inside* those
 numbers by replacing the exterior, not adding to it.
 
@@ -334,7 +334,7 @@ interiors[] {
   plan:'terrace_front|netshop|cafe|pub|nave|hall|unit|office|...',
   variant:'stleonards|hastings|edinburgh|wales|shires|london',
   ownerNpcId, services:['rest','trade','stash','workbench','travel'],
-  dressing:{grey:[...], freed:[...]},   // prop id lists, liberation swap
+  dressing:{grey:[...], freed:[...]}, // prop id lists, liberation swap
   npcs:[{id, schedule}], loot:[...], questHooks:[...], puzzleId
 }
 ```
@@ -360,7 +360,7 @@ writing rows + variant picks, not new engine code — same promise as zones.
 7. **Mandate interiors:** form office evidence chain, Mayor's office
    confrontation staging.
 8. **Polish pass:** NPC schedules, interior audio, minimap room plans,
-   before/after grey/freed screenshot gates, Neil phone verdict each stage.
+   before/after grey/freed screenshot gates, each stage.
 
 ## 11. Acceptance tests
 
@@ -377,7 +377,7 @@ writing rows + variant picks, not new engine code — same promise as zones.
       shot nameable as its place (net shop ≠ terrace ≠ tenement).
 - [ ] Accessibility: one-tap entry, captions, reduced-motion cut,
       colour-independent door signals.
-- [ ] Neil phone verdict: door feel, room readability, FPS vs street.
+- [ ]: door feel, room readability, FPS vs street.
 
 ## 12. Decisions for Neil
 

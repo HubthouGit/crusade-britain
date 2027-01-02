@@ -2,7 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { open } from "./lib/cdp-game.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const game = process.env.CB_GAME_PATH ? path.resolve(process.env.CB_GAME_PATH) : path.join(root, "game/Crusade_Britain_v99_ParkScopeFix.html");
+const game = process.env.CB_GAME_PATH ? path.resolve(process.env.CB_GAME_PATH) : path.join(root, "game/Crusade_Britain_v100_PhShadowFix.html");
 let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { ok ? pass++ : fail++; console.log(`${ok ? "PASS" : "FAIL"} ${n}${d ? " — " + d : ""}`); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));

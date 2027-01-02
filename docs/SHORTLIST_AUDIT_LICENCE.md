@@ -41,8 +41,7 @@ source field; canterbury/dover/dungeness present in 2 source trees
 (coordinator: confirm final copy); 71 identical template door leaves in
 old packs; London routes field superseded by CB54 proof.
 
-**Verdict:** no green claim. Data evidence only — Neil A07 verdict +
-hosting approval still gate everything.
+**Verdict:** no green claim. Data evidence only — hosting approval still gate everything.
 
 ## 2. Shipped assets & licences (in v55 local / v29 live)
 

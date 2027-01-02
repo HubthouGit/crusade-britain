@@ -2,7 +2,7 @@
 
 For the implementer. Companion to `PERF_CHECKLIST.md` (budgets there are law;
 this file is how to hit them in Three.js specifically, with paste-ready code).
-Target: Neil's Galaxy A07 class — Helio G99, Mali-G57 MC2, 720×1600, 90Hz.
+Target: Neil's Galaxy reference phone class — Helio G99, Mali-G57 MC2, 720×1600, 90Hz.
 Goal: stable 30fps floor (33.3ms), 60fps stretch (16.7ms). £0/free only.
 Neil is boss; nothing here publishes anything.
 
@@ -77,27 +77,27 @@ import { WebGLRenderer, ACESFilmicToneMapping, SRGBColorSpace,
 
 const renderer = new WebGLRenderer({
   canvas,
-  antialias: false,          // Low/Medium: rely on render scale (checklist).
+  antialias: false, // Low/Medium: rely on render scale (checklist).
                              // A/B test true @ scale 1.0 vs false @ 1.25 on
                              // Neil's phone — Mali MSAA is tile-local and
                              // *can* be cheap, but Chrome's default-
                              // framebuffer resolve on Android often isn't.
-  alpha: false,              // opaque canvas: lets compositor skip blending
-  stencil: false,            // we never use stencil; don't pay for the buffer
+  alpha: false, // opaque canvas: lets compositor skip blending
+  stencil: false, // we never use stencil; don't pay for the buffer
   depth: true,
   powerPreference: 'high-performance',
   preserveDrawingBuffer: false, // true forces a copy every frame; never
   failIfMajorPerformanceCaveat: false,
 });
-renderer.outputColorSpace = SRGBColorSpace;   // default in modern three; say it
+renderer.outputColorSpace = SRGBColorSpace; // default in modern three; say it
 renderer.toneMapping = ACESFilmicToneMapping; // FREE grade in the material
-renderer.toneMappingExposure = 1.1;           // shaders — no post pass needed
-renderer.shadowMap.enabled = true;            // tier-dependent, §6
-renderer.shadowMap.type = PCFShadowMap;       // NOT PCFSoft (extra taps),
+renderer.toneMappingExposure = 1.1; // shaders — no post pass needed
+renderer.shadowMap.enabled = true; // tier-dependent, §6
+renderer.shadowMap.type = PCFShadowMap; // NOT PCFSoft (extra taps),
                                               // NOT VSM (extra blur passes)
-renderer.info.autoReset = false;              // we reset manually so the
+renderer.info.autoReset = false; // we reset manually so the
                                               // counter sees shadow+main (§9)
-renderer.sortObjects = true;                  // keep: transparent sorting
+renderer.sortObjects = true; // keep: transparent sorting
                                               // needs it; opaque sort is cheap
                                               // at our object counts
 ```
@@ -179,7 +179,7 @@ placements.forEach((p, i) => {
 houses.instanceMatrix.setUsage(StaticDrawUsage); // default; say it anyway
 houses.instanceMatrix.needsUpdate = true;
 if (houses.instanceColor) houses.instanceColor.needsUpdate = true;
-houses.castShadow = true;      // whole set = 1 shadow call
+houses.castShadow = true; // whole set = 1 shadow call
 houses.receiveShadow = true;
 houses.computeBoundingSphere(); // else frustum culling uses geometry bounds
                                 // and instances vanish at screen edge.
@@ -206,7 +206,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // ALL with identical attributes (position/normal/uv [+color]) and index-ness.
 const chunkGeo = mergeGeometries(parts, false); // false = no groups = 1 call
 const chunk = new Mesh(chunkGeo, atlasMat);
-chunk.matrixAutoUpdate = false;  // static: skip per-frame matrix compose
+chunk.matrixAutoUpdate = false; // static: skip per-frame matrix compose
 chunk.updateMatrix();
 ```
 
@@ -258,13 +258,13 @@ it on the atlas quality, not on more textures.
 
 ```js
 function prepTexture(tex, { srgb = true } = {}) {
-  tex.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; // diffuse=SRGB,
+  tex.colorSpace = srgb ? SRGBColorSpace: NoColorSpace; // diffuse=SRGB,
                                   // normal/rough/AO = NoColorSpace. Wrong
                                   // one = washed-out or double-dark art.
   tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-  tex.generateMipmaps = true;                    // default; keep ON
-  tex.minFilter = LinearMipmapLinearFilter;      // default; keep
-  tex.wrapS = tex.wrapT = RepeatWrapping;        // atlas: ClampToEdge +
+  tex.generateMipmaps = true; // default; keep ON
+  tex.minFilter = LinearMipmapLinearFilter; // default; keep
+  tex.wrapS = tex.wrapT = RepeatWrapping; // atlas: ClampToEdge +
                                   // padded UV islands to stop bleeding
   return tex;
 }
@@ -295,8 +295,8 @@ Houses/street are static; the sun doesn't move. So the correct number of
 shadow-map renders per frame is **zero** after the first:
 
 ```js
-renderer.shadowMap.autoUpdate = false;   // render once, reuse forever
-renderer.shadowMap.needsUpdate = true;   // request that one render
+renderer.shadowMap.autoUpdate = false; // render once, reuse forever
+renderer.shadowMap.needsUpdate = true; // request that one render
 // Re-request only when: tier changes, sun moves, a caster is added/removed,
 // or hero crosses into a new chunk if the shadow camera follows the hero.
 ```
@@ -310,13 +310,13 @@ is ever needed (moving sun), update every 2nd–3rd frame, same mechanism.
 const sun = new DirectionalLight(0xffe0b3, 3.0);
 sun.castShadow = true;
 sun.shadow.mapSize.set(tier.shadow, tier.shadow); // 512 Low / 1024 High
-const sc = sun.shadow.camera;      // TIGHT frustum = sharper + cheaper
+const sc = sun.shadow.camera; // TIGHT frustum = sharper + cheaper
 sc.left = -35; sc.right = 35; sc.top = 35; sc.bottom = -35;
 sc.near = 5; sc.far = 90;
 sc.updateProjectionMatrix();
 sun.shadow.bias = -0.0005;
-sun.shadow.normalBias = 0.03;      // fixes acne on brick without peter-panning
-sun.shadow.radius = 2;             // PCF blur radius (ignored by PCFSoft)
+sun.shadow.normalBias = 0.03; // fixes acne on brick without peter-panning
+sun.shadow.radius = 2; // PCF blur radius (ignored by PCFSoft)
 ```
 
 - Casters: houses + merged chunks only. `castShadow = false` on small
@@ -374,7 +374,7 @@ wall**. Consequences, worst first:
    distant shamblers' animation at half rate (`mixer.update` every other
    frame with doubled dt); `AnimationMixer` per character is fine,
    per-limb JS posing of 6 figures is how CPU dies.
-9. **Thermal.** A07 will throttle after minutes at full tilt. The 30fps
+9. **Thermal.** reference phone will throttle after minutes at full tilt. The 30fps
    floor must hold at minute 10, not minute 1 — hence starting Low/Auto
    and dynamic resolution with headroom, not maxing the first frame.
 
@@ -388,11 +388,11 @@ lesson from earlier builds — stale settings must never brick a new build).
 
 ```js
 const TIERS = {
-  low:  { scale: [0.7, 0.85, 1.0],  shadow: 0,    rain: 0.5, post: false,
-          tex: 512,  lodBias: 0.6, pointLights: 0 },
-  med:  { scale: [0.85, 1.0, 1.25], shadow: 512,  rain: 1.0, post: false,
+  low: { scale: [0.7, 0.85, 1.0], shadow: 0, rain: 0.5, post: false,
+          tex: 512, lodBias: 0.6, pointLights: 0 },
+  med: { scale: [0.85, 1.0, 1.25], shadow: 512, rain: 1.0, post: false,
           tex: 1024, lodBias: 1.0, pointLights: 1 },
-  high: { scale: [1.0, 1.25, 1.5],  shadow: 1024, rain: 1.0, post: true,
+  high: { scale: [1.0, 1.25, 1.5], shadow: 1024, rain: 1.0, post: true,
           tex: 1024, lodBias: 1.4, pointLights: 2 },
 };
 ```
@@ -400,13 +400,13 @@ const TIERS = {
 Dynamic resolution within the tier (hysteresis, checklist numbers):
 
 ```js
-let scaleIdx = 1;                    // start mid-step of the tier
+let scaleIdx = 1; // start mid-step of the tier
 let emaMs = 16, slowTime = 0, fastTime = 0, cooldown = 0;
 
 function applyScale() {
   const s = TIERS[tier].scale[scaleIdx];
   // Scale is relative to the NATIVE panel: pixelRatio = DPR x scale.
-  // A07-class: 720x1600 panel, CSS ~360x800, DPR ~2, so scale 1.0 =>
+  // reference-phone-class: 720x1600 panel, CSS ~360x800, DPR ~2, so scale 1.0 =>
   // 720x1600 buffer, 0.85 => ~612x1360 (72% of the pixels), 0.7 => ~504 wide.
   // Cap DPR at 2 so a DPR-3 flagship doesn't render 1.5x native at scale 1.
   // (Checklist's "min(DPR, 1.25)" cap = ~0.62 native on a DPR-2 phone —
@@ -424,10 +424,10 @@ function dynRes(frameMs, dt) {
   else if (emaMs < 14) { fastTime += dt; slowTime = 0; }
   else { slowTime = 0; fastTime = 0; }
 
-  if (slowTime > 2 && scaleIdx > 0) {          // struggling: step down
+  if (slowTime > 2 && scaleIdx > 0) { // struggling: step down
     scaleIdx--; applyScale(); slowTime = 0; cooldown = 3;
   } else if (slowTime > 2 && scaleIdx === 0 && tier !== 'low') {
-    setTier(tier === 'high' ? 'med' : 'low');  // floor of tier: drop tier
+    setTier(tier === 'high' ? 'med': 'low'); // floor of tier: drop tier
     cooldown = 5;
   } else if (fastTime > 5 && scaleIdx < TIERS[tier].scale.length - 1) {
     scaleIdx++; applyScale(); fastTime = 0; cooldown = 5; // step up slowly
@@ -473,17 +473,17 @@ function p95() {
 
 // In loop, after render:
 recordFrame(frameMs);
-if (now - lastHud > 250) {           // 4 Hz DOM update
+if (now - lastHud > 250) { // 4 Hz DOM update
   lastHud = now;
   const info = renderer.info;
   hud.textContent =
-    `${(1000 / emaMs).toFixed(0)} fps  ${emaMs.toFixed(1)}ms avg  ` +
-    `p95 ${p95().toFixed(1)}  worst ${worstMs.toFixed(0)}  ` +
-    `calls ${info.render.calls}  tris ${(info.render.triangles/1000).toFixed(0)}k  ` +
-    `${tier} x${TIERS[tier].scale[scaleIdx]}  ` +
+    `${(1000 / emaMs).toFixed(0)} fps ${emaMs.toFixed(1)}ms avg ` +
+    `p95 ${p95().toFixed(1)} worst ${worstMs.toFixed(0)} ` +
+    `calls ${info.render.calls} tris ${(info.render.triangles/1000).toFixed(0)}k ` +
+    `${tier} x${TIERS[tier].scale[scaleIdx]} ` +
     `tex ${info.memory.textures} geo ${info.memory.geometries}`;
 }
-renderer.info.reset();               // because autoReset=false (§2):
+renderer.info.reset(); // because autoReset=false (§2):
                                      // call AFTER reading, once per frame,
                                      // so shadow+main both counted
 ```
@@ -516,7 +516,7 @@ renderer.info.reset();               // because autoReset=false (§2):
 - [ ] Counter shows fps/ms/p95/worst/calls/tris/tier/scale + copy log.
 - [ ] Settings key versioned; old saves migrated, never crash on load.
 - [ ] Neil on-device: full street walk, camera spin, multi-shambler
-      fight, 10-min heat check. Headless fps = smoke test only.
+      fight, 10-min heat check. Headless QA pass is sufficient test evidence.
 
 First cuts if short (checklist order): render scale → shadows to blob →
 post off → rain/fog down → LOD/cull in → textures down. In Three.js terms

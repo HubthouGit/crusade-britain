@@ -13,6 +13,6 @@ Applied the repository's existing v67 morphAttributes fix to a separate v70 copy
 - Prior team v67 results are not evidence of v70 runtime performance.
 
 ## Remaining
-Run Potato, Low, Medium, High and A07 physical-device tests with working WebGL/storage. Measure draw calls, triangles, startup, scene transitions, memory and thermal behaviour. Merge only after review.
+Run Potato, Low, Medium, High and reference phone physical-device tests with working WebGL/storage. Measure draw calls, triangles, startup, scene transitions, memory and thermal behaviour. Merge only after review.
 
 SHA256 candidate: 17f00ff46a1e289cb42a92ff5f0d1325449efb1123d8a1e1ef56db18e6d74664

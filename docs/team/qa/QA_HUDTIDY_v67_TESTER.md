@@ -148,7 +148,7 @@ No functional, audio, Silence, data or quest regression was measured.
 
 ## Not verified
 
-- Samsung A07 or any other real phone, touch gameplay on a device, performance, safe-area hardware, and screen readers.
+- reference phone or any other real phone, touch gameplay on a device, performance, safe-area hardware, and screen readers.
 - S1–S3 acceptance as working features; S1–S3 were checked and found absent.
 - Live enemy-AI, combat and boss integration, and actual boss skipping and grace timing.
 - Completion of the Queue escort using only normal keyboard movement, and a full quest playthrough without setting positions.
@@ -164,7 +164,7 @@ No functional, audio, Silence, data or quest regression was measured.
 
 | Element | v66 box (x, y, width × height) | v67 box (x, y, width × height) |
 |---|---|---|
-| CB66 caption (Zone 1) | 399.3, 8, 481.4 × 31 ; z=9999 | 420, 584, 440 × 50 ; z=8 |
+| CB66 caption (Zone 1) | 399.3, 8, 481.4 × 31; z=9999 | 420, 584, 440 × 50; z=8 |
 | Quest tracker | 538.8, 8, 202.5 × 63 — overlap 6276 px², caption above | 538.8, 8, 202.5 × 63 |
 | Location HUD | 10, 8, 220.1 × 44 | 10, 8, 220.1 × 44 |
 | Hastings district chip | 474.7, 6, 330.7 × 27 — overlap 8266.8 px², caption above | 484.2, 6, 311.6 × 27 |
@@ -181,7 +181,7 @@ No functional, audio, Silence, data or quest regression was measured.
 
 | Element | v66 box (x, y, width × height) | v67 box (x, y, width × height) |
 |---|---|---|
-| CB66 caption (Zone 1) | 185, 8, 370 × 50 ; z=9999 | 190, 224, 360 × 50 ; z=8 |
+| CB66 caption (Zone 1) | 185, 8, 370 × 50; z=9999 | 190, 224, 360 × 50; z=8 |
 | Quest tracker | 268.8, 6, 202.5 × 63 — overlap 10122.7 px², caption above | 268.8, 6, 202.5 × 63 |
 | Location HUD | 10, 8, 220.1 × 44 — overlap 1984.1 px², caption above | 10, 8, 220.1 × 44 |
 | Hastings district chip | 204.7, 6, 330.7 × 27 — overlap 8266.8 px², caption above | 214.2, 6, 311.6 × 27 |
@@ -198,7 +198,7 @@ No functional, audio, Silence, data or quest regression was measured.
 
 | Element | v66 box (x, y, width × height) | v67 box (x, y, width × height) |
 |---|---|---|
-| CB66 caption (Zone 1) | 228.8, 8, 457.5 × 50 ; z=9999 | 237.5, 276, 440 × 50 ; z=8 |
+| CB66 caption (Zone 1) | 228.8, 8, 457.5 × 50; z=9999 | 237.5, 276, 440 × 50; z=8 |
 | Quest tracker | 356.3, 8, 202.5 × 63 — overlap 10122.7 px², caption above | 356.3, 8, 202.5 × 63 |
 | Location HUD | 10, 8, 220.1 × 44 — overlap 59.1 px², caption above | 10, 8, 220.1 × 44 |
 | Hastings district chip | 292.2, 6, 330.7 × 27 — overlap 8266.8 px², caption above | 301.7, 6, 311.6 × 27 |
@@ -215,7 +215,7 @@ No functional, audio, Silence, data or quest regression was measured.
 
 | Element | v66 box (x, y, width × height) | v67 box (x, y, width × height) |
 |---|---|---|
-| CB66 caption (Zone 1) | 97.5, 8, 195 × 88 ; z=9999 | 45, 708, 300 × 50 ; z=8 |
+| CB66 caption (Zone 1) | 97.5, 8, 195 × 88; z=9999 | 45, 708, 300 × 50; z=8 |
 | Quest tracker | 97.5, 8, 195 × 78 — overlap 15210 px², caption above | 97.5, 8, 195 × 78 |
 | Location HUD | 10, 8, 117 × 96 — overlap 2596 px², caption above | 10, 8, 117 × 96 |
 | Hastings district chip | 29.7, 6, 330.7 × 27 — overlap 4875 px², caption above | 39.2, 6, 311.6 × 27 |

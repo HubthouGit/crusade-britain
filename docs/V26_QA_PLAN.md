@@ -45,7 +45,7 @@ FPS or feel (SwiftShader smoke). Those pass only on Neil's phone.
    v24's flagged 60–61 calls / 184–186k tris.
 4. Silence fairness identical in street, shop doorway, stronghold
    arena, every tier, both texture modes (§2, stop-ship).
-5. Neil's phone verdict requested with file/link in the same message.
+5. requested with file/link in the same message.
    Nothing hosted/published without his approval. £0 throughout.
 
 **Stop-ship (any one blocks handoff):** a page error; silence
@@ -80,32 +80,32 @@ overlays can land piecemeal, but **`window.CB26` is the contract**:
 
 ```js
 window.CB26 = {
-  finder,     // Rota app: list() -> [{id,name,locked,difficulty,party}]
-              //           queue(id,{solo,dryRun}) -> {ok|locked,reason}
-              //           state()
-  trust,      // state() -> {areas:{id:{trust:0..100,mood}}, npcs:{...}}
+  finder, // Rota app: list() -> [{id,name,locked,difficulty,party}]
+              // queue(id,{solo,dryRun}) -> {ok|locked,reason}
+              // state()
+  trust, // state() -> {areas:{id:{trust:0..100,mood}}, npcs:{...}}
               // marks() -> [{kind:'lit-window'|'shuttered'|'kettle-steam'|...,
-              //              height:'ankle'|'knee'|'eye', x, z, area}]
-              // event('respect_no',{area}) -> {ok,trust}   // +2, capped
-  interior,   // list() -> [{id,kind:'shop'|...,tier:'A'|'B'|'C'}]
+              // height:'ankle'|'knee'|'eye', x, z, area}]
+              // event('respect_no',{area}) -> {ok,trust} // +2, capped
+  interior, // list() -> [{id,kind:'shop'|...,tier:'A'|'B'|'C'}]
               // enter(id) / exit() / state() -> {inside,current}
               // trade('potion') -> {ok,gold} | {ok:false,reason}
   stronghold, // list() -> [{id,name,boss,artefact,locked}]
               // enter(id,{solo}) / exit() / state() -> {inside,complete,artefact}
               // boss() -> {name,hp,phase,dead}
-              // damageBoss(n)  // QA drive; phases must still fire
-  puzzles,    // list() -> [{id,name,requiresSkills23:false}]
-              // start(id) / hint(id,tier 1..3) -> {text}  // free
-              // reset(id) / solve(id)  // QA drive, records solved
+              // damageBoss(n) // QA drive; phases must still fire
+  puzzles, // list() -> [{id,name,requiresSkills23:false}]
+              // start(id) / hint(id,tier 1..3) -> {text} // free
+              // reset(id) / solve(id) // QA drive, records solved
               // state() -> {solved:[ids]}
-  tier,       // state() -> {tier:'potato'|'low'|'medium'|'high'|'ultra',
-              //             scale, calls, tris}   // ?tier= override wins
-  physics,    // constants {gravity:9.81, dt:1/60, ...}
+  tier, // state() -> {tier:'potato'|'low'|'medium'|'high'|'ultra',
+              // scale, calls, tris} // ?tier= override wins
+  physics, // constants {gravity:9.81, dt:1/60, ...}
               // simulate(name) -> metrics; names: 'stop-dry','stop-wet',
-              //   'ring-escape-wet','ring-escape-shingle','step-up','knockback'
+              // 'ring-escape-wet','ring-escape-shingle','step-up','knockback'
               // state()
-  tex,        // state() -> {mode:'proc'|'cc0', fallback:bool}
-  state(),    // aggregate snapshot for the report
+  tex, // state() -> {mode:'proc'|'cc0', fallback:bool}
+  state(), // aggregate snapshot for the report
 }
 ```
 
@@ -136,14 +136,14 @@ line, and `ERRORS none|<list>`; exit 1 on any FAIL or any page/console
 error.
 
 ```bash
-node slice/test-v26.mjs                    # strict ship gate
-node slice/test-v26.mjs --soft             # pre-integration smoke:
+node slice/test-v26.mjs # strict ship gate
+node slice/test-v26.mjs --soft # pre-integration smoke:
                                            # missing v26 hooks SKIP
 node slice/test-v26.mjs --only=boot,silence,sandbox
 node slice/test-v26.mjs --skip=quests,tiers
 node slice/test-v26.mjs --file=Crusade_Britain_v26_X.html
 CB26_URL=https://… node slice/test-v26.mjs # hosted candidate
-node slice/test-v26.mjs --full             # all 5 tiers (default 3)
+node slice/test-v26.mjs --full # all 5 tiers (default 3)
 node slice/test-v26.mjs --no-shots
 ```
 
@@ -251,5 +251,5 @@ thermal) is Neil's phone, as always.
 Strict suite green with zero page errors, screenshot pack eyeballed,
 ledgers inside budgets, silence fairness proven in every new context,
 hook contract met as written (not via aliases), report + file to Neil
-for the phone verdict that actually decides it. £0, nothing hosted,
+for the that actually decides it. £0, nothing hosted,
 v25 untouched.

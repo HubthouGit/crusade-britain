@@ -26,7 +26,7 @@ Neil directive: modelling people on EVERYTHING — houses to anything built/mode
 Tools: Blender primary; MPFB/MakeHuman CC0 body; Mixamo mocap (Neil free Adobe ID, royalty-free commercial, no raw redistribution); Quaternius CC0 donor/crowd with licence log; procedural heightfield/spline streets in code.
 
 ## Budgets (whole frame)
-≤60 draw calls, ≤150k tris, ≤8 textures, 30fps floor A07, Neil v20 verdict 90-100fps headroom.
+≤60 draw calls, ≤150k tris, ≤8 textures, 30fps floor reference phone, Neil v20 verdict 90-100fps headroom.
 - Houses ≤14 calls / 45-65k tris; worked 40-house street ~32k
 - Streets ≤6 calls / 8-12k tris visible
 - Environment ~38-50 calls / 65-100k tris (overlap ledger reconciled in bible)

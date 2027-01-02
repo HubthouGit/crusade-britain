@@ -133,8 +133,7 @@ asset, mandatorily every non-CC0 one. Format per `ASSET_PIPELINE.md` §7:
   provenance), **only for sources actually used in that build**:
   "Some textures/models: Poly Haven (polyhaven.com) and ambientCG
   (ambientcg.com), licensed CC0."
-- Gate: screenshot the same street procedural vs CC0; Neil's phone
-  verdict decides. No "AAA" label unless screenshots earn it.
+- Gate: screenshot the same street procedural vs CC0; decides. No "AAA" label unless screenshots earn it.
 
 ## 4. Mixamo — clip list ready, Neil's Adobe ID step pending
 
@@ -226,7 +225,7 @@ hero 8–12k tris incl. overlay+weapon, shambler/NPC 4–6k, ≤60 bones,
 1 material hero on one 1024² atlas, character GPU memory ≤8MB.
 Honesty gate: classes must read by silhouette alone at 740×360;
 label "mocap-animated, cinematic grade, high-end mobile", not AAA,
-until Neil's phone verdict earns more.
+until earns more.
 
 ## 5. Prototype-only — must not ship in a paid/public release
 

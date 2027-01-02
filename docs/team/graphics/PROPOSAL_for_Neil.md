@@ -49,7 +49,7 @@ When an area is freed (`Hs(n)`, line 4512), `amount` eases smoothly (`1 - exp(-0
 1. **Unfreed colour floor: 16% vs Style Bible's saturation ×0.45**
    - **Location:** Core `Zx(n)` (~line 4512): `diffuseColor.rgb = mix(grey, diffuseColor.rgb, 0.16 + 0.84 * lib);`
    - **Observation:** At `lib = 0`, unfreed areas keep only **16%** of original saturation (heavily cool-grey), whereas the style bible targets **×0.45** saturation (muted but still distinguishable brick/slate hues).
-   - **Recommendation:** Keep 16% if Neil wants maximum "grey-to-colour" drama on phone screens, or test a middle value (`0.28–0.35`) on the A07. Changing one constant is £0 and 0 perf cost (note: requires touching core `Zx`, so only on Neil's explicit sign-off).
+   - **Recommendation:** Keep 16% if Neil wants maximum "grey-to-colour" drama on phone screens, or test a middle value (`0.28–0.35`) on the reference phone. Changing one constant is £0 and 0 perf cost (note: requires touching core `Zx`, so only on Neil's explicit sign-off).
 
 2. **Overlapping soft area circles (`smoothstep(r, r * 0.5, d)`)**
    - **Location:** Core `vn` area definitions (~line 4498) and `Zx` (~line 4512).

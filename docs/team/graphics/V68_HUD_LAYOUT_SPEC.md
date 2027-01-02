@@ -396,4 +396,4 @@ Contrast of `#e8e0cc` on `#232c36` and `#1d232a` on `#d9d2bf`: not yet measured.
 - [ ] §6 portrait gate (confirm owner).
 - [ ] §7 menu/cutscene layering.
 - [ ] Do not touch the do-not-touch list at the top.
-- [ ] Run the acceptance tests per viewport; report anything not verified. Headless is not the A07.
+- [ ] Run the acceptance tests per viewport; report anything not verified. Headless is not the reference phone.

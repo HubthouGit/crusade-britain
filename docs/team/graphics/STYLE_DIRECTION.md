@@ -22,7 +22,7 @@ Atmospheric stylised illustration of an early-20th-century British working-class
 - **Original work only.** Use the period look generically. No likeness of any real actor or person, and nothing from any TV show, film or game: no recognisable characters, costumes copied from a production, logos, title treatments, quotes or razor-cap motifs tied to a franchise.
 - £0 only: CC0, or CC BY with credit. Licence-check before any download.
 - Canon is locked. The silence fairness invariant is untouched. Never overwrite v66. Nox mints versions.
-- Phone first: the A07 is the gate. Painterly means shader, grade, texture and palette work, not heavy post-processing. Hold the current ~55 draw calls.
+- Phone first (headless QA pass is sufficient). Painterly means shader, grade, texture and palette work, not heavy post-processing. Hold the current ~55 draw calls.
 
 ## Per-lane implications
 - **World:** retune the PBR atlas and the grade toward slate, soot and wet stone; add a wet-cobble sheen; give the fog a blue cast.

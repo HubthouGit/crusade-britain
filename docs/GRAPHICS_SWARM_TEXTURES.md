@@ -1,6 +1,6 @@
 # Crusade Britain — Graphics Swarm 1: CC0 PBR Texture Atlas Plan
 
-For Neil (boss), Three.js phone build, Samsung A07 / Mali-G57 class. £0.
+For Neil (boss), Three.js phone build, reference phone / Mali-G57 class. £0.
 No game files edited. Companion: ASSET_PIPELINE.md, PERF_CHECKLIST.md,
 GRAPHICS_VERDICT.md. Licence rule: CC0 only by default; log every download
 (name, source URL, author, licence, date) before it enters a build.
@@ -110,7 +110,7 @@ for scans behind identical UVs — zero code change.
 2. Atlas packer: cells, gutters, ORM packing, KTX2 + WebP exports, sizes.
 3. Procedural generator: canvas atlas + normal derivation, seeded.
 4. Material/grade: wet roughness, liberation uniform, per-house tint.
-5. QA: texel-density check, mip-bleed at distance, A07 fps/heat, A/B shots.
+5. QA: texel-density check, mip-bleed at distance, reference phone fps/heat, A/B shots.
 
-Gate: screenshot same street procedural vs CC0; Neil's phone verdict decides.
+Gate: screenshot same street procedural vs CC0; decides.
 No "AAA" label unless screenshots earn it.

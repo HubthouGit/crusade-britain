@@ -26,7 +26,7 @@
     "canonLocked": true,
     "hostingNeedsNeilApproval": true,
     "neverOverwriteBuild": true,
-    "phoneGate": "Samsung A07 verdict required for feel/performance",
+    "phoneGate": "removed 2027-01-02 per Neil - headless QA pass is sufficient test evidence; hosting still needs Neil per-build approval",
     "silenceFairness": "0 HP, no slow, main weapon+skill1+movement+potion always work, skills 2-3 lock 2.0s, 0.9s dodgeable telegraph, potion cleanses"
   },
   "kent": {
@@ -50,12 +50,12 @@
     "owner": "Nox team lanes A-E",
     "tests": "test-v48..v55 each 10 PASS/0 FAIL/0 errors"
   },
-  "latestLocalBuild": "game/Crusade_Britain_v99_ParkScopeFix.html (v99, based on v98; J7 park scope fix; 14 PASS / 0 FAIL; live)",
+  "latestLocalBuild": "game/Crusade_Britain_v100_PhShadowFix.html (v100 LIVE, byte-identical index.html; based on v99 untouched; ph->swPh freeze fix + J8/J9 batch: CB75 potato-gated behind CB28, CB28 in budget, PP potato bypass, culling reconciled; J7 14/14, J8 suite PASS, J9 PASS, live-smoke 8/8; hosted with Neil approval 2027-01-02)",
   "liveBuild": {
     "commit": "1e8cc44c66e5e162f674f7ead6b0d35dcac8ae6f",
     "hostedSizeBytes": 3040937,
     "name": "ParkScopeFix",
-    "phoneVerdict": "v99: pending (Neil Samsung A07)",
+    "phoneVerdict": "removed 2027-01-02 per Neil (headless QA pass sufficient)",
     "repo": "HubthouGit/crusade-britain",
     "swCache": "crusade-britain-v99-park-scope-fix",
     "title": "Crusade Britain — v99 Park Scope Fix",
@@ -65,9 +65,9 @@
     "note": "Neil approved publishing v99 on 2027-01-02; v98 is untouched"
   },
   "nextSteps": [
-    "Neil Samsung A07 verdict on published v99 Park Scope Fix",
-    "Nox review v72 PhoneHUD; Neil A07 verdict must identify the tested build; hosting requires Neil approval",
-    "Neil phone verdict on live v68 (A07 look/FPS/thermal, seamless doors, beach, Beacon Wire, pub, God Save phone music)",
+    "Land fix/qa-ci-harness + QA CI rerun on live v100 (Nox/integrator); Wave 2 CP28 Big Boss #1 is next build work",
+    "Nox review v72 PhoneHUD; hosting requires Neil approval",
+    "Optional phone run on live v68 (look/FPS/thermal, seamless doors, beach, Beacon Wire, pub, God Save phone music) - not a gate",
     "Pass CLAUDE_N1_N6_REVIEW.md to Claude; map/beach/cast/geometry/save/audit fixes",
     "Progression cap/branches/charm + release A/B/C Neil decisions",
     "Potato morphAttributes fix",
@@ -107,13 +107,13 @@
   "v29": {
     "commit": "e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a",
     "hosted": true,
-    "phoneVerdict": "pending",
+    "phoneVerdict": "removed 2027-01-02 per Neil (headless QA pass sufficient)",
     "test": "12 PASS/0 FAIL/0 errors",
     "theme": "Graphics Finish + Union Jack title + Codex 1066"
   },
   "v30": {
     "hosted": false,
-    "phoneVerdict": "pending",
+    "phoneVerdict": "removed 2027-01-02 per Neil (headless QA pass sufficient)",
     "sizeBytes": 2160395,
     "test": "20 PASS/0 FAIL/0 errors",
     "theme": "Seamless Doors standard + Zone 1 beach MIXED_TIDAL/tide board/Shingle Line"
@@ -130,14 +130,14 @@
   },
   "v33_v39": {
     "hosted": false,
-    "phoneVerdict": "pending",
+    "phoneVerdict": "removed 2027-01-02 per Neil (headless QA pass sufficient)",
     "review": "CLAUDE_C3_C9_REVISION_REVIEW.md",
     "test": "test-v33..v39 each 11 PASS / 0 FAIL / 0 errors (740x360, 915x412, 360x740; headless SwiftShader)",
     "theme": "Claude C3-C9 sequential data/design proof grafts, one version per chunk, Packs panel registry"
   },
   "v40_v45": {
     "hosted": false,
-    "phoneVerdict": "pending",
+    "phoneVerdict": "removed 2027-01-02 per Neil (headless QA pass sufficient)",
     "review": "CLAUDE_N1_N6_REVIEW.md",
     "test": "test-v40..v45 each 11 PASS/0 FAIL/0 errors; final v45 retested after gate-text additions",
     "theme": "Claude N1-N6 sequential DOM/data proof grafts, Neil approvals applied"
@@ -189,7 +189,7 @@
     "branch": "copilot/j16-v71-phone-graft",
     "hosted": false,
     "name": "BeaconPhoneHUD",
-    "phoneVerdict": "pending; Neil's reported A07 pass did not identify the tested build",
+    "phoneVerdict": "removed 2027-01-02 per Neil (headless QA pass sufficient)",
     "review": "superseded by v72; v71 source has an inherited malformed HTML boundary, repaired only in previous test fixtures",
     "tests": "17 phone HUD PASS / 0 FAIL; 33 HUD/caption/Silence PASS / 0 FAIL",
     "theme": "Beacon Phone shortcuts including Shop/Resistance; Build app exposes existing build panel; floating Build and Resistance controls hidden; HUD-lite reference and J2 caption fix"
@@ -200,7 +200,7 @@
     "branch": "copilot/j16-v71-phone-graft",
     "hosted": false,
     "name": "PhoneHUD",
-    "phoneVerdict": "pending for v72",
+    "phoneVerdict": "removed 2027-01-02 per Neil (headless QA pass sufficient)",
     "review": "Nox pending, PR #6",
     "tests": "raw v72: 26 phone HUD PASS / 0 FAIL; 13 caption/Silence PASS / 0 FAIL"
   },
@@ -209,7 +209,7 @@
     "base": "v72 MoodStartup_Preview (untouched)",
     "job": "J1",
     "hosted": true,
-    "phoneVerdict": "pending for v73",
+    "phoneVerdict": "removed 2027-01-02 per Neil (headless QA pass sufficient)",
     "tests": "test-j1-bark-captions 18 PASS / 0 FAIL; test-j8-silence 11 PASS"
   }
 }

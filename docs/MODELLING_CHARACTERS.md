@@ -65,7 +65,7 @@ cap, coat and kit — the silhouette — not on nostrils.
 
 Scene contract these feed: ≤60 draw calls total, ≤150k visible tris,
 10 alive animated typical / 14 hard, 30fps floor minute-10 thermal on
-Samsung A07-class (Mali-G57). Character texture binds = **1** of the bible's
+low-end phone-class (Mali-G57). Character texture binds = **1** of the bible's
 8. No character normal map until the bible's bind ledger is amended
 (`CHARACTER_MODELS.md` §3.8) — AO + curvature bake into diffuse instead.
 

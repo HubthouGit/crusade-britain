@@ -1,6 +1,6 @@
 # Graphics lanes — Wave 1b (CB Graphics lead, 2026-12-30 15:30, Neil-requested split)
 Style: /workspace/cb-graphics/STYLE_DIRECTION.md (LOCKED by Neil; changes need Neil). Backlog: v66-baseline/BACKLOG.md.
-Base for all work: scratch copies of v67 (or World's v67-rebased liberation-fix copy where lighting/colour matters). Never edit v66/v67, no version minting, Silence code untouched, £0 CC0/CC BY credited, no likeness/IP. Phone (A07) is the gate; report to CB Graphics before anything goes to CB Developer.
+Base for all work: scratch copies of v67 (or World's v67-rebased liberation-fix copy where lighting/colour matters). Never edit v66/v67, no version minting, Silence code untouched, £0 CC0/CC BY credited, no likeness/IP. Report to CB Graphics before anything goes to CB Developer.
 
 | Lane | Owns (exclusive) | Does NOT own |
 |---|---|---|

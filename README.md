@@ -1,12 +1,18 @@
 # Crusade Britain — README for Neil and every AI in the pool
 
 Solo/co-op survival action RPG by **Neil** (boss, final word) /
-**Noob Tech Limited**. Live build: **v99 Park Scope Fix** —
+**Noob Tech Limited**. Live build: **v100 Ph Shadow Fix** —
 https://hubthougit.github.io/crusade-britain/ (repo
-`HubthouGit/crusade-britain`; Neil approved publishing 2027-01-02; GitHub
-Pages deployment succeeded at commit `1e8cc44`). Latest build on `main` is
-v99, derived from v98 without modifying it. Samsung A07 verdict for v99 is
-pending.
+`HubthouGit/crusade-britain`; Neil approved publishing 2027-01-02 after
+the J8/J9 fix batch landed). Latest build on `main` is v100, derived
+from v99 without modifying it: the `Gd()` hero-swing local `ph` renamed
+to `swPh` (render-loop `ph is not iterable` freeze fix), the CB75 merge
+pass gated to potato tier behind CB28Potato, the CB28 potato governor
+brought inside the 40-call/60k-tri budget at every tested location,
+the PP postfx chain stood down on potato, and figure distance-culling
+ownership reconciled (enemy roots owned by `a_()`; culling now runs
+per-frame). Headless QA green: J7 14/14, J8 (startup, potato-ledger,
+silence, optim-render) PASS, J9 PASS, live-smoke 8/8 — see STATE.md.
 Start any session at `docs/AGENTS.md`, then its read order: `docs/STATE.md →
 docs/RULES.md → docs/CANON.md → docs/ARCHITECTURE.md → docs/BUILD_LINEAGE.md → docs/TODO.md →
 docs/WORK_ALLOCATION.md + docs/allocation.json → docs/LICENCES.md → docs/CHANGELOG.md →
@@ -40,8 +46,8 @@ merges** into a new version. Quota grants no canon/hosting/
 publishing/spending/version-minting rights — Neil is boss, Nox
 integrates. Hard rules: £0, canon locked, silence fairness
 invariant (`docs/RULES.md`), never overwrite a build, licence-check
-downloads, headless = smoke test, Neil's Samsung A07 verdict gates
-feel/performance. No secrets in any AI chat.
+downloads, headless QA pass is sufficient test evidence.
+No secrets in any AI chat.
 
 Earlier allocation tables below are **history** (rev1–rev6).
 
@@ -87,7 +93,7 @@ save it, and send it back via Neil.
 
 Based on standard games-industry role definitions. In this project every role
 still obeys the hard rules below (£0, canon locked, Silence fairness, Neil has
-the final word, A07 phone verdict gates feel). Name the role you are acting as
+the final word. Name the role you are acting as
 in your commit/PR and in `docs/SESSION_LOG.md`.
 
 ### Gameplay designer
@@ -123,9 +129,9 @@ lines, quest text and UI copy.
 Designs menus, HUD, controls, accessibility and player flow, and tests them
 with real players: observes, finds friction, measures, then iterates.
 Covers layout, readability, touch-target size, onboarding, settings and
-feedback. Here: phone-first (Samsung A07) HUD, controls, settings,
+feedback. Here: phone-first (reference phone) HUD, controls, settings,
 accessibility (text size, reduced motion, 44px targets) and first-run
-onboarding. Headless checks are only smoke tests; Neil's phone verdict decides.
+onboarding. Headless QA pass is sufficient test evidence.
 
 ## Programming job roles — what each one does (for every AI in the pool)
 
@@ -201,8 +207,7 @@ nothing here may spend money or break the licence-check rule.
 
 ### Quality and support
 - **QA tester / playtester** – finds bugs, soft-locks, typos and balance
-  issues. Here: Neil's Samsung A07 verdict is the gate; headless tests are
-  smoke tests only.
+  issues. Here: headless QA pass is sufficient test evidence.
 - **Specialist QA** (compatibility, performance, certification, accessibility,
   automation / SDET) – tests specific hardware, frame rates, ratings and
   compliance, and automated builds. Here: `tests/*.mjs` headless checks,
@@ -238,5 +243,4 @@ nothing here may spend money or break the licence-check rule.
 
 Hard rules for everyone: £0 only, canon locked, silence fairness
 invariant (`docs/RULES.md`), never overwrite a build, licence-check before
-downloading anything, headless tests are smoke tests — Neil's Samsung
-A07 phone verdict is the gate for feel/performance.
+downloading anything, headless QA pass is sufficient test evidence.

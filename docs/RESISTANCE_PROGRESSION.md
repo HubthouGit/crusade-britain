@@ -185,16 +185,16 @@ Consequences are social, never statistical: doors close, a station goes quiet, D
 ## 9. Data and implementation sketch (£0)
 
 ```text
-area:  { id, liberation: grey|contested|freed, trust: 0..100, mood_band derived }
-npc:   { id, area, stage: hostile|wary|neutral|helper|lampkeeper,
+area: { id, liberation: grey|contested|freed, trust: 0..100, mood_band derived }
+npc: { id, area, stage: hostile|wary|neutral|helper|lampkeeper,
          reason_id, turn_quest_id, rota_job, signal_set }
-event: trust_delta(area, amount, source)  // authored sources only, capped
+event: trust_delta(area, amount, source) // authored sources only, capped
 ```
 
 - Save: versioned, validated, beside existing liberation/quest state; stage and trust persist per area; re-entering a freed area keeps its warmth, entering a new area starts cold with rumour applied once.
 - Talk Screen renders choices; quest/trust plumbing owns effects (per NPC_CUTSCENE architecture). Choice history stored for phone Codex recap.
 - Phone contacts group "Beacon Rota" lists met people by stage in plain words; signal availability mirrors current-area liberation, not max across areas.
-- QA gates: Zone 1 full ladder walk (Filed → On the rota) headless + Neil phone verdict; decline/respect-no paths never soft-lock; betrayal paths warned and recoverable; HUD-hidden screenshot of a thawing street reads as "these people are deciding about me" without UI.
+- QA gates: Zone 1 full ladder walk (Filed → On the rota) headless +; decline/respect-no paths never soft-lock; betrayal paths warned and recoverable; HUD-hidden screenshot of a thawing street reads as "these people are deciding about me" without UI.
 
 **Implementation order:** (1) data + Zone 1 trust values wired to existing three quests; (2) signals pass (chalk heights, curtain/door states, talk-prompt gating); (3) Dot sway three-beat as proof; (4) street-level favours; (5) phone contacts/rota board; (6) Hastings Old Town colder start as the Act I proof that the system travels.
 

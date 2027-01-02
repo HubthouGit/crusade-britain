@@ -1,7 +1,10 @@
-# PHONE_TEST_CHECKLIST.md — Neil's Samsung A07 test (Crusade Britain)
+# PHONE_TEST_CHECKLIST.md — optional phone test (Crusade Britain; not a gate)
 
 For Neil (boss). Written 2026-12-30, Lane A shortlist. £0, canon locked,
-nothing hosted by this doc.
+nothing hosted by this doc. Optional only: on 2027-01-02 Neil removed
+the Samsung phone-verdict clause — a headless QA pass is sufficient
+test evidence. Hosting still needs Neil's explicit okay for that
+exact build.
 
 **Which build:** latest local `slice/Crusade_Britain_v55_L4Audit.html`
 (2,518,053 bytes, L1–L8 grafted v48–v55). Live hosted build is still
@@ -24,7 +27,7 @@ worker cache).
 
 ## The 2-minute test (do this one every build)
 
-Copy the verdict block at the bottom, fill it in, send it back. That's it.
+Copy the feedback block at the bottom, fill it in, send it back. That's it.
 
 1. **Boot (0:00–0:30)** — Open the build. Title/class cards appear, no
    black screen, no freeze over ~5 s. Rotate to portrait: plain "rotate"
@@ -40,7 +43,7 @@ Copy the verdict block at the bottom, fill it in, send it back. That's it.
 5. **Phone + Wire + credits (1:40–2:00)** — Open Beacon Phone → **Beacon
    Wire**: feed opens, notices readable, close it. Then Phone →
    **Software Build**: credits scroll, text readable at arm's length.
-6. **Feel check** — Phone warm? Fan-less A07 will warm up; note
+6. **Feel check** — Phone warm? Fan-less phone will warm up; note
    *cool / warm / hot*. Any stutter when turning? Note where.
 
 **Pass =** all six done, no freeze/crash, movement feels playable.
@@ -108,7 +111,7 @@ Skip this whole section on v55 and earlier; it isn't in yet.
       plays where intended, stops/ducks when it should, volume/setting
       toggle works, doesn't blast over combat audio.
 
-### FPS & thermal soak (the A07 gate)
+### FPS & thermal soak (optional, not a gate)
 - [ ] 5-minute continuous play (street + beach + one interior): note
       smooth / occasional stutter / constant judder, and where worst.
 - [ ] 10-minute mark: phone *cool / warm / hot*; any brightness drop or
@@ -136,6 +139,5 @@ Best thing: ______________________
 Host this one? YES / NO / fix ______ first
 ```
 
-No verdict = not tested. Headless/team screenshots never override your
-A07 verdict, and nothing gets hosted without your explicit okay for that
-exact build.
+Nothing gets hosted without your explicit okay for that exact build.
+Headless QA pass is sufficient test evidence; this checklist is optional.

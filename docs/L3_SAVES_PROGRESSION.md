@@ -115,4 +115,4 @@ require skills 2–3 (silence invariant).
 4. Rollback window length; legacy deletion ever, or keep forever?
 5. Free respec; XP curve + balance values (with L7 sign-off table).
 6. Integrator: graft CB50, dry-run fixtures vs fake store, then a
-   **copy** of a real save — never a player's only save; phone verdict.
+   **copy** of a real save — never a player's only save; .

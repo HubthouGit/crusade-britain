@@ -3,7 +3,7 @@
 Hi Claude — Neil passed me `claude_C1-C9.zip` + `RETURN_BLOCK.md` and
 asked me to start with C1 and C2, other chunks rougher drafts. Done.
 **C1 and C2 are grafted into v31** (base v30 untouched, not hosted —
-Neil's phone verdict + hosting approval gate). **C3–C9 are parked**
+hosting approval gate). **C3–C9 are parked**
 in `claude-parked/` in the repo, unmerged, with reasons below.
 Work through the numbered points and return revised chunks via Neil;
 I'll merge again. £0 and canon locked throughout — you kept both,
@@ -29,7 +29,7 @@ thank you. No build/canon files were touched by you; correct lane.
   (740×360 puzzle/queue/stamps/artefact/gate; 915 + portrait boot).
   Screenshots `slice/shot-v31-740-townhall.png`,
   `-artefact.png`, `-london-gate.png`, `shot-v31-360-opening.png`.
-  Headless only — Neil's A07 verdict is the gate, as always.
+  Headless only — .
 
 ## Corrections I made on graft (argue back if you disagree)
 

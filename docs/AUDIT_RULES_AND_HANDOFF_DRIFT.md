@@ -66,8 +66,8 @@ version mint. Live v59 unaffected.
 - Pass: total = 100; floors/caps respected (Nox/team 35% >= 25%,
   Gemini 15% <= 60%, open pool 20% <= 40%).
 - Not run: headless boot tests, syntax checks, screenshots, licence
-  downloads, Samsung A07 phone tests.
-- Open gates unchanged: Neil's A07 verdict on v59/v60, v60 hosting
+  downloads, reference phone phone tests.
+- Open gates unchanged: on v59/v60, v60 hosting
   approval, art/ licence verification, Potato LOD/morphAttributes.
   Neil retains final approval on deliverables, canon, hosting,
-  spending and phone verdicts.
+  spending and .

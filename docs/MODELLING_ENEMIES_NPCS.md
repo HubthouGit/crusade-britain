@@ -50,7 +50,7 @@ not got.
    Quaternius / KayKit CC0 for crowd fallback; Blender + Krita for
    re-dress, bevels and AO bake. Log source, licence and date per asset;
    re-check pack pages / Adobe FAQ before any paid release.
-7. **Phone budgets are law:** Samsung A07-class (Mali-G57), stable 30fps
+7. **Phone budgets are law:** low-end phone-class (Mali-G57), stable 30fps
    floor at minute 10 thermal, ≤60 draw calls and ≤150k visible tris in
    the worst frame, ≤8 bound textures, transparency <30%. §8–§9.
 

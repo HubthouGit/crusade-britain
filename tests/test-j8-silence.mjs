@@ -206,7 +206,25 @@ try {
   socket?.close();
   if (browser) {
     browser.kill("SIGTERM");
-    await Promise.race([new Promise((resolve) => browser.once("close", resolve)), delay(3000)]);
+    const closed = await Promise.race([
+      new Promise((resolve) => browser.once("close", () => resolve(true))),
+      delay(2500).then(() => false)
+    ]);
+    if (!closed) {
+      browser.kill("SIGKILL");
+      await Promise.race([
+        new Promise((resolve) => browser.once("close", resolve)),
+        delay(3000)
+      ]);
+    }
   }
-  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  // Chrome child processes can hold the profile briefly after exit;
+  // retry the removal instead of failing an otherwise-green run.
+  for (let attempt = 0; attempt < 12; attempt++) {
+    try { rmSync(profile, { recursive: true, force: true }); break; }
+    catch (error) {
+      if (attempt === 11) throw error;
+      await delay(250);
+    }
+  }
 }

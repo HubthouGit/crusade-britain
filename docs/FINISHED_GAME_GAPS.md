@@ -114,7 +114,7 @@ far tonight. Estimates are order-of-magnitude, not promises.
 
 ### 11. Performance / device QA
 - Done: budgets, dynamic resolution, headless gates, FPS counter.
-- Missing: Neil phone verdicts (v18–v21 all pending), low-end Android
+- Missing: (v18–v21 all pending), low-end Android
   matrix, thermal/10-min soak, memory/leak checks, browser matrix
   (Chrome/Samsung Internet/Safari iOS), crash/softlock fuzzing, save fuzz.
 - Effort: 2–4 sessions + Neil phone time ★ (only he can pass this gate).
@@ -162,7 +162,7 @@ far tonight. Estimates are order-of-magnitude, not promises.
 
 ## Priority order (sequential, Neil approves each)
 
-1. Host current build as installable app + Neil phone verdict (unblocks QA truth).
+1. Host current build as installable app + (unblocks QA truth).
 2. Audio v1 (music/SFX/ambience) — biggest feel-per-session gap.
 3. Act I completion zones/quests/boss + helper AI basics.
 4. Progression/loot/inventory + onboarding + settings/accessibility.
@@ -173,7 +173,7 @@ far tonight. Estimates are order-of-magnitude, not promises.
 9. Post-launch: co-op P2P, localisation, live-ops extras.
 
 ## Needs Neil (decisions/accounts only he can do)
-- Phone verdicts/FPS on hosted build; hosting approval per build.
+- /FPS on hosted build; hosting approval per build.
 - Free Adobe ID for Mixamo downloads (one short session).
 - Pricing/store route (itch.io PWYW vs free vs Play fee); X posting himself.
 - Co-op priority/size; 5th class; death rule; music style reference.

@@ -66,13 +66,13 @@ promenade section (§5) on top of that.
 
 ```
 [stucco terrace]
- 3.2  north pavement   (2.6 clear + 0.6 furniture strip at kerb)
+ 3.2 north pavement (2.6 clear + 0.6 furniture strip at kerb)
  0.15 kerb + 0.30 channel/gutter (inside the 2.2 bay, see §3)
- 2.2  parking bay      (parallel bays, gaps at crossings/driveways)
- 3.4  traffic lane westbound
- 3.4  traffic lane eastbound     carriageway running width 6.8
- 1.8  cycle lane       (south side, sea side — where riders want to be)
- 2.6  south pavement   (2.2 clear; lamps/shelters in furniture strip)
+ 2.2 parking bay (parallel bays, gaps at crossings/driveways)
+ 3.4 traffic lane westbound
+ 3.4 traffic lane eastbound carriageway running width 6.8
+ 1.8 cycle lane (south side, sea side — where riders want to be)
+ 2.6 south pavement (2.2 clear; lamps/shelters in furniture strip)
 [promenade §5 → Bottle Alley → beach → sea]
 ```
 
@@ -91,12 +91,12 @@ Total **15.1 m** building-to-building.
 
 ```
 [shops]
- 3.0  pavement  (2.4 clear — shopfront browsing + hero/NPC passing)
- 2.0  parking/loading bays (one side at a time, alternating blocks)
- 3.3  traffic lane
- 3.3  traffic lane              carriageway running width 6.6
- 1.5  cycle lane (advisory, dashed white line)
- 3.0  pavement  (2.4 clear)
+ 3.0 pavement (2.4 clear — shopfront browsing + hero/NPC passing)
+ 2.0 parking/loading bays (one side at a time, alternating blocks)
+ 3.3 traffic lane
+ 3.3 traffic lane carriageway running width 6.6
+ 1.5 cycle lane (advisory, dashed white line)
+ 3.0 pavement (2.4 clear)
 [shops]
 ```
 
@@ -115,11 +115,11 @@ terraced street" next to Type A's 16.6 m.
 ```
 Norman Road (12.0):
 [terrace/shops]
- 2.2  pavement (1.8 clear min; hedges/walls at back edge)
- 1.9  parking bay (intermittent — see gaps rule below)
- 3.8  running lane (single shared lane between parked rows)
- 1.9  parking bay (intermittent)
- 2.2  pavement (1.8 clear min)
+ 2.2 pavement (1.8 clear min; hedges/walls at back edge)
+ 1.9 parking bay (intermittent — see gaps rule below)
+ 3.8 running lane (single shared lane between parked rows)
+ 1.9 parking bay (intermittent)
+ 2.2 pavement (1.8 clear min)
 [terrace/shops]
 
 Kings Road (12.3): pavements 2.4 both sides, parking one side only
@@ -143,9 +143,9 @@ Total **7.2–8.4 m**. One narrow lane is good design *if* it is a choice,
 not the default: shortcut, ambush, stalls as cover.
 
 ```
- 1.8  pavement one side only (or shared-surface sett strip)
- 3.6  carriageway / shared lane
- 1.8–3.0  stall pitch zone (stalls 2.0 deep, 1.4 min clear behind)
+ 1.8 pavement one side only (or shared-surface sett strip)
+ 3.6 carriageway / shared lane
+ 1.8–3.0 stall pitch zone (stalls 2.0 deep, 1.4 min clear behind)
 ```
 
 - **No silence caster in Type D, ever** (existing rule in
@@ -298,10 +298,10 @@ square, longer than wide, terraces E/W/N, open to Grand Parade south.
 Total **8.0 m** from south pavement edge to sea railing:
 
 ```
- 1.0  furniture strip (shelters 3.6 × 1.5, lamps, bins, beach-hut backs where present)
- 3.5  walking promenade (large slabs 1.2 × 0.9, the social lane)
- 2.5  shared cycle/walking lane (surface tint change + symbols, no kerb — flush band)
- 1.0  railing strip (Victorian railings 1.1 m, lamps every 12 m, steps/ramps down)
+ 1.0 furniture strip (shelters 3.6 × 1.5, lamps, bins, beach-hut backs where present)
+ 3.5 walking promenade (large slabs 1.2 × 0.9, the social lane)
+ 2.5 shared cycle/walking lane (surface tint change + symbols, no kerb — flush band)
+ 1.0 railing strip (Victorian railings 1.1 m, lamps every 12 m, steps/ramps down)
 ```
 
 - Shelters face the sea, backs to the road, spaced ~30 m, never
@@ -460,10 +460,10 @@ street must not change its combat geometry when freed.
       not seafront, not suburb.
 - [ ] Perf test: streets ≤6 draw calls / ≤12k tris in worst view
       (junction + square + prom); total scene inside ≤60 calls /
-      ≤150k tris on A07-class settings; FPS counter in shot.
+      ≤150k tris on reference-phone-class settings; FPS counter in shot.
 - [ ] Grey/freed pair from same camera on one street: width identical,
       finish transformed, telegraphs readable in both.
-- [ ] Neil's phone verdict is the gate that counts; headless shots
+- [ ] Neil's that counts; headless shots
       are a smoke test only.
 
 ---

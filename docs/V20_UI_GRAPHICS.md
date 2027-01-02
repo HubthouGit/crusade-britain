@@ -36,7 +36,7 @@ repair first, who you station where.
   accent. Same barricade silhouette/cost everywhere; materials, signage and
   dressing change per place (§7). HUD-hidden screenshot must still name the town.
 - **Honest ceiling:** high-end mobile, cinematic stylised-real, 30fps floor on
-  A07-class. Build UI never costs the floor: DOM, transform/opacity only,
+  reference-phone-class. Build UI never costs the floor: DOM, transform/opacity only,
   no backdrop-filter, update-on-change text.
 - **Type/icons:** Georgia/Times serif display uppercase letterspaced, system
   sans body ≥600, tabular numbers. Min sizes at 360px height: body 12, HUD 11,

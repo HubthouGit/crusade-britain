@@ -1,6 +1,6 @@
 # Crusade Britain — County Strategy: Player-Chosen Route, Rising Difficulty, London Endgame
 
-For Neil (boss, final word). £0, phone browser, Three.js, Samsung A07
+For Neil (boss, final word). £0, phone browser, Three.js, reference phone
 reference. Canon locked, proposal only, no game files edited.
 Builds on COUNTY_ZONES.md (county = WoW-style chapter, one district
 alive, masked swaps), OPEN_WORLD_ROUTE.md, DUNGEON_INSTANCES.md

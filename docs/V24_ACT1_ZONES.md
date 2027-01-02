@@ -29,8 +29,8 @@ Real coast, west to east (sea south throughout):
 
 ```
 Pevensey ── Bexhill ── ST LEONARDS (Zone 1) ── Hastings Old Town ── Rye ── Dungeness
-(castle,     (Ken)       (Broken House)          (Dot)  │             (set-piece) (Jess, opt.)
- marsh)                                                  West Hill/Castle (Beacon, Mayor)
+(castle, (Ken) (Broken House) (Dot) │ (set-piece) (Jess, opt.)
+ marsh) West Hill/Castle (Beacon, Mayor)
                                                          Hastings districts (Sal/Priya)
                               Battle Abbey harvest depot — inland micro-zone, stretch only (§5)
 ```
@@ -329,7 +329,7 @@ match existing v19–v23 code where it already has names):
 ```js
 ZONE = {
   id: "hastings-old-town", act: 1, order: 2,
-  identity: {                       // PLACE_AUTHENTICITY gate, in data
+  identity: { // PLACE_AUTHENTICITY gate, in data
     brief: "net shops, Stade, twittens, cliff railway; sea south",
     heroLandmark: "net-shops", supporting: ["cliff-railway","stade-boats"],
     materials: "tarred-timber/weatherboard/flint", palette: "sussex-coast",
@@ -337,25 +337,25 @@ ZONE = {
     streets: [ /* name, polyline, width, surface — OSM facts, credited */ ],
     signage: { bilingual: false, genericShops: true }
   },
-  voice: {                          // LOCAL_VOICE_LANDMARKS §2, verbatim shape
+  voice: { // LOCAL_VOICE_LANDMARKS §2, verbatim shape
     region: "sussex-coast", addressTerms: ["love","mate"],
     lexicon: ["Stade","net shop","twitten","down the front"],
     liberationSound: "harbour-ropes-and-gulls"
   },
   chunks: [ /* 20–30m street chunks: instanced kit, merged statics */ ],
   buildings: [ { kit:"net-shop", pos, rot, tint, state:"boarded|lit|repaired" } ],
-  props:     [ { type:"boat|stall|crate|statue", pos, destructible:true, loot } ],
+  props: [ { type:"boat|stall|crate|statue", pos, destructible:true, loot } ],
   subAreas: [ { id:"stade", liberation:0, objective:"clear|light|rescue|boss",
                 greyDressing:[...], freedDressing:[...], onFreed:[events] } ],
-  spawns:   [ { enemy:"shambler|heckler|official|invader", pos, trigger,
-                telegraphSpace: 6.0 } ],   // silence casters: validated ≥6m
-  npcs:     [ { helperId:"dot-dover", homeSlot, dialogue:[ids], questHooks:[ids] } ],
-  quests:   [ { id:"q1-oar", giver, steps:[{type:"talk|fetch|clear|escort|light|return",
+  spawns: [ { enemy:"shambler|heckler|official|invader", pos, trigger,
+                telegraphSpace: 6.0 } ], // silence casters: validated ≥6m
+  npcs: [ { helperId:"dot-dover", homeSlot, dialogue:[ids], questHooks:[ids] } ],
+  quests: [ { id:"q1-oar", giver, steps:[{type:"talk|fetch|clear|escort|light|return",
                 targetId, zone}], rewards, unlocks } ],
-  boss:     { id:"mayor-hastings", arena, phases:[telegraphIds], seriousBeats:[...] },
-  gates:    [ { to:"west-hill", unlock:"quest:q1-oar", label:"West Hill" } ],
-  sandbox:  { barricadeSlots:[...], repairSlots:[...], stations:["fishing"] },
-  perf:     { drawCallBudget:60, triBudget:150000, atlas:"sussex-coast-1024" }
+  boss: { id:"mayor-hastings", arena, phases:[telegraphIds], seriousBeats:[...] },
+  gates: [ { to:"west-hill", unlock:"quest:q1-oar", label:"West Hill" } ],
+  sandbox: { barricadeSlots:[...], repairSlots:[...], stations:["fishing"] },
+  perf: { drawCallBudget:60, triBudget:150000, atlas:"sussex-coast-1024" }
 }
 ```
 
@@ -388,7 +388,7 @@ Rules the schema enforces (all inherited, none new):
 | Step | Build | Sessions | Gate to pass |
 |---|---|---|---|
 | v24a | Zone-table generalisation: extract Zone 1 into schema, gate transitions, sub-area liberation, save migration | 1–2 | Zone 1 plays identically from table; save/load/new-character tests green |
-| v24b | **Zone 2 Old Town & Stade** + Q1 Dot + Dot's Bell re-home | 1–2 | Screenshot test (net shops ≠ St Leonards), Dot recruited, phone verdict |
+| v24b | **Zone 2 Old Town & Stade** + Q1 Dot + Dot's Bell re-home | 1–2 | Screenshot test (net shops ≠ St Leonards), Dot recruited, |
 | v25 | Zone 3 West Hill/Castle + Q2 Beacon + castle enclave locked | 1–2 | Colour-flood moment lands; Binder arena fairness; prologue complete |
 | v26 | Zone 4 Districts (3 sub-areas) + Q3 Sal + Q4 Mayor boss + Priya | 2–3 | Mayor boss solo-clearable all classes; statue choice saved |
 | v27 | Zone 5 Bexhill + coast road + Ken + harpooner | 1–2 | Pavilion screenshot test; codex opens; lure taught |
@@ -403,7 +403,7 @@ generalisation — inside the 6–10 content estimate in
 separately (core Zones 2–6 ≈ 7–11). Each zone ships with: identity
 brief checked against `PLACE_AUTHENTICITY.md` §4, voice sample page
 Neil can read, grey/freed screenshot pair, headless QA (zero errors,
-silence invariant, budgets), and Neil's phone verdict before the next
+silence invariant, budgets), and before the next
 zone starts. Idle agents help the busy layer; one owner per layer
 (layout tables / graphics kit / lore data / QA) per architecture doc.
 

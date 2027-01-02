@@ -818,14 +818,14 @@ Custom lightweight system, data-driven:
 ```text
 PhysicsWorld
   fixedStep(dt)
-  characters[]      capsule controllers
-  dynamics[]        crates/bins/cones/debris
-  projectiles[]     swept spheres
-  vehicles[]        kinematic swept OBBs
-  ragdolls[]        PBD-lite, capped
-  clothStrips[]     cosmetic Verlet, capped
+  characters[] capsule controllers
+  dynamics[] crates/bins/cones/debris
+  projectiles[] swept spheres
+  vehicles[] kinematic swept OBBs
+  ragdolls[] PBD-lite, capped
+  clothStrips[] cosmetic Verlet, capped
   staticColliders[] boxes/capsules/ramps, spatial hash
-  surfaces[]        friction/depth/wetness sampling
+  surfaces[] friction/depth/wetness sampling
 ```
 
 - Broadphase: uniform spatial hash, 4 m cells, rebuilt/updated incrementally.
@@ -847,8 +847,8 @@ construction or if custom collision profiling fails.
 
 ### 16.3 Budgets
 
-Target device class remains Neil's Samsung A07 / Mali-G57 class phone, with the
-existing 30 fps floor and 60 fps stretch. Neil's v20 phone verdict of roughly
+Target device class remains Neil's reference phone / Mali-G57 class phone, with the
+existing 30 fps floor and 60 fps stretch. Neil's v20 of roughly
 90–100 fps gives headroom, but headroom is for graphics/content, not waste.
 
 | System | Budget |
@@ -1002,7 +1002,7 @@ budget respected with 3 bodies on High.
 **Gate:** vehicle cannot push hero through wall; wet braking distance matches
 formula; wading speed factors measured; no drowning soft-lock.
 
-### Phase 9 — Phone verdict and tuning
+### Phase 9 — and tuning
 
 - Neil phone check: walk/run/stop/turn on Norman Road, wet Grand Parade,
   shingle beach, Dot follow, combat knockback, silence dodge, coat motion.
@@ -1093,7 +1093,7 @@ Internal authorities:
 - `WORLD_SCALE.md` — true-metre bodies, vehicles, doors, collision radius.
 - `V18_MECHANICS_SPEC.md` — silence, telegraphs, effective hero speed, fairness.
 - `V24_MOTION_ANIMATION_PREP.md` — stride/speed matching, foot skate, coat rules.
-- `PERF_CHECKLIST.md` — A07 frame-time and draw-call/triangle budgets.
+- `PERF_CHECKLIST.md` — reference phone frame-time and draw-call/triangle budgets.
 - `AI_IN_GAME_RESEARCH.md` — cheap readable systems over simulation theatre.
 
 External grounding used for ranges, not copied design:

@@ -1,7 +1,7 @@
 # Liberation feel proposal — graphics backlog #6
 
 **Decisions for Neil — recommended answer in bold:**
-1. Approve this VFX package? **Yes, subject to a Galaxy A07 performance test.**
+1. Approve this VFX package? **Yes, subject to a Galaxy reference phone performance test.**
 2. Beacon flame: **blue-grey pilot flame to muted sunset gold**, following bible §6.
 3. Lamp halos: **use Lighting's provisional areaLight interface**; dim cool halos become brighter warm cream.
 4. Liberation wave: **5 seconds, reusing the existing v21 ring, centred on the freed area and stopping at its boundary.**
@@ -44,7 +44,7 @@ The bible conflicts here: §1.1 describes an always-warm beacon, whereas §6 des
 
 Interpolate between adjacent stops in display RGB before converting to linear rendering values. The flame becomes slightly brighter as well as warmer. Both beacons belong to Norman Road. Partial liberation uses that area's actual amount; during a full liberation, the visual ramp runs for five seconds. The flame grows from 60% to full height, with very small flicker. The hybrid flame receives a separate material so the hero is not recoloured. In the shared core mesh, only the original beacon flame is changed.
 
-**Phone cost:** zero extra draw calls. Two flames and a 101-entry colour table generated once. The separate hybrid material adds a shader variant. Expected A07 impact is negligible. **Low:** same colours and height, no flicker. **Reduced motion:** steady flame, no flicker or bobbing; colour fades over four seconds.
+**Phone cost:** zero extra draw calls. Two flames and a 101-entry colour table generated once. The separate hybrid material adds a shader variant. Expected reference phone impact is negligible. **Low:** same colours and height, no flicker. **Reduced motion:** steady flame, no flicker or bobbing; colour fades over four seconds.
 
 **Recommended default:** this five-stop ramp. Alternative if Neil prefers bible §1.1: retain a warm beacon and show liberation through height and brightness only.
 
@@ -114,7 +114,7 @@ Because the feed is per area, all halos in one area change together. A lamp-by-l
 
 **Look and size:** soften the edges of existing halos and enlarge their extent modestly, by 1.65× horizontally and 1.55× vertically. Base sprite opacity is 0.20 for the merged v21 mesh and 0.55 for core points, before multiplying by `lampI` and the soft edge mask. Ground streaks are dimmer. These remain painted-looking glows and wet-ground reflections; no new lights or real reflections.
 
-**Phone cost:** zero extra draw calls. Capped at the existing 24 core lamps and 22 v21 glow positions. Five area records are copied into fixed uniform arrays. Enlarged glows add transparent fill on the A07. Halo geometry also receives extra vertex attributes: 32 bytes per vertex, a one-time loading and memory cost. The halo mesh currently disables frustum culling, which should be replaced with corrected bounds if integrated. **Low:** no enlarged mist and 25% lower halo alpha. **Reduced motion:** static sprite and a gentle fade supplied by Lighting.
+**Phone cost:** zero extra draw calls. Capped at the existing 24 core lamps and 22 v21 glow positions. Five area records are copied into fixed uniform arrays. Enlarged glows add transparent fill on the reference phone. Halo geometry also receives extra vertex attributes: 32 bytes per vertex, a one-time loading and memory cost. The halo mesh currently disables frustum culling, which should be replaced with corrected bounds if integrated. **Low:** no enlarged mist and 25% lower halo alpha. **Reduced motion:** static sprite and a gentle fade supplied by Lighting.
 
 ## 4. Rain and mist
 
@@ -124,7 +124,7 @@ Because the feed is per area, all halos in one area change together. A lamp-by-l
 
 **Mist:** enlarge the existing lamp ground pools on Medium, by 2.6× horizontally, and fade their edges to suggest low mist. Mist is cool blue-grey before liberation and faintly takes the lamp tint afterwards, using `lampWarm`. Lighting retains control of scene-wide fog.
 
-**Phone cost:** recolour existing geometry only; zero extra draw calls or raindrops. Rain highlights use up to eight sources, two beacons and six nearby lamps, calculated per vertex. The enlarged ground mist is the first effect to drop if the A07 struggles. **Low:** check only three sources, keep the existing reduced rain count, and disable enlarged mist. **Reduced motion:** mist is static. The prototype adds no rain movement; core rain movement is unchanged. A future reduced-motion option could use slower, sparser drizzle.
+**Phone cost:** recolour existing geometry only; zero extra draw calls or raindrops. Rain highlights use up to eight sources, two beacons and six nearby lamps, calculated per vertex. The enlarged ground mist is the first effect to drop if the reference phone struggles. **Low:** check only three sources, keep the existing reduced rain count, and disable enlarged mist. **Reduced motion:** mist is static. The prototype adds no rain movement; core rain movement is unchanged. A future reduced-motion option could use slower, sparser drizzle.
 
 **Recommended default:** continuous rain with local warm highlights, and low lamp mist on Medium only.
 
@@ -132,7 +132,7 @@ Because the feed is per area, all halos in one area change together. A lamp-by-l
 
 Add an optional small burst of 12 muted-gold sparks at the Hybrid Signal Beacon when its area is liberated, using the same final gold as the flame. Sparks would rise about 1–1.5 m and fade within 1.5 seconds, inside the liberation area. No continuous spark stream and no new lights. This is not present in the existing prototype or screenshots.
 
-**Phone cost:** reuse the existing shared additive particle pool (bible §7), targeting zero extra draw calls if that pool is compatible; otherwise omit the effect. Hard cap of 12 sparks across the whole scene, with no per-frame allocations. **Low:** maximum 4 sparks. **Reduced motion:** no sparks. Estimated A07 impact is negligible within these caps.
+**Phone cost:** reuse the existing shared additive particle pool (bible §7), targeting zero extra draw calls if that pool is compatible; otherwise omit the effect. Hard cap of 12 sparks across the whole scene, with no per-frame allocations. **Low:** maximum 4 sparks. **Reduced motion:** no sparks. Estimated reference phone impact is negligible within these caps.
 
 ## 6. Colour floor — for Neil's decision
 
@@ -178,9 +178,9 @@ The saved baseline screenshots are the latest existing baseline captures. Record
 
 ## Overall phone budget
 
-The target is zero additional draw calls against the corresponding existing scene, preserving roughly 55 draw calls and the 60-call ceiling. The baseline itself recorded 69 draw calls during one wave capture, so the overall scene still needs a phone check. No new lights or textures are proposed. Shader variants and transparent fill remain costs on the A07's Mali-G57-class GPU. If performance drops, remove enlarged mist first, then sparks, then reduce rain highlights.
+The target is zero additional draw calls against the corresponding existing scene, preserving roughly 55 draw calls and the 60-call ceiling. The baseline itself recorded 69 draw calls during one wave capture, so the overall scene still needs a phone check. No new lights or textures are proposed. Shader variants and transparent fill remain costs on the reference phone's Mali-G57-class GPU. If performance drops, remove enlarged mist first, then sparks, then reduce rain highlights.
 
-These are desktop headless observations and estimates. The A07 must maintain at least 30 fps; no real-phone test has been done. If Neil restarts this work, check liberation during rain and combat on his Galaxy A07, including after ten minutes of play.
+These are desktop headless observations and estimates. The reference phone must maintain at least 30 fps; no real-phone test has been done. If Neil restarts this work, check liberation during rain and combat on his Galaxy reference phone, including after ten minutes of play.
 
 ## Appendix A — Handover notes for CB Graphics Lighting
 
@@ -199,6 +199,6 @@ These are previous findings only. Window emissive and lamp lights belong to CB G
 - Lamps: cool gas-lamp `#8fa9b8` to warm cream `#d8c09c`. Vehicle headlights were treated as neutral so they did not signal liberation early.
 - Reduced motion: a shared four-second crossfade. Low: no fine curtain variation.
 
-**Cost and integration notes:** per-vertex tagging of the core glass mesh added 16 bytes per vertex, about 0.4 MB, with no extra draw calls. The v66 inventory records 8,084 triangles for that mesh. Reusing the two existing point lights avoided new lights and shadows; additional real-time lights would be more expensive on the A07. Both lanes touch the shared `glassLit` shader: chain previous `onBeforeCompile` and `customProgramCacheKey` hooks, preserving World's fix, and leave the beacon-flame components to VFX. Use unique attribute and uniform names.
+**Cost and integration notes:** per-vertex tagging of the core glass mesh added 16 bytes per vertex, about 0.4 MB, with no extra draw calls. The v66 inventory records 8,084 triangles for that mesh. Reusing the two existing point lights avoided new lights and shadows; additional real-time lights would be more expensive on the reference phone. Both lanes touch the shared `glassLit` shader: chain previous `onBeforeCompile` and `customProgramCacheKey` hooks, preserving World's fix, and leave the beacon-flame components to VFX. Use unique attribute and uniform names.
 
 VFX exposes optional read-only timing through `window.CBLfPrototype.wave(areaId)`, returning the area centre, current front radius, time and limit. It is a scratch diagnostic, not part of the agreed halo interface. Lighting only needs to publish `areaLight[areaId] = { lampI, lampWarm, lampTint }` for VFX halos.

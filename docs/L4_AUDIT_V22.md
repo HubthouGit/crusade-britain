@@ -28,11 +28,11 @@ From `CLAUDE_N1_N6_REVIEW.md` point 9 / `CLAUDE_LARGE_JOB.md` L4:
 ## 2. How to run (coordinator, final v55)
 
 ```sh
-node slice/audit-v55.mjs              # current tree; exit 1 = failures
-node slice/audit-v55.mjs --json       # machine-readable report
-node slice/audit-v55.mjs --strict     # warnings also fail (release gate)
-node slice/audit-v55.mjs --parked     # + historical trees: clone proof
-node slice/audit-v55.mjs /path/to/repo  # explicit root
+node slice/audit-v55.mjs # current tree; exit 1 = failures
+node slice/audit-v55.mjs --json # machine-readable report
+node slice/audit-v55.mjs --strict # warnings also fail (release gate)
+node slice/audit-v55.mjs --parked # + historical trees: clone proof
+node slice/audit-v55.mjs /path/to/repo # explicit root
 ```
 
 Default scan set: lane overlays `slice/v*-overlay.js`; lane docs
@@ -154,4 +154,4 @@ historical, not a current result.
       finals clone failures = 0).
 - [ ] Exit code recorded (0 required for a green claim).
 - [ ] Neil gates untouched by audit green: canon sign-offs, pricing,
-      hosting, phone verdict remain his.
+      hosting, remain his.

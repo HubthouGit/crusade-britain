@@ -94,5 +94,5 @@ enrage/DPS checks, personal loot, wipe = checkpoint, no penalty.
 
 Integrator graft + 740×360/915×412/portrait checks (≥44px measured,
 captions visible, 1.5× text unclipped, reduced-motion ring honest),
-silence-tutorial playthrough, then Neil Samsung A07 verdict — headless
+silence-tutorial playthrough, then — headless
 is a smoke test only. Nothing hosted without Neil.

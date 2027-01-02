@@ -50,7 +50,7 @@ takedown. Licence is checked *before* download, format after.
 | Units | 1 unit = 1 metre, true scale (`WORLD_SCALE.md`: hero 1.76m, door 1.981m) | Neil's proportion rule; gameplay distances in metres |
 | Origin | Ground centre for props/buildings; pelvis-root for characters | Placement, collision and animation all assume it |
 | Materials | Metallic-roughness PBR, sRGB albedo, linear normal/ORM | One shader path, one grade (ACES teal/amber) |
-| Textures | Shared atlas cells (1024×512 contract, Phase B 1024²/2048²), WebP; KTX2 only if GPU memory forces it | Draw-call ledger ≤60 / ≤150k tris on A07 |
+| Textures | Shared atlas cells (1024×512 contract, Phase B 1024²/2048²), WebP; KTX2 only if GPU memory forces it | Draw-call ledger ≤60 / ≤150k tris on reference phone |
 | Rig | Our 22-bone skeleton, fixed bone names, ≤60 bones hard cap | Every clip retargets once, plays on every body |
 | Animation | Baked clips at 30fps in our library format; procedural clips stay timing authority for silence/defib/bell | Fairness timings never depend on downloaded data |
 | Code | ES modules bundled/inlined into single HTML; no runtime CDN loads | Single-file PWA, offline, £0 hosting |
@@ -106,7 +106,7 @@ like one street.
 
 ### 4.4 Performance shape
 A photoscanned prop is 50k–500k tris with 4K textures and its own draw
-call. Twenty of those kill the A07 budget (≤60 calls / ≤150k tris).
+call. Twenty of those kill the reference phone budget (≤60 calls / ≤150k tris).
 **Fix:** decimate to category budget (hero ≤12k, NPC ≤6k, prop ≤2k),
 merge static props into chunk meshes, instance repeats (lamps, bins,
 terraces), LOD by distance, atlas textures. glTF-Transform does
@@ -186,29 +186,28 @@ where the output came from.** Rules:
 
 ```
 DOWNLOAD / GENERATE
-  → 1. Licence gate      CC0/CC-BY/MIT/OFL? logged? terms saved?  else STOP
-  → 2. Quarantine        source kept outside build tree, never shipped raw
-  → 3. Blender intake    import FBX/OBJ/Blend/glTF; apply transforms;
+  → 1. Licence gate CC0/CC-BY/MIT/OFL? logged? terms saved? else STOP
+  → 2. Quarantine source kept outside build tree, never shipped raw
+  → 3. Blender intake import FBX/OBJ/Blend/glTF; apply transforms;
                          Y-up, metres, ground-centre origin
-  → 4. Geometry pass     decimate to budget, fix normals/manifold,
+  → 4. Geometry pass decimate to budget, fix normals/manifold,
                          UV to atlas cells, collision proxy, LODs
-  → 5. Rig pass          skin/retarget to 22-bone house rig, bone map,
+  → 5. Rig pass skin/retarget to 22-bone house rig, bone map,
                          pelvis-Y + foot-contact check (characters/clips)
-  → 6. Material pass     metallic-roughness, albedo neutralise, ORM pack,
+  → 6. Material pass metallic-roughness, albedo neutralise, ORM pack,
                          atlas cell assignment, grey/freed dressing
-  → 7. glTF-Transform    prune, dedupe, weld, quantize, texture resize/
+  → 7. glTF-Transform prune, dedupe, weld, quantize, texture resize/
                          WebP, validate (glTF Validator, zero errors)
-  → 8. Budget gate       draw calls / tris / KB against A07 ledger
-  → 9. Screenshot gate   same camera, grey + freed, vs current build;
-                         Neil phone verdict for anything visible
-  → 10. Ship             GLB-derived data inlined; credit in CREDITS;
+  → 8. Budget gate draw calls / tris / KB against reference phone ledger
+  → 9. Screenshot gate same camera, grey + freed, vs current build;
+                          for anything visible
+  → 10. Ship GLB-derived data inlined; credit in CREDITS;
                          source + licence archived in workspace
 ```
 
 Tools are all £0 and autonomous: Blender (GPL tool, output ours),
 glTF-Transform + glTF Validator (MIT), esbuild, our retarget script.
-No step needs an account, a subscription, or Neil — except the phone
-verdict at step 9, which is his by design.
+No step needs an account, a subscription, or Neil — except the at step 9, which is his by design.
 
 ## 8. Conflict matrix (quick reference)
 
@@ -217,7 +216,7 @@ verdict at step 9, which is his by design.
 | CC0 texture + our procedural atlas | None | Same cell contract, A/B gated (Phase A) |
 | Mesh2Motion clip + 100STYLE clip | Bone names, pelvis height | Retarget both to house rig — done v25 |
 | FBX character + Three.js | Format, scale, materials | Blender → GLB; never ship FBX |
-| Downloaded prop + A07 budget | Tris, draw calls, texture size | Decimate, merge/instance, atlas |
+| Downloaded prop + reference phone budget | Tris, draw calls, texture size | Decimate, merge/instance, atlas |
 | Two JS libraries, different versions | Global clobber, duplicate engine | Pin one engine; overlays on hooks; spike-or-reject |
 | GPL tool + commercial game | None | Tool output is ours (Blender) |
 | GPL code + shipped file | Licences the game | Build-time only, never inlined |
@@ -232,14 +231,14 @@ verdict at step 9, which is his by design.
 2. **House format:** GLB-derived, Y-up, metres, ground origin,
    metallic-roughness, atlas textures.
 3. **True-metre** against `WORLD_SCALE.md` anchors, automated bbox check.
-4. **Budget:** draw-call/tris/KB ledger inside A07 limits.
+4. **Budget:** draw-call/tris/KB ledger inside reference phone limits.
 5. **Rig/clip:** house 22 bones, foot contact, loop seams, silence
    timing untouched.
 6. **Validator:** glTF Validator zero errors; headless regression zero
    page errors.
 7. **Look:** A/B screenshot grey + freed; recognisable-from-another-
    game = background-only or rebuilt.
-8. **Neil phone verdict** for anything player-visible.
+8. **** for anything player-visible.
 
 ## 10. Bottom line for Neil
 

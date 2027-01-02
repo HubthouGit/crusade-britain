@@ -235,7 +235,7 @@ Signals, in priority order:
 | Embedded payload (all characters+clips) | ≤3 MB | ~167 KB hero-only |
 | Animation data | ≤2 MB | ~5 KB base64 |
 | Character GPU memory | ≤8 MB | ~0.25 MB (pos/normal/colour/uv/index) |
-| CPU skin + upload | ≤1.2 ms/frame avg on A07-class | measure; degrade §7 |
+| CPU skin + upload | ≤1.2 ms/frame avg on reference-phone-class | measure; degrade §7 |
 | Scene calls / tris | ≤60 / ≤150k | hero calls drop ~6→1 vs v21 kit |
 
 Update-rate policy: skin every frame while moving/attacking; 30 Hz

@@ -291,9 +291,8 @@ or a verification, not done by this lane):
 - [ ] **Fairness gates green:** Silence regression, any-8 proof
       (`CB54.validate()`), audit v2.2 (`slice/audit-v55.mjs`) run
       over the final packs with failures fixed or explicitly gated.
-- [ ] **Phone gate:** Neil's Samsung A07 verdict on the release
-      candidate (boot, landscape, touch, FPS/thermal) — headless
-      results are smoke tests only.
+- [ ] **Phone gate:** on the release
+      candidate (boot, landscape, touch, FPS/thermal) — Headless QA pass is sufficient test evidence.
 - [ ] **Player-facing honesty:** co-op help text (§5) shown before
       join-by-code; no account/password collection; save behaviour
       (including NG+ writing beside, never over, a finished save)
@@ -308,4 +307,4 @@ or a verification, not done by this lane):
 3. Co-op implementation and bound tuning on measured clear times.
 4. Pricing, donation/store, and hosting of any new build — Neil.
 5. Coordinator graft of CB54 into a versioned build (base untouched)
-   and phone verdict — not done here, by design.
+   and — not done here, by design.

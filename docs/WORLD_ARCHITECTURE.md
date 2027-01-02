@@ -1,6 +1,6 @@
 # Crusade Britain — World Architecture
 
-For Neil (boss, final word). £0, phone browser, Three.js, Samsung A07-class
+For Neil (boss, final word). £0, phone browser, Three.js, low-end phone-class
 (Helio G99 / Mali-G57 MC2). Canon untouched, nothing published, no game files
 edited by this document — the v18 Three.js team owns the build. This answers
 Neil's questions: *how is the actual world built, is it sandbox, what's the
@@ -86,13 +86,13 @@ systems are code, content is tables.**
 
 ```
 ZONE DATA (JSON-like tables, one per area)
-  streets[]      polylines, width, surface, name signage
-  buildings[]    kit variant, position, rotation, tint, state (boarded/lit/repaired)
-  props[]        type, position, destructible?, loot?
-  spawns[]       enemy type, position, trigger, telegraph-space check
-  npcs[]         helper id, home slot, dialogue/quest hooks
-  gates[]        exit to zone id, unlock condition
-  liberation     objective, grey palette, colour palette, on-freed events
+  streets[] polylines, width, surface, name signage
+  buildings[] kit variant, position, rotation, tint, state (boarded/lit/repaired)
+  props[] type, position, destructible?, loot?
+  spawns[] enemy type, position, trigger, telegraph-space check
+  npcs[] helper id, home slot, dialogue/quest hooks
+  gates[] exit to zone id, unlock condition
+  liberation objective, grey palette, colour palette, on-freed events
         │
         ▼
 ENGINE SYSTEMS (written once, used by every zone)
@@ -231,7 +231,7 @@ GREY (occupied) → CONTESTED (objective active) → FREED (colour returns)
 
 ### 2.10 Performance budgets (non-negotiable, PERF_CHECKLIST)
 
-Stable 30fps floor / 60 stretch on A07; ≤60 draw calls; ≤150k visible tris;
+Stable 30fps floor / 60 stretch on reference phone; ≤60 draw calls; ≤150k visible tris;
 1 directional + ≤2 point lights, rest faked emissive/decals; ≤8 bound
 textures ≤1024², one atlas; transparency <30% screen; pixel ratio
 min(DPR,1.25) with dynamic resolution 1.25→0.7 hysteresis; baked/blob
@@ -254,7 +254,7 @@ readability.**
 | Helpers / lore | Helper entities + quest step tables by id | Canon untouched; story files win on names; Neil rules open decisions |
 | Street layout | Zone tables from STREET_LAYOUT loop, gates east/north/west | Junction order + compass true; OSM attribution, no Google imagery |
 | Save / progression | Versioned state incl. per-zone liberation | New = new; validated import; artefacts earned, not granted |
-| Performance | Chunk culling + instancing + dynamic resolution | Budgets above; headless = smoke test, Neil's phone = verdict |
+| Performance | Chunk culling + instancing + dynamic resolution | Budgets above; Headless QA pass is sufficient test evidence, Neil's phone = verdict |
 
 No agent needs to edit another agent's layer: graphics owns kit/grade,
 mechanics owns combat rules, class design owns tables, lore owns quest/
@@ -277,7 +277,7 @@ later phases assume earlier ones locked.
 - [ ] STREET_LAYOUT loop as zone data; instanced terrace kit, atlas, signs
 - [ ] Grade/colour script, wet street, rain/fog in budget, FPS counter
 - [ ] Hero silhouette (cap/coat sway, Style 2 proportions), shambler/heckler/official
-- [ ] Budgets met headless; Neil phone verdict on fps/hero size/feel
+- [ ] Budgets met headless; on fps/hero size/feel
 
 **Phase 2 — Liberation grey→colour (graphics + mechanics + lore)**
 - [ ] Zone 1 starts grey/decaying; clear objective → colour-return transition

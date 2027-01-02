@@ -1,6 +1,6 @@
 # TODO.md — prioritised next work (pick one, check its gate)
 
-Last updated: 2027-01-02. Latest local and live build v99 Park Scope Fix; Pages deployment succeeded; Samsung A07 verdict pending. 5-agent build delivery COMPLETE (Save/Perf/A11y/Audio/Content). Order = head-developer recommendation; **Neil
+Last updated: 2027-01-02. Latest local and live build v99 Park Scope Fix; Pages deployment succeeded. 5-agent build delivery COMPLETE (Save/Perf/A11y/Audio/Content). Order = head-developer recommendation; **Neil
 re-sequences at will.** Sizes are rough sessions. Every item: £0, silence
 regression, screenshots, SESSION_LOG/CHANGELOG/STATE updates (AGENTS.md).
 
@@ -17,13 +17,24 @@ stays open. Older sections are kept where they still describe unfinished work.
       Chrome: 17 phone checks and 33 HUD/caption/Silence checks pass; v70 is
       unchanged. Screenshot: `docs/team/qa/shots/hud-phone-shortcuts-v71-740x360.png`.
 - [ ] **J16 review gate:** Nox review of the corrected v72 candidate in PR #6
-      and Neil's Samsung A07 verdict for v72 remain pending; earlier A07 pass
-      did not identify the tested build.
+      remains pending (historical note; no phone-verdict gate applies).
 - [x] **J7 DONE (v76 EnemyFreeze, not hosted):** prevent enemy timer reactivation during
       Talk, boss introductions and Silence telegraphs; add regression tests.
 - [x] **v99 J7 park scope fix:** move `park()` to the scope shared with
       `sync()`; `test-j7-freeze.mjs` passes 14/14. v98 remains untouched;
-      v99 is live; A07 verdict pending.
+      v99 is live.
+- [x] **v100 Ph Shadow Fix + J8/J9 fix batch (HOSTED, Neil approved
+      2027-01-02):** `ph`->`swPh` freeze fix, then every remaining named
+      failure fixed in the same build before hosting (CB75 potato gate /
+      CB28 deferral, CB28 in-budget governor, PP postfx potato bypass,
+      culling ownership + per-frame culling; details in SESSION_LOG).
+      Evidence: J7 14/14, J8-startup/potato-ledger/silence/optim-render
+      PASS, J9 PASS, live-smoke 8/8 on hosted `index.html`. v99 untouched
+      in `game/`. Next: land `fix/qa-ci-harness` + QA CI rerun on v100
+      (Nox/integrator), then Wave 2 CP28.
+- [x] **Samsung phone-verdict clause removed (Neil, 2027-01-02):**
+      headless QA pass is sufficient test evidence everywhere; hosting
+      still needs Neil's explicit per-build approval. See RULES.md.
 - [X] **Standing gate before every upload:** update README, STATE.md,
       state.json, CHANGELOG.md, TODO.md and the handoff for Nox, in plain
       language. **DONE 2026-12-31** for 5-agent build delivery — STATE.md,
@@ -31,7 +42,7 @@ stays open. Older sections are kept where they still describe unfinished work.
       `docs/HANDOFF_v67_FOR_NOX.md`.
 - [ ] Nox: review v67 HUDTidy (**BUILT**), which CB Tester passed with risks.
 - [x] **AWAITING NEIL — RESOLVED:** Neil approved v76 hosting. v76 is now
-      HOSTED LIVE (commit 800f8e1) with all 5-agent work. A07 verdict:
+      HOSTED LIVE (commit 800f8e1) with all 5-agent work. :
       AFFIRMED. Phone test completed.
 - [ ] Nox: review the 12 conflicts around PR #1 before adding it.
 - [ ] **AWAITING NEIL:** go-ahead to build v68. Nox can then receive the patches.
@@ -57,8 +68,8 @@ stays open. Older sections are kept where they still describe unfinished work.
 
 ## Blocked on Neil (ask, don't assume)
 
-- [ ] **Check:** the public site is now v59. Phone verdict on live v29 (A07 look/FPS/thermal; shop/door feel) — gates next hosting.
-- [ ] **AWAITING NEIL:** current version is v67. Phone verdict on v30 Seamless Doors (door swing/walk in-out feel,
+- [ ] **Check:** stale note — the public site is now v99 (see STATE.md), not v59/v29.
+- [ ] **AWAITING NEIL:** current version is v67 (stale note; latest is v99 — see STATE.md). v30 Seamless Doors (door swing/walk in-out feel,
       beach/tide/Shingle Line) + hosting decision — v30 built, not hosted.
       Every future enterable building registers in CB30Doors per
       SEAMLESS_DOORS.md; no bottom door prompts ever.
@@ -68,7 +79,7 @@ stays open. Older sections are kept where they still describe unfinished work.
       (8 counties recommended), fast-travel rules, forecast style.
 - [ ] **AWAITING NEIL:** Zone 1 Dot retirement vs Hastings canon rescue; Dot house vs station.
 - [ ] **AWAITING NEIL:** Optional 5th class The Postie; co-op priority; pricing/store route.
-- [ ] **Check:**  Reference videos Neil planned to send as graphics spec (not received). Neil locked the graphics style with two reference images on 30 December 2026; those two images were not found on the team's computer.
+- [ ] **Check:** Reference videos Neil planned to send as graphics spec (not received). Neil locked the graphics style with two reference images on 30 December 2026; those two images were not found on the team's computer.
 - [ ] **AWAITING NEIL:** KayKit manual £0 download click-through (licence check on arrival).
 
 ## Earlier Claude chunks C1–C9 — do not repeat these deliveries
@@ -126,7 +137,7 @@ ChatGPT/Gemini/Grok/Others: inactive unless Neil rebalances.
       fallback ladder; walk-speed match (library 0.88 vs hero 1.36 m/s).
       (V25_SKINNED_HERO.md)
 - [ ] **Check:** first 3D Hastings Old Town area **BUILT** in v29; full district is not. **Hastings Old Town district**: net shops, Stade, twittens, Dot canon
-      rescue, Dot's Bell re-homed; staged, phone gate per stage.
+      rescue, Dot's Bell re-homed; staged, headless QA per stage.
       (V25_HASTINGS_OLD_TOWN.md)
 - [ ] **Check:** **BeaconOS shell + camera**: OS redraw, capture/Photos, Before/After
       + Witness photo quests, Evidence Board. (BEACON_OS.md)
@@ -150,8 +161,8 @@ ChatGPT/Gemini/Grok/Others: inactive unless Neil rebalances.
       (stat definition, duration, PEGI 16 alcohol floor, room price).
 - [ ] **Check:** some 3D interiors and furniture **BUILT** in v28–v29; the full sequence is not confirmed. **3D interiors swap**: corner shop → Broken House → Dot's home,
       trust doors. (INTERIORS.md)
-- [ ] **Driving + Mandate Attention proof**: Zone 1, 10-min A07 thermal
-      gate, thumb-control gate. (OPEN_WORLD_ROUTE.md)
+- [ ] **Driving + Mandate Attention proof**: Zone 1, 10-min thermal
+      soak, thumb-control gate. (OPEN_WORLD_ROUTE.md)
 - [ ] **Check:** v62 **BUILT** switching between St Leonards and Hastings districts; the whole county wrapper is not confirmed. **County wrapper**: Britain map, swap manager, Zone 1 ↔ Hastings
       swap proof. (COUNTY_ZONES.md, COUNTY_STRATEGY.md)
 
@@ -177,7 +188,7 @@ ChatGPT/Gemini/Grok/Others: inactive unless Neil rebalances.
 - [ ] Keep STATE.md/state.json/CHANGELOG.md/SESSION_LOG.md current.
 
 ## v62 follow-ups (2026-12-30)
-- [ ] **AWAITING NEIL:** now applies to the current v67. Neil A07 verdict on v62 DistrictManager (swap feel, HUD chip,
+- [ ] **AWAITING NEIL:** now applies to the current v67. on v62 DistrictManager (swap feel, HUD chip,
       panel clutter) + hosting decision — built, not hosted, live v59.
 - [ ] Full-pocket Hastings geometry buckets (<=50k tris target) then
       authored west-gate landing + registerDoors confirmFullPocket.

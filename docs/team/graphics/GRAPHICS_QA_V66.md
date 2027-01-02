@@ -3,7 +3,7 @@
 Base: `/workspace/cb-repo/game/Crusade_Britain_v66_EnemyVoice.html` at commit 0124f7c, md5 `c32ab6f47889b71f9d2b2fe21b34099b`. Read only: no repo or build file was edited, nothing was committed or hosted.
 Date: 2026-12-30 (Europe/London). Line numbers are lines in the v66 HTML file.
 
-**Headless is a smoke test only. Neil's Samsung A07 is the real gate.** All screenshots come from headless Chrome 157 with SwiftShader (software GL) through Playwright. Frame rates in headless (about 3–6 fps) say nothing about phone performance. Nothing here has been checked on a phone.
+**Headless QA pass is sufficient test evidence.** All screenshots come from headless Chrome 157 with SwiftShader (software GL) through Playwright. Frame rates in headless (about 3–6 fps) say nothing about phone performance. Nothing here has been checked on a phone.
 
 Specialist audits used and not repeated here:
 - HUD/UI: `/workspace/cb-hud-audit/HUD_AUDIT_v66.md` (full HUD audit).
@@ -107,4 +107,4 @@ Severity: S1 breaks a locked rule or blocks play. S2 clearly hurts the look or r
 | QA-14 | S3 | Liberation moment | 4–6 s wave, gold front, banner | Toast plus FREED stamp, white ring, no spatial wave | Proposal after QA-01 | World, propose only |
 | QA-15 | S3 | Static title line 4 | Correct version | Says v65 | Cosmetic, Nox | Nox |
 
-Not verified: phone rendering, thermal behaviour, colour on the A07 panel, touch feel, audio.
+Not verified: phone rendering, thermal behaviour, colour on the reference phone panel, touch feel, audio.

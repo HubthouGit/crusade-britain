@@ -22,7 +22,7 @@ budgets), `ASSET_PIPELINE.md` (£0 sources), `WORLD_ARCHITECTURE.md`
   promenade, sea and pier; Edinburgh sits on its rock; Welsh terraces
   climb a valley. Terrain *is* identity, not backdrop.
 - **£0, free software only** (Blender, Three.js/Godot, CC0 material),
-  **phone budgets** (Samsung A07-class: ≤60 draw calls, ≤150k visible
+  **phone budgets** (low-end phone-class: ≤60 draw calls, ≤150k visible
   tris, aim 80–120k), grey → colour liberation per area.
 - Honest labelling: no "AAA" claims until Neil's phone screenshots earn it.
 
@@ -124,33 +124,33 @@ the fastest way to look broken on a phone screenshot.
 
 ```
 ZoneTerrain {
-  base:        heightfield function h(x,z)  // profiles + blends + noise
-  splat:       material masks (shingle/grass/asphalt/rock/mud...) by
+  base: heightfield function h(x,z) // profiles + blends + noise
+  splat: material masks (shingle/grass/asphalt/rock/mud...) by
                height, slope, moisture + painted overrides
-  splines:     roads, paths, rivers, canals, coast, kerbs
+  splines: roads, paths, rivers, canals, coast, kerbs
                (each: centreline points, profile, carve/fill strength)
-  pads:        flattened rectangles/polygons for buildings, squares,
+  pads: flattened rectangles/polygons for buildings, squares,
                bandstand, locks (target height + ease distance)
-  features:    socketed hero meshes (rock, cliff, pier) with blend ring
-  scatter:     seeded rules per mask (stones, weeds, reeds, rubble)
-  water:       sea level / river level per reach, flow direction
+  features: socketed hero meshes (rock, cliff, pier) with blend ring
+  scatter: seeded rules per mask (stones, weeds, reeds, rubble)
+  water: sea level / river level per reach, flow direction
 }
 ```
 
 ### 4.1 Height composition, in order
 
 ```
-h(x,z) = base landform            // valley, hill, coastal slope: big
+h(x,z) = base landform // valley, hill, coastal slope: big
                                    // smooth shapes from profiles/noise
-       + feature carves/fills     // beach profile, river channel, canal
+       + feature carves/fills // beach profile, river channel, canal
                                    // cutting, garden banks (spline distance
                                    // fields, eased with smoothstep)
-       → pad flattening           // lerp toward pad height inside pad,
+       → pad flattening // lerp toward pad height inside pad,
                                    // eased over 2–5 m at the edge
-       → road/path grading        // lerp toward ribbon height near
+       → road/path grading // lerp toward ribbon height near
                                    // centrelines, so streets are smooth
                                    // even where terrain is not
-       + micro detail             // ±2–6 cm noise, OFF on roads/pads/
+       + micro detail // ±2–6 cm noise, OFF on roads/pads/
                                    // arena floors (telegraph readability)
 ```
 
@@ -310,7 +310,7 @@ near the seawall, steep seaward face, flatter runnel, then the swash
 slope into the sea. Profile points (height above sea level, across):
 
 ```
-seawall toe  +2.6m ── crest +3.1m (rounded, r≈2m) ── face falls
+seawall toe +2.6m ── crest +3.1m (rounded, r≈2m) ── face falls
   1:6 to +1.2m ── runnel dip +1.0m (shallow trough, damp dark) ──
   swash slope 1:10 to 0m ── continues under water to −2m at sea plane
 ```
@@ -749,7 +749,7 @@ No terrain ships on a claim. It ships on screenshots + numbers:
       local ground (shingle, setts, lawn, towpath) at lib 0/0.5/1.
 - [ ] **Budget ledger printed:** draw calls / tris / textures inside
       §15; chunk culling + LOD verified; fog = cull distance.
-- [ ] **Phone verdict:** Neil's device, walk + spin camera + combat;
+- [ ] **:** Neil's device, walk + spin camera + combat;
       FPS/frame-time counter on; headless screenshots are smoke only.
 - [ ] **Licence log:** CC0/OSM/own-work sources recorded, OSM
       attribution present, no Google imagery, no logos, £0 audit clean.

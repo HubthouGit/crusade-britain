@@ -1,7 +1,7 @@
 # Crusade Britain — Graphics Swarm VFX / Particles / Animation Juice
 
 **Helper 5 deliverable. £0 only. No game files edited.**
-Target: Neil's Samsung Galaxy A07 class (Mali-G57 MC2), Three.js, landscape,
+Target: Neil's Samsung Galaxy reference phone class (Mali-G57 MC2), Three.js, landscape,
 stable 30fps floor / 60 stretch. Budgets inherited from `PERF_CHECKLIST.md`:
 ≤60 draw calls total, ≤150k visible tris, 1 directional + ≤2 point lights,
 transparent overdraw < ~30% of screen, dynamic resolution 0.7–1.25×.
@@ -318,7 +318,7 @@ uniform, not a particle explosion:
 
 ## 9. Budgets & quality tiers
 
-| Item | Low (A07 default) | Medium | High |
+| Item | Low (reference phone) | Medium | High |
 |---|---|---|---|
 | Particle cap (both pools) | 1,024 | 1,536 | 2,048 |
 | Rain instances | 400 | 800 | 1,200 |

@@ -10,7 +10,7 @@ inside the budgets already locked by `GRAPHICS_BIBLE.md` (which wins on any
 conflict) and `GRAPHICS_SWARM_CHARACTERS.md`: one body + overlay kits, one
 Mixamo rig, hero 8–12k tris (aim 9k), NPC 4–6k, crowd 2–3k, ≤60 bones,
 1 material + one 1024² character atlas, 10 alive animated typical / 14 hard,
-stable 30fps floor on Samsung A07-class (Mali-G57), Style 2 readable
+stable 30fps floor on low-end phone-class (Mali-G57), Style 2 readable
 proportions under Style 1 gritty cinematic light.
 
 **The one-sentence rule:** no visible body part is a box, no visible edge
@@ -508,7 +508,7 @@ over:
 
 No character ships on a claim of "rounded". It ships on screenshots.
 Capture at **740×360** (primary) and **915×412**, on Neil's phone where
-possible; headless shots are smoke tests only (bible honesty gate).
+possible; Headless QA pass is sufficient test evidence .
 
 ### 9.1 Construction checklist (per character, before screenshots)
 

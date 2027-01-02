@@ -1,7 +1,7 @@
 # Crusade Britain — Graphics Swarm 6: UI / HUD / Menu Art Direction
 
 For Neil (boss, final word) and the graphics swarm. £0, phone browser,
-Three.js, Samsung A07-class, **740×360 landscape is the design canvas**
+Three.js, low-end phone-class, **740×360 landscape is the design canvas**
 (915×412 checked second). No game files edited by this note.
 Builds on GRAPHICS_VERDICT.md (Style 1 world/tone, Style 2 character
 proportions), CLASS_DESIGN.md (Breakwater / Boffin / Scrapper /

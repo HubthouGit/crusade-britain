@@ -103,7 +103,7 @@ build against instead of another hand-rolled district.
 7. Credits: "© OpenStreetMap contributors" is in the panel/minimap data;
    keep it in Settings/credits. Generic signs, no logos/plates.
 
-## Tests (2026-12-30, headless — smoke only, not phone verdict)
+## Tests (2026-12-30, headless — smoke only, not )
 
 `node slice/test-lane-a-district-template.mjs` — **24 PASS / 0 FAIL /
 0 errors** (one earlier run timed out on `domcontentloaded` under
@@ -130,5 +130,5 @@ Hastings with all host hooks firing, top panel renders with
 - Coordinates are authored pocket data (junction-true, compressed
   distances), not surveyed; OSM facts credited, no imagery traced.
 - Panel is a prototype diagnostic and is large at 740×360; drop or
-  compact it at integration. Headless ≠ Neil's A07: swap feel, panel
-  clutter and Stade readability need his phone verdict. Nothing hosted.
+  compact it at integration.: swap feel, panel
+  clutter and Stade readability need his. Nothing hosted.

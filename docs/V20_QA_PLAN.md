@@ -534,4 +534,4 @@ with valid data on next save (not re-read forever):
 - [ ] `CB20` hooks drive the full sandbox chain headless, 0 errors,
       740×360 / 915×412 / portrait; v19 regression (§6) green.
 - [ ] Perf budgets hold at barricade cap; honest screenshot A/B vs v19;
-      Neil's phone verdict recorded before calling it done.
+       recorded before calling it done.

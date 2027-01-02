@@ -11,7 +11,7 @@ Target: /workspace/cb-graphics/STYLE_DIRECTION.md (Neil-confirmed 2026-12-30). B
 - Draw calls stay around 55, programs stay at 39, and there are no new textures or passes. Any triangle change is close to zero.
 - Before/after shots at 800x360 (360x800 shows the landscape gate): grey start, beacon grey, beacon freed, and a junction.
 - Liberation mesh count must stay at 13, assertSilence must stay true, selfTest must pass 7/7, and there must be 0 console or GLSL errors.
-- The A07 run is the real gate, so headless frame times count as a rough guide only.
+- The reference phone run is the real gate, so headless frame times count as a rough guide only.
 
 ## Not mine (lane board)
 - Rain, mist, lamp halos, the liberation wave and the colour floor belong to CB Graphics VFX. The global-grade "max area vs hero area" point overlaps with VFX's liberation feel, and I'll leave it to them unless you reassign it.

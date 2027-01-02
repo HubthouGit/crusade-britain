@@ -90,7 +90,7 @@ The budget table gives the median number of characters that wrapped into two lin
 
 Legacy text holds slightly more characters than its width alone suggests because its font is smaller. 915×412 uses the larger legacy font because the 13.5 px media query stops at 400 px height.
 
-**Recommended working budget (PROPOSAL):** keep the existing documented **90-character NPC / 64-character hero** limits in landscape. If the Talk Screen must also support 390×844 portrait, use about **53–60 characters** for two portrait lines, or allow more wrapped lines there. These are measured desktop estimates; Samsung A07 fonts and text scaling may differ.
+**Recommended working budget (PROPOSAL):** keep the existing documented **90-character NPC / 64-character hero** limits in landscape. If the Talk Screen must also support 390×844 portrait, use about **53–60 characters** for two portrait lines, or allow more wrapped lines there. These are measured desktop estimates; reference phone fonts and text scaling may differ.
 
 Hero choice buttons have the same usable text width as CBDialogue paragraphs, at 17 px. At 390×844, **2 of 18** choice buttons wrap to two lines; all are one line in both landscape sizes. The buttons grow to fit and all remain on screen.
 
@@ -184,7 +184,7 @@ From `docs/RULES.md`, the silence invariant is a combat-fairness rule: Enemy Sil
 2. Should 390×844 portrait be a required dialogue layout at all, given that the game is landscape-only? If not, only two currently displayed lines exceed two wrapped lines at 740×360 and one at 915×412.
 3. Is the acceptance criterion the documented two wrapped lines, the 90/64-character validator, or physical containment on screen?
 4. Should the portrait overlap between `CBDialogue` and the rotate prompt be passed to CB Graphics HUD and CB Producer?
-5. Should the same fit limits be checked on Neil's Samsung A07, including larger text sizes? The CBDialogue renderer inspected here uses fixed inline font sizes; accessibility at enlarged text was not tested.
+5. Should the same fit limits be checked on Neil's reference phone, including larger text sizes? The CBDialogue renderer inspected here uses fixed inline font sizes; accessibility at enlarged text was not tested.
 
 ## 8. Appendix — all 50 CBDialogue lines
 

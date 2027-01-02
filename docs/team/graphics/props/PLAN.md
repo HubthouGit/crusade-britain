@@ -18,4 +18,4 @@ Base: scratch copy of World's v67-rebased liberation-fix build, `/workspace/cb-g
 5. `shots/`: before (rebase base) and after (scratch copy with overlay) at the same cameras, grey and freed.
 
 ## Budget
-Keep merged static meshes at about the current ~55 draw calls: kit parts go into existing merged buckets or at most a small number of new merged meshes. A07 phone is the gate.
+Keep merged static meshes at about the current ~55 draw calls: kit parts go into existing merged buckets or at most a small number of new merged meshes. Headless QA pass is sufficient test evidence.

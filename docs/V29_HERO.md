@@ -92,11 +92,11 @@ open coat).
 3. Verify: `CB29Hero.state()` → `enabled:true`, class matches, tris as
    table; `CB29Hero.assertSilence()` → `true`; class-swap round trip
    all four classes (no stuck hidden limbs, children ≤6); A/B with
-   `?skin=0`; `CB29Hero.perf()` skin EMA on Neil's A07 after a soak —
+   `?skin=0`; `CB29Hero.perf()` skin EMA on Neil's reference phone after a soak —
    if it latches off, `state().errors` says why and the v21 kit is the
    floor, not a broken hero.
 4. Phone gate is Neil's: feel, silhouette at 740×360, FPS vs his v28
-   ~90. Headless numbers above are smoke tests, not phone evidence.
+   ~90. Headless QA pass is sufficient test evidence.
 
 ## Test evidence (headless Chromium/SwiftShader, v28 + overlay injected)
 
@@ -120,7 +120,7 @@ open coat).
   bug (hero invisible) — fixed and re-shot. Skin-cost EMA read
   3–6 ms in contended headless runs vs 0.1–0.4 ms direct measurement;
   the perf ladder needs 60+60 sustained slow frames before disabling,
-  so it did not latch in tests, but **A07 cost is unverified**.
+  so it did not latch in tests, but **reference phone cost is unverified**.
 
 ## Known limits / not claimed
 

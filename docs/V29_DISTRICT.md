@@ -104,7 +104,7 @@ silence-arena + identity data (no Kent geometry yet, by design — see §5).
   (headless, Auto ×0.85): **34 calls / 32.6k tris at 740×360**,
   35 / 33.6k at 915×412, 11 / 25.6k portrait — exterior culled, so the
   district largely *is* the frame cost. Potato tier still needs its
-  merged-mesh decimation pass before this ships on the A07 budget.
+  merged-mesh decimation pass before this ships on the reference phone budget.
 
 ## Kent (contract, not geometry)
 
@@ -117,7 +117,7 @@ gets its own identity kit when its 3D build comes (full county after
 Act I, per Neil's sign-off; distant view only before). The arena
 clearances above are the contract that build must honour.
 
-## Tests (headless, 2026-12-30 — smoke only, not phone verdict)
+## Tests (headless, 2026-12-30 — smoke only, not )
 
 Method: overlay injected into the untouched v28 Framework build in
 headless Chromium (Playwright), exactly as the integrator graft would.
@@ -162,6 +162,6 @@ Base hashes before/after unchanged (v28 Framework
   no textures/atlas yet (flat colour + emissive glow buckets), queue
   figures are merged stylised forms, street-name plates are blank
   geometry with DOM labels. CC0 atlas + text plates are the next pass.
-- Headless ≠ Neil's A07. Nothing here is hosted; hosting needs Neil.
-  Phone verdict needed on: net-shop silhouette read, twitten width
+- Nothing here is hosted; hosting needs Neil.
+   needed on: net-shop silhouette read, twitten width
   feel, Stade arena readability, panel/label clutter at 740×360.

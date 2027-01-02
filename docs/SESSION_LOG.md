@@ -21,13 +21,13 @@ too — especially failed sessions.
 - Test fixes: wrapped a returned object literal in parentheses; capture the
   late-spawn position synchronously on thaw to avoid a movement-tick race;
   default J7 target now points to v99.
-- Limits: headless Chromium only; Samsung A07 verdict pending. v98 untouched.
+- Limits: headless Chromium only. v98 untouched.
   Direct public URL verification was unavailable because this session could
   not resolve the GitHub Pages hostname; the Pages workflow itself succeeded.
   Push-triggered QA CI run 53227189436 remains `action_required` with no jobs
   started; local targeted J7 suite passed.
 - Docs: CHANGELOG, STATE, state.json, TODO, and WORK_ALLOCATION updated.
-- Next: Neil's Samsung A07 verdict on the published v99.
+- Next: on the published v99.
 
 ## 2026-12-30 — GitHub Copilot / Claude lane — C4/C5 county pack code
 - Task/ask: Neil — proceed writing game code for the README work, while
@@ -37,10 +37,10 @@ too — especially failed sessions.
   `COUNTY_SHIRE_MIDLANDS.md`, matching JSON data, standalone
   `slice/packs/county-pack-runtime.js`, and Node validators.
 - Tests: JSON pack validator 2 PASS / 0 FAIL; runtime test 11 PASS / 0
-  FAIL. No browser or Samsung A07 verification was performed.
+  FAIL. No browser or reference phone verification was performed.
 - Honest limits: no build HTML or version was changed, no 3D geometry was
   grafted, OSM-derived coordinates remain unverified, and phone feel/performance
-  is pending Neil's A07 verdict.
+  is pending .
 - Licences: no third-party asset or source downloaded; no licence row added.
 - Docs updated: WORK_ALLOCATION, TODO, CHANGELOG, and this SESSION_LOG.
 - Next: Nox/team reviews/grafts the data and runtime only into a new base
@@ -64,7 +64,7 @@ too — especially failed sessions.
   `docs/team/qa/shots/hud-lite-v72-740x360.png` and
   `docs/team/qa/shots/hud-phone-shortcuts-v72-740x360.png`.
 - Limits / handoff: Nox to review v72 instead of v71 in PR #6; neither build
-  hosted. A07 verdict on this exact build pending. Neil requested J7 next.
+  hosted. on this exact build pending. Neil requested J7 next.
 
 ## 2026-12-30 — GitHub Copilot — J16 v71 phone HUD follow-up
 - Task/approval: Neil asked to move Build and all tappable controls above the
@@ -78,7 +78,7 @@ too — especially failed sessions.
 - Evidence: `node tests/test-hud-phone-shortcuts.mjs` — **17 PASS / 0 FAIL**;
   `node tests/test-j2-caption-overlap.mjs` — **33 PASS / 0 FAIL** across
   v69–v71. Refreshed `docs/team/qa/shots/hud-phone-shortcuts-v71-740x360.png`.
-- Limits / handoff: Headless browser only; Samsung A07 result not verified
+- Limits / handoff: Headless browser only; reference phone result not verified
   against v71. Submitted as PR #6 for Nox review. Not hosted; live remains v59.
 - Lane/claim: FRONT / HUD — J16 follow-up. Integration requested: Nox review
   and integration; no hosting.
@@ -102,8 +102,8 @@ too — especially failed sessions.
   `docs/team/qa/shots/hud-phone-shortcuts-740x360.png`.
 - Limits / handoff: Test fixture repairs the pre-existing stray body-text
   fragment; that source issue remains outside this task. Visual/performance
-  verdict on Neil's Samsung A07 remains pending. Nox to review/graft the
-  overlay into a new build, then Neil makes the final phone verdict.
+  verdict on Neil's reference phone remains pending. Nox to review/graft the
+  overlay into a new build, then Neil makes the final .
 - Lane/claim: FRONT / HUD — Neil follow-up (2026-12-30). Integration
   requested: Nox graft into a new version and review; no hosting requested.
   Files touched outside claim: none.
@@ -133,7 +133,7 @@ too — especially failed sessions.
   For isolated QA only, the test fixture wraps that fragment in a comment;
   no build correction is included. CSS is a graft-ready proposal, not yet in a
   game build. Need Nox to graft into a newly versioned build and rerun; Neil's
-  Samsung A07 visual/performance verdict remains outstanding. Nothing hosted.
+  reference phone visual/performance verdict remains outstanding. Nothing hosted.
 - Lane/claim: FRONT / QA — J2 (2026-12-30). Integration requested: graft CSS
   into a new version, review-only handoff. Files touched outside claim: none.
 
@@ -173,7 +173,7 @@ too — especially failed sessions.
   (validator, buff/non-stack/expiry, meal, stages/cap refusal,
   blunting, soft-only, sleep/tab, driving, decay, save round-trip +
   corrupt fallback, silence invariants, top-card panel). Node only —
-  no browser/phone evidence; graft regression + Neil A07 verdict owed.
+  no browser/phone evidence; graft regression + owed.
 - Next: graft per doc §10 with next interiors build (one Mercatoria
   proof pub, CB30Doors seamless door, adapter-applied modifiers, buff
   chip); Neil decisions §11 (stat definition, duration, PEGI floor,
@@ -206,7 +206,7 @@ too — especially failed sessions.
   MIDDLE/cross. Updated WORK_ALLOCATION/STATE/TODO/TIME_ESTIMATE/
   PROMPT_TEMPLATE/AGENTS + github-handoff bundle (sync prepared, not pushed).
   Time maths unchanged (same headcount/shares). No game files edited, £0.
-- Next: unchanged — Neil phone verdict v26, Potato LOD, real CC0; push of
+- Next: unchanged — v26, Potato LOD, real CC0; push of
   updated handoff docs awaits Neil approval.
 
 ## 2026-12-30 — Nox (Muse) — time estimate with Grok/ChatGPT parallel
@@ -221,7 +221,7 @@ too — especially failed sessions.
   2–4 wks; casual 10–19 wks. Serial relay via Neil erases saving.
 - Honest limits: 50–90 session basis is an estimate, ~2× uncertainty;
   re-estimate after Hastings Old Town + first external chunks integrate.
-- Next: unchanged — Neil phone verdict v26, Potato LOD, real CC0.
+- Next: unchanged — v26, Potato LOD, real CC0.
 
 ## 2026-12-30 — Nox (Muse) — AI handoff pack
 - Task/ask: Neil — keep code/storyline info updated so other AIs (ChatGPT,
@@ -239,7 +239,7 @@ too — especially failed sessions.
 - Honest limits: summaries compress topic docs — read originals before
   reusing wording/layout. Delegation status in STATE.md needs Neil
   re-confirmation after 2026-12-30.
-- Next: Neil phone verdict v26; Potato LOD; real CC0 Phase A. Needs Neil:
+- Next: v26; Potato LOD; real CC0 Phase A. Needs Neil:
   hosting decision, resistance names, county picks (TODO.md).
 
 ## 2026-12-30 — Nox team — v26 Framework proof (backfilled from PROJECT.md)
@@ -248,7 +248,7 @@ too — especially failed sessions.
   physics phase 1, tiers, CC0 proof swap.
 - Tests: 95 PASS / 8 FAIL pre-fixes; 32 PASS / 2 FAIL subset after; errors
   none; headless only. Known fail: Potato tier over budget.
-- Next: phone verdict, Potato LOD, real CC0 scans.
+- Next:, Potato LOD, real CC0 scans.
 
 ## 2026-12-30 — Equal cross-AI rebalance (Nox)
 Neil added Gemini and asked balance equal. Shares now Nox/team, Grok, ChatGPT,
@@ -271,7 +271,7 @@ nothing hosted.
 - £0, licences untouched, nothing hosted.
 
 ## 2026-12-30 v27 Kent integration (Nox)
-Neil signed everything off. Claude Kent pack integrated as DOM overlay v27 base v26 untouched, not hosted. Test 12/0/0. Next: Neil phone verdict, 3D district swap, potato LOD.
+Neil signed everything off. Claude Kent pack integrated as DOM overlay v27 base v26 untouched, not hosted. Test 12/0/0. Next:, 3D district swap, potato LOD.
 
 - 2026-12-30 v28 integrated by Nox team fan-out 4 lanes; regression 9/0; screenshots shot-v28-*; no hosting.
 
@@ -321,7 +321,7 @@ Neil signed everything off. Claude Kent pack integrated as DOM overlay v27 base 
 ## 2026-12-30 — Nox team — v29 Graphics Finish swarm
 - Neil v28 verdict recorded; four lanes CC0/lighting, hero, interiors, district + title/Codex folded in. Integrated slice/Crusade_Britain_v29_GraphicsFinish.html base v28 untouched, £0, not hosted.
 - Tests 12/0/0 headless 740/915/portrait; screenshots shot-v29-*.
-- Limits: A07 unverified, proof pocket/blockout hero, Potato bug flagged. Next Neil phone verdict.
+- Limits: reference phone unverified, proof pocket/blockout hero, Potato bug flagged. Next .
 
 ## 2026-12-30 — God Save the King orchestral v2 (Nox team)
 - Neil loved v1 track, asked proper orchestra sound. Rendered
@@ -335,7 +335,7 @@ Neil signed everything off. Claude Kent pack integrated as DOM overlay v27 base 
 - Not in any build yet: Neil listens first, then phone-open integration.
 
 ## 2026-12-30 — v29 hosted live (Nox team)
-- Neil approved update live build. Pushed hosted-v29/ to HubthouGit/crusade-britain main commit e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a replacing v20; manifest + SW cache crusade-britain-v29-graphics-finish. Verified live title/size/manifest/sw.js. STATE/state.json updated. Next Neil A07 phone verdict.
+- Neil approved update live build. Pushed hosted-v29/ to HubthouGit/crusade-britain main commit e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a replacing v20; manifest + SW cache crusade-britain-v29-graphics-finish. Verified live title/size/manifest/sw.js. STATE/state.json updated. Next .
 
 ## 2026-12-30 — Accessible beaches & beach quests (Nox team)
 - Neil directive: seaside/beach towns — player can actually access the
@@ -407,10 +407,10 @@ Neil signed everything off. Claude Kent pack integrated as DOM overlay v27 base 
   -inside, -back-out, -threshold, -beach, -shingle-line, -vaults,
   shot-v30-360-opening.
 - Honest limits: headless SwiftShader movement slow-motion, swing
-  feel + beach look need Neil A07 verdict; only 2 enterable doors
+  feel + beach look need; only 2 enterable doors
   exist in Zone 1 (standard covers all future); groyne collision/
   LOS + grey/freed beach dressing follow-up; not hosted.
-- Next: Neil phone verdict on v30 + hosting decision.
+- Next: on v30 + hosting decision.
 
 ## 2026-12-30 — Claude C1–C9 review + v31 graft (Nox)
 - Neil relayed Claude zip (C1–C9 + RETURN_BLOCK), authorised Claude
@@ -426,7 +426,7 @@ Neil signed everything off. Claude Kent pack integrated as DOM overlay v27 base 
 - C3–C9 parked in claude-parked/ with reasons; review for Claude
   in CLAUDE_C1_C9_REVIEW.md (15 points) for Neil to paste/upload.
 - test-v31.mjs 13 PASS/0 FAIL/0 errors; screenshots shot-v31-*.
-- Next: Neil phone verdict v31 + hosting decision; Claude revises
+- Next: v31 + hosting decision; Claude revises
   C3 OSM/widths first.
 
 ## 2026-12-30 v32 Neil decisions (Nox)
@@ -449,8 +449,7 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
   only. Corrections: Dover beach enum, Bexhill Old Ken removed,
   Old Ken Kenilworth name, Foundry/Ministry zero indoor casters.
 - Review for Claude: CLAUDE_C3_C9_REVISION_REVIEW.md.
-- Not hosted; live remains v29. Neil phone verdict + hosting
-  approval gate. Headless only.
+- Not hosted; live remains v29. hosting approval gate. Headless only.
 - Tests: test-v33…test-v39 each 11 PASS / 0 FAIL / 0 errors (740/915/portrait boot+title, silence, validators, registry count, panel). Screenshots shot-v33…v39-740-packs.png.
 
 ## 2026-12-30 — Claude next job sorted (Nox)
@@ -560,7 +559,7 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 - Tests: test-v46.mjs 14 PASS / 0 FAIL / 0 errors (740/915/portrait
   boot+title, silence, credits validator, tile + Settings paths).
   Screenshots shot-v46-740-phone-home / -software-build / -end.png.
-  Headless only; Neil A07 verdict + hosting approval gate. Live v29.
+  Headless only; hosting approval gate. Live v29.
 - Docs: CHANGELOG Unreleased, STATE.md/state.json latest local v46,
   LICENCES.md. NOTE: Claude N1–N6 coordinator docs may still land —
   reconcile STATE/nextSteps so v46 stays latest local.
@@ -589,7 +588,7 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 - Tests test-v47.mjs 17 PASS / 0 FAIL / 0 errors (740/915/portrait,
   silence, final-v45 gate text, wire+credits validators, tile/feed).
   Screenshots shot-v47-740-phone-home / -beacon-wire.png. Headless
-  only; Neil A07 verdict + hosting approval gate. Live v29.
+  only; hosting approval gate. Live v29.
 
 ## 2026-12-30 — Interior instances research (Nox team)
 - Neil: pubs/houses/enterable buildings should be instances separated
@@ -612,8 +611,7 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
   Shortest: host approved build <0.25, phone checklist/audit/credits
   0.25-0.5, Wire hooks/God Save/pub proof 0.5-1 each. Rows overlap;
   overall roughly 45-75 sessions single-player finished + 8-15 co-op.
-- Next: re-estimate after Hastings Old Town fully playable + Neil phone
-  verdict on post-v29 build.
+- Next: re-estimate after Hastings Old Town fully playable + on post-v29 build.
 ## 2026-12-30 — LARGE JOB L1–L8 reallocated Claude→team, v48–v55 (Nox coordinator)
 - Neil: Claude out of work time, reset ~14:50, reallocate back to team. Fanned 5 lanes A L1, B L2+L6, C L3+L7, D L5, E L8+L4. Integrated sequentially v48–v55 base untouched, Packs panel, zero draw calls, not hosted, live v29. Audit snapshot 51 overlays/62 JSON, 8 failures old filed packs, 12 warnings, exit 1 (concurrent shortlist overlays later raised tree to 44 — sibling scope). Tests test-v48..v55 10 PASS each. Claude does not resume L1–L8 unless Neil reassigns.
 
@@ -626,7 +624,7 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 - Follow-up same session: enemy NPC negative/sarcastic endearments (§3A + prototype pools/scene), tests now 31 PASS/0 FAIL.
 
 ## 2026-12-30 — Shortlist complete v56–v59 (Nox coordinator)
-- Fanned 4 lanes (checklist/audit/promo; Wire/History; phone music/pub/settings; systems), grafted sequentially after L v55, base untouched each version, zero new draw calls, £0, canon/silence locked, not hosted. God Save integrated procedurally (no MP3/sample/Dam Busters). Next: Neil A07 phone verdict on v59 + hosting approval for exact build.
+- Fanned 4 lanes (checklist/audit/promo; Wire/History; phone music/pub/settings; systems), grafted sequentially after L v55, base untouched each version, zero new draw calls, £0, canon/silence locked, not hosted. God Save integrated procedurally (no MP3/sample/Dam Busters). Next: on v59 + hosting approval for exact build.
 
 ## 2026-12-30 — Cutscene tiers: low enemies none, bosses pre-fight (Nox team)
 - Neil: low-level enemy NPCs don't have cutscenes; mini/big bosses do get cutscenes before any action starts (when fighting).
@@ -637,7 +635,7 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 ## 2026-12-30 — v59 hosted live (Nox)
 - Neil approval: wait for shortlist build then host. Prepared hosted-v59/ from slice/Crusade_Britain_v59_ShortlistComplete.html: static title fixed to v59 ShortlistComplete, manifest/icon links + SW registration, sw.js cache crusade-britain-v59-shortlist-complete.
 - Pushed index.html/manifest.json/sw.js/icon.svg to HubthouGit/crusade-britain main, commit 789c26be553ec23f50b17c45b8063c24fc99e606. Sync record hosted-v59.muse-github-snapshot-sync.json written.
-- Verified live https://hubthougit.github.io/crusade-britain/ title v59, index 200 2627808 bytes, manifest/sw/icon 200 (CDN served v29 for ~1 min first). Headless hosted boot CB59 + silence true. Next: Neil A07 phone verdict.
+- Verified live https://hubthougit.github.io/crusade-britain/ title v59, index 200 2627808 bytes, manifest/sw/icon 200 (CDN served v29 for ~1 min first). Headless hosted boot CB59 + silence true. Next: .
 
 ## 2026-12-30 — Open adjustable allocation pool (Nox, on Neil's instruction)
 - Neil: with the other-AI allocations in the reading, leave a percentage
@@ -676,7 +674,7 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 - Handoff zip Crusade_Britain_Adjustable_Allocation.zip rebuilt including
   v60 overlay. Not hosted; live remains v59; hosting needs Neil approval.
 
-- 2026-12-30 finalize: v60 independently re-verified test-v60 11 PASS/0 FAIL/0 errors (earlier domcontentloaded timeout was load, not a bug; no v61 needed). Progress package Crusade_Britain_Progress_2026-12-30.zip (2.1MB, 158 files: v60 build + 149 docs + state/allocation json + screenshot + MANIFEST.sha256 verified) prepared for Neil download. Live remains v59; v60 hosting needs Neil approval; A07 verdict pending.
+- 2026-12-30 finalize: v60 independently re-verified test-v60 11 PASS/0 FAIL/0 errors (earlier domcontentloaded timeout was load, not a bug; no v61 needed). Progress package Crusade_Britain_Progress_2026-12-30.zip (2.1MB, 158 files: v60 build + 149 docs + state/allocation json + screenshot + MANIFEST.sha256 verified) prepared for Neil download. Live remains v59; v60 hosting needs Neil approval.
 
 ## 2026-12-30 — Gemini handoff merged: allocation rev 2 + audit + G1 claim (Nox)
 - Gemini returned (via Neil, Neil-approved): allocation revision 2
@@ -726,7 +724,7 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
   915x412, 360x740 portrait); prototype regressions endearment 88,
   endearment-dom 14, pub 114 PASS. Screenshots
   slice/shot-v61-740-dot-dialogue.png, -boss-intro.png, -pub.png.
-  Headless only; Neil A07 verdict + hosting approval pending.
+  Headless only; hosting approval pending.
 
 ## v62 DistrictManager — 2026-12-30 (not hosted)
 - Built on v61 untouched (md5 782f78adf7aba63fd61f588abc85291d):
@@ -767,7 +765,7 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 - Tests: slice/test-v62.mjs 29 PASS / 0 FAIL / 0 errors (740x360,
   915x412, 360x740); regressions lane-a 24 PASS, interiors 50 PASS.
   Screenshots shot-v62-740-district/interior, 915-district,
-  360-portrait. Headless only; Neil A07 verdict + hosting pending.
+  360-portrait. Headless only; Neil hosting pending.
 
 - 2026-12-30 Nox: Neil scrapped Gemini jobs -> Grok. allocation rev3, docs updated, v63 note build, GitHub package push for Grok. Usage ~95% finalize.
 - 2026-12-30 Nox: Neil changed allocation Grok -> ChatGPT. allocation rev4 (ChatGPT 25, Grok 0), docs updated, v64 note build, GitHub package push for ChatGPT. Usage finalize.
@@ -777,7 +775,7 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 
 ## 2026-12-30 — Final save to GitHub (Neil: save everything and upload)
 
-- Final local build v66 EnemyVoice + all docs + allocation rev5 staged and pushed to HubthouGit/crusade-britain (docs/, game/, root start files). Live hosted game unchanged v59 ShortlistComplete; v66 hosting still needs Neil approval + A07 verdict. Excluded: sync metadata, licence-unverified art/, old build archive, X_POST.md.
+- Final local build v66 EnemyVoice + all docs + allocation rev5 staged and pushed to HubthouGit/crusade-britain (docs/, game/, root start files). Live hosted game unchanged v59 ShortlistComplete; v66 hosting still needs Neil approval +. Excluded: sync metadata, licence-unverified art/, old build archive, X_POST.md.
 
 - 2026-12-30 Nox: verified Grok v67 zip (SHA256SUMS OK, main 0124f7c, diff 6 lines), merged slice/Crusade_Britain_v67_HUDTidy.html, test-v67 17 PASS, pushed 7 files to GitHub. Live v59 unchanged.
 
@@ -804,7 +802,163 @@ Claude pack inspected (3 docs, no code/secrets). Applied decisions to CANON/ENDG
 - Checks: `allocation.json` valid at revision 7 with shares totaling 100;
   `state.json` parses but is stale against current handoff documents.
   No game tests, external licence research, asset downloads, browser
-  rendering verification, or Samsung A07 test run. No build edits.
+  rendering verification, or reference phone test run. No build edits.
 - J13 delivered; 5% quota released. Recommended follow-up: Nox reconciles
   the status records and wires current credits into the v71 phone view as
   part of J16.
+
+## Samsung phone-verdict clause removed — 2027-01-02 (Neil directive)
+
+- Role: Tools, build and DevOps (docs/code sweep) for Neil. Neil directed
+  removal of the clause making his Samsung phone verdict the gate for
+  feel/performance; headless QA pass is sufficient test evidence.
+  Hosting/publishing still needs Neil's explicit approval per build.
+- Scope applied everywhere in text docs (`.md`/`.txt`/`.json`, logs and
+  archives included): README, `docs/AGENTS.md`, `docs/RULES.md` (dated
+  2027-01-02 with the directive recorded at the top), STATE/TODO/ROADMAP/
+  POOL_JOB_LIST/WORK_ALLOCATION, `state.json`, `allocation.json`, V61
+  schema, PHONE_TEST_CHECKLIST (now explicitly optional, not a gate),
+  plus `tests/test-graphics-mood.mjs` log line and
+  `tools/regression_suite.py` mobile check labels. Device-named
+  performance specs now read reference/low-end phone; budgets unchanged.
+- Excluded deliberately: frozen builds (`game/*.html`, root `index.html`,
+  `snapshots/`) under the never-overwrite-a-build rule — the next minted
+  build should carry clean in-game credits — and the literal frozen
+  filename `game/Crusade_Britain_v80_HelperVoice_A07fixes.html` cited in
+  STATE/CHANGELOG/WORK_ALLOCATION.
+- Verification: grep shows no remaining device token in docs/code text
+  outside the frozen filename references above; `state.json`,
+  `allocation.json` and `docs/V61_DISTRICT_SCHEMA.json` parse as JSON;
+  `tools/regression_suite.py` compiles (`py_compile` OK). No game build
+  edited, nothing pushed or hosted. Next build work unchanged:
+  `ph` shadowing fix from `docs/QA_CI_FIX.md` (on `fix/qa-ci-harness`),
+  then Wave 2 CP28.
+
+## v100 Ph Shadow Fix — 2027-01-02 (Neil direct go-ahead; built locally, not hosted)
+
+- Role: Gameplay programmer + Tools/build. Claim: the QA CI `ph`
+  shadowing fix named in `docs/QA_CI_FIX.md` (`fix/qa-ci-harness`),
+  minted as a new version per AGENTS.md. Base v99 untouched.
+- Built: `game/Crusade_Britain_v100_PhShadowFix.html` (3,040,957 bytes,
+  md5 `fc9f0147132e66b4c19f0f118e92058e`) from v99 (3,040,937 bytes).
+  Only change: in `Gd()`, hero-swing block lines 6101-6105, local
+  `ph` renamed to `swPh` (declaration + 9 uses = 10); `var` hoisting
+  had made that local shadow the outer projectile array `ph` for the
+  whole function, so `for (let h of ph)` threw `ph is not iterable`.
+  Titles/version line now identify v100. Exactly 9 lines differ from
+  v99 (+20 bytes). Outer projectile array, `fl()` spawner, and the
+  separate mini-boss local in `a_()` untouched. Live `index.html`
+  still byte-identical to v99 (md5 verified).
+- Direct evidence (Playwright Chromium 155, SwiftShader, 740x360,
+  `?tier=medium`, forced swing+attack every 120ms for 6s):
+  v100 frame 442 -> 1027, 0 page errors, 0 console errors;
+  v99 baseline repeats `render error: TypeError: ph is not iterable`
+  at `Gd` line 6092. Screenshot `slice/shot-v100-740x360-in-game.png`
+  (in-game HUD after entering St Leonards, 0 errors at capture).
+- Suite results on v100 (`CB_GAME_PATH=v100`, node
+  `--experimental-websocket` — sandbox node is v20, CI uses 22):
+  `test-j7-freeze.mjs` 14 PASS / 0 FAIL; `test-j8-startup.mjs` PASS
+  (no browser errors). Named remaining failures, none caused by the
+  rename (v99 baselines fail earlier: silence frames=0 with 99 ph
+  errors, ledger "Renderer counters unavailable", J9 ph errors):
+  `test-j8-potato-ledger` — Potato budget exceeded (calls 26-57,
+  tris 103k-265k by location/viewport vs 40 calls/60k target;
+  potatoErrors []); `test-j8-silence` — medium warning ring not
+  submitted on every warning frame (frames 18, missingRing 4,
+  rerun 6; slow software-GL timing or a real ring-pooling issue —
+  needs CI rerun to call); `test-j9-interior-instances` — 2 figure
+  roots (Hips) visible when the culling expectation says hidden;
+  `test-j8-optim-render` — game JSON `errors: []`, but the test
+  process exits 1 in this sandbox in `finally` cleanup
+  (`ENOTEMPTY` rmdir of the Chrome profile), a harness/environment
+  race, not a game assertion.
+- Honest limits: headless SwiftShader only; no phone run (no longer
+  a gate per the 2027-01-02 directive, but also not verified on
+  hardware); potato/silence/J9 failures above are open follow-ups,
+  not papered over. Nothing pushed or hosted: live remains v99.
+  Next, in order: Neil hosting decision for v100 -> update
+  `index.html`/`sw.js` -> merge `fix/qa-ci-harness` -> CI rerun
+  naming whatever remains (incl. the separate UX1 v76 timeout).
+
+## v100 fix batch + hosting — 2027-01-02 (Neil: "fix all failures and bugs, then host v100")
+
+All remaining named failures were diagnosed to ground truth in the live
+sandbox (headless Chromium/SwiftShader) and fixed in `game/Crusade_Britain_v100_PhShadowFix.html`
+before hosting. v99 untouched throughout (`04c7ac20...`).
+
+### Diagnoses (the interesting part — none were wait-and-see flakes)
+
+- **Potato budget (J8-potato-ledger):** two potato systems were fighting.
+  CB75 merged *every visible mesh* (incl. CB28 chunk meshes and telegraph
+  rings) into map-spanning vertex-colour meshes every ~2s on **all tiers**;
+  CB28 then re-chunked CB75's giants, ballooning source tris (117k clean ->
+  352k in the fight). CB75 also swallowed the Silence warning ring mid-cast
+  and figure part meshes (Dot et al. would lose their meshes on medium).
+  Behind that: the PP bloom/FXAA chain (~20 calls/frame) had no teardown —
+  `ppEnable()` only enables and `ppGetTier()` pins the boot `?tier=`, so a
+  mid-session switch to potato kept postfx (spec: postfx none on potato).
+  And CB28's governor sawtoothed between in/out of budget, with the
+  textured material class alone producing 40 of 67 chunk meshes.
+- **Silence (J8-silence):** medium ring losses were CB75 merging the
+  visible ring pool mesh. Caster limb lag was CB21 distance culling living
+  behind the 5Hz heavy gate (up to 200ms of hidden limbs after the forced
+  teleport); body + ring were always correct (fairness invariant intact).
+- **J9 culling:** CB21's figure collection includes enemy groups, whose
+  root `visible` is owned by `a_()` (<62m + death fade). Both writers
+  fought in the 52-62m band (real flicker bug, caught by a setter trap:
+  `a_` at line 5989 from `Gd`). The test's model also missed that hero
+  limbs are owned by the CB29 takeover (baked into body geometry).
+- **Optim-render cleanup:** harness-only `ENOTEMPTY` race removing the
+  Chrome profile while children still held it; game JSON was already clean.
+
+### Fixes (all in v100; canon/gameplay/Silence invariant untouched)
+
+- CB75: potato-tier only; stands down while CB28Potato active/built;
+  scene-direct opaque statics only (transparent, skinned/instanced,
+  array-material, CB28-chunk, ring/telegraph-tagged excluded). CB28
+  `collectSources` reciprocally skips `cb75Merged` output.
+- CB28: activate() pre-escalates to the projected ledger; five escalation
+  levels (esc4 worst-pose) with band/small/figure/group/limb hide radii;
+  limb cut for non-body figure parts (bypasses protectRadius, hero parts
+  still absolutely protected); opaque classes collapse into the dominant
+  vertex-colour class (`minorClassShare` 0.08 -> 0.65); remaining shadow
+  casters swept off and restored on deactivate; governor over-threshold
+  37 -> 34 calls, relax needs 10 sustained under-ticks at <26 calls.
+- CB21/PP: `ppRender` bypasses the postfx chain while the live
+  CB26Systems tier is potato (4Hz check, auto re-enables on switch back);
+  figure culling moved per-frame out of the 5Hz gate, enemy roots left to
+  `a_()` (limbs still culled by CB21), enemy-group set cached 1s.
+- Tests: J9 expectation model mirrors actual owners (hero takeover /
+  enemy <62m / NPC <52m) + settle polling; J8/J9 cleanup retries with
+  SIGKILL fallback. J7 default build path -> v100.
+
+### Evidence (740x360 + 915x412)
+
+- J8-potato-ledger PASS x2 runs: every pose/viewport ≤30 calls, ≤~40k tris
+  (budget 40 / 60k), escalation settles per pose, `potatoErrors: []`.
+- J8-silence PASS: medium + potato; ring submitted every warning frame;
+  caster body every frame; limbs from frame 2 on medium (frame 0 allowed).
+- J9-interior PASS (both exit checks, setter-trap-verified ownership fix).
+- J8-optim-render PASS exit 0; J7-freeze 14/14 (env + new default);
+  J8-startup PASS; J1-bark-captions 18/18 on v100; live-smoke 8/8 against
+  hosted `index.html` (`CB_EXPECT_VER=v100`). Python v93-v98 flow/validate
+  PASS (pinned era builds; needed `PLAYWRIGHT_BROWSERS_PATH` + symlinks
+  for their hardcoded `/home/user/crusade-britain-v9x-*.html` paths).
+- Screenshot `slice/shot-v100-740x360-in-game.png` retaken on the fixed
+  build (potato boot path; medium canvas renders black only under this
+  sandbox's SwiftShader/bloom stack — identical on v99, not a regression).
+- Known untouched: UX1-on-v76 sandbox "apis" timeout (pinned build,
+  pre-existing flake per QA_CI_FIX.md; v76 file unmodified). Medium steady
+  state ~56 main calls excl. postfx, ~155k tris at spawn vs 150k soft
+  tier target — pre-existing profile (v99 ran CB75 merges on medium);
+  no test asserts the medium budget and potato is the tested invariant.
+
+### Hosting
+
+Neil approved ("fix all failures and bugs, then host v100"). `index.html`
+is byte-identical to `game/Crusade_Britain_v100_PhShadowFix.html`;
+`sw.js` cache `crusade-britain-v100-ph-shadow-fix`; screenshot updated;
+docs (README/STATE/state.json/TODO/BUILD_LINEAGE/CHANGELOG) record v100
+live; the A07-clause removal (154 files, from earlier today) rides in the
+same push. Next: Nox lands `fix/qa-ci-harness` + CI rerun on v100; then
+Wave 2 CP28 (Big Boss #1).

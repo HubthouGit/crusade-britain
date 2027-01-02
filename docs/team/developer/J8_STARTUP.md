@@ -9,7 +9,7 @@ was `origin/copilot/j16-v71-phone-graft` at
 `game/Crusade_Britain_v72_PhoneHUD.html`, SHA-256
 `c7395d3d0db00b39d809f80e9cabbd1376fd0c889a09a2983bd165a3456db307`.
 Source was extracted with `git show`, not repaired. v72 remains unhosted and
-unverified on Neil's Samsung A07. Apply to a **newly named build**, never
+unverified on Neil's reference phone. Apply to a **newly named build**, never
 overwrite v72.
 
 ## Graft
@@ -55,5 +55,5 @@ the profile path fixed it. One subsequent baseline run timed out on
 All extracted/modified HTML test copies were removed after checks.
 
 No performance claims, other tier coverage, portrait, quest-chain, physical
-phone or Samsung A07 testing are implied. Nox should run the regression on the
+phone or reference phone testing are implied. Nox should run the regression on the
 actual new build and obtain Neil's on-device verdict.

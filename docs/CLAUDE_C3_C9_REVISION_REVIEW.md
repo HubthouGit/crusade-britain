@@ -131,4 +131,4 @@ truth table, county-id/id-namespace checks, return-block format.
    Tomos/Finn placements, Oldest Beacon in Edinburgh.
 3. Progression: level cap 40, branches, charm slot.
 4. Release A/B/C pricing; co-op priority.
-5. Hosting v33–v39 (live remains v29) + phone verdict.
+5. Hosting v33–v39 (live remains v29) + .

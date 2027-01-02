@@ -1,6 +1,6 @@
 # Crusade Britain — Engine Proof Performance Checklist
 
-For the graphics lead. Target device: Neil's Samsung Galaxy A07 class
+For the graphics lead. Target device: Neil's Samsung Galaxy reference phone class
 (Helio G99, Mali-G57 MC2, 720×1600, 90Hz). £0/free tools only.
 Goal: **stable 30fps minimum in the street scene, 60fps stretch** —
 frame *time* is the metric (33.3ms = 30fps, 16.7ms = 60fps), not the
@@ -87,7 +87,7 @@ Mali GPU; Neil's phone is the test bench.
 
 ## Quality scaling (auto, first run = Low/Auto)
 
-| Setting | Low (A07 default) | Medium | High |
+| Setting | Low (reference phone) | Medium | High |
 |---|---|---|---|
 | Render scale | 0.85–1.0 | 1.0–1.25 | 1.25–1.5 |
 | Shadows | baked/blob | 512² dynamic | 1024² dynamic |
@@ -100,7 +100,7 @@ Mali GPU; Neil's phone is the test bench.
 - [ ] Auto-drop a tier if frame time stays > 28ms; never auto-raise
       mid-combat. Persist choice; migrate/rescue old saved settings.
 - [ ] FPS + frame-time (avg / 95th percentile) counter in proof build,
-      toggleable, so Neil's phone verdict comes with numbers.
+      toggleable, so comes with numbers.
 
 ## QA protocol (before claiming smooth)
 

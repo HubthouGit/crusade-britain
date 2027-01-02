@@ -26,7 +26,7 @@
 ### Left (Not Run Due to STOP Order)
 - Headless Chrome/SwiftShader before/after screenshots at `800x360` and `360x800` (grey start, freed beacon at `(-50,-21)`, dusk wet street via `localStorage["cb19-daynight"]="dusk"`, `?tex=proc` view, `after_800x360_grey_dim40.png` dim-screen readability check, and exported procedural atlas PNGs).
 - Headless runtime checks: `renderer.info` draw calls (~55), triangles, program count (39), liberation mesh count (13), `CB29Graphics.selfTest()` (7/7), `assertSilence()`, Silence telegraph/banner/lock behavioural test, 4 s frame times (mean/p50/p95), and 0 console/page/GLSL errors.
-- On-device Galaxy A07 verification.
+- On-device Galaxy reference phone verification.
 - Separate `NOTES.md` and `VFX_HANDOFF.md` files (all handoff details are consolidated below).
 
 ---

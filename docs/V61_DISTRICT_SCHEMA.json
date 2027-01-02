@@ -716,7 +716,7 @@
         },
         "maxDrawCalls": {
           "const": 60,
-          "description": "Medium (A07 design centre) frame cap, RULES.md."
+          "description": "Medium (low-end phone design centre) frame cap, RULES.md."
         },
         "maxVisibleTris": {
           "const": 150000

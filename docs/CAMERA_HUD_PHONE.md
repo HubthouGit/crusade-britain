@@ -1,7 +1,7 @@
 # Crusade Britain — Camera, HUD Declutter & In-Game Phone
 
 For Neil (boss, final word). £0, no game files edited by this spec.
-Design canvas: **740×360 landscape** (Samsung A07-class), checked also at
+Design canvas: **740×360 landscape** (low-end phone-class), checked also at
 915×412 and portrait-gated. Builds on GRAPHICS_SWARM_UI.md (street-sign UI,
 thumb zones sacred), V19_UI_PERF.md (v18 thumb positions — do not move),
 REF_GAP_ANALYSIS.md (hero too small/dark, HUD ~40% of frame, debug text),
@@ -109,15 +109,15 @@ centre-bottom dodge-ring zone. Quest complete, liberation, loot summary,
 ### 3.1 Thumb-safe zones (740×360)
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ HP/Charge      ◆ Objective · 42m              ┌─minimap─┐   │
-│                                               │ 104×104 │   │
-│                                               └─────────┘   │
-│                    (hero centre, world)                      │
-│ ◎ joystick      [📱][🎒][📜][🗺][🔨]      potion sk3 sk2  │
-│ x16–124         dock x≈250–490            ATK big   sk1    │
+│ HP/Charge ◆ Objective · 42m ┌─minimap─┐ │
+│ │ 104×104 │ │
+│ └─────────┘ │
+│ (hero centre, world) │
+│ ◎ joystick [📱][🎒][📜][🗺][🔨] potion sk3 sk2 │
+│ x16–124 dock x≈250–490 ATK big sk1 │
 └──────────────────────────────────────────────────────────────┘
-   LEFT THUMB        NO-THUMB STRIP           RIGHT THUMB
-   x 0–150           x 150–500                x 500–740
+   LEFT THUMB NO-THUMB STRIP RIGHT THUMB
+   x 0–150 x 150–500 x 500–740
 ```
 - Joystick (x16–124) and attack/skills/potion (x500–722) are thumb
   territory — **no new UI there, ever** (V19_UI_PERF rule kept).
@@ -287,7 +287,7 @@ Unlocked entries only; written in voice, officials' entries in formspeak.
 - Camera math in fixed timestep; occlusion fade via material opacity
   on merged building chunks, no extra draw calls.
 - Budget unchanged: ≤60 draw calls / ≤150k tris 3D; HUD is not an
-  excuse to spend the FPS headroom Neil's phone verdict (90–100fps v20)
+  excuse to spend the FPS headroom (90–100fps v20)
   gave us — that goes on hero size/light/textures first.
 
 ## 8. Implementation order
@@ -313,7 +313,7 @@ Unlocked entries only; written in voice, officials' entries in formspeak.
 **Later:** rotating-camera option, co-op phone behaviour, equipment in
 Bag when progression lands, helper messaging flavour.
 
-## 9. Test gates (before Neil's phone verdict)
+## 9. Test gates 
 - [ ] 740×360 + 915×412 screenshots: hero central, HUD ≤15% frame,
       dock clear of joystick/potion/skills, minimap clear of objective.
 - [ ] Walk Norman Road E→W and Grand Parade: pan smooth, no swim,

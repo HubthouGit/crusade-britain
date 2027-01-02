@@ -22,7 +22,7 @@ Read-only survey of [HubthouGit/crusade-britain](https://github.com/HubthouGit/c
 | `game/Crusade_Britain_v65_BeaconWireQA.html` | v65 | Beacon Wire QA fixes. |
 | `game/Crusade_Britain_v66_EnemyVoice.html` | **v66, latest** | Enemy voice pack: 42 barks across 7 factions and 4 boss intros. Not hosted. |
 
-**v66 exists; nothing later than v66 was found.** `docs/STATE.md` names v66 as the latest local build and v59 as live. `docs/state.json` is stale and still says v64. The static HTML title of the v66 file still reads v65; its script changes the title to v66 at runtime. Other versions appear only in docs and overlay files (`docs/v47-…`, `v51-…`, `v65-…`, `v66-…overlay.txt`). Hosting a new build needs Neil's approval and his Samsung A07 verdict. The only other branch, `musical-carnival`, belongs to PR #1 and adds no game build. I found no repo rule phrased as "work from build v66 or later".
+**v66 exists; nothing later than v66 was found.** `docs/STATE.md` names v66 as the latest local build and v59 as live. `docs/state.json` is stale and still says v64. The static HTML title of the v66 file still reads v65; its script changes the title to v66 at runtime. Other versions appear only in docs and overlay files (`docs/v47-…`, `v51-…`, `v65-…`, `v66-…overlay.txt`). Hosting a new build needs Neil's approval and his. The only other branch, `musical-carnival`, belongs to PR #1 and adds no game build. I found no repo rule phrased as "work from build v66 or later".
 
 `MANIFEST.sha256` does not match 10 current files: `README.md`, and in `docs/` `README.md`, `AGENTS.md`, `CHANGELOG.md`, `SESSION_LOG.md`, `STATE.md`, `TODO.md`, `WORK_ALLOCATION.md`, `allocation.json` and `state.json`. The manifest contains no entries for the HTML build files.
 
@@ -225,7 +225,7 @@ One pull request is open: [#1 Add C4/C5 county pack runtime and data](https://gi
 - `docs/OPEN_WORLD_ROUTE.md` — Open World Route Debate
 - `docs/OPENING_SCENE.md` — Opening Scene Script: "The Last Light"
 - `docs/PERF_CHECKLIST.md` — Engine Proof Performance Checklist
-- `docs/PHONE_TEST_CHECKLIST.md` — PHONE_TEST_CHECKLIST.md — Neil's Samsung A07 test (Crusade Britain)
+- `docs/PHONE_TEST_CHECKLIST.md` — PHONE_TEST_CHECKLIST.md — Neil's reference phone test (Crusade Britain)
 - `docs/PLACE_AUTHENTICITY.md` — Place Authenticity Rule (all agents)
 - `docs/PROJECT.md` — Project Brief
 - `docs/PROMPT_TEMPLATE.md` — PROMPT_TEMPLATE.md — handing Crusade Britain to another AI (and back)

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151c">
-<title>Crusade Britain — v99 Park Scope Fix</title>
+<title>Crusade Britain — v100 Ph Shadow Fix</title>
 <style>
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#10151c;font-family:Georgia,'Times New Roman',serif;color:#f2ead8;touch-action:none;overscroll-behavior:none}
@@ -4663,6 +4663,22 @@ function ppEnable() {
 }
 function ppResize() { if (PP.enabled) ppSetupTargets(); }
 function ppRender(scene, camera) {
+  /* v100: potato spec is postfx "none", but ppEnable() only ever turns
+     the chain ON and ppGetTier() pins the boot ?tier= — a mid-session
+     switch to potato (CB26Systems.tiers.set) left bloom+FXAA running
+     at ~20 calls/frame. Bypass per-frame while the live tier is
+     potato (checked at 4Hz; switching back re-enables automatically). */
+  if (PP.enabled) {
+    var _now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+    if (!ppRender._potatoAt || _now - ppRender._potatoAt > 250) {
+      ppRender._potatoAt = _now;
+      try {
+        var _ts = window.CB26Systems && CB26Systems.tiers && CB26Systems.tiers.state();
+        ppRender._potato = !!(_ts && String(_ts.active || "").toLowerCase() === "potato");
+      } catch (e) { ppRender._potato = false; }
+    }
+    if (ppRender._potato) { xe.render(scene, camera); return; }
+  }
   if (!PP.enabled) { xe.render(scene, camera); return; }
   ppSetupTargets();
   xe.setRenderTarget(PP.hdrTarget);
@@ -6098,11 +6114,11 @@ if(HT>0){var hr=HT/.35,hk=Math.sin(hr*Math.PI);
  Pe.armL.rotation.x=-.5-.8*hk,Pe.armR.rotation.x=-.5-.8*hk;
  Pe.armL.rotation.z=.2*hk,Pe.armR.rotation.z=-.2*hk;
  Pe.legL.rotation.x=.15*hk,Pe.legR.rotation.x=-.15*hk;
- Pe.group.position.y=s-hk*.04}else if(sw>0){var h=1-sw/sMax,ph=Math.sin(h*Math.PI);
- Pe.group.rotation.y=M.yaw+(ph-.5)*.3,Pe.group.rotation.x=-.12*ph,Pe.group.rotation.z=-.06*ph;
- Pe.armR.rotation.x=-2.4+ph*2.9,Pe.armR.rotation.z=-.5+ph*.9;
- Pe.armL.rotation.x=-.3-ph*.4,Pe.armL.rotation.z=ph*.15;
- Pe.legL.rotation.x=.1+ph*.2,Pe.legR.rotation.x=-.1-ph*.2}else{Pe.legL.rotation.x=r,Pe.legR.rotation.x=-r;
+ Pe.group.position.y=s-hk*.04}else if(sw>0){var h=1-sw/sMax,swPh=Math.sin(h*Math.PI);
+ Pe.group.rotation.y=M.yaw+(swPh-.5)*.3,Pe.group.rotation.x=-.12*swPh,Pe.group.rotation.z=-.06*swPh;
+ Pe.armR.rotation.x=-2.4+swPh*2.9,Pe.armR.rotation.z=-.5+swPh*.9;
+ Pe.armL.rotation.x=-.3-swPh*.4,Pe.armL.rotation.z=swPh*.15;
+ Pe.legL.rotation.x=.1+swPh*.2,Pe.legR.rotation.x=-.1-swPh*.2}else{Pe.legL.rotation.x=r,Pe.legR.rotation.x=-r;
  Pe.armL.rotation.x=-r*.8+br*.3,Pe.armR.rotation.x=r*.55-.25-br*.2;
  Pe.armR.rotation.z=-.12+br*.1,Pe.armL.rotation.z=br*.08;
  Pe.group.rotation.x=br*.5,Pe.group.rotation.z=Math.sin(M.walkPhase*.5)*.04*mv;
@@ -7336,6 +7352,22 @@ function boot(){
   if(hero.hp<lastHp){var hf=$("hurt21");hf.style.opacity=1;
    setTimeout(function(){hf.style.opacity=0},60);}
   lastHp=hero.hp;
+  /* distance culling: figures beyond readable fog don't draw.
+     Runs EVERY frame (cheap: ~35 figures) — inside the 5Hz gate below
+     a figure teleported/aggro-leaping into range kept hidden limbs for
+     up to 200ms. Enemy roots are owned by a_() (<62m + death fade) in
+     the main loop; writing them here too made them flicker in the
+     52-62m band, so only their limbs are culled here. */
+  if(!frame._egAt||now-frame._egAt>1000){
+   frame._egAt=now;
+   try{frame._eg=new Set();(window.CB18.enemies()||[]).forEach(function(e){if(e.mesh&&e.mesh.group)frame._eg.add(e.mesh.group)});}catch(e){frame._eg=null}
+  }
+  figures.forEach(function(g){
+   if(g===heroMesh.group){g.visible=true;return}
+   var dx=g.position.x-hero.x,dz=g.position.z-hero.z,d2=dx*dx+dz*dz;
+   if(!frame._eg||!frame._eg.has(g))g.visible=d2<52*52;
+   var limbs=d2<26*26; /* far figures: rounded body silhouette only (ledger) */
+   g.children.forEach(function(kid,ki){if(ki>0)kid.visible=limbs});});
   if(now-lastHeavy<200)return;lastHeavy=now; /* 5Hz heavy updates, time-based */
   /* class kit follows selection (v19 look stripped in applyKit) */
   if(hero.cls!==swayCls)applyKit(hero.cls);
@@ -7373,12 +7405,7 @@ function boot(){
   lastSilence=hero.silenceT;
   /* distance culling: figures beyond readable fog don't draw.
      Logic untouched — enemies still simulate, quest figures return. */
-  figures.forEach(function(g){
-   if(g===heroMesh.group){g.visible=true;return}
-   var dx=g.position.x-hero.x,dz=g.position.z-hero.z,d2=dx*dx+dz*dz;
-   g.visible=d2<52*52;
-   var limbs=d2<26*26; /* far figures: rounded body silhouette only (ledger) */
-   g.children.forEach(function(kid,ki){if(ki>0)kid.visible=limbs});});
+  /* distance culling lives above the 5Hz gate (per-frame) — see there. */
  }
  var heroGlow=glowMesh([shell(0,0.06,0,2.6,0.08,2.6,0xffb45e)],0.20);
  /* audio graft: procedural CBAudio (AUDIO_DESIGN.md), grey filed -> freed lived-in.
@@ -15437,23 +15464,24 @@ if(S.mode==="cc0"){
     cell: 48,                 // chunk grid, metres (1 unit = 1m)
     bigExtent: 25, bigTris: 600,
     bands: [22, 42, 64],      // L0 / L1 / L2 outer radii, then hidden
-    minorClassShare: 0.08,    // opaque classes below this merge (map dropped)
+    minorClassShare: 0.65,    // opaque classes below this merge (map dropped); potato collapses statics to the dominant vertex-colour class (baked vertex colours carry albedo)
     l0: { cell: 0.16, minArea: 0.003 }, // near: light decimation only
     l1: { cell: 0.45, minArea: 0.03 },
     l2: { cell: 0.9, minArea: 0.2 },
     figTris: 220, figExtent: 3.5, figDecimateAt: 17, figHideAt: 32,
     fig: { cell: 0.11, minArea: 0.0012 },
-    smallHideAt: 30, groupHideAt: 30, protectRadius: 10,
+    smallHideAt: 30, groupHideAt: 30, protectRadius: 6,
     tickMs: 250, rescanMs: 2000,
     budget: { calls: 38, tris: 55000 },
-    governor: { calls: 37, tris: 53000, relaxCalls: 32, relaxTris: 46000 }
+    governor: { calls: 34, tris: 53000, relaxCalls: 26, relaxTris: 46000 }
   };
   // Escalation steps tighten bands (index 0 = base CFG values).
   var ESCALATION = [
-    { bands: [22, 42, 64], smallHideAt: 30, figHideAt: 32 },
-    { bands: [20, 38, 56], smallHideAt: 27, figHideAt: 28 },
-    { bands: [16, 34, 48], smallHideAt: 24, figHideAt: 24 },
-    { bands: [10, 26, 38], smallHideAt: 20, figHideAt: 20 }
+    { bands: [16, 32, 48], smallHideAt: 26, figHideAt: 28, groupHideAt: 24, limbHideAt: 22 },
+    { bands: [12, 26, 40], smallHideAt: 22, figHideAt: 24, groupHideAt: 20, limbHideAt: 14 },
+    { bands: [10, 22, 34], smallHideAt: 18, figHideAt: 22, groupHideAt: 16, limbHideAt: 8 },
+    { bands: [6, 16, 24], smallHideAt: 12, figHideAt: 18, groupHideAt: 10, limbHideAt: 4 },
+    { bands: [4, 12, 18], smallHideAt: 10, figHideAt: 14, groupHideAt: 8, limbHideAt: 3 }
   ];
 
   var S = {
@@ -15462,7 +15490,7 @@ if(S.mode==="cc0"){
     escalation: 0, overTicks: 0, underTicks: 0,
     buildMs: 0, rebuilds: 0, lastRescan: 0, lastLedger: null,
     sourceFingerprint: "", timer: null, errors: [], excluded: new Set(),
-    rainMeshes: [], points: [], rebuildTimes: []
+    rainMeshes: [], points: [], rebuildTimes: [], castOff: [],
   };
 
   function params() {
@@ -15733,6 +15761,7 @@ if(S.mode==="cc0"){
     scene.traverse(function (o) {
       if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh) return;
       if (o.userData && o.userData.cb28Chunk) return;
+      if (o.userData && o.userData.cb75Merged) return; /* CB75 fallback output, not a source */
       if (S.excluded && S.excluded.has(o.uuid)) return;
       if (!effectiveVisible(o)) return;
       if (Array.isArray(o.material)) return;
@@ -15933,6 +15962,15 @@ if(S.mode==="cc0"){
       scene.traverse(function (o) {
         if (o.isPoints) { S.points.push({ mesh: o, visible: o.visible }); o.visible = false; }
       });
+      /* Potato tier spec: shadows off. Sweep casters the chunker does
+         not own (merged statics) so the shadow pass costs no calls;
+         originals are recorded once and restored on deactivate. */
+      if (!S.castOff) S.castOff = [];
+      scene.traverse(function (o) {
+        if (o.isMesh && o.castShadow && S.castOff.indexOf(o) < 0) {
+          S.castOff.push(o); o.castShadow = false;
+        }
+      });
       S.heroCast = [];
       var heroMesh = root.CB19 && root.CB19.heroMesh;
       if (heroMesh && heroMesh.traverse) heroMesh.traverse(function (o) {
@@ -16047,15 +16085,44 @@ if(S.mode==="cc0"){
     return rec.lodGeo;
   }
 
+  function figureGroupOf(o) {
+    var p = o.parent;
+    while (p) {
+      if (p.userData && p.userData.boneName === "Hips") return p;
+      p = p.parent;
+    }
+    return null;
+  }
   function tickManaged(hero, esc) {
     S.managed.forEach(function (rec) {
       var o = rec.mesh;
       var wp = worldPos(o);
       var dist = Math.hypot(wp.x - hero.x, wp.z - hero.z);
-      if (isProtected(o, dist)) { restoreManaged(rec); return; }
+      /* Limb parts of tagged figures obey the escalation limb radius
+         even inside protectRadius (otherwise the 10m radius makes the
+         limb cut unreachable exactly where crowds blow the call
+         budget). Hero parts stay absolutely protected — the CB29
+         takeover owns hero limb visibility. */
+      var fgTop = figureGroupOf(o);
+      var isLimbPart = !!(fgTop && o.parent !== fgTop);
+      if (isLimbPart) {
+        var heroMeshTop = root.CB19 && root.CB19.heroMesh;
+        var anc = o;
+        while (anc) {
+          if (heroMeshTop && anc === heroMeshTop.group) { isLimbPart = false; break; }
+          anc = anc.parent;
+        }
+      }
+      if (isProtected(o, dist) && !isLimbPart) { restoreManaged(rec); return; }
       var isFigure = rec.ext < CFG.figExtent && rec.tris > CFG.figTris;
       var hideAt = isFigure ? esc.figHideAt
-                   : (rec.parentType === "Scene" ? esc.smallHideAt : CFG.groupHideAt);
+                   : (rec.parentType === "Scene" ? esc.smallHideAt
+                      : (esc.groupHideAt !== undefined ? esc.groupHideAt : CFG.groupHideAt));
+      /* Potato limb cut: non-body parts of a tagged figure (arms/legs)
+         hide at the escalation limb radius. Bodies keep figHideAt.
+         CB21 already hides limbs >26m on every tier; potato tightens
+         this to hold the call budget around crowds (e.g. the Queue). */
+      if (esc.limbHideAt !== undefined && isLimbPart) hideAt = esc.limbHideAt;
       if (dist > hideAt + 1.5) {
         if (!rec.hidByUs) {
           rec.cb26Vis = o.userData.cb26Vis;
@@ -16139,7 +16206,7 @@ if(S.mode==="cc0"){
       }
     } else if (ledger.calls < g.relaxCalls && ledger.tris < g.relaxTris) {
       S.underTicks++; S.overTicks = 0;
-      if (S.underTicks >= 4 && S.escalation > 0) {
+      if (S.underTicks >= 10 && S.escalation > 0) {
         S.escalation--; S.underTicks = 0;
       }
     } else { S.overTicks = 0; S.underTicks = 0; }
@@ -16157,6 +16224,14 @@ if(S.mode==="cc0"){
     scanManaged(root.CB19.scene);
     S.lastRescan = Date.now();
     tick();
+    /* Start at the tightest band the projected ledger needs instead of
+       ramping up over ~2.5s of governor ticks: weak devices should be
+       in budget from the first frames, not after a transient. */
+    while (S.escalation < ESCALATION.length - 1 && S.lastLedger &&
+           typeof S.lastLedger.chunkVisibleTris === "number" &&
+           S.lastLedger.chunkVisibleTris > CFG.governor.relaxTris) {
+      S.escalation++; tick();
+    }
     return true;
   }
   function deactivate() {
@@ -16185,6 +16260,9 @@ if(S.mode==="cc0"){
     S.points = [];
     (S.heroCast || []).forEach(function (o) { o.castShadow = true; });
     S.heroCast = [];
+    (S.castOff || []).forEach(function (o) { o.castShadow = true; });
+    S.castOff = [];
+
     S.active = false; S.built = false; S.forced = false; S.escalation = 0;
   }
   function tick() {
@@ -32070,7 +32148,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <script id="cb71-build-marker">
 (function(root){
   "use strict";
-  var title = "Crusade Britain \u2014 v99 Park Scope Fix";
+  var title = "Crusade Britain \u2014 v100 Ph Shadow Fix";
   document.title = title;
   var titleNode = document.querySelector("title");
   if (titleNode && typeof MutationObserver === "function") {
@@ -32535,7 +32613,7 @@ document.title="Crusade Britain — v73 Enemy Bark Captions";
 (function (root) {
   "use strict";
   if (root.CBUX1) return;
-  var KEY = "cb74-ux-v1", VERSION_LINE = "v99 \u00b7 PARK SCOPE FIX \u00b7 ZONE 1 \u2014 ST LEONARDS";
+  var KEY = "cb74-ux-v1", VERSION_LINE = "v100 \u00b7 PH SHADOW FIX \u00b7 ZONE 1 \u2014 ST LEONARDS";
   var STEPS = [0.85, 1, 1.15, 1.3, 1.5];
   var ZOOM_IDS = ["objective", "stats", "bars", "loc", "toast", "qdlg", "qtracker", "cb24bark", "cb66-caption", "cb69-caption-slot", "buffs"];
   var prefersRM = false;
@@ -32850,7 +32928,7 @@ root.CB73={version:'v80-helper-voice',pack:PACK,bark:bark,talk:talk,validate:val
  setTalk:function(v){state.talk=!!v;save();return state.talk;},
  state:function(){return JSON.parse(JSON.stringify(state));},
  reset:function(){state={bags:{},lastHelper:{},lastGlobal:0,seed:20261231,drawn:0,serious:false,finale:false,talk:false,talkSeen:{}};save();}};
-try{document.title='Crusade Britain \u2014 v99 Park Scope Fix';}catch(e){}})();
+try{document.title='Crusade Britain \u2014 v100 Ph Shadow Fix';}catch(e){}})();
 
 </script>
 <style id="cb74-cc-css">
@@ -33574,6 +33652,11 @@ try{document.title='Crusade Britain \u2014 v99 Park Scope Fix';}catch(e){}})();
  * The game streams/recycles static props, so the merge is re-run on a timer;
  * each pass re-merges ALL current static meshes into fresh merged meshes and
  * removes the old ones, so triangle count stays constant (no accumulation).
+ * v100 guardrails: potato tier ONLY, and it stands down completely while
+ * CB28Potato is active (the chunk-LOD system that superseded this pass —
+ * running both made CB75 swallow CB28 chunks and CB28 re-chunk CB75's
+ * map-spanning merges). Transparent/telegraph/figure-part meshes are
+ * never merged: scene-direct opaque statics only.
  */
 (function () {
   "use strict";
@@ -33709,7 +33792,25 @@ try{document.title='Crusade Britain \u2014 v99 Park Scope Fix';}catch(e){}})();
     return meshes.length - 1;
   }
 
+  function potatoTier() {
+    try {
+      var s = window.CB26Systems && window.CB26Systems.tiers && window.CB26Systems.tiers.state();
+      if (s && s.active) return String(s.active).toLowerCase() === "potato";
+      var t = window.CB26 && window.CB26.tier && window.CB26.tier.state();
+      if (t) return String(t.active || t.tier || t.name || "").toLowerCase() === "potato";
+    } catch (e) {}
+    try {
+      var q = new URLSearchParams(location.search);
+      return q.get("tier") === "potato" || q.get("potato") === "1";
+    } catch (e) { return false; }
+  }
+
   function apply() {
+    if (!potatoTier()) return 0; // fallback pass: potato tier only
+    try { // CB28Potato (chunk LOD) owns potato when active/built
+      var ps = window.CB28Potato && window.CB28Potato.state();
+      if (ps && (ps.active || ps.built)) return 0;
+    } catch (e) {}
     var scene = window.CB19 && window.CB19.scene;
     if (!scene) return 0;
     var saved = 0;
@@ -33722,8 +33823,14 @@ try{document.title='Crusade Britain \u2014 v99 Park Scope Fix';}catch(e){}})();
       // pass re-merges everything into fresh meshes — no tri accumulation.
       scene.traverse(function (o) {
         if (!o.isMesh || !o.visible || o.uuid in excluded) return;
+        if (o.isSkinnedMesh || o.isInstancedMesh) return;
         if (!o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
-        if (!o.material) return;
+        if (!o.material || Array.isArray(o.material)) return;
+        if (o.material.transparent) return; // telegraphs/glows/rain: never merge
+        if (o.userData && o.userData.cb28Chunk) return; // CB28 chunk LOD output
+        if (!o.parent || o.parent.type !== "Scene") return; // scene-direct statics only (never figure parts)
+        var tag = ((o.name || "") + " " + JSON.stringify(o.userData || {})).toLowerCase();
+        if (/ring|telegraph|silence|beaconflame|flame/.test(tag)) return;
         staticMeshes.push(o);
       });
 

@@ -305,7 +305,7 @@ support, never carry identity alone.
    delivery scooter, hire e-bike + charger. Gate: HUD-hidden 740×360
    screenshot beside 1.76 m hero — roofs at chin/eye/head per
    WORLD_SCALE, LED signatures read, no badges, "Britain now" at a
-   glance. Neil's phone verdict.
+   glance.
 2. **Street fleet:** supermini, family hatch, mid/EV crossover, estate,
    panel van. Gate: dressed Norman Road chunk, fleet mix §3, props
    ≤10 calls measured.
@@ -341,7 +341,7 @@ Neil's approval (boss rule).
 - [ ] Props ≤10 draw calls, ≤26k visible tris, one ATLAS_A material;
       worst-frame measured, not estimated.
 - [ ] Licence log complete for any CC0 donor; de-toyed + modernised.
-- [ ] On-device walk/drive-past test; Neil's phone is the verdict.
+- [ ] On-device walk/drive-past test
 
 ## 10. Sources (market evidence only — names never in-game)
 

@@ -1,6 +1,6 @@
 # Crusade Britain — Open World + Dungeon Instances (WoW-style runs)
 
-For Neil (boss, final word). £0, phone browser, Three.js, Samsung A07
+For Neil (boss, final word). £0, phone browser, Three.js, reference phone
 reference (90–100fps v20 verdict), budgets ≤60 draw calls / ≤150k
 visible tris Medium. Canon locked, no game files edited.
 Builds on OPEN_WORLD_ROUTE.md (hybrid connected districts verdict),
@@ -200,14 +200,14 @@ together, survivors carrying Flames — rescue system becomes ending.
 
 | Step | Sessions | Gate |
 |---|---:|---|
-| Instance framework (door, load, checkpoints, boss script, loot) | 4–6 | Zone 1 vaults tutorial run, A07 thermal |
+| Instance framework (door, load, checkpoints, boss script, loot) | 4–6 | Zone 1 vaults tutorial run, reference phone thermal |
 | First real instance: Hastings Town Hall + Mayor boss | 2–3 | Solo-clear all 4 classes, silence audit |
 | Rota app queue (solo) + repeatable variant | 1–2 | Phone UX thumb test |
 | Co-op join-by-code inside instance | +4–7 | After single-player clean |
 | Each further instance | 2–3 | Artefact + place-identity screenshot gate |
 
 Kill criteria: if door transitions feel like loading screens, if boss
-telegraphs read worse than open-street fights, or if A07 thermal
+telegraphs read worse than open-street fights, or if reference phone thermal
 fails in a 15-min run — pause, fix framework, do not ship more
 instances on a broken base.
 

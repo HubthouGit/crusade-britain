@@ -2,7 +2,7 @@
 
 **Status:** Research / pick-and-choose menu for Neil (boss, final word). No game files edited.
 **Date:** 2026-12-30
-**Constraint:** £0, original puzzles only, phone-first (Samsung A07 landscape), canon locked.
+**Constraint:** £0, original puzzles only, phone-first (reference phone landscape), canon locked.
 **Tone:** Gritty dark, satirical teeth, cinematic, sharp jokes, some seriousness.
 
 > Core idea: **Grey areas puzzle like forms. Freed areas puzzle like neighbours.**

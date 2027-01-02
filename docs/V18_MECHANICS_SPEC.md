@@ -132,7 +132,7 @@ on resolve whether it hits or not.
 ## 3. Player combat: attack, skills, ranges, LOS `[PORT]`
 
 Damage formula for every player hit: `floor((base + randInt(0..7)) ×
-(crit ? 1.6 : 1))`, crit chance 0.08 (Scout 0.18). `[FIX]` v17's basic
+(crit ? 1.6: 1))`, crit chance 0.08 (Scout 0.18). `[FIX]` v17's basic
 attack rolls crit twice (once for the `CRIT` label, once inside
 `doDmg`) and skills never label crits — v18: **one roll per hit**, label
 matches multiplier. MP regen **+4/s**. Failed casts (out of range, no
@@ -312,7 +312,7 @@ v18 must expose a debug hook equivalent to v17's `window.CB17`
 skill2/skill3/potion`, `silence(sec)`, `setDepth(i)` — plus, new for
 testability, `forceTelegraph(kind)` and hero/enemy position setters so
 tests don't depend on taunt RNG. Headless fps proves nothing about
-Neil's phone GPU (PERF_CHECKLIST.md); phone verdict is separate below.
+Neil's phone GPU (PERF_CHECKLIST.md); is separate below.
 
 ### 7.1 Headless (Chromium, 740×360 and 915×412 landscape + portrait gate)
 

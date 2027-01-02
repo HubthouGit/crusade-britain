@@ -53,8 +53,8 @@ CB30Doors.register({
   int: { pocketX, pocketZ, doorX, exitZ, hingeLocalX, leafW, leafH },
   state: () => "open" | "helper" | "wary" | "hostile" | "sealed",
   inside: () => bool,
-  enter: () => bool,   // trust/save/pocket swap, instant
-  exit:  () => bool    // land on the step, clear of the plane
+  enter: () => bool, // trust/save/pocket swap, instant
+  exit: () => bool // land on the step, clear of the plane
 });
 ```
 
@@ -114,7 +114,7 @@ triggers the same swap (designed, not built).
 - [ ] Silence regression green; zero casters indoors; enemies stop
       at the door.
 - [ ] Screenshots approach / inside / back-out in `slice/shot-vNN-*`.
-- [ ] Neil A07 phone verdict on feel (headless ≠ phone).
+- [ ] on feel (headless ≠ phone).
 
 ## 8. v30 proof (built)
 
@@ -129,4 +129,4 @@ triggers the same swap (designed, not built).
 - Honest limits: only two enterable doors exist in Zone 1 today;
   every future interior/Stronghold/county door registers here.
   Headless movement is slow-motion (SwiftShader); swing/crossing
-  feel needs Neil's A07 verdict. Not hosted — Neil approves hosting.
+  feel needs. Not hosted — Neil approves hosting.

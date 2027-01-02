@@ -5,7 +5,7 @@ Build audited: Neil's uploaded `~/workspace/user/files/crusade-britain-v15.html`
 (94KB, "Crusade Britain — NoobsTech v15") — a different lineage from workspace
 v43 (27KB). All work read-only: nothing modified, nothing published.
 QA is static analysis (JS syntax checked; headless Chromium screenshots/FPS
-were not obtainable in the sandbox) — Neil's phone verdict still needed,
+were not obtainable in the sandbox) — still needed,
 especially hero size (DPR) and whether the Codex button blocks the joystick.
 
 ## Team verdict in one line

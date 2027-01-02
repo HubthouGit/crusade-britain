@@ -238,7 +238,7 @@ invincible, and early areas stay fair.
 ## 8. Visual & performance budgets
 
 Inherited, not negotiable: **≤60 draw calls, ≤150k visible tris** (Medium/
-A07), hero 8–12k tris aim 9k including kit + weapon, ≤60 bones, one
+reference phone), hero 8–12k tris aim 9k including kit + weapon, ≤60 bones, one
 1024² character atlas, dynamic resolution. Weapons ledger and sockets:
 `MODELLING_WEAPONS.md` §2/§4/§5.
 

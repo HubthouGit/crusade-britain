@@ -31,8 +31,7 @@ everything else about the Shared Pool is unchanged.
   developer/integrator, version-minting and hosting gate. A quota
   claim grants no canon, hosting, publishing, spending or
   version-minting rights. Canon locked, £0, silence fairness
-  invariant, never overwrite a build, licence-check downloads,
-  Neil's Samsung A07 verdict gates feel/performance.
+  invariant, never overwrite a build, licence-check downloads.
 - **How a free coder starts:** read `AGENTS.md` read order
   (STATE → RULES → CANON → ARCHITECTURE → BUILD_LINEAGE → TODO →
   WORK_ALLOCATION + allocation.json → LICENCES → CHANGELOG →
@@ -45,4 +44,4 @@ everything else about the Shared Pool is unchanged.
  In-game note: v70
   FreeCoders, Beacon Phone -> Software Build. Live game: v68
   SharedPool (Neil approved go-live via Grok, 2026-12-30); v69/v70
-  not hosted, hosting + A07 verdict still Neil's gate.
+  not hosted, hosting still Neil's gate.

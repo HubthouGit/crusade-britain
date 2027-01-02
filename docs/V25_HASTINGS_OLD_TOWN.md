@@ -229,7 +229,7 @@ New identity kit only: net-shop, weatherboard cottage, flint cottage,
 boat, fish stall — five instanced variants. Tarred black via tint on
 shared timber texture, not a new texture.
 
-## 8. Build sequence (Neil phone verdict between each)
+## 8. Build sequence ( between each)
 
 1. Schema + validator (planted bad spawn must fail).
 2. Greybox layout/colliders/minimap/gates — walk loop on phone,

@@ -121,4 +121,4 @@ distances, widths and clear space are authored/compressed, not surveyed.
 Budget figures (60 draw calls / 150k tris) are caps, not measurements.
 The filing office, checkpoint and harbour office are fictional.
 JSON schema is pack data for the county-swap manager, not yet grafted/tested
-in a build; phone verdict still required when integrated.
+in a build; still required when integrated.

@@ -75,7 +75,7 @@ Graphics and its 11 specialist areas: World, VFX, HUD, Characters, Female, Icons
 | [LANES_GRAPHICS.md](graphics/LANES_GRAPHICS.md) | Graphics lane board: 11 specialists, exclusive ownership, reconciled with CB Producer | **PROPOSED** |
 | [HANDOFF_INDEX_2026-12-30.md](graphics/HANDOFF_INDEX_2026-12-30.md) | Stop-order handoff index: what is ready for v68, specs, open Neil decisions | **PROPOSED** |
 | [BACKLOG.md](graphics/BACKLOG.md) | Prioritised graphics backlog (items 1-10) with owners, built vs designed, Neil flags | **PROPOSED** |
-| [GRAPHICS_QA_V66.md](graphics/GRAPHICS_QA_V66.md) | Visual QA baseline of v66 at phone/desktop viewports (headless smoke test) | **AUDIT** |
+| [GRAPHICS_QA_V66.md](graphics/GRAPHICS_QA_V66.md) | Visual QA baseline of v66 at phone/desktop viewports (Headless QA pass is sufficient test evidence) | **AUDIT** |
 | [HUD_AUDIT_v66.md](graphics/HUD_AUDIT_v66.md) | HUD/UI audit of v66 with line refs | **AUDIT** |
 | [V68_HUD_LAYOUT_SPEC.md](graphics/V68_HUD_LAYOUT_SPEC.md) | v68 HUD layout spec: captions incl. #cb24bark/#cb29panel overlap, right edge, left column, text floor, portrait gate (#rotate) | **PROPOSED** |
 | [LOADING_CONCEPT_HANDOFF.md](graphics/LOADING_CONCEPT_HANDOFF.md) | HUD loading-screen concept handed to Loading lane | **PROPOSED** |

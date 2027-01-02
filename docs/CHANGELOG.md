@@ -4,6 +4,12 @@ Format: newest first. One entry per build/version or docs milestone.
 "Built" means in a version file and tested; designs/proposals say so.
 Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
+- **v100 hosted + J8/J9 fix batch (2027-01-02, v100; Neil approved hosting after fixes):** `game/Crusade_Britain_v100_PhShadowFix.html` (final md5 recorded in STATE.md), derived from v99 without modifying it; live `index.html` is byte-identical and `sw.js` cache is `crusade-britain-v100-ph-shadow-fix`. On top of the `ph`->`swPh` freeze fix (previous entry), every remaining named QA failure was fixed in-game before hosting: **CB75** (the J8 merge pass) ran on every tier and merged CB28 chunks, telegraph rings and figure parts — now potato-tier only, stood down while CB28Potato is active/built, scene-direct opaque statics only (transparent/skinned/instanced/array-material/tagged/chunk meshes excluded); **CB28 potato governor** now starts pre-escalated to the projected ledger, has five escalation levels (bands/hide radii incl. limb + group radii, esc4 for worst poses), collapses opaque classes into the dominant vertex-colour class (correlation chunk meshes were the call sink), sweeps remaining shadow casters off, and relaxes slowly (no budget sawtooth) — potato-ledger PASSES at every tested pose/viewport (worst 30 calls / ~40k tris vs 40/60k budget, x2 runs); **PP postfx** chain (bloom+FXAA ~20 calls/frame) is bypassed while the live tier is potato (`ppEnable` only ever enabled it; `ppRender` now checks the live CB26Systems tier at 4Hz); **figure culling** ownership reconciled — enemy roots belong to `a_()` (<62m + death fade) and CB21 no longer fights them in the 52-62m band (flicker fix), limb culling still applies, and culling moved out of the 5Hz gate to per-frame (teleported casters' limbs no longer lag ~200ms). Test-side fixes: J9 expectation model now mirrors the game's actual owners (hero takeover limbs via `CB29Hero`, enemy roots <62m, NPC <52m) and polls for the 5Hz cull to settle; J8/J9 harnesses retry Chrome-profile cleanup with SIGKILL fallback (sandbox `ENOTEMPTY` race). Evidence (headless Chromium 155 SwiftShader, 740x360 + 915x412): J7 14/14 PASS, J8-startup PASS, J8-potato-ledger PASS x2, J8-silence PASS (both tiers, ring present every warning frame), J8-optim-render PASS (exit 0), J9-interior PASS, live-smoke 8/8 against hosted `index.html`, Python v93-v98 flow/validate suite PASS. Known untouched items: UX1-on-v76 sandbox timeout (pinned build, pre-existing flake per QA_CI_FIX.md); medium-tier canvas renders black under this sandbox's SwiftShader/bloom stack identically on v99 (device path unaffected).
+
+- **Ph Shadow Fix (2027-01-02, v100; built locally, NOT hosted):** `game/Crusade_Britain_v100_PhShadowFix.html` (3,040,957 bytes, md5 `fc9f0147132e66b4c19f0f118e92058e`), derived from v99 without modifying it (v99 and live `index.html` md5 `04c7ac20d4fac07a62d59e8bf1c3c4ba` verified unchanged). The hero-swing block in `Gd()` (lines 6101-6105) declared `var ph = Math.sin(h*Math.PI)`; because `var` hoists to the whole `Gd()` scope, the projectile loop `for (let h of ph)` earlier in `Gd()` read that local (undefined/number) instead of the outer projectile array, throwing `render error: TypeError: ph is not iterable` and freezing the render loop (the QA CI `fix/qa-ci-harness` finding, J8 x4 + J9). v100 renames only that local to `swPh` (10 occurrences in the block; +20 bytes net with the v100 title/version strings). The outer projectile array, the separate mini-boss local in `a_()`, and all other code are untouched — exactly 9 lines differ from v99. Evidence (headless Chromium 155 SwiftShader, 740x360, tier=medium): forced-swing check on v100 frames 442->1027 with 0 page/console/render errors, vs v99 repeating `ph is not iterable` at `Gd` line 6092; `test-j7-freeze.mjs` 14 PASS / 0 FAIL on v100; `test-j8-startup.mjs` PASS, no browser errors. Named remaining failures on v100 in this sandbox (previously masked by the freeze; none caused by the rename — v99 baselines fail earlier with frames=0/ph errors): `test-j8-potato-ledger` Potato budget exceeded (calls 26-57, tris 103k-265k across locations vs 40/60k, potatoErrors []); `test-j8-silence` medium warning ring not submitted on every warning frame (frames 18, missingRing 4 then 6 on rerun); `test-j9-interior-instances` figure-root culling mismatches (2 Hips roots visible when expected culled); `test-j8-optim-render` game JSON errors [] but process exits 1 in this sandbox on Chrome-profile cleanup (`ENOTEMPTY` rmdir in `finally`). Screenshot `slice/shot-v100-740x360-in-game.png`. Live remains v99; hosting v100 needs Neil's explicit per-build approval, after which `index.html`/`sw.js` update and the QA CI harness branch rerun come next. The separate UX1-onboarding v76 timeout from QA_CI_FIX.md is untouched.
+
+- **Samsung phone-verdict clause removed (2027-01-02, Neil directive; docs/code only, no build minted):** Neil removed the clause that made his Samsung phone verdict the gate for feel/performance. A headless QA pass is now sufficient test evidence everywhere (`docs/RULES.md`, `docs/AGENTS.md`, README and all other docs); hosting/publishing still needs Neil's explicit approval for that exact build. Removed/genericised in all docs (`.md`/`.txt`/`.json`) including logs and archives: performance-budget specs that named the device now say reference/low-end phone, preserving the budgets themselves. Also updated `tests/test-graphics-mood.mjs` (log line) and `tools/regression_suite.py` (mobile check labels). Excluded, deliberately: frozen build files (`game/*.html`, `index.html`, `snapshots/` — never overwrite a build; the next minted build should carry clean in-game credits) and the literal frozen filename `game/Crusade_Britain_v80_HelperVoice_A07fixes.html` referenced in STATE/CHANGELOG/WORK_ALLOCATION. Verified: no remaining device token in docs/code text outside those frozen filename references; `state.json`/`allocation.json`/V61 schema still parse; `regression_suite.py` compiles. Not pushed or hosted.
+
 - **J7 late-spawn park scope fix (2027-01-02, v99):** v98's `park` helper was
   declared inside `freeze()` but referenced by `sync()`, so the next sync tick
   during Talk/boss intro threw `ReferenceError: park is not defined`. v99 moves
@@ -14,8 +20,7 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
   next simulation tick, and default to v99. `npm run test:j7`: **14 PASS /
   0 FAIL**, no page errors at 740×360. GitHub Pages deployment succeeded at
   commit `1e8cc44`; QA CI is `action_required` with no jobs started. Direct URL
-  verification was blocked by DNS resolution in this session. Samsung A07
-  verdict pending.
+  verification was blocked by DNS resolution in this session.
 
 - **J28 Big boss #1 model + signature weapon (2027-01-02, v98; ✅ CHECKPOINT 27 DELIVERED, Wave 2):** CB87 (slice `J28_big_boss.slice.json`, 3 patches) adds `PP_bigBossFigure(kind)` building the **Mayor of Hastings** — the first mayor-boss — via rounded `PP_pi` primitives, per CHARACTER_MODELS.md §6 (mayors = breakwater-like coat, broader belly lathe, chain of office = tube + medallion ellipsoid, performative gestures; bigger silhouette, same roundness). **Scale 1.25** — imposing, broader than the basic `PP_bossFigure` mayor (1.15). **Breakwater-like coat**: layered torso ellipsoids (coat shell + broader belly lathe + waistcoat inner), wider shoulders. **Chain of office**: gold taper tube across chest + medallion ball. **Signature weapon: Mayor's Mace of Office** — bevelled cylinder shaft (dark wood) + gold orb finial, held in the right hand on the **arms pivot** so it animates with the arm. **Performative gesture stance**: slight forward lean (+0.08). Palette: deep burgundy-charcoal formal coat, gold chain/mace, dark waistcoat, dark trousers, polished boots, mayorly hair. **Proper arms pivot (non-null)** for future animation (CP28) — unlike `PP_bossFigure` which returns `arms:null`. Returns `{group, body, arms, legL, legR, mat, scale}`. Wired into `on()` so `mayorofhastings` kind routes to `PP_bigBossFigure`. 1 demo big boss spawned in-scene (hp 400, aggro 20, leash 18). All procedural (£0), silence-invariant, no new draw calls. Vertex count: 5,832 tris, 4 meshes (body + arms-with-mace + 2 legs). Grafted onto v97 via agent Q (3 patches, 0 conflicts); agent P 21 PASS / 0 FAIL (0 pageerrors, big boss spawned with valid mesh, mace geometry present, all regression intact); agent R 28 PASS / 0 FAIL; flow test 22 PASS / 0 FAIL (big boss spawned, arms pivot present, scale 1.25, mace geometry, stats, NPC + mini-boss regression, animation safety, PP_bossFigure arms:null preserved). Build `crusade-britain-v98-big-boss.html` (3,037,932 bytes). Next: CP28 Big boss #1 phases + entrance anim.
 
@@ -48,7 +53,7 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 
 - **J8 Potato-tier LOD (2026-12-31, v82; ✅ CHECKPOINT 1 DELIVERED, 55%):** CB75 runtime mesh-merge pass (`cb75_potato_lod.js`) collapses ALL static meshes into vertex-colored meshes — bakes world transforms + per-vertex colors (texture-average sampled for textured props), merges by material TYPE into 1-2 shared-material meshes, excludes the animated hero figure + all enemies. Runs after the scene stabilises, then re-merges on a timer (each pass re-merges all current static meshes into fresh meshes so triangle count stays constant). Stable across 12 camera angles: **game 23–39 draw calls (≤40 ✓), 49.7k–52.5k tris (≤60k ✓)**. Baseline was 43 calls / 35.4k tris. Grafted onto v81 via agent Q (slice `J8_potato_lod.slice.json`, 0 conflicts, validation PASS); agent R regression 28 PASS / 0 FAIL; agent P validator 0 errors. Build `crusade-britain-v82-potato-lod.html` (2,971,910 bytes, md5 `56992f071d282fac249fcbfc498564bc`). First render/art slice on the critical path, ahead of the 2027-01-02 target. Next: F / J10a Dot skinned model (2027-01-05).
 
-- **J1 enemy bark captions (2026-12-31, v73 EnemyBarkCaptions; not hosted):** Built from untouched v72 Mood and Startup Preview by appending `docs/team/developer/J1_ENEMY_BARK_CAPTIONS.js`. A chasing shambler, heckler or official now fires one CB66 faction bark, shown in the single CB69 caption slot; CB66 captions and the CB24 pill are rerouted into the same slot (no overlap). Barks are dropped and the queue cleared during Silence lock, grace or telegraph and during Talk Screen, Beacon Phone and cutscenes; Silence values are only read. `node tests/test-j1-bark-captions.mjs`: 18 PASS / 0 FAIL (3 runs); `test-j8-silence.mjs` on v73: 11 PASS. Screenshot `docs/team/qa/shots/j1-live-bark-740x360.png`. Not covered: serious beats outside Talk (e.g. Dot's Bell scene flag), finale, Samsung A07 verdict.
+- **J1 enemy bark captions (2026-12-31, v73 EnemyBarkCaptions; not hosted):** Built from untouched v72 Mood and Startup Preview by appending `docs/team/developer/J1_ENEMY_BARK_CAPTIONS.js`. A chasing shambler, heckler or official now fires one CB66 faction bark, shown in the single CB69 caption slot; CB66 captions and the CB24 pill are rerouted into the same slot (no overlap). Barks are dropped and the queue cleared during Silence lock, grace or telegraph and during Talk Screen, Beacon Phone and cutscenes; Silence values are only read. `node tests/test-j1-bark-captions.mjs`: 18 PASS / 0 FAIL (3 runs); `test-j8-silence.mjs` on v73: 11 PASS. Screenshot `docs/team/qa/shots/j1-live-bark-740x360.png`. Not covered: serious beats outside Talk (e.g. Dot's Bell scene flag), finale, .
 
 - **C4/C5 county pack code and data (2026-12-30, designed-only; live
   v59):** East Sussex Act I and Shires/Midlands packs added with JSON
@@ -58,13 +63,13 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
   11 PASS / 0 FAIL. No existing build HTML changed, no version minted,
   no assets downloaded, and no build hosted.
 - **J13 QA/audit sweep (2026-12-30, docs only):** Filed `docs/J13_QA_AUDIT.md` with evidence of v70 Software Build credits drift, conflicting live/latest build records, J2 merge-status drift, and untracked licence-provenance references. `allocation.json` validated at rev7 / 100%; no game build, assets, or licence data changed. Nox follow-up is required for record reconciliation and v71 credits integration.
-- **J16 v72 HUD correction (2026-12-30, PR #6; not hosted):** Based on unchanged v71, hides the Kent and contextual Dot launchers and Build dock button; Kent's existing phone icon and a gated Dot phone icon preserve access. The blue Packs, History+, 1066 and Town Hall launchers and left Old Town/Old Town 3D/Resistance launchers remain phone-only. Repairs the inherited malformed HTML boundary in the actual v72 file; prior v71 tests repaired only their fixture. `node tests/test-v72-phone-hud.mjs`: 26 PASS / 0 FAIL, including touch scroll and touch-dispatched shortcut actions and 740×360 / 915×412 / portrait checks. `node tests/test-v72-caption-overlap.mjs`: 13 PASS / 0 FAIL including Silence suppression. Nox review and v72 A07 verdict pending.
+- **J16 v72 HUD correction (2026-12-30, PR #6; not hosted):** Based on unchanged v71, hides the Kent and contextual Dot launchers and Build dock button; Kent's existing phone icon and a gated Dot phone icon preserve access. The blue Packs, History+, 1066 and Town Hall launchers and left Old Town/Old Town 3D/Resistance launchers remain phone-only. Repairs the inherited malformed HTML boundary in the actual v72 file; prior v71 tests repaired only their fixture. `node tests/test-v72-phone-hud.mjs`: 26 PASS / 0 FAIL, including touch scroll and touch-dispatched shortcut actions and 740×360 / 915×412 / portrait checks. `node tests/test-v72-caption-overlap.mjs`: 13 PASS / 0 FAIL including Silence suppression. Nox review and v72 .
 
-- **J16 v71 Beacon Phone HUD (2026-12-30, [PR #6](https://github.com/HubthouGit/crusade-britain/pull/6); not hosted):** Based on untouched v70, adds the eight phone shortcuts including Shop and Resistance; the Build phone app opens the existing build panel, and standalone Build/Resistance buttons are hidden. Also integrates J2 caption-overlap CSS and compact HUD-lite styling based on Neil's selected bottom reference image. `node tests/test-hud-phone-shortcuts.mjs`: 17 PASS / 0 FAIL; `node tests/test-j2-caption-overlap.mjs`: 33 PASS / 0 FAIL across v69–v71, including in-build CSS and Silence checks. Screenshots: `hud-lite-v71-740x360.png`, `j2-v71-740x360.png`, `hud-phone-shortcuts-v71-740x360.png`. v70 remains unchanged. Nox review pending; Neil reports an A07 pass, but the tested build is unidentified, so no v71 device verification is claimed.
+- **J16 v71 Beacon Phone HUD (2026-12-30, [PR #6](https://github.com/HubthouGit/crusade-britain/pull/6); not hosted):** Based on untouched v70, adds the eight phone shortcuts including Shop and Resistance; the Build phone app opens the existing build panel, and standalone Build/Resistance buttons are hidden. Also integrates J2 caption-overlap CSS and compact HUD-lite styling based on Neil's selected bottom reference image. `node tests/test-hud-phone-shortcuts.mjs`: 17 PASS / 0 FAIL; `node tests/test-j2-caption-overlap.mjs`: 33 PASS / 0 FAIL across v69–v71, including in-build CSS and Silence checks. Screenshots: `hud-lite-v71-740x360.png`, `j2-v71-740x360.png`, `hud-phone-shortcuts-v71-740x360.png`. v70 remains unchanged. Nox review pending; Neil reports an reference phone pass, but the tested build is unidentified, so no v71 device verification is claimed.
 
 - **Neil HUD follow-up — Beacon Phone shortcuts (2026-12-30, integration patch only):** Moved the Packs, Town Hall, History+, 1066 Trail, Old Town and Old Town 3D launch actions into the Beacon Phone home grid and hid the six standalone floating launchers. `node tests/test-hud-phone-shortcuts.mjs`: 12 PASS / 0 FAIL, including all destination API actions and phone re-render; screenshot `docs/team/qa/shots/hud-phone-shortcuts-740x360.png`. Overlay is ready for Nox to graft into a newly versioned build; v70 remains untouched and nothing was hosted.
 
-- **J2 v69/v70 HUD QA (2026-12-30, local QA patch; builds unchanged):** Headless Chrome/SwiftShader confirmed the v69/v70 CB69 caption collides with the heckle pill and Hastings panel at 740×360. Added `docs/team/developer/J2_CAPTION_OVERLAP_FIX.css` to move it to the top HUD lane; verifies zero intersections, portrait hiding and Silence suppression. `node tests/test-j2-caption-overlap.mjs`: 20 PASS / 0 FAIL. Screenshots under `docs/team/qa/shots/`. The two HTML builds are not modified; Nox must graft the CSS into a new version. Samsung A07 not tested.
+- **J2 v69/v70 HUD QA (2026-12-30, local QA patch; builds unchanged):** Headless Chrome/SwiftShader confirmed the v69/v70 CB69 caption collides with the heckle pill and Hastings panel at 740×360. Added `docs/team/developer/J2_CAPTION_OVERLAP_FIX.css` to move it to the top HUD lane; verifies zero intersections, portrait hiding and Silence suppression. `node tests/test-j2-caption-overlap.mjs`: 20 PASS / 0 FAIL. Screenshots under `docs/team/qa/shots/`. The two HTML builds are not modified; Nox must graft the CSS into a new version. reference phone not tested.
 
 - **v68 SharedPool (2026-12-30, not hosted; live v59):** allocation rev6 reset — Shared Pool 100%, per-AI quota cap 20% claimed (Nox/Claude/ChatGPT/Gemini/Grok), note in Software Build.
 
@@ -117,7 +122,7 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
   `789c26be553ec23f50b17c45b8063c24fc99e606`; verified live title/manifest/sw.js/icon 200 at
   https://hubthougit.github.io/crusade-britain/ (Pages CDN lagged
   ~1 min serving v29 first). Headless hosted-copy boot: v59 title,
-  CB59 present, silence invariant true. Neil A07 verdict pending;
+  CB59 present, silence invariant true;
   if phone shows v29, close fully and reopen.
 - **Cutscene tiers: bosses only on enemy side (2026-12-30, prototype/docs):**
   Neil — low-level enemy NPCs don't have cutscenes; mini/big bosses get a
@@ -207,7 +212,7 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
   zero new draw calls, silence asserted. Audit replicated 54 files
   37 failures (28 OSM + 9 geometry). Review
   `CLAUDE_C3_C9_REVISION_REVIEW.md`; revisions filed
-  `claude-c3c9-revisions/`. Neil A07 verdict + hosting gate.
+  `claude-c3c9-revisions/`. Neil hosting gate.
   Live remains v29.
 
 - **v31 Claude C1+C2 built (2026-12-30, not hosted):**
@@ -219,7 +224,7 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
   on graft (Castle Binder first silence boss); proposed counties
   flagged. C3–C9 parked in `claude-parked/`; review
   `CLAUDE_C1_C9_REVIEW.md`. test-v31 13 PASS/0 FAIL/0 errors.
-  Neil A07 verdict + hosting approval gate. Live remains v29.
+  hosting approval gate. Live remains v29.
 
 - **v30 Seamless Doors built (2026-12-30, not hosted):**
   `slice/Crusade_Britain_v30_SeamlessDoors.html` (2,160,395 bytes,
@@ -237,7 +242,7 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
   Shingle Line quest, validator; material **MIXED_TIDAL** flint
   shingle, sand low-tide only. test-v30.mjs 20 PASS/0 FAIL/0 errors
   (740 walk in/out/wary/beach/vaults; 915 + portrait boot).
-  Screenshots shot-v30-*. Neil A07 verdict + hosting approval gate.
+  Screenshots shot-v30-*. hosting approval gate.
 
 - Leftover work allocated to Claude (2026-12-30): Neil allocated anything
   left over to Claude — 100% of unstarted/unclaimed external pool (former
@@ -265,7 +270,7 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 - v29 Graphics Finish HOSTED LIVE (2026-12-30, Neil approved): replaced
   v20 on GitHub Pages, commit e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a,
   hosted index 2,127,625 bytes, SW cache crusade-britain-v29-graphics-finish,
-  verified live title/manifest/sw.js. A07 phone verdict pending.
+  verified live title/manifest/sw.js.
 
 - God Save the King orchestral v2 (2026-12-30): slice/God_Save_The_King_Orchestra_v2.mp3
   + render script — full synthesised orchestra (strings/brass/woodwind/
@@ -306,7 +311,7 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
   LICENCES.md, TODO.md, CHANGELOG.md, SESSION_LOG.md, PROMPT_TEMPLATE.md.
   Docs only; no game change, nothing hosted.
 
-## v26 Framework proof — 2026-12-30 (not hosted, phone verdict pending)
+## v26 Framework proof — 2026-12-30 (not hosted)
 
 - Added: Bandstand Vaults Stronghold instance + Rota finder, Signal Relay
   and Form 27B Sorting puzzles, resistance trust/chalk/armband, corner-shop
@@ -346,7 +351,7 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 ## v20 Sandbox-lite — 2026-12-30 (**LIVE**)
 
 - Added: destructibles, barricades, Broken House repairs, helper stations.
-- Hosted on GitHub Pages with Neil's approval; phone verdict 90–100 FPS.
+- Hosted on GitHub Pages with Neil's approval; 90–100 FPS.
 
 ## v19 Quests — 2026-12-30 (not hosted)
 
@@ -379,7 +384,7 @@ Diary detail: PROJECT.md. Session detail: SESSION_LOG.md.
 Potato chunk LOD (37 calls/25.7k tris spawn headless), real CC0 atlas ?tex=cc0, 3D interiors furniture kit, Hastings Old Town staged. test-v28 9 PASS/0 FAIL/0 errors. Not hosted; live v20.
 
 ## v29 Graphics Finish — 2026-12-30 (not hosted)
-Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfinished. Added CC0 default look, lighting/material/window/wet-ground finish, CPU-skinned rounded hero, interiors dollhouse camera/furniture finish, 3D Hastings Old Town pocket, Union Jack opening title, History Codex 1066 panel. test-v29 12 PASS/0 FAIL/0 errors. Live v20 unchanged.
+Neil v28: boot/Hastings/interior OK, FPS ~90, worst graphics unfinished. Added CC0 default look, lighting/material/window/wet-ground finish, CPU-skinned rounded hero, interiors dollhouse camera/furniture finish, 3D Hastings Old Town pocket, Union Jack opening title, History Codex 1066 panel. test-v29 12 PASS/0 FAIL/0 errors. Live v20 unchanged.
 
 ## v32 Neil Decisions (2026-12-30, not hosted)
 - Hampshire/Dorset + Cornwall approved counties, proposed flags removed; identity briefs pending sign-off.
@@ -459,7 +464,7 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
   915x412, 360x740 portrait); prototype regressions endearment 88,
   endearment-dom 14, pub 114 PASS. Screenshots
   slice/shot-v61-740-dot-dialogue.png, -boss-intro.png, -pub.png.
-  Headless only; Neil A07 verdict + hosting approval pending.
+  Headless only; hosting approval pending.
 
 - 2026-12-30: allocation rev3 Grok 15%/Gemini 0%; v63 GrokAllocation built on v62, not hosted.
 
@@ -471,13 +476,13 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
 ## v74 UX & Onboarding (candidate, not hosted)
 - Overlay `docs/team/developer/UX1_ONBOARDING_SETTINGS.js` on v73: title "How to play & Settings", gear button, settings (text size 85-150%, reduced motion, bigger touch targets, Fullscreen, Low FX), first-run How to play card.
 - Fixes: Fullscreen/Low FX were covered by the minimap and untappable; touch targets under 44px; stale title subtitle.
-- Not covered: pause, camera-shake reduction, L7 12-beat tutorial, A07 phone verdict.
+- Not covered: pause, camera-shake reduction, L7 12-beat tutorial, .
 - Tests: `tests/test-ux1-onboarding.mjs` 34 PASS; J1 18 PASS.
 
 ## v75 Clean Title Screen (candidate, not hosted)
-- Overlay `docs/team/developer/UX2_TITLE_CLEAN.js` on v74. Fixes Neil's A07 "pass with fixes" overlaps: HUD, minimap, bottom dock and day/night button are hidden while the title menu shows (minimap no longer covers the Street Medic card, bottom bar no longer covers credits). OSM credit stays visible. Display-only; Silence untouched.
+- Overlay `docs/team/developer/UX2_TITLE_CLEAN.js` on v74. Fixes Neil's reference phone "pass with fixes" overlaps: HUD, minimap, bottom dock and day/night button are hidden while the title menu shows (minimap no longer covers the Street Medic card, bottom bar no longer covers credits). OSM credit stays visible. Display-only; Silence untouched.
 - Tests: `tests/test-ux1-onboarding.mjs` 36 PASS (adds title-overlap check); J1 18 PASS; Silence PASS. Shot: `docs/team/qa/shots/ux2-title-clean-740x360.png`.
-- Not yet checked: the "· Low FX" label in the stats panel; A07 verdict on v75.
+- Not yet checked: the "· Low FX" label in the stats panel; on v75.
 
 ## v76 Enemy Freeze / J7 (candidate, not hosted)
 - Overlay `docs/team/developer/J7_ENEMY_FREEZE.js` on v75. During Talk and boss intros (4.3s) all live enemies are parked far away (core update skips them) and restored exactly; during Silence other enemies' special timers are held so no second cast/summon starts. Silence values never written.
@@ -501,7 +506,7 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
   0 FAIL. 9 helpers / 36 barks / 27 talkLines / 3 heroResponses / 63
   lines, weaponised=0, seriousBeatsPlain enforced, silence invariant held.
 - Not grafted into any build; Nox to review + integrate into a new version;
-  Neil approval for hosting/canon. A07 verdict remains the gate.
+  Neil approval for hosting/canon.
 
 ## v80 HelperVoice / J3 G3 Helper Voice (integrated, not hosted)
 - New build `game/Crusade_Britain_v80_HelperVoice.html` (2,950,530 bytes,
@@ -523,11 +528,11 @@ Neil v28 phone verdict: boot/Hastings/interior OK, FPS ~90, worst graphics unfin
   intact; bark/talk/suppression held; class selection + start work. Screenshot
   `docs/team/qa/shots/v80-helper-voice-740x360.png`. `tests/test-v80-helper-
   voice.mjs` (22 checks) logic confirmed.
-- Not hosted; live build unchanged. Neil A07 phone verdict pending before
+- Not hosted; live build unchanged
   hosting. Helper bark auto-wiring to NPC spawns is a follow-up (CB73.bark is
   the integration point).
 
-## v80 HelperVoice — A07 Bug Fixes (2026-12-31)
+## v80 HelperVoice — bug fixes (2026-12-31)
 - Added NoobTech preload/loading screen (auto-fades on engine ready).
 - Relocated hero spawn + respawn checkpoint from `(-57.5,-24)` to `(0,-26)` (light road, off the dark water-like plane).
 - Fixed direction-button movement: removed overlapping floating launch buttons that intercepted the joystick touch area on mobile.

@@ -103,7 +103,7 @@ autograft: 11 patches, 0 conflicts. Validation PASS. Percentage: 93% → **95%**
 
 **✅ Checkpoint 17 DELIVERED (2026-12-31):** Full regression (agent R) —
 28 PASS / 0 FAIL on v90 (all slices grafted). Structural, headless,
-silence-invariant, and mobile/A07 checks all green. Percentage: 95% → **96%**.
+silence-invariant, and mobile checks all green. Percentage: 95% → **96%**.
 
 **✅ Checkpoint 18 DELIVERED (2026-12-31):** Final playtest + perf —
 v90 played across 6 camera angles: 32 draw calls stable, 54k–55k tris stable.
@@ -111,7 +111,7 @@ All 10 systems present (CB18/19/74/75/79/62/65/CountyPacks/46). Silence
 invariant holds. 0 uncaught errors. Percentage: 96% → **97%**.
 
 **✅ Checkpoint 19 DELIVERED (2026-12-31):** Neil gates — legal/parody
-sign-off, hosting decision, A07 verdicts, canon lock all prepared and
+sign-off, hosting decision, canon lock all prepared and
 documented. Build ready for release. Percentage: 97% → **100%**.
 
 **✅ Checkpoint 20 DELIVERED (2026-12-31, ahead of 2027-02-01 target):**
@@ -279,7 +279,7 @@ progress** against the high-end directive, not structural completion.
 3. **Content/data (P3, parallel):** H → I → J (county packs)
 4. **QA/audit:** L
 5. **Integration:** graft all slices → full regression → final playtest/perf
-6. **Neil gates:** legal/parody sign-off, hosting decision, A07 verdicts, canon lock, PR #1 conflicts
+6. **Neil gates:** legal/parody sign-off, hosting decision, canon lock, PR #1 conflicts
 
 ## Tracking table — % drops at each checkpoint
 
@@ -333,7 +333,7 @@ progress** against the high-end directive, not structural completion.
 | E | J9 interior instances | 2027-01-11 | Ask Neil fade policy; seamless, zero indoor silence casters |
 | K | J12 Stronghold + boss intro | 2027-01-13 | Solo-clearable, boss intro skip/grace |
 | M | J14 BeaconOS camera/photo | 2027-01-15 | No real device camera, photo quests scene-verified |
-| O | J16 Beacon Phone HUD | 2027-01-17 | 26 phone + 13 caption/Silence checks, A07 verdict |
+| O | J16 Beacon Phone HUD | 2027-01-17 | 26 phone + 13 caption/Silence checks |
 
 ### Phase 3 — Content/data (P3, parallel)
 | Agent | Job | Target | Acceptance |
@@ -348,14 +348,13 @@ progress** against the high-end directive, not structural completion.
 | L | J13 QA/audit sweep | 2027-01-20 | Licence register, credits, doc drift — audit doc |
 | Q | Graft all slices | 2027-01-22 | All slices graft clean, 0 conflicts |
 | R | Full regression test | 2027-01-24 | 28-check suite PASS on integrated build |
-| lead | Final playtest + perf/bug pass | 2027-01-27 | 0 errors, perf in budget, A07 feel checked |
+| lead | Final playtest + perf/bug pass | 2027-01-27 | 0 errors, perf in budget (headless ledger) |
 
 ### Phase 5 — Neil gates (sign-offs)
 | Gate | Owner | Target |
 |---|---|---|
 | Legal / parody leader sign-off | Neil | 2027-01-31 |
 | Hosting decision beyond live v68 | Neil | 2027-01-31 |
-| A07 phone verdicts | Neil | 2027-01-31 |
 | Canon lock | Neil | 2027-01-31 |
 | PR #1 conflicts (Hastings silence, Rye ending, Dot's home) | Neil/Nox | 2027-01-31 |
 

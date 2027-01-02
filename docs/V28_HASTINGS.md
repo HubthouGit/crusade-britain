@@ -2,7 +2,7 @@
 
 For Neil (boss, final word). £0, canon locked, **nothing hosted**, no build
 HTML or other lane edited by this lane. Latest build read: v27 Kent
-(`slice/Crusade_Britain_v27_Kent.html`, unhosted, phone verdict pending).
+(`slice/Crusade_Britain_v27_Kent.html`, unhosted).
 Sources: `V25_HASTINGS_OLD_TOWN.md`, `PLACE_AUTHENTICITY.md`,
 `LOCAL_VOICE_LANDMARKS.md`, `CANON.md`, `STATE.md`.
 
@@ -100,7 +100,7 @@ designed silence arena is the Binder on West Hill, Q2).
   main/skill1/move/potion always, skills 2–3 only, 2.0 s, 0.9 s
   telegraph, potion cleanses, no stack, 3 s grace).
 
-## Tests (headless, 2026-12-30 — smoke only, not phone verdict)
+## Tests (headless, 2026-12-30 — smoke only, not )
 
 Method: overlay injected into the untouched v27 Kent build in headless
 Chromium (Playwright), as the integrator graft would. Screenshot
@@ -130,9 +130,9 @@ should capture `slice/shot-v28-*.png` from the real v28 build).
 
 - Staged panel + data, **not** the 3D Old Town: no geometry, colliders,
   minimap generation, Dot waypoint graph or helper AI yet (spec §8
-  steps 2–6 remain, phone verdict between each). Panel buttons stand in
+  steps 2–6 remain, between each). Panel buttons stand in
   for real objectives via the same hooks the 3D build will call.
-- Headless ≠ Neil's A07. Nothing here is hosted; hosting needs Neil.
+- Nothing here is hosted; hosting needs Neil.
 - Open (defaults staged, Neil overrules): Dot settles street vs station
   (both playable, choice recorded); bell mechanical use beyond story
   (staged story-only + recipe tier); queue head-turn seed kept;

@@ -168,4 +168,4 @@ data** (rename or add outdoor data at build); Canceller Foundry filed
 4. Bexhill Library interior, Castle grounds geometry/Binder pos, Kent
    NPC data — proposal/missing, authored at build (L2/L6).
 5. Door facing/geometry authored-proposal; interiors L6, geometry L2.
-6. Neil Samsung A07 verdict + hosting approval; live remains v29.
+6. Neil Samsung hosting approval; live remains v29.

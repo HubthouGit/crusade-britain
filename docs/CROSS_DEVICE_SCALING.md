@@ -1,17 +1,16 @@
 # Crusade Britain — Cross-Device Scaling
 
 **Date:** 2026-12-30 · **Cost:** £0 · **Status:** research/design, no game files edited
-**Brief (Neil):** right builds for every device, from worse than his Samsung
-A07 up to top-range high-end PCs. Researched and implemented in order.
+**Brief (Neil):** right builds for every device, from worse than his reference phone up to top-range high-end PCs. Researched and implemented in order.
 
 ## Head-developer verdict
 
 **One codebase, one build, four quality tiers, auto-detected and
 player-overridable.** Do not fork the game per device. The same
-single-file Three.js build already runs at 90–100fps on Neil's A07
-(v20 phone verdict); scaling *up* to a high-end PC is mostly raising
+single-file Three.js build already runs at 90–100fps on Neil's reference phone
+(v20 ); scaling *up* to a high-end PC is mostly raising
 caps we deliberately set low for the phone, and scaling *down* below
-the A07 is lowering the same caps further. The work is therefore:
+the reference phone is lowering the same caps further. The work is therefore:
 (1) formalise tiers, (2) detect + benchmark honestly, (3) add the
 Ultra-only eye candy behind tier gates, (4) unify input, (5) make
 saves portable. Native wrappers are a distribution decision for later,
@@ -27,8 +26,8 @@ gameplay timings never scale with hardware. Only fidelity scales.
 
 | Class | Examples | Target |
 |---|---|---|
-| **Below A07** | Older budget Android (2–3GB RAM, Mali-G52/Adreno 610 class), old iPads, Chromebooks | 30fps floor, Low tier, reduced resolution |
-| **A07 class (reference)** | Neil's Samsung A07, Helio G99 / Mali-G57 MC2, 720×1600 90Hz | 60fps+ Medium, current budgets |
+| **Below reference phone** | Older budget Android (2–3GB RAM, Mali-G52/Adreno 610 class), old iPads, Chromebooks | 30fps floor, Low tier, reduced resolution |
+| **reference phone class (reference)** | Neil's reference phone, Helio G99 / Mali-G57 MC2, 720×1600 90Hz | 60fps+ Medium, current budgets |
 | **Mid phones / tablets** | Pixel 7–9, Galaxy S22–24, iPhone 13–16, iPad | 60–120fps High |
 | **Laptops / integrated GPU** | Iris Xe, Apple M1–M4, Ryzen APU | 60fps High |
 | **Gaming PC** | RTX 4060 / RX 7600 and up | 120fps+ Ultra |
@@ -44,7 +43,7 @@ different game, and we don't claim otherwise.
 Extends `PERF_CHECKLIST.md` (Low/Med/High) with **Ultra** and a
 **Potato** sub-Low floor. Budgets are visible-scene per frame.
 
-| Setting | Potato | Low | Medium (A07) | High | Ultra (PC) |
+| Setting | Potato | Low | Medium (reference phone) | High | Ultra (PC) |
 |---|---|---|---|---|---|
 | Render scale (×CSS px) | 0.6–0.75 | 0.75–1.0 | 1.0–1.25 | 1.25–1.5 | Native, cap 2.0 / 4K |
 | Dynamic resolution | Aggressive | On | On | On, gentle | Optional, off default |
@@ -134,10 +133,10 @@ Researched Dec 2026 state:
   `ShaderMaterial`/EffectComposer passes don't carry over; compute
   on the WebGL2 fallback has different rules and must be tested.
 - **Verdict:** stay on `WebGLRenderer` for v26 — it already hits
-  90–100fps on the A07 and runs everywhere including worse devices.
+  90–100fps on the reference phone and runs everywhere including worse devices.
   Schedule a **WebGPU spike** as its own gated step: swap renderer
   behind `?renderer=webgpu`, port custom shaders to TSL, A/B on
-  A07-class + desktop, measure draw-call CPU overhead and bundle
+  reference-phone-class + desktop, measure draw-call CPU overhead and bundle
   size. Adopt only if it wins on measured frame time without
   breaking the fallback. WebGPU's real prizes for us later: compute
   particles/rain, cheaper many-light scenes for Ultra, and
@@ -252,10 +251,10 @@ storefront option already on the table.
 - Headless: 740×360, 915×412, 1280×720, 1920×1080, 3440×1440,
   portrait gate; each tier forced via `?tier=`; zero page errors;
   draw-call/triangle ledger per tier.
-- Real devices: Neil's A07 (reference), any available worse
+- Real devices: Neil's reference phone (reference), any available worse
   Android, desktop Chrome/Firefox/Safari, controller (Xbox/PS)
   if available. Headless fps proves nothing about real GPUs.
-- Thermal: 10-minute session on A07 at Medium — fps + heat note.
+- Thermal: 10-minute session on reference phone at Medium — fps + heat note.
 - Input: touch-only, keyboard-only, gamepad-only full quest chain.
 - Save: export on one browser, import on another; corrupt-save
   rejection; old-version migration.
@@ -284,4 +283,4 @@ storefront option already on the table.
     build from the same web bundle; no store submission.
 
 Each step gated by regression (quests/sandbox/silence/phone) and
-Neil's phone verdict for anything touching the A07 experience.
+ for anything touching the reference phone experience.

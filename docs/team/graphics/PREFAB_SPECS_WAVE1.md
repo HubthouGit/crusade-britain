@@ -60,7 +60,7 @@
 - **Broken colour:** build each surface from 3–4 neighbouring tones within the same material, shifting slightly cool in shade and warm in freed light. Avoid flat single-colour fills across large walls.
 - **Limited value range:** keep most albedo between about 18% and 72% brightness (sRGB luminance). Only the deepest recesses go darker; only lamps, lit windows and sky breaks go brighter. Lift shadows slightly so detail survives.
 - **Brushy noise textures:** seeded canvas textures from 2–3 octaves of value noise plus directional dabs. Follow the material: vertical dabs on wet walls, horizontal dabs on brick courses and planks, irregular clumps on foliage. Bake soot, rain streaks and contact darkening into the same texture or vertex colours.
-- **Phone cost:** painterly work goes into texture, vertex colour and palette. No new post-processing. Stay within the existing atlas and the current budget of about 55 draw calls; the target phone is the Samsung A07.
+- **Phone cost:** painterly work goes into texture, vertex colour and palette. No new post-processing. Stay within the existing atlas and the current budget of about 55 draw calls; the target phone is the reference phone.
 
 ---
 

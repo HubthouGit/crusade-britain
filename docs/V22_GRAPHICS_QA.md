@@ -28,7 +28,7 @@ that trade.
 
 **The one-line verdict QA is allowed to give:** pass / fail per gate,
 with before/after screenshot + measurement evidence. "Looks better /
-wider" is not a gate. Headless Chromium is a smoke test only; **Neil's
+wider" is not a gate. Headless QA pass is sufficient test evidence; **Neil's
 phone is the test bench** and his screenshot verdict counts.
 
 ---
@@ -511,12 +511,12 @@ stylised-real. v22 is steps 1–2 of that list, not the whole list.
 ```
 v22 Wide Streets QA — 740x360 primary, 915x412 + portrait checked
 Before/after pairs vs v21: hero ___px -> ___px (gate >=2x) · pairs ☐
-Gates: hero/camera ☐  hero light ☐  chequer killed ☐  road/markings ☐
-       palette ☐  place/beach ☐  liberation pair ☐  fairness ☐  UI ☐
+Gates: hero/camera ☐ hero light ☐ chequer killed ☐ road/markings ☐
+       palette ☐ place/beach ☐ liberation pair ☐ fairness ☐ UI ☐
 Ledger (worst frame): ___ draw calls (<=60) · ___k tris (<=150k) ·
        ___ bound textures (<=8) · tier ___ · alive ___
-Regression: quests ☐  sandbox ☐  classes ☐  silence ☐  audio ☐
-       day/night matrix ☐  liberation ☐  save/corrupt-save ☐
+Regression: quests ☐ sandbox ☐ classes ☐ silence ☐ audio ☐
+       day/night matrix ☐ liberation ☐ save/corrupt-save ☐
 Errors: ___ page errors headless · phone: unverified / Neil verdict ___
 Label: cinematic grade, high-end mobile, stylised-real — not AAA.
 Hosted/published: no (awaiting Neil) · Spend: £0

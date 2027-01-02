@@ -31,7 +31,7 @@ Tests: `test-v40.mjs`–`test-v45.mjs` each 11 PASS / 0 FAIL / 0 errors
 credit) before final gate-text additions; rebuilt overlays `node --check`
 clean and final v45 retested 11 PASS / 0 FAIL / 0 errors. Screenshots
 `slice/shot-v40-740-packs.png`–`shot-v45-740-packs.png`. Headless only;
-Neil Samsung A07 verdict still gate.
+ still gate.
 
 ## Corrections / points for Claude
 

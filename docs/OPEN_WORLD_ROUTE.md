@@ -1,7 +1,7 @@
 # Crusade Britain — Open World Route Debate
 
-For Neil (boss, final word). £0, phone browser, Three.js, Samsung A07
-reference (90–100fps v20 phone verdict), budgets ≤60 draw calls /
+For Neil (boss, final word). £0, phone browser, Three.js, reference phone
+reference (90–100fps v20 ), budgets ≤60 draw calls /
 ≤150k visible tris Medium. Canon locked, no game files edited.
 Team debate: pro-open-world, pro-handcrafted, technical feasibility.
 
@@ -86,13 +86,13 @@ Content authoring (recognisable streets/landmarks) is long pole, not code.
 ## Recommended sequence
 
 1. Driving slice Zone 1: one enterable vehicle, touch controls, collision,
-   camera, A07 thermal/FPS gate.
+   camera, reference phone thermal/FPS gate.
 2. Mandate Attention: one police estate pursuit, escape/decay, roadblock.
 3. Chunk streaming ring + linked district gate feeling continuous
    (Hastings Old Town), minimap/phone warnings.
 4. Pooled traffic/peds, junction behaviour, emergent patrol/helper events.
 5. Sandbox-lite persistence + IndexedDB save.
-6. Tier/perf pass, 15-min A07 soak.
+6. Tier/perf pass, 15-min reference phone soak.
 7. Co-op prototype join-by-code, honest £0 limits.
 8. Expand district by district; each new grey area matters because
    liberation returns colour there only.

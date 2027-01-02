@@ -109,6 +109,6 @@ unchecked Rye source terms, and unnamed walking-guide sources.
   100. `docs/state.json` parses as JSON, but its values conflict with the
   newer repository handoff as noted above.
 - No game tests, asset downloads, external licence research, browser
-  rendering test, or Samsung A07 verification was performed for this
+  rendering test, or reference phone verification was performed for this
   documentation audit.
 - No build HTML, assets, or licence data were modified.

@@ -10,7 +10,7 @@ Runs a comprehensive acceptance suite on any Crusade Britain build:
      (CDP Runtime.exceptionThrown — no WebGL-flood hang).
   3. Silence-invariant functional check: toggle hero silence via CB18 and
      confirm the state reports silence fields without throwing.
-  4. Mobile/A07 check: render at a phone viewport (390x844), confirm the
+  4. Mobile check: render at a phone viewport (390x844), confirm the
      creator menu + start button are visible and no horizontal overflow.
 
 Outputs a JSON result + a markdown report. Exit 0 = all PASS, 1 = any FAIL.
@@ -119,7 +119,7 @@ def headless_suite(path):
             check("silence-invariant functional", st.get("ok"), str(st))
         except Exception as e:
             check("silence-invariant functional", False, str(e))
-        # mobile/A07: phone viewport, creator + start visible, no horizontal overflow
+        # mobile: phone viewport, creator + start visible, no horizontal overflow
         try:
             pg.set_viewport_size({"width":390,"height":844})
             pg.wait_for_timeout(400)
@@ -134,7 +134,7 @@ def headless_suite(path):
             check("mobile: start button present", mob.get("start"))
             check("mobile: no horizontal overflow", not mob.get("overflow"), str(mob))
         except Exception as e:
-            check("mobile/A07 viewport", False, str(e))
+            check("mobile viewport", False, str(e))
         pg.wait_for_timeout(300)
         b.close()
     check("0 uncaught JS exceptions", len(errors) == 0, f"{len(errors)} errors")

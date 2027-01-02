@@ -1,11 +1,11 @@
 # Crusade Britain — Graphics Backlog v1 (base v66 EnemyVoice @0124f7c, read-only)
 Lead: CB Graphics · 2026-12-30 · For Neil; patches go to CB Developer (v67 HUDTidy) / Nox.
 Sources: /workspace/cb-hud-audit/HUD_AUDIT_v66.md · /workspace/cb-world/v66_world_audit.md · CB Developer gap skim · baseline shots in ./screenshots/
-Headless = smoke test only; Neil's Samsung A07 is the gate.
+Headless QA pass is sufficient test evidence
 
 | # | Item | Built vs designed | Owner | Status | Neil? |
 |---|------|-------------------|-------|--------|-------|
-| 1 | Grey→colour broken by default: v29 patchMaterial (~19551) replaces onBeforeCompile + cache key, stripping liberation shader (2 meshes keep it vs 13 with ?gfx=off) | Designed + core built; overlay breaks it | World | PATCHED on scratch (2→13 liberation meshes, 55 draw calls, Silence unchanged); spec sent to CB Developer; A07 check pending | No (bug fix) |
+| 1 | Grey→colour broken by default: v29 patchMaterial (~19551) replaces onBeforeCompile + cache key, stripping liberation shader (2 meshes keep it vs 13 with ?gfx=off) | Designed + core built; overlay breaks it | World | PATCHED on scratch (2→13 liberation meshes, 55 draw calls, Silence unchanged); spec sent to CB Developer; reference phone check pending | No (bug fix) |
 | 2 | Enemy caption #cb66-caption z9999 covers #qtracker/phone/door cards; ignores Captions toggle | Built, mis-layered | HUD (layout) · Audio (timing) · Tester | Assigned (CSS) → v67 | Trigger wiring + bark queue: yes |
 | 3 | Right edge: minimap over Fullscreen/LowFX/Day-night; Packs overlap at 740x360; History+ hides Town Hall; #cbShortHistBtn covers Resume (missing from v46 hide rule ~21675) | Built, overlapping | HUD | Assigned (CSS) → v67 | No |
 | 4 | Left column: Old Town buttons + duplicate OSM credit on joystick; #bars/#sandboxHud overlap; text below 11px floor (8–10.5px) | Built, overlapping | HUD | Assigned (CSS) → v67 | No |

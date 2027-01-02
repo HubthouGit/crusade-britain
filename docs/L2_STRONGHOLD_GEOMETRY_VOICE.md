@@ -11,7 +11,7 @@ inherited from `claude-n1n6/N3/C6` — authored, **not surveyed, not
 OSM-verified**. Fixes below are arithmetic on that proposal. Voice lines
 follow `LOCAL_VOICE_LANDMARKS.md` (dialect in word choice, ≤0.3 density,
 serious beats plain, officials placeless); **no local speaker has reviewed
-them** — that review, plus Neil's A07 verdict after grafting, are gates.
+them** — that review, plus after grafting, are gates.
 
 ## Silence (invariant, absolute)
 RULES.md + engine are the single source; CB49 carries a validation mirror
@@ -79,10 +79,10 @@ counts, not re-specced.
 `CB49.validate()` **12 PASS / 0 FAIL** (geometry adjacency,
 apron containment, door distinctness, consent/oldest-Beacon placement,
 silence mirror, voice density). Headless data proof only — no 3D grafted,
-no phone verdict yet.
+no yet.
 
 ## Gates open
 1. Nox graft into a new version (base untouched) + screenshots 740×360.
-2. Neil A07 verdict on door swing / apron fairness in play.
+2. on door swing / apron fairness in play.
 3. Local-voice review of lines (Sussex, Midlands, Edinburgh, London).
 4. L1 map verification before any proposal geometry is called surveyed.

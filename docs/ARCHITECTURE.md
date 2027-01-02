@@ -56,10 +56,10 @@ grid plots may layer on later if Neil rules them in.
   contract behind `?tex=cc0`; real CC0 scans not yet fetched.
 - **Interiors/Stronghold (v26)**: DOM pocket-room/instance overlays with
   door fades; exterior budget replaced, not added. 3D swap is TODO.
-- **Tiers**: Potato→Low→Medium (A07)→High→Ultra; capability probe +
+- **Tiers**: Potato→Low→Medium (reference phone)→High→Ultra; capability probe +
   benchmark detection, player override wins, settings device-local.
 
-## Budgets (Medium/A07 unless stated)
+## Budgets (Medium unless stated)
 
 ≤60 draw calls · ≤150k tris · pixel ratio min(DPR,1.25) + dynamic resolution
 · AI ≤1.5 ms · physics ≤2.0 ms avg · one atlas family · ≤8 textures.
@@ -71,6 +71,6 @@ Potato target ≤40 calls / ≤60k tris (**currently failing**, STATE.md).
   not new systems code. New Stronghold = instance table + boss + artefact.
 - New asset = licence gate → quarantine → normalise (GLB, Y-up, metres,
   ground-centre origin, shared atlas, 22-bone rig) → budget gate → A/B
-  screenshot → Neil phone verdict. See ASSET_INTEGRATION.md.
+  screenshot →. See ASSET_INTEGRATION.md.
 - New mechanic must state its silence/fairness interaction and its
   grey/freed behaviour, or it isn't designed yet.

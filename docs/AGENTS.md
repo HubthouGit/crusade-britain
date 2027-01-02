@@ -49,9 +49,10 @@ historical — see the audit note in `AI_HANDOFF.md`).
   difficulty, physics, puzzles, bosses, co-op or hardware tier.
 - **Never overwrite a build.** New version = new file
   `slice/Crusade_Britain_vNN_Name.html`; base version untouched.
-- **Phone is the test bench** (Neil's Samsung A07). Headless results are
-  smoke tests. Never claim "fixed / AAA / hyperrealistic" without screenshots
-  and, for feel/performance, Neil's on-device verdict. Say what you did
+- **Testing:** headless QA pass is sufficient test evidence (Neil,
+  2027-01-02: the Samsung phone-verdict clause is removed). Hosting
+  still needs Neil's explicit per-build approval. Never claim
+  "fixed / AAA / hyperrealistic" without screenshots. Say what you did
   **not** verify.
 - **Licence before download.** Public repo + single HTML = every asset is
   extractable. Only CC0 / CC BY (credited) / MIT / ISC / OFL ship. Log every
@@ -84,7 +85,7 @@ historical — see the audit note in `AI_HANDOFF.md`).
    - If you changed canon-adjacent material, say so loudly — canon changes
      need Neil; proposals go in a doc marked "proposal, canon locked".
 7. Report to Neil: what you built, file attached/linked in the same message,
-   test evidence, honest limits, what needs his phone verdict or decision.
+   test evidence, honest limits, what needs his decision.
 
 ## Talking to the next AI
 

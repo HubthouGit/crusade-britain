@@ -103,7 +103,7 @@ art styles in one street. The hybrid rule that prevents it:
 
 "Just download the code/assets" is never zero-cost. Per downloaded model:
 licence check + log, decimate to budget (hero ≤12k tris, props ≤2k), fix UVs,
-merge into atlas/draw-call ledger (≤60 calls / ≤150k tris on A07), add LOD,
+merge into atlas/draw-call ledger (≤60 calls / ≤150k tris on reference phone), add LOD,
 collision, true-metre scale, grey/freed dressing, screenshot gate. That is
 why props save 2× not 10×, and why buildings/characters save nothing.
 Textures and animation skip most of that list — hence they are the big wins,
@@ -122,7 +122,7 @@ and both are already adopted.
 4. **KayKit** 161 CC0 animations remain worth one manual £0 click-through by
    Neil (itch name-your-price flow) — judged on arrival, licence file saved.
 5. Every adoption passes: licence log → true-metre → draw-call/tris ledger →
-   A/B screenshot → Neil phone verdict.
+   A/B screenshot → .
 
 **Bottom line for Neil:** you read it right — free-licence assets are real,
 legal for a paid release when CC0/CC-BY/MIT/OFL, and already speeding us up.

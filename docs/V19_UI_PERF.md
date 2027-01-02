@@ -5,7 +5,7 @@ Graphics/UI + performance helper note for Neil (boss) / lead. £0.
 `slice/Crusade_Britain_v18_ThreeJS.html` (HUD/CSS + strings),
 `PERF_CHECKLIST.md`, `GRAPHICS_VERDICT.md`, `STREET_LAYOUT.md`,
 `V18_ZONE1_LAYOUT.md`, `ACT1_QUESTS.md`, and the v18 740px screenshots.
-Target: **740×360 landscape phone** (Samsung A07-class, Mali-G57),
+Target: **740×360 landscape phone** (low-end phone-class, Mali-G57),
 stable 30fps floor / 60 stretch, frame time is the metric.
 
 ---
@@ -271,7 +271,7 @@ Prioritised, cheapest-first, all £0 and instancing-friendly:
 
 Budgets inherited from `PERF_CHECKLIST.md`: ≤60 draw calls, ≤150k tris,
 ≤8 bound textures ≤1024², transparent overdraw <30% of screen,
-dynamic resolution, 30fps floor on A07/Mali. v19 quest UI must fit
+dynamic resolution, 30fps floor on reference phone/Mali. v19 quest UI must fit
 *inside* those, not negotiate with them.
 
 **DOM (the marker/tracker/dialogue are DOM, so they cost layout, not GL):**

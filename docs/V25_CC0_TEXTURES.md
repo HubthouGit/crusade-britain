@@ -232,8 +232,8 @@ HUD-hidden for the place gate.
 4. Scale: brick courses, roof tiles, paving slabs, pebbles true-metre
    against hero (1.80m Breakwater) and door head (1.981m).
 5. Perf: draw calls unchanged, frame time within noise of A on
-   headless, **minute-10 thermal + FPS on Neil's A07** is the real
-   gate (v20 phone verdict was 90–100fps — B must not spend that).
+   headless, **minute-10 thermal + FPS on Neil's reference phone** is the real
+   gate (v20 was 90–100fps — B must not spend that).
 6. File: add ≤600KB in-file Phase A; licence log complete.
 7. Honesty: label stays "cinematic stylised-real, high-end mobile"
    unless Neil's phone screenshots earn more.

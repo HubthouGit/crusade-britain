@@ -21,7 +21,7 @@ zones, liberation state machine).
 - World starts run-down, broken, decaying, greyed out; freeing an area
   returns colour to that area only; the next area stays grey.
 - Style 1 world: gritty, rain-soaked, cinematic, teal/amber, blue hour.
-- £0, free/licence-clean only; high-end *mobile* on Samsung A07-class GPU;
+- £0, free/licence-clean only; high-end *mobile* on low-end phone-class GPU;
   honest labelling, never "AAA" unless Neil's phone screenshots earn it.
 
 ---

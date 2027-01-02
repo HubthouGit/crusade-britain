@@ -44,7 +44,7 @@ the existing ground atlas. Width is gameplay: it is where dodging,
 telegraphs and ranged lines-of-sight live.
 
 Honest ceiling unchanged (Bible §0): high-end mobile, cinematic
-stylised-real, 30 fps floor on Samsung A07-class. Not AAA.
+stylised-real, 30 fps floor on low-end phone-class. Not AAA.
 
 ---
 
@@ -443,7 +443,7 @@ not rise to fill width.
 ## 9. Budgets (inside Bible §9 ledger — no new calls)
 
 Caps: **≤60 draw calls, ≤150k visible tris, ≤8 bound textures,
-transparency <30%, 30 fps floor minute-10** (A07/Mali-G57).
+transparency <30%, 30 fps floor minute-10** (reference phone).
 
 | Street system | Draw calls | Tris (visible, worst frame) | How |
 |---|---|---|---|

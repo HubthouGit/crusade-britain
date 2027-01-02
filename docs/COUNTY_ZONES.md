@@ -1,6 +1,6 @@
 # Crusade Britain — County Zones (WoW-style zone structure)
 
-For Neil (boss, final word). £0, phone browser, Three.js, Samsung A07
+For Neil (boss, final word). £0, phone browser, Three.js, reference phone
 reference, budgets ≤60 draw calls / ≤150k visible tris Medium
 (CROSS_DEVICE_SCALING.md tiers Potato→Ultra). Canon locked, no game
 files edited. Builds on OPEN_WORLD_ROUTE.md (GTA in spirit, hybrid
@@ -31,13 +31,13 @@ The structure, top to bottom:
 ```
 BRITAIN (the campaign map — counties grey out / colour in)
 └─ ACT / REGION (South Coast → Shires & Midlands → Wales, North &
-│                Scotland → London)
-│   └─ COUNTY ZONE (the WoW zone: one chapter, one identity,
-│   │               one capstone liberation)
-│   │   └─ DISTRICT / SUBAREA (the playable bit alive in memory:
-│   │   │                      St Leonards, Hastings Old Town…)
-│   │   │   ├─ INTERIORS (houses, shops, churches — INTERIORS.md)
-│   │   │   └─ STRONGHOLD (instanced run + boss — DUNGEON_INSTANCES.md)
+│ Scotland → London)
+│ └─ COUNTY ZONE (the WoW zone: one chapter, one identity,
+│ │ one capstone liberation)
+│ │ └─ DISTRICT / SUBAREA (the playable bit alive in memory:
+│ │ │ St Leonards, Hastings Old Town…)
+│ │ │ ├─ INTERIORS (houses, shops, churches — INTERIORS.md)
+│ │ │ └─ STRONGHOLD (instanced run + boss — DUNGEON_INSTANCES.md)
 ```
 
 Only **one district is ever alive** on the phone. The county is data,
@@ -55,7 +55,7 @@ stays invisible.
    district and loads the new one into the same ≤60-call/≤150k-tri
    budget. The phone never holds Britain; it holds one street at a
    time, dressed to county standard. This is how a browser game on an
-   A07 gets a country.
+   reference phone gets a country.
 3. **Place authenticity gets a checklist.** County identity brief
    (§3) is written once per county — materials, roofline, landscape,
    voice, landmarks — and every district/kit/palette in that county
@@ -168,7 +168,7 @@ the satire engine and it scales county by county for free.
 
 One district alive; swap = dispose old district geometry/textures,
 instantiate new district from its data table into shared kits/atlases.
-Targets (Medium/A07): swap completes inside a **0.6–1.2s masked
+Targets (Medium): swap completes inside a **0.6–1.2s masked
 transition**, no loading screen with a progress bar, no pop-in after
 arrival. Masks, in-fiction first:
 
@@ -316,7 +316,7 @@ holds one artefact layer; each clear visibly changes its district.
 Per-frame budgets unchanged (Medium ≤60 calls/≤150k tris; tiers in
 CROSS_DEVICE_SCALING.md). County structure adds *swap* budgets:
 
-| Budget | Target (Medium/A07) |
+| Budget | Target (Medium) |
 |---|---|
 | Live districts | 1 full + 1 neighbour silhouette/preload |
 | District swap (masked) | ≤1.2s total, ≤2ms/frame incremental instantiation |
@@ -330,7 +330,7 @@ Techniques: shared kits/atlases with per-county palette cells,
 instanced terrace/tenement variants, geometry disposal on swap,
 silhouette neighbour (landmark shapes only, fog-culled), async
 instantiation sliced per frame, dynamic resolution during masks.
-Kill criteria: if district swap cannot hold the mask on the A07
+Kill criteria: if district swap cannot hold the mask on the reference phone
 thermal test, borders become explicit station/door transitions
 (still county structure, less seamless theatre) — the chapter system
 survives even if the magic trick simplifies.
@@ -339,7 +339,7 @@ survives even if the magic trick simplifies.
 
 | Step | Sessions (build+test) | Gate |
 |---|---:|---|
-| County wrapper: data schema, Britain map on Beacon Phone, district swap manager | 2–3 | Swap Zone 1 ↔ Hastings Old Town behind promenade mask, A07 verdict |
+| County wrapper: data schema, Britain map on Beacon Phone, district swap manager | 2–3 | Swap Zone 1 ↔ Hastings Old Town behind promenade mask, |
 | East Sussex completed as first county (districts per V24_ACT1_ZONES) | Per existing zone plan | County % + capstone flow end-to-end |
 | Journey travel + county pack stage-1 (in-file) | 1–2 | Sussex→Kent beat playable |
 | Each further county | 6–12 (3–6 districts, 1–3 Strongholds) | Identity brief → districts → capstone, Neil phone gate per district |

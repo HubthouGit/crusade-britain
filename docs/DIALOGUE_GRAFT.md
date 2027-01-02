@@ -33,7 +33,7 @@ Design canon: `ENDEARMENT_DIALOGUE.md` + `NPC_CUTSCENE.md`. Neil boss, final wor
 
 Tests: `slice/test-endearment-dialogue.mjs` **88 PASS / 0 FAIL**;
 `slice/test-endearment-dialogue-dom.mjs` (fake DOM) **14 PASS / 0 FAIL**.
-Headless only — no browser/phone verdict claimed.
+Headless only — no browser/ claimed.
 
 ## Exact injection (next FRONT build only)
 
@@ -103,7 +103,7 @@ Skip-to-fight visible (seen-flag in dialogue save).
 - Castle Binder / Prime Mandator intros: data-only, no live v59 encounter to
   bind; bind identically when West Hill / finale encounters exist.
 
-## Graft test gates (before Neil's A07 verdict)
+## Graft test gates 
 - [ ] `node slice/test-endearment-dialogue.mjs` + `-dom.mjs` still green.
 - [ ] Headless boot 740×360 + 915×412 + portrait gate, zero page errors;
       `CBDialogue.validateAll().ok`, `CB59.validate().ok`, silence assert green.

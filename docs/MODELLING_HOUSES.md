@@ -20,7 +20,7 @@ an area returns colour to *that area only*; push every part to the max
 **inside** phone budgets; sequential work, screenshot-gated.
 
 Honest ceiling (Bible §0): high-end mobile, cinematic stylised-real,
-stable 30 fps floor on Samsung A07-class (Mali-G57). Not AAA, not
+stable 30 fps floor on low-end phone-class (Mali-G57). Not AAA, not
 photoreal. No build is labelled otherwise unless Neil's phone earns it.
 
 ---
@@ -458,7 +458,7 @@ clone tell at every junction.
    Displace modifier with procedural texture, low strength.
 5. Export glTF binary (`.glb`), +Y up, apply transforms, tangents
    on, vertex colours on, one material per atlas. Draco compression
-   only if decoder cost proves worth it on A07 — test, don't assume.
+   only if decoder cost proves worth it on reference phone — test, don't assume.
    Current single-file builds may inline kit as generated geometry;
    kit spec is identical either way (parts, pivots, budgets).
 
@@ -620,8 +620,8 @@ KIT_shell_terrace2 / terrace3 / semiPair / seafront3 / seafront4 /
 KIT_roof_tile35 / slate45 / hipped / mansard / parapetSlate /
     crowStep_S|M|L / dormer / bayRoofLead / bayRoofPitched
 KIT_chimney_single / paired / tenement / pot / potBroken
-KIT_bay_canted / square / fullHeight   KIT_porch_gabled / flat / recessed
-KIT_win_sash / casement / tallSash / shopfront   KIT_door_panel / glazed / boarded
+KIT_bay_canted / square / fullHeight KIT_porch_gabled / flat / recessed
+KIT_win_sash / casement / tallSash / shopfront KIT_door_panel / glazed / boarded
 KIT_trim_cornice / string / sill / lintel / quoin / plinth / gutter / downpipe
 KIT_front_hedgeLow / hedgeTall / wall / pier / railings / gate / steps
 KIT_att_dish / aerial / alarm / basket / bannerPoint
@@ -652,7 +652,7 @@ LOD suffix: _L0 / _L1 / _L2 on every exported part.
    Welsh slate row + chapel, London stock + stucco square, mill
    terrace, etc. New shell only if silhouette truly differs;
    otherwise atlas/roof/rhythm swap.
-5. **LOD + chunk culling + Low-tier pass** on A07-class budgets;
+5. **LOD + chunk culling + Low-tier pass** on reference-phone-class budgets;
    minute-10 thermal check on Neil's phone.
 
 **Screenshot gates (all must pass before "done"):**
@@ -670,8 +670,7 @@ LOD suffix: _L0 / _L1 / _L2 on every exported part.
 - [ ] Ledger inside Bible §9 (≤60 calls, ≤150k tris, ≤8 textures);
       worst frame proven, not average; FPS/frame-time shown.
 - [ ] Licence log current; OSM credit present; no logos/imagery.
-- [ ] Neil's phone verdict — headless screenshots are smoke test
-      only; his device is the test bench.
+- [ ] — Headless QA pass is sufficient test evidence; his device is the test bench.
 
 **Open decisions for Neil (flagged, not assumed):** Broken House
 literal seafront vs Norman Road (Street Layout); how far interiors

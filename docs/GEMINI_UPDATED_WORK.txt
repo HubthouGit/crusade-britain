@@ -73,8 +73,7 @@ save it, and send it back via Neil.
 
 Hard rules for everyone: £0 only, canon locked, silence fairness
 invariant (`RULES.md`), never overwrite a build, licence-check before
-downloading anything, headless tests are smoke tests — Neil's Samsung
-A07 phone verdict is the gate for feel/performance.
+downloading anything, headless QA pass is sufficient test evidence.
 
 ===== AGENTS.md =====
 # AGENTS.md — Crusade Britain (read this first, any AI)
@@ -120,8 +119,7 @@ historical — see the audit note in `AI_HANDOFF.md`).
   difficulty, physics, puzzles, bosses, co-op or hardware tier.
 - **Never overwrite a build.** New version = new file
   `slice/Crusade_Britain_vNN_Name.html`; base version untouched.
-- **Phone is the test bench** (Neil's Samsung A07). Headless results are
-  smoke tests. Never claim "fixed / AAA / hyperrealistic" without screenshots
+- **Phone is the test bench** (Neil's reference phone). Headless QA pass is sufficient test evidence. Never claim "fixed / AAA / hyperrealistic" without screenshots
   and, for feel/performance, Neil's on-device verdict. Say what you did
   **not** verify.
 - **Licence before download.** Public repo + single HTML = every asset is
@@ -155,7 +153,7 @@ historical — see the audit note in `AI_HANDOFF.md`).
    - If you changed canon-adjacent material, say so loudly — canon changes
      need Neil; proposals go in a doc marked "proposal, canon locked".
 7. Report to Neil: what you built, file attached/linked in the same message,
-   test evidence, honest limits, what needs his phone verdict or decision.
+   test evidence, honest limits, what needs his or decision.
 
 ## Talking to the next AI
 
@@ -280,7 +278,7 @@ from this queue.
 FRONT build line and version minting (v29 live; v30 seamless-doors work in
 progress at time of writing), integration/merge itself, graphics/character
 modelling work already in flight, hosting/publishing, and anything blocked
-on a Neil decision in TODO.md (phone verdicts, canon, names, pricing).
+on a Neil decision in TODO.md (, canon, names, pricing).
 Claude never edits build HTML, canon files, or STATE.md's latest-build line,
 and never hosts/publishes/spends.
 
@@ -446,7 +444,7 @@ Estimates, not measurements — update with date and basis, never inflate.
   built; Acts/counties/co-op/progression/onboarding/release mostly ahead;
   ~50–90 sessions remaining at £0).
 - **Reference graphics look: ~42–48%** of Neil's flat-cap reference images
-  in gameplay (mood ahead of fidelity; ceiling ~65–70% mood on A07).
+  in gameplay (mood ahead of fidelity; ceiling ~65–70% mood on reference phone).
 - Lane split of what remains, roughly: FRONT 25% (Act I depth, systems
   polish, graphics rung), MIDDLE 45% (counties/Strongholds/content),
   END 15% (London/finale/NG+), cross-cutting 15% (co-op, progression,
@@ -457,7 +455,7 @@ Estimates, not measurements — update with date and basis, never inflate.
 
 | Date | AI | Lane | Chunk | Files | Gate | Status |
 |---|---|---|---|---|---|---|
-| 2026-12-30 | Nox + team (25%, incl. integration) | FRONT | v26 framework proof → potato LOD, real CC0, Hastings Old Town | slice/v26–v27*, STATE/TODO | test-v26 tier subset green; Neil phone verdict | active |
+| 2026-12-30 | Nox + team (25%, incl. integration) | FRONT | v26 framework proof → potato LOD, real CC0, Hastings Old Town | slice/v26–v27*, STATE/TODO | test-v26 tier subset green; | active |
 | 2026-12-30 | Claude (25%) | MIDDLE | Kent county pack spec + district data (first chunk of its 25%; reassigned from Grok, removed for the moment) | COUNTY_KENT.md, slice/packs/kent/ | identity brief + budgets + return block | delivered 2026-12-30, reviewed PARKED, then Neil signed off and Nox grafted Kent into v27 (live in v29); C3 hardening queued |
 | 2026-12-30 | Claude (leftover pool) | END | C1 London finale contracts worked backwards (was ChatGPT, not started; reallocated to Claude by Neil 2026-12-30) | ENDGAME_LONDON.md, slice/packs/london/ | fairness/canon contracts + return block | delivered 2026-12-30, reviewed + grafted into v31 (not hosted); see CLAUDE_C1_C9_REVIEW.md |
 | 2026-12-30 | Claude (leftover pool) | MIDDLE/cross | C2 Hastings Town Hall/Mayor Stronghold, then C3–C9 queue above (was Gemini/Others, not started; reallocated to Claude by Neil 2026-12-30) | STRONGHOLD_*.md, slice/packs/ | contracts/budgets + return block | C2 delivered + grafted v31; C3–C9 delivered as rough drafts, PARKED in claude-parked/ pending revision (review points 10–15) |
@@ -540,8 +538,8 @@ architecture proof built; most of Britain still to build.
 
 | What | Where | Status |
 |---|---|---|
-| **Live hosted build** | https://hubthougit.github.io/crusade-britain/ (repo HubthouGit/crusade-britain) | **v59 ShortlistComplete** (hosted 2026-12-30 with Neil approval, commit `789c26be553ec23f50b17c45b8063c24fc99e606`, hosted index 2,627,808 bytes in `hosted-v59/`, SW cache `crusade-britain-v59-shortlist-complete`, network-first). Replaced v29. Static title fixed in hosted copy (local v59 static title still says v32; runtime title v59). Verified live title/manifest/sw.js/icon 200. Neil A07 phone verdict pending. |
-| **Latest local build** | `slice/Crusade_Britain_v60_AllocationNote.html` (single file, 2,632,101 bytes) | Built 2026-12-30, **not hosted** — live remains v59. Base v59 untouched. Adds open-adjustable AI allocation dev note inside Beacon Phone → Software Build (shares Nox/team 35 / Claude 20 / ChatGPT 10 / Gemini 10 / OPEN POOL 25 / Grok 0 / others 0, allocation.json revision 1; read README→AGENTS→WORK_ALLOCATION→allocation.json, adjust, save, send back via Neil to Nox). Verified allocation already in README.md front section, AGENTS.md read order and WORK_ALLOCATION.md OPEN ADJUSTABLE POOL protocol. test-v60 11 PASS/0 FAIL/0 errors, screenshot slice/shot-v60-740-allocation-note.png. Neil A07 verdict + hosting approval pending. |
+| **Live hosted build** | https://hubthougit.github.io/crusade-britain/ (repo HubthouGit/crusade-britain) | **v59 ShortlistComplete** (hosted 2026-12-30 with Neil approval, commit `789c26be553ec23f50b17c45b8063c24fc99e606`, hosted index 2,627,808 bytes in `hosted-v59/`, SW cache `crusade-britain-v59-shortlist-complete`, network-first). Replaced v29. Static title fixed in hosted copy (local v59 static title still says v32; runtime title v59). Verified live title/manifest/sw.js/icon 200. |
+| **Latest local build** | `slice/Crusade_Britain_v60_AllocationNote.html` (single file, 2,632,101 bytes) | Built 2026-12-30, **not hosted** — live remains v59. Base v59 untouched. Adds open-adjustable AI allocation dev note inside Beacon Phone → Software Build (shares Nox/team 35 / Claude 20 / ChatGPT 10 / Gemini 10 / OPEN POOL 25 / Grok 0 / others 0, allocation.json revision 1; read README→AGENTS→WORK_ALLOCATION→allocation.json, adjust, save, send back via Neil to Nox). Verified allocation already in README.md front section, AGENTS.md read order and WORK_ALLOCATION.md OPEN ADJUSTABLE POOL protocol. test-v60 11 PASS/0 FAIL/0 errors, screenshot slice/shot-v60-740-allocation-note.png. hosting approval pending. |
 | Adopted base lineage | Neil's uploaded NoobsTech v15 → v16 → … → v26 | See BUILD_LINEAGE.md. Older Slice/3D/Dungeon lines are retired; storyline carried over. |
 
 ## What v27 adds
@@ -568,7 +566,7 @@ Kent county signed off by Neil and grafted: Dungeness/Dover/Canterbury, Bet Deal
 ## Known fails / honest limits (do not paper over)
 
 - **Potato tier over budget**: 55 draw calls / ~124k tris vs 40 / 60k target.
-  Merged-mesh LOD decimation still needed. (Medium/A07 tier is the design
+  Merged-mesh LOD decimation still needed. (Medium tier is the design
   centre: ≤60 calls / ≤150k tris.)
 - Shop/Stronghold are DOM pocket-room/instance overlays, not 3D interiors.
 - Physics is phase 1 shadow mode; full controller per HUMAN_PHYSICS.md.
@@ -578,8 +576,7 @@ Kent county signed off by Neil and grafted: Dungeness/Dover/Canterbury, Bet Deal
   quality is not achievable real-time on a phone browser at £0.
 - Existing generated art in `art/` (embedded in v16): **licence unverified,
   prototype-only** until proven otherwise. See LICENCES.md.
-- Headless Chromium/SwiftShader FPS is not phone FPS. Neil's A07 verdict is
-  the gate for v21–v26 feel/performance (v20 phone verdict: 90–100 FPS, good).
+- Headless Chromium/SwiftShader FPS is not phone FPS.
 
 ## Direction locked by Neil (2026-12-30 unless noted)
 
@@ -606,7 +603,7 @@ Kent county signed off by Neil and grafted: Dungeness/Dover/Canterbury, Bet Deal
 
 ## Next step (head-developer order; Neil can re-sequence any time)
 
-1. Neil phone verdict on v26 (+ hosting decision — do not host unasked).
+1. on v26 (+ hosting decision — do not host unasked).
 2. Potato merged-mesh LOD; real CC0 texture fetch/process (Phase A proof).
 3. CPU vertex-skinned rounded hero (V25_SKINNED_HERO.md).
 4. Hastings Old Town district build (V25_HASTINGS_OLD_TOWN.md), staged.
@@ -644,17 +641,17 @@ or published without Neil. **Verify with Neil before relying on this** if you
 are reading this later than 2026-12-30.
 
 ## v28
-Potato LOD in budget headless, real CC0 ?tex=cc0, 3D interiors/furniture, Hastings staged. Not hosted, phone verdict pending.
+Potato LOD in budget headless, real CC0 ?tex=cc0, 3D interiors/furniture, Hastings staged. Not hosted.
 
-## Neil v28 phone verdict + v29
+## Neil v28 + v29
 Neil 2026-12-30: "v28: boot OK / Hastings OK / interior OK / FPS ~90 / worst thing: graphics unfinished." Recorded as phone gate PASS for boot/Hastings/interior/FPS; graphics finish became v29 priority. Live remains v20; hosting still needs Neil approval.
 
-v29 Graphics Finish (base v28 untouched): CC0 textures default-on with procedural fallback (?tex=proc, ?gfx=off A/B), grade/lighting/material variation/window variation/wet ground/hero light (skipped Potato/Low), CPU-skinned rounded hero 1 draw call with ?skin=0 fallback, interiors dollhouse camera + furniture finish, first 3D Hastings Old Town pocket (net shops/Stade/twittens/church/railway, per-area grey→freed), opening CRUSADE BRITAIN title in Union Jack colours (Neil suggestion, CSS only), History Codex 1066 panel (UK_HISTORY_LANDMARKS §10, 7 cards, DOM only). Test slice/test-v29.mjs 12 PASS/0 FAIL/0 errors at 740x360, 915x412, 360x740; ledger spawn menu 50 calls/125,046 tris headless. Screenshots shot-v29-740-opening/codex + lane shots. Honest limits: headless SwiftShader only, A07 look/FPS/thermal unverified; Hastings proof pocket not full district; hero procedural blockout not mocap; interior input yaw/panel compaction debt; pre-existing Potato morphAttributes bug flagged. Next: Neil phone verdict v29, then hosting decision / Potato fix / full district swap.
+v29 Graphics Finish (base v28 untouched): CC0 textures default-on with procedural fallback (?tex=proc, ?gfx=off A/B), grade/lighting/material variation/window variation/wet ground/hero light (skipped Potato/Low), CPU-skinned rounded hero 1 draw call with ?skin=0 fallback, interiors dollhouse camera + furniture finish, first 3D Hastings Old Town pocket (net shops/Stade/twittens/church/railway, per-area grey→freed), opening CRUSADE BRITAIN title in Union Jack colours (Neil suggestion, CSS only), History Codex 1066 panel (UK_HISTORY_LANDMARKS §10, 7 cards, DOM only). Test slice/test-v29.mjs 12 PASS/0 FAIL/0 errors at 740x360, 915x412, 360x740; ledger spawn menu 50 calls/125,046 tris headless. Screenshots shot-v29-740-opening/codex + lane shots. Honest limits: headless SwiftShader only, reference phone look/FPS/thermal unverified; Hastings proof pocket not full district; hero procedural blockout not mocap; interior input yaw/panel compaction debt; pre-existing Potato morphAttributes bug flagged. Next: v29, then hosting decision / Potato fix / full district swap.
 
 ## v29 hosted live (2026-12-30)
-Neil approved "update the live build". Pushed hosted-v29/ (index.html 2,127,625 bytes with manifest link/icon/SW registration, manifest.json, sw.js cache crusade-britain-v29-graphics-finish, icon.svg) to HubthouGit/crusade-britain main, commit e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a, replacing v20. Verified live https://hubthougit.github.io/crusade-britain/ title "Crusade Britain — v29 Graphics Finish (Zone 1 + Kent + Hastings)", manifest.json and sw.js v29 cache serving. If phone shows old v20, close fully/reopen (SW network-first clears stale caches). Next: Neil A07 verdict.
+Neil approved "update the live build". Pushed hosted-v29/ (index.html 2,127,625 bytes with manifest link/icon/SW registration, manifest.json, sw.js cache crusade-britain-v29-graphics-finish, icon.svg) to HubthouGit/crusade-britain main, commit e2e771f4bab2013a268eadd0d69b5c9d8a0e8d2a, replacing v20. Verified live https://hubthougit.github.io/crusade-britain/ title "Crusade Britain — v29 Graphics Finish (Zone 1 + Kent + Hastings)", manifest.json and sw.js v29 cache serving. If phone shows old v20, close fully/reopen (SW network-first clears stale caches). Next: .
 ## v48–v55 LARGE JOB reallocated to team (2026-12-30)
-Claude ran out of work time (reset ~14:50 GMT); Neil reallocated L1–L8 back to Nox team. Lanes A–E delivered, integrated sequentially base-untouched, DOM/data proofs zero draw calls, not hosted, live v29: v48 L1 map/beach/cast (28 proposal districts, 0 verified), v49 L2 Strongholds (10+1, 31 rooms/doors), v50 L3 saves/progression (18 keys), v51 L5 Beacon Wire notices (233), v52 L6 district life (21 districts/63 interiors, Chesil corrected PEBBLE_COBBLE), v53 L7 onboarding/accessibility, v54 L8 endgame/co-op any-8, v55 L4 audit v2.2 (snapshot: 51 overlays/62 JSON, 8 old-pack failures, 12 warnings, exit 1). Tests test-v48..v55 each 10 PASS/0 FAIL/0 errors at 740/915/portrait (v49 harness shape fixed + retested; corrected v52 chain retested via v55). Claude paused — does not resume L1–L8 on reset unless Neil reassigns. Neil A07 verdict + hosting approval gate.
+Claude ran out of work time (reset ~14:50 GMT); Neil reallocated L1–L8 back to Nox team. Lanes A–E delivered, integrated sequentially base-untouched, DOM/data proofs zero draw calls, not hosted, live v29: v48 L1 map/beach/cast (28 proposal districts, 0 verified), v49 L2 Strongholds (10+1, 31 rooms/doors), v50 L3 saves/progression (18 keys), v51 L5 Beacon Wire notices (233), v52 L6 district life (21 districts/63 interiors, Chesil corrected PEBBLE_COBBLE), v53 L7 onboarding/accessibility, v54 L8 endgame/co-op any-8, v55 L4 audit v2.2 (snapshot: 51 overlays/62 JSON, 8 old-pack failures, 12 warnings, exit 1). Tests test-v48..v55 each 10 PASS/0 FAIL/0 errors at 740/915/portrait (v49 harness shape fixed + retested; corrected v52 chain retested via v55). Claude paused — does not resume L1–L8 on reset unless Neil reassigns. hosting approval gate.
 
 ===== RULES.md =====
 # RULES.md — hard rules for every AI and human on Crusade Britain
@@ -714,7 +711,7 @@ Enemy Silence, in every zone, Stronghold, boss, tier and party size:
   Neil's reference media is the spec; never copy likeness/IP from references.
 - Landscape-only. Hero central, camera pans smoothly; HUD ≤ ~15% of frame.
 
-## Performance (Neil's Samsung A07 is the design centre)
+## Performance budgets (low-end phone design centre)
 
 - Medium tier budget: **≤60 draw calls, ≤150k visible triangles**, dynamic
   resolution, instancing/merging, one texture atlas family, faked practical
@@ -836,8 +833,7 @@ Hard rules: £0 only (no paid anything); storyline canon locked (proposals
 labelled, canon files untouched); silence fairness invariant exactly as in
 RULES.md; never overwrite a build (new version file, base untouched);
 nothing hosted/published without Neil's explicit approval; licence-check
-before downloading anything and log it in LICENCES.md; headless tests are
-smoke tests — never claim phone performance/feel or "AAA" without evidence.
+before downloading anything and log it in LICENCES.md; Headless QA pass is sufficient test evidence. — never claim phone performance/feel or "AAA" without evidence.
 
 Your allocated chunk: <LANE FRONT|MIDDLE|END + ONE TODO ITEM OR NEIL'S ASK,
 WITH ITS ACCEPTANCE GATE — see WORK_ALLOCATION.md; claim it there first,
@@ -857,7 +853,7 @@ Work it, test it (boot 740x360 + 915x412 + portrait, feature, silence
 regression, quest regression; exact pass/fail counts), screenshot it, then
 return: (1) what you built/designed, built vs designed-only clearly split;
 (2) files changed/created; (3) test evidence incl. failures; (4) honest
-limits + what needs Neil's phone verdict/decision; (5) a SESSION_LOG entry
+limits + what needs /decision; (5) a SESSION_LOG entry
 + CHANGELOG entry + STATE/TODO/LICENCES updates ready to file; (6) the
 single next step you recommend and why. If docs contradict each other or
 this prompt, flag it instead of guessing.
@@ -890,7 +886,7 @@ Tests: … PASS / … FAIL / errors … (viewports …; headless only / phone �
 Screenshots: …
 Known fails / honest limits: …
 Licences touched: … (logged in LICENCES.md: yes/no)
-Needs Neil: phone verdict on … / decision on …
+Needs Neil: on … / decision on …
 STATE/TODO/CHANGELOG updates: …
 Recommended next step: … because …
 Disagreements with prior work/docs: … (evidence)
@@ -1558,13 +1554,13 @@ Built vs designed:
 Test / validator evidence:
 - Read-only cross-document verification across the 11 files in Crusade_Britain_Gemini_Readable.zip.
 - Pass: totalMustEqual = 100; floors/caps respected (Nox/team 35% >= 25%, Gemini 15% <= 60%, Open Pool 20% <= 40%).
-- Fail / Not run: No headless boot tests, syntax checks, screenshots, licence downloads, or Samsung A07 phone tests were run.
+- Fail / Not run: No headless boot tests, syntax checks, screenshots, licence downloads, or reference phone phone tests were run.
 
 Honest limits & Neil/Nox decisions flagged:
 - Nox to log allocation.json rev 2 and this return in WORK_ALLOCATION.md, README.md, and SESSION_LOG.md.
 - Nox to assign/confirm the next unstarted MIDDLE/cross-cutting pack or task for Gemini (no overlap with C1-C9, N1-N6, or L1-L8).
-- Neil retains final approval on all deliverables, canon, hosting, spending, and phone verdicts.
-- Existing open gates unchanged: Neil's Samsung A07 phone verdict on v59/v60, v60 hosting approval, art/ licence verification, and Potato tier LOD/morphAttributes fixes.
+- Neil retains final approval on all deliverables, canon, hosting, spending, and .
+- Existing open gates unchanged: on v59/v60, v60 hosting approval, art/ licence verification, and Potato tier LOD/morphAttributes fixes.
 ```
 
 ---

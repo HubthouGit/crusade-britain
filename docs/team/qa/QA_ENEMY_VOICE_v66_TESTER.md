@@ -77,7 +77,7 @@ Partial, based on `docs/V20_QA_PLAN.md`: teleport to each step, then click `#qin
 
 ## Not verified
 
-- Real device behaviour, including Neil's Samsung A07, performance, and screen-reader output. The 390×844 run changed viewport size in the same browser context; it did not emulate a separate mobile device.
+- Real device behaviour, including Neil's reference phone, performance, and screen-reader output. The 390×844 run changed viewport size in the same browser context; it did not emulate a separate mobile device.
 - Live enemy AI, combat or boss integration, since CB66 is not wired in; actual boss skipping and grace timing.
 - Full Silence regression across every zone, Stronghold, boss, tier and party size, including movement, skill locks and telegraph rendering.
 - The remaining 2 quest steps and the full escort; the quest chain was not rerun on v65 for comparison.

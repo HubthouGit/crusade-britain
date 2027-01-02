@@ -35,7 +35,7 @@ British street signs and official forms defaced by neighbours, liberated
 along with the street.
 
 Honest ceiling, stated once and binding: **high-end mobile, cinematic
-stylised-real, stable 30fps floor on Samsung A07-class (Mali-G57)**.
+stylised-real, stable 30fps floor on low-end phone-class (Mali-G57)**.
 Not AAA, not photoreal faces, not Diablo Immortal. No agent labels a
 build "AAA/hyperrealistic" unless Neil's phone screenshots earn it.
 
@@ -550,7 +550,7 @@ grain are DOM/CSS, not scene binds (≤600KB menu art). GPU textures
 
 ### 9.4 Quality tiers
 
-| | Low (A07 default) | Medium | High |
+| | Low (reference phone) | Medium | High |
 |---|---|---|---|
 | Render scale | 0.7–1.0 | 0.85–1.25 | 1.0–1.5 |
 | Atlases | 1024² | 2048/1024 mix | 2048² |

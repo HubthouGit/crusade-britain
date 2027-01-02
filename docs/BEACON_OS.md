@@ -230,7 +230,7 @@ witness, prove, remember, persuade.
 - Capture = render the existing WebGL canvas to an offscreen 2D canvas
   at viewfinder resolution (cap 1280×720; 960×540 on Low tier), apply
   filter grade in 2D, encode WebP/JPEG quality 0.8. One frame hitch
-  ≤50ms on A07 budget; no extra 3D pass, no draw-call change.
+  ≤50ms on reference phone budget; no extra 3D pass, no draw-call change.
 - **Metadata is gameplay data, not EXIF:** district, sub-area,
   liberation state, real clock + in-game day/night, hero position,
   camera facing, tagged subjects in frame (from scene data, §5.3),
@@ -385,7 +385,7 @@ your phone wakes up.*
 
 ## 9. Implementation order (v26 framework and after)
 
-Each step regression-gated + Neil phone verdict; £0; nothing hosted
+Each step regression-gated +; £0; nothing hosted
 without Neil. Sits alongside the v26 framework proof (Stronghold,
 interiors door, trust, puzzles, textures, physics, tiers).
 
@@ -417,7 +417,7 @@ game already owns.
       iOS/Android-lookalike tiles; labels legible at 130% text.
 - [ ] Camera opens from dock/home/`C`/gamepad; world frozen; silence
       countdown frozen; close returns to exact prior screen.
-- [ ] Capture on A07: hitch ≤50ms, photo in gallery with correct
+- [ ] Capture on reference phone: hitch ≤50ms, photo in gallery with correct
       metadata, survives reload and save export (thumbnail tier).
 - [ ] Before/After diptych completes across a liberation; Witness
       photo creates evidence card threaded to Form 27B.
@@ -430,7 +430,7 @@ game already owns.
       storage meter honest.
 - [ ] No permission prompt of any kind, ever; offline full function
       except live features, which explain themselves.
-- [ ] Neil phone verdict: shutter reach, viewfinder feel, does it feel
+- [ ]: shutter reach, viewfinder feel, does it feel
       like *his* phone in *his* game.
 
 ---

@@ -354,7 +354,7 @@
         "agent": "O",
         "job": "J16",
         "area": "FRONT/HUD",
-        "task": "Beacon Phone HUD: v72 PR #6 review + A07",
+        "task": "Beacon Phone HUD: v72 PR #6 review + headless QA",
         "status": "DELIVERED",
         "delivered": "2026-12-31",
         "result": "J16 Beacon Phone HUD: bpApp/bpBody DOM present and functional. Verified in v90."
@@ -378,7 +378,7 @@
         "agent": "R",
         "job": "REGTEST",
         "area": "QA/cross",
-        "task": "Regression test suite: permanent versioned test file (validator + structural + silence-invariant + mobile/A07 checks) run on every build",
+        "task": "Regression test suite: permanent versioned test file (validator + structural + silence-invariant + mobile checks) run on every build",
         "status": "DELIVERED",
         "delivered": "2026-12-31",
         "result": "Regression: 28 PASS/0 FAIL on v90 (all slices). Checkpoint 17 DELIVERED."
@@ -464,7 +464,7 @@
     "trackingRule": "% counts as delivered only when a slice is graft-PASS (agent Q) + regression-PASS (agent R).",
     "currentPercent": 100.0,
     "deliveredCheckpoints": 20,
-    "nextCriticalPath": "ALL CHECKPOINTS DELIVERED — polished release v90 ready for 2027-02-01. Neil gates (legal/parody, hosting, A07, canon lock) pending human sign-off."
+    "nextCriticalPath": "ALL CHECKPOINTS DELIVERED — polished release v90 ready for 2027-02-01. Neil gates (legal/parody, hosting, canon lock) pending human sign-off."
   },
   "rev": "rev19"
 }

@@ -100,6 +100,6 @@ Lead baseline shots looked at: `/workspace/cb-graphics/v66-baseline/screenshots/
 Supporting dumps: `/workspace/cb-world/mats3.txt` (default), `mats3_gfxoff.txt`, `mats3_proc.txt`. Scripts: `probe.mjs`, `mats3.mjs`, `shots.mjs`, `gfxoff.mjs`.
 
 ## Limits
-- Headless SwiftShader on the box, not Neil's Samsung A07. Frame-rate numbers are not meaningful here.
+- Headless SwiftShader on the box, not Neil's reference phone. Frame-rate numbers are not meaningful here.
 - Hero positions were set by teleport, and liberation was triggered through the debug API, not by play.
 - Not checked: cutscene portraits, interiors, the Hastings Old Town district, and Potato tier.

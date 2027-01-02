@@ -194,7 +194,7 @@ Dot follow→fight (enemy 36→15 HP, floor 1 HP respected), separation
 arrival gate, 4-wake/2-seated outcomes, heckle hits stationary hero
 (5 HP ×3), silence untouched (`fairnessCheck`).
 
-In-build QA for v24 (before Neil's phone verdict):
+In-build QA for v24 :
 - [ ] `CB24.state()` sane after boot; `grafts` flags true post-graft.
 - [ ] Dot: recruit → pill appears near her → follow across Warrior
       Square/Grand Parade/prom; slot doesn't block camera; toggle back →

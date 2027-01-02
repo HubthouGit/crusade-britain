@@ -350,7 +350,7 @@ validator, save round-trip + corrupt fallback, silence invariant.
    bind driving check when vehicles land; Rota finder drunk warning.
 5. Regression: silence asserts sober/merry/drunk/very-drunk, quest
    chain, seamless door walk in/out, 740×360 + 915×412 + portrait,
-   screenshots approach/inside/panel. Neil A07 verdict gates feel.
+   screenshots approach/inside/panel.
 6. Do not delay the L1–L8 sequence for this; pubs ride the next
    interiors build. County pub data then arrives via district packs.
 

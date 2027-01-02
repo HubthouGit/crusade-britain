@@ -64,7 +64,7 @@ Proposed for A or B: Dot's **home** is her own house on George Street, behind th
 
 **Option B.** It keeps the first human conversation early and reuses the existing promenade figure and Talk Screen, while moving the only rescue, recruitment and bell recovery to Hastings Old Town. It also matches the pre-meeting route already anticipated by `V25_HASTINGS_OLD_TOWN.md:211–212`.
 
-Switch only when the Hastings rescue, the Stade bell and travel between the two districts are playable and Neil has passed that stage on his Samsung A07. Until then, leave existing builds, including live v59, as they are. If Neil would rather add no new story beat at all, Option A is the fallback and uses the same quest restructuring.
+Switch only when the Hastings rescue, the Stade bell and travel between the two districts are playable and Neil has passed that stage on his reference phone. Until then, leave existing builds, including live v59, as they are. If Neil would rather add no new story beat at all, Option A is the fallback and uses the same quest restructuring.
 
 Proposed handling of the details:
 

@@ -1,7 +1,7 @@
 # Crusade Britain — Graphics Swarm 3: Lighting / Grade / Post
 
 For Neil (boss, final word) and the v19+ implementers. £0, Three.js, phone
-browser, Samsung A07-class (Helio G99 / Mali-G57 MC2, 720×1600, 90 Hz).
+browser, low-end phone-class (Helio G99 / Mali-G57 MC2, 720×1600, 90 Hz).
 Companions: `GRAPHICS_VERDICT.md` (Style 1 world / Style 2 proportions),
 `PERF_CHECKLIST.md` + `V18_THREEJS_PERF.md` (budgets are law),
 `WORLD_ARCHITECTURE.md` (per-area liberation), `PLACE_AUTHENTICITY.md`.
@@ -375,7 +375,7 @@ Lighting-specific rules:
 - Soft image at low scale + grain + fog = filmic; soft image + sharp HUD
   (DOM, native res) = readable. That contrast is our friend — the world
   can breathe at 0.85 while text stays crisp.
-- Thermal truth: judge at minute 10, not minute 1. A07 throttles; the
+- Thermal truth: judge at minute 10, not minute 1. reference phone throttles; the
   30 fps floor must hold hot. Lighting rig is fixed-cost (good); post and
   transparencies are the thermal variables (cuttable).
 

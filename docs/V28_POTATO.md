@@ -96,8 +96,8 @@ overlay into `Crusade_Britain_v27_Kent.html?tier=potato`, start, sample
 `node --check` clean; `CB28Potato.selfTest()` 5/5 in Node (pure
 decimation, no DOM/THREE needed).
 
-**Not verified:** Neil's A07 (the real gate — headless ≠ phone, and
-Potato is below A07 class anyway), real walking pop-in feel at band
+**Not verified:** Neil's reference phone (the real gate — headless ≠ phone, and
+Potato is below reference phone class anyway), real walking pop-in feel at band
 boundaries, liberation colour-return while Potato is active (rebuild
 path is coded + capped but not exercised end-to-end), Stronghold/
 interior overlays open while Potato (DOM overlays, scene unchanged —
@@ -119,7 +119,7 @@ expected inert), co-op (not built).
 4. Gate before announcing: `node slice/test-v26.mjs` tier subset
    (`?tier=potato` ledger ≤40/≤60k + potato silence canary — TODO.md
    gate), plus v27 test, 740×360 + 915×412 + portrait screenshots,
-   then Neil's phone verdict. Do not host without Neil.
+   then. Do not host without Neil.
 5. Optional hooks for future county packs:
    `CB28Potato.decimateArrays(input, {cell, minArea, matrix,
    colorScale})` is pure and reusable at pack-build time;

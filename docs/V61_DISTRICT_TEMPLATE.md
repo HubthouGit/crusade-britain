@@ -50,7 +50,7 @@ the audit, the contract, and the acceptance gate for that graft.
    warns; packs must be leash/trigger-gated, never all live at once.
 8. **Potato**: merged-mesh decimation exists (`V28_POTATO.md`, 37 calls /
    25.7k tris spawn headless) but full-pocket Potato cost is unmeasured
-   until geometry exists. Headless ≠ Neil's A07 throughout.
+   until geometry exists. throughout.
 
 ## 2. The template in one paragraph
 
@@ -99,7 +99,7 @@ Lifecycle per district: `unloaded → preloading → active → suspended`
    Save keys versioned (`cbNN-…-v1`), validated on load.
 6. **Rollback**: `?district=proof` (or equivalent flag) falls back to the
    v29 proof pocket delegate for one version, so a bad graft is a flag
-   flip, not a revert. Remove the flag once Neil's A07 verdict passes.
+   flip, not a revert. Remove the flag once passes.
 
 Graft order (per Lane A): copy current build to the next version file
 (never overwrite; version number is FRONT's/Neil's), inline Lane A
@@ -193,7 +193,7 @@ data: Dot's front door (wary→helper), fish-stall counter, church door
 ## 7. Budgets: Medium ≤60/150k, Potato ≤40/60k
 
 Frame caps are house rules (`RULES.md`, `CROSS_DEVICE_SCALING.md`):
-Medium (A07 design centre) **≤60 draw calls / ≤150k visible tris**;
+Medium (reference phone) **≤60 draw calls / ≤150k visible tris**;
 Potato **≤40 / ≤60k**, render scale 0.6–0.75, baked/blob shadows only,
 512² atlas. Tier scales fidelity only — never enemy stats, quests,
 silence timing, XP/loot, helper behaviour, beach material ID, walkable
@@ -310,7 +310,7 @@ interior validator) must additionally fail on:
       screenshots 740×360 + 915×412 + portrait gate.
 - [ ] Silence regression green; quest-chain regression green; base
       build hash unchanged; credits keep "© OpenStreetMap contributors".
-- [ ] **Neil A07 phone verdict** on swap feel, net-shop silhouette,
+- [ ] **** on swap feel, net-shop silhouette,
       twitten width, Stade arena readability, panel/label clutter.
       Headless is smoke only. Nothing hosted without Neil.
 

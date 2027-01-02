@@ -5,7 +5,7 @@ SHA-256: `84b3f09dcf9e91b53389eb6bbfa037467d15a14541b35660e6e6aa8fdf81d119`.
 
 This is a read-only audit. No new game build was created. All fixes below are proposals for CB Developer to integrate into a new versioned file, at £0. The companion baseline is [PERF_BASELINE_v67.md](PERF_BASELINE_v67.md).
 
-**Timing caveat:** measurements used headless Chrome with SwiftShader software rendering on a heavily loaded shared machine. Frame times and FPS are relative observations only; they are not predictions for a Galaxy A07 or a desktop GPU.
+**Timing caveat:** measurements used headless Chrome with SwiftShader software rendering on a heavily loaded shared machine. Frame times and FPS are relative observations only; they are not predictions for a Galaxy reference phone or a desktop GPU.
 
 Line references are 1-based lines in v67. Lines 4498 and 4512 are very long minified lines, so function names are given for those. The v66 → v67 diff only changes titles, HUD text/layout and captions; the core renderer is unchanged.
 
@@ -24,7 +24,7 @@ No proposal changes audio, AudioContext, music timers or silence cues.
 
 - **Environment:** headless Chrome 157.0.8103.78, Playwright, ANGLE/SwiftShader; no hardware GPU device was present. The box has 8 logical CPUs, shared with other agents running browsers and tests. Recorded one-minute load average: 38.16–83.64. **All frame times are relative only.**
 - **Input:** all recorded runs opened the same read-only copy. External HTTP requests were blocked. The browser was launched muted; no game audio code was changed.
-- **Emulation:** every phone test used mobile/touch emulation and 4× CPU throttling. A07-class viewports were 360×800 and 800×360 CSS pixels at DPR 2, equivalent to 720×1600 physical pixels. The existing sizes 740×360, 915×412 and 360×740 were also tested at DPR 2. The additional reference phone was 390×844 at DPR 3. Desktop was 1280×720, DPR 1, without CPU throttling.
+- **Emulation:** every phone test used mobile/touch emulation and 4× CPU throttling. reference-phone-class viewports were 360×800 and 800×360 CSS pixels at DPR 2, equivalent to 720×1600 physical pixels. The existing sizes 740×360, 915×412 and 360×740 were also tested at DPR 2. The additional reference phone was 390×844 at DPR 3. Desktop was 1280×720, DPR 1, without CPU throttling.
 - **Idle:** the default Scrapper game was started and no further player input was sent. Enemies and world simulation continued running, so the hero could still take damage.
 - **Portrait:** v67 shows an opaque landscape-only overlay in portrait (lines 57–59). Portrait games were started programmatically or through the underlying start button. The overlay remained visible while the renderer continued.
 - **Initial runs:** fresh browser contexts for 800×360, desktop and 390×844 on automatic quality. Each sampled 20 seconds idle, then requested 8 seconds after calling `CB18.liberate()` for all five areas.
@@ -466,7 +466,7 @@ For Potato/Low mobile, consider disabling the animated film grain and reducing d
 
 ## 6. Suggested acceptance checks
 
-- Rerun the same viewports and tiers on the new version, preferably on a less loaded machine and on a real A07.
+- Rerun the same viewports and tiers on the new version, preferably on a less loaded machine and on a real reference phone.
 - For Potato, require no more than 40 draw calls and 60,000 triangles.
 - Confirm geometry count remains stable over at least 60 seconds of idle play, including destruction and respawn of props.
 - Rotate and resize repeatedly; confirm drawing-buffer dimensions and preserved Low FX settings.

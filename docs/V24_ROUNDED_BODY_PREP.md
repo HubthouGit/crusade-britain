@@ -300,7 +300,7 @@ never reverts to boxes.
 ## 8. Phone gates (no character ships on a claim)
 
 Capture 740×360 primary, 915×412 second, Neil's phone where possible;
-headless = smoke test only. All must pass:
+Headless QA pass is sufficient test evidence. All must pass:
 1. **Silhouette:** each class named by black shape alone in grey street
    (cap/coat/shield, vest/bag, bat/bare arms, backpack/goggles).
    Rounded must not mean blobby.
@@ -315,7 +315,7 @@ headless = smoke test only. All must pass:
 5. **Scale:** hero beside 1.981 m door (handle at hip, head above cap),
    hatchback roof at chin, postbox/K6 per WORLD_SCALE §12.
 6. **Crowd/worst frame:** 10–14 alive inside ledger, 30 fps floor at
-   minute-10 thermal on A07-class (Mali-G57), queue still reads as
+   minute-10 thermal on reference-phone-class (Mali-G57), queue still reads as
    rounded people with ≥5 visibly different heights.
 7. **Grey/freed pair + motion:** same camera lib 0/1; walk/run/attack
    clips — coat sway without leg clipping, hands stay on weapons, feet

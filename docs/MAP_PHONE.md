@@ -227,7 +227,7 @@ One action layer (`CROSS_DEVICE_SCALING.md`); prompts follow last-used input.
   SVG group — compositor-only, no per-frame JS, no 3D draw calls, zero
   cost while closed. Labels as SVG text with zoom-band visibility classes.
   Canvas fallback only if a future county's path count breaks the budget.
-- **Budgets (A07):** Britain SVG ≤120KB path data, county ≤60KB, district
+- **Budgets (reference phone):** Britain SVG ≤120KB path data, county ≤60KB, district
   ≤80KB, all in-file £0; open animation 60fps transform-only; pin count
   per district ≤120 with clustering at low zoom; memory freed on close
   (DOM built once, shown/hidden, per `CAMERA_HUD_PHONE.md` §7).
@@ -241,7 +241,7 @@ One action layer (`CROSS_DEVICE_SCALING.md`); prompts follow last-used input.
 
 ## 8. Implementation order
 
-Each step gated by regression + Neil phone verdict, £0, nothing hosted
+Each step gated by regression +, £0, nothing hosted
 without Neil.
 
 1. **Turn proof:** Map app rotates handset to landscape full-screen with
@@ -258,7 +258,7 @@ without Neil.
 5. **Pins complete:** interiors, safehouses, Beacon nodes, helpers
    live/last-known by signal, search + list view, tracking hand-off.
 6. **Polish:** Dot teaching bark, sunlight contrast, reduced-motion paths,
-   gamepad, greyscale/130% text QA pass, A07 thermal with map open/close
+   gamepad, greyscale/130% text QA pass, reference phone thermal with map open/close
    cycling.
 
 Scope: steps 1–2 ≈ 1 session; 3–4 ride the county-wrapper sessions already
@@ -281,9 +281,9 @@ the game already owns.
       county explains its lock; Plan route sets tracked objective.
 - [ ] Greyscale + 130% text + reduced motion: every state still readable,
       every action reachable by buttons/list view alone.
-- [ ] A07: open/close ×20, pinch-zoom sustained — no jank, no memory
+- [ ] reference phone: open/close ×20, pinch-zoom sustained — no jank, no memory
       growth, FPS counter unaffected in world after close.
-- [ ] Neil phone verdict: one-thumb reach, labels legible at arm's length,
+- [ ]: one-thumb reach, labels legible at arm's length,
       the turn feels like turning a real phone.
 
 ## 10. Decisions for Neil

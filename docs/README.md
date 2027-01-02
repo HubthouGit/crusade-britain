@@ -72,5 +72,4 @@ save it, and send it back via Neil.
 
 Hard rules for everyone: £0 only, canon locked, silence fairness
 invariant (`RULES.md`), never overwrite a build, licence-check before
-downloading anything, headless tests are smoke tests — Neil's Samsung
-A07 phone verdict is the gate for feel/performance.
+downloading anything, headless QA pass is sufficient test evidence.

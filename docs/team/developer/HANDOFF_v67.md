@@ -23,10 +23,10 @@ Created **/workspace/cb-repo/game/Crusade_Britain_v67_HUDTidy.html**. It is the 
 - `…-hastings.png` at the same three sizes: Hastings district chip and caption.
 - `740x360-interact.png`: caption above the Talk prompt.
 
-**Remaining issues:** The minimap still covers the Fullscreen and Low FX buttons, as it did in v66. The Hastings proof panel (`#cb29panel`) and some world labels can cover the new caption. Beneath the portrait gate, the caption overlaps controls. Not tested on Neil's Samsung A07.
+**Remaining issues:** The minimap still covers the Fullscreen and Low FX buttons, as it did in v66. The Hastings proof panel (`#cb29panel`) and some world labels can cover the new caption. Beneath the portrait gate, the caption overlaps controls. Not tested on Neil's reference phone.
 
 **Draft handoff notes for Neil → Nox**
-> v67 HUDTidy is a local, single-file successor to v66 EnemyVoice, with three HUD changes: enemy captions moved to bottom-centre, the minimap shrinks on screens ≤420 px tall, and the Hastings district chip uses a readable beach label. Merge only these changes; keep v66 intact. **FLAG: the chip wording "Shingle & flint Stade" awaits CB Narrative non-objection.** £0, no new assets, canon locked, Silence invariant unchanged. Headless tests passed; Samsung A07 testing and Neil's hosting approval are still pending. PWA/service worker files were not changed. Nox should update the repo handoff docs (SESSION_LOG, CHANGELOG, STATE/TODO) when merging.
+> v67 HUDTidy is a local, single-file successor to v66 EnemyVoice, with three HUD changes: enemy captions moved to bottom-centre, the minimap shrinks on screens ≤420 px tall, and the Hastings district chip uses a readable beach label. Merge only these changes; keep v66 intact. **FLAG: the chip wording "Shingle & flint Stade" awaits CB Narrative non-objection.** £0, no new assets, canon locked, Silence invariant unchanged. Headless tests passed; reference phone testing and Neil's hosting approval are still pending. PWA/service worker files were not changed. Nox should update the repo handoff docs (SESSION_LOG, CHANGELOG, STATE/TODO) when merging.
 
 ## Lane notes (added by CB Developer)
 - Caption placement is PROVISIONAL until CB Graphics HUD specs the caption layout. The change is one cssText line in caption(), so it's easy to adjust.

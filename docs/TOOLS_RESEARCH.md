@@ -2,7 +2,7 @@
 
 **Owner:** research team (constant research). **Boss:** Neil, final word.
 **Last verified:** 30 December 2026. **Budget:** £0 only. No game files edited by this document.
-**Context:** Three.js single-file HTML, Samsung A07 phone, gritty cinematic modern
+**Context:** Three.js single-file HTML, reference phone phone, gritty cinematic modern
 British style, rounded not blocky, true-metre scale (1 unit = 1m), public GitHub
 repo, commercial-safe intent.
 
@@ -22,7 +22,7 @@ repo, commercial-safe intent.
   fine offline; GPL/AGPL code or assets are never embedded.
 - "Free" price tag proves nothing. "Free for commercial use" is not enough if
   raw-file redistribution is banned — the public repo *is* redistribution.
-- A07 gate for every adoption: added bytes, decode RAM, frame time. Procedural
+- reference phone gate for every adoption: added bytes, decode RAM, frame time. Procedural
   code → inline SVG → subset WOFF2 → tiny JSON → short OGG, in that order.
 
 ## Constant-research update protocol
@@ -56,13 +56,13 @@ repo, commercial-safe intent.
 - **Levels/world:** OpenStreetMap data (ODbL, attributed) + QGIS + LDtk/Tiled +
   Blender blockouts; Ink/inkjs or Twine for dialogue prototyping
 - **QA/perf:** Playwright + GitHub Actions (free/unlimited public repo) + ESLint +
-  linkinator + size-limit + gitleaks; Chrome remote debugging on real A07 +
+  linkinator + size-limit + gitleaks; Chrome remote debugging on real reference phone +
   Spector.js + renderer.info; Lighthouse CI load budget
 - **Hosting/build:** GitHub Pages (stay) + hand-written PWA manifest/SW;
   Cloudflare Pages = £0 escape hatch (NEEDS NEIL account); itch.io = storefront
   when Neil publishes (NEEDS NEIL); Vite + vite-plugin-singlefile when modularising
 - **Accessibility:** axe-core/WAVE/Lighthouse/Accessibility Insights (DOM only),
-  contrast checkers, DevTools colour-vision emulation, TalkBack on A07,
+  contrast checkers, DevTools colour-vision emulation, TalkBack on reference phone,
   Game Accessibility Guidelines as design checklist
 - **Localisation:** vanilla JSON strings + Intl + pseudo-localisation now;
   languages/TMS are NEEDS NEIL decisions
@@ -76,7 +76,7 @@ repo, commercial-safe intent.
 
 | Tool | Licence | Verdict | Autonomous | Notes/risks |
 |---|---|---|---|---|
-| Blender (sculpt, Rigify, bake, glTF export) | GPL tool, output yours | ADOPT | YES | Core DCC; metres; decimate for A07 |
+| Blender (sculpt, Rigify, bake, glTF export) | GPL tool, output yours | ADOPT | YES | Core DCC; metres; decimate for reference phone |
 | MPFB (MakeHuman plugin) | GPL code, core assets CC0 | ADOPT | YES | Best rounded hero/NPC base; community packs check each |
 | MakeHuman standalone | AGPL code, core CC0 | TEST | YES | Redundant vs MPFB, no glTF |
 | Blender Human Base Meshes | CC0 | ADOPT | YES | Sculpt base heroes/villains; rig yourself |
@@ -138,7 +138,7 @@ repo, commercial-safe intent.
 | Tool | Licence | Verdict | Autonomous | Notes |
 |---|---|---|---|---|
 | glTF-Transform CLI | MIT | ADOPT | YES | meshopt + WebP for single-file |
-| gltfpack/meshoptimizer | MIT | ADOPT | YES | Fast A07 decode, anim compression |
+| gltfpack/meshoptimizer | MIT | ADOPT | YES | Fast reference phone decode, anim compression |
 | MeshoptDecoder (Three.js) | MIT | ADOPT | YES | Inlineable |
 | Draco | Apache-2.0 | TEST | YES | WASM/worker fights single-file |
 | KTX2/Basis + KTX-Software | Apache-2.0 | TEST | NEEDS NEIL (abandon single-file?) | Best VRAM if multi-file |
@@ -176,7 +176,7 @@ repo, commercial-safe intent.
 | YouTube Audio Library | YouTube-tied terms | REJECT | NO | |
 | FFmpeg/SoX offline | LGPL/GPL tools | ADOPT offline | YES | Don't ship binaries |
 
-Rules: mono positional SFX, stereo ambience/music, OGG loops, test on A07 speaker.
+Rules: mono positional SFX, stereo ambience/music, OGG loops, test on reference phone speaker.
 
 ## 6. UI / UX / icons / fonts
 
@@ -229,7 +229,7 @@ HUD rule: 44px+ targets, labels with icons, state never colour-only.
 | Dungeondraft/Wonderdraft/Inkarnate | Paid/NC free | REJECT | NO | Fantasy + licence wrong |
 | three-mesh-bvh / EasyStar / simplex-noise / seedrandom | MIT | ADOPT/TEST | YES | Collision/A*/procedural, seed everything |
 | three-pathfinding/Recast/Yuka | MIT/zlib ports | TEST | YES | Navmesh pipeline is the work |
-| cannon-es/Rapier | MIT/Apache | TEST | YES | Physics CPU precious on A07; fake destruction |
+| cannon-es/Rapier | MIT/Apache | TEST | YES | Physics CPU precious on reference phone; fake destruction |
 | Ink + inkjs | MIT | ADOPT/TEST | YES | Branching dialogue if depth grows |
 | Yarn Spinner core | MIT | TEST | YES core; NO paid add-ons | Browser runtime less direct |
 | Twine | GPL app, stories commercial OK | ADOPT prototyping | YES | Port data to game format |
@@ -243,7 +243,7 @@ HUD rule: 44px+ targets, labels with icons, state never colour-only.
 
 | Tool | Licence | Verdict | Autonomous | Notes |
 |---|---|---|---|---|
-| Playwright | Apache-2.0 | ADOPT | YES | Boot/menus/canvas/screenshots A07 viewport; headless ≠ GPU proof |
+| Playwright | Apache-2.0 | ADOPT | YES | Boot/menus/canvas/screenshots reference phone viewport; headless ≠ GPU proof |
 | Puppeteer | Apache-2.0 | TEST | YES | Only if Playwright gaps; don't run both |
 | Vitest / node --test | MIT | ADOPT/TEST | YES | Logic modules as extracted |
 | fast-check / Faker | MIT | TEST | YES | Fuzz saves/quests; dev-only |
@@ -258,25 +258,25 @@ HUD rule: 44px+ targets, labels with icons, state never colour-only.
 | Cypress/Selenium/WebdriverIO/TestCafe/Backstop | MIT/Apache | REJECT | YES local | Playwright covers |
 | Appium/Maestro | Apache | TEST later | YES | Only if native wrapper ships |
 | k6/autocannon/Locust | AGPL/MIT | REJECT | YES | No server to load-test |
-| BrowserStack/Sauce/Percy/Chromatic | Paid | REJECT | NO | A07 + Playwright is the device lab |
+| BrowserStack/Sauce/Percy/Chromatic | Paid | REJECT | NO | reference phone + Playwright is the device lab |
 | Codecov/Coveralls | Free public | REJECT | NEEDS NEIL | OAuth for little gain |
 
 ## 9. Performance / profiling
 
 | Tool | Licence | Verdict | Autonomous | Notes |
 |---|---|---|---|---|
-| Chrome DevTools | £0 bundled | ADOPT | YES | Desktop ≠ A07 |
-| Chrome remote debugging (A07 USB) | £0 | ADOPT | YES with Neil's phone present | Most valuable perf tool; USB debugging off after |
+| Chrome DevTools | £0 bundled | ADOPT | YES | Desktop ≠ reference phone |
+| Chrome remote debugging (reference phone) | £0 | ADOPT | YES with Neil's phone present | Most valuable perf tool; USB debugging off after |
 | Lighthouse + Lighthouse CI | Apache-2.0 | ADOPT load budget | YES | Load, not gameplay FPS |
 | PageSpeed Insights / WebPageTest free | £0 tiers | TEST | YES basic | Load-focused; don't build CI on free API |
 | sitespeed.io/Browsertime | MIT/Apache | TEST | YES | Heavier, overlaps Lighthouse |
 | Spector.js | MIT | ADOPT | YES | WebGL frame capture, dev-only |
 | renderer.info / stats.js / three-perf | MIT | ADOPT debug flag | YES | Gate behind ?debug=1 |
 | bundle visualizers / size-limit | MIT | ADOPT when bundling | YES | Stop size creep in CI |
-| Squoosh/sharp/SVGO | Apache/MIT | ADOPT/TEST | YES | WebP safe default on A07 |
+| Squoosh/sharp/SVGO | Apache/MIT | ADOPT/TEST | YES | WebP safe default on reference phone |
 | gltfpack/Draco/KTX2 | MIT/Apache | TEST | YES | See §4 single-file trade-off |
-| scrcpy | Apache-2.0 | ADOPT | YES with A07 | Mirror/record; don't benchmark while mirroring |
-| Perfetto/Android Profiler/adb | Apache/£0 | TEST | YES with A07 | DevTools first |
+| scrcpy | Apache-2.0 | ADOPT | YES with reference phone | Mirror/record; don't benchmark while mirroring |
+| Perfetto/Android Profiler/adb | Apache/£0 | TEST | YES with reference phone | DevTools first |
 | RenderDoc | MIT | REJECT now | YES | Spector covers WebGL |
 | GTmetrix/Pingdom/SpeedCurve/Uptime Kuma | Paid/self-host | REJECT | NO | Actions cron + Lighthouse covers |
 
@@ -357,7 +357,7 @@ engineering prep. Never ship machine translation without native-speaker review.
 | Tool | Licence | Verdict | Autonomous | Notes |
 |---|---|---|---|---|
 | Vanilla JSON strings + Intl API | Native, zero bytes | ADOPT | YES | Best single-file fit; no hard-coded strings |
-| Pseudo-localisation + RTL/expansion tests (DIY) | £0 | ADOPT | YES | Highest value now; exposes overflow on A07 |
+| Pseudo-localisation + RTL/expansion tests (DIY) | £0 | ADOPT | YES | Highest value now; exposes overflow on reference phone |
 | i18next / Polyglot.js | MIT/BSD | TEST | YES | Only if vanilla hurts; bundle weight |
 | FormatJS/Lingui | MIT | REJECT | YES | Wrong stack/build mismatch |
 | Weblate hosted Libre / Tolgee cloud | GPL platform/Apache core, free tiers conditional | TEST | NEEDS NEIL account + licence decision | Libre qualification depends on game licence |
@@ -405,7 +405,7 @@ Principle: public GitHub repo Markdown is single source of truth; SaaS = scratch
 ## 16. Analytics / privacy
 
 **Default: no analytics.** Zero tracking = no cookie banner, no consent flow,
-nothing to leak, zero A07 cost. Any tracker in live game = NEEDS NEIL + privacy notice.
+nothing to leak, zero reference phone cost. Any tracker in live game = NEEDS NEIL + privacy notice.
 
 | Tool | Licence | Verdict | Autonomous | Notes |
 |---|---|---|---|---|

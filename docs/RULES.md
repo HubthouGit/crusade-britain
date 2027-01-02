@@ -1,7 +1,10 @@
 # RULES.md — hard rules for every AI and human on Crusade Britain
 
-Last updated: 2026-12-30. These override convenience, difficulty, realism
-and any single doc. Changing a rule needs Neil.
+Last updated: 2027-01-02. These override convenience, difficulty, realism
+and any single doc. Changing a rule needs Neil. Neil directive
+2027-01-02: the Samsung phone-verdict clause is removed — a headless
+QA pass is sufficient test evidence; hosting/publishing still needs
+Neil's explicit approval for that build.
 
 ## Money and publishing
 
@@ -56,7 +59,7 @@ Enemy Silence, in every zone, Stronghold, boss, tier and party size:
   Neil's reference media is the spec; never copy likeness/IP from references.
 - Landscape-only. Hero central, camera pans smoothly; HUD ≤ ~15% of frame.
 
-## Performance (Neil's Samsung A07 is the design centre)
+## Performance budgets (low-end phone design centre)
 
 - Medium tier budget: **≤60 draw calls, ≤150k visible triangles**, dynamic
   resolution, instancing/merging, one texture atlas family, faked practical
@@ -71,7 +74,8 @@ Enemy Silence, in every zone, Stronghold, boss, tier and party size:
   first, stop at the plan. His latest instruction wins over older direction.
 - Never overwrite a build; new version file, base untouched (AGENTS.md).
 - Test honestly: exact pass/fail, screenshots, what was not verified.
-  Headless ≠ phone. Attach/link the build in the announcing message.
+  Headless QA pass is sufficient test evidence. Attach/link the build
+  in the announcing message.
 - Licence before download; log in LICENCES.md; normalise assets at the
   border (ASSET_INTEGRATION.md) — nothing enters a build raw.
 - Leave the handoff: SESSION_LOG + CHANGELOG + STATE/TODO updates, every

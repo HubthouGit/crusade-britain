@@ -150,7 +150,7 @@ Gemini carried over four blockers. Checked 2026-12-30:
 | `RULES.md` live-build text (`v20` vs `v59`) | **STALE — already fixed.** `RULES.md` now reads "Live build is v59 ShortlistComplete — `STATE.md` is the source of truth"; no `v20` string remains in the file. Fixed by Nox 2026-12-30 when merging Gemini's own drift audit (`AUDIT_RULES_AND_HANDOFF_DRIFT.md` §A). Gemini re-flagged their own fixed item — drop it. |
 | `art/` prototype licence verification | **Still open, correctly carried.** `LICENCES.md`: generated `art/` images (embedded v16), no licence record, prototype-only, do not ship further until cleared. |
 | Potato tier LOD / `morphAttributes` debt | **Still open, correctly carried.** `STATE.md` known fails: Potato 55 calls/~124k tris vs 40/60k target; merged-mesh LOD decimation still needed. FRONT/Nox lane, not Gemini's. |
-| Neil's final hosting/phone verdicts | **Still open, and moved on.** Live = v59 (Neil-approved hosting); latest local = v61 DialoguePub (unhosted), v62 in progress by a parallel FRONT worker. Neil's A07 verdict + per-build hosting approval pending for v61 (and v62 when it lands). Nothing in this pack changes that gate. |
+| Neil's final hosting/ | **Still open, and moved on.** Live = v59 (Neil-approved hosting); latest local = v61 DialoguePub (unhosted), v62 in progress by a parallel FRONT worker. per-build hosting approval pending for v61 (and v62 when it lands). Nothing in this pack changes that gate. |
 
 Extra drift spotted while reviewing (for Nox's next docs pass, **not** Gemini
 blockers, and not edited here to avoid parallel-worker conflicts):

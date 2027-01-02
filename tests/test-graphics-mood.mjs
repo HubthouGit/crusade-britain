@@ -548,7 +548,7 @@ try {
     ? "same-camera area centers fit; screenshots saved for review"
     : "area centers do not both fit this phone viewport; screenshots withheld");
   console.log("v29 selfTest intentional contract mismatch:", JSON.stringify(moodSelfTest.checks.filter((check) => !check.pass).map((check) => check.name)));
-  console.log("Rendered call/triangle snapshots (volatile; not an A07 measurement):",
+  console.log("Rendered call/triangle snapshots (volatile; not a reference-phone measurement):",
     JSON.stringify({ baseline:[baseline.calls,baseline.tris], final:[finalState.calls,finalState.tris] }));
   console.log("CB29 disabled exposure ownership:", JSON.stringify(disableImmediate));
 } catch (error) {

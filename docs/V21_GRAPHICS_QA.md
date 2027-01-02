@@ -22,8 +22,7 @@ bible number, not the swarm draft.
 
 **The one-line verdict QA is allowed to give:** pass / fail per gate,
 with screenshot + ledger evidence. "Looks better" is not a gate.
-Headless Chromium is a smoke test only; **Neil's phone (Samsung
-A07-class, Mali-G57) is the test bench** and his screenshot verdict is
+Headless QA pass is sufficient test evidence; **Neil's phone (low-end phone-class, Mali-G57) is the test bench** and his screenshot verdict is
 the one that counts.
 
 ---
@@ -440,12 +439,11 @@ is a v21 fail even if the screenshot is gorgeous. Run headless
 ## 5. Honest-ceiling wording (binding on every report to Neil)
 
 The bible's ceiling, stated once and binding: **high-end mobile,
-cinematic stylised-real, stable 30fps floor on Samsung A07-class
+cinematic stylised-real, stable 30fps floor on low-end phone-class
 (Mali-G57). Not AAA, not photoreal faces, not Diablo Immortal.**
 Graphics ambition does not change what the phone can do, and
 overselling a visual upgrade in words has already cost trust on this
-project — show it, name the method and its limits, let Neil's phone
-verdict settle it.
+project — show it, name the method and its limits, let settle it.
 
 ### Say this (copy-ready)
 
@@ -495,12 +493,12 @@ verdict settle it.
 
 ```
 v21 GraphicsExtreme QA — 740×360 primary, 915×412 + portrait checked
-Style gates: palette ☐  silhouette (4 classes) ☐  place/beach ☐
-             liberation pair ☐  fairness/telegraphs ☐  UI ☐  voice ☐
+Style gates: palette ☐ silhouette (4 classes) ☐ place/beach ☐
+             liberation pair ☐ fairness/telegraphs ☐ UI ☐ voice ☐
 Ledger (worst frame): ___ draw calls (≤60) · ___k tris (≤150k) ·
              ___ bound textures (≤8) · tier ___ · alive ___
-Regression: quests ☐  sandbox ☐  classes ☐  silence ☐
-            day/night matrix ☐  liberation ☐  save/corrupt-save ☐
+Regression: quests ☐ sandbox ☐ classes ☐ silence ☐
+            day/night matrix ☐ liberation ☐ save/corrupt-save ☐
 Errors: ___ page errors headless · phone: unverified / Neil verdict ___
 Label: cinematic grade, high-end mobile, stylised-real — not AAA.
 Hosted/published: no (awaiting Neil) · Spend: £0

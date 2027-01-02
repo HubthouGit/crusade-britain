@@ -43,7 +43,7 @@
 
 ## 3. Verification Results (Headless Chrome + SwiftShader, DPR 2)
 
-> **Honesty note on performance numbers:** All measurements were taken in headless desktop Chrome using software WebGL (SwiftShader), **not** on Neil's Samsung A07 phone. Absolute millisecond frame times reflect CPU software rasterisation and are not phone-representative; they are reported only for relative before/after comparison.
+> **Honesty note on performance numbers:** All measurements were taken in headless desktop Chrome using software WebGL (SwiftShader), **not** on Neil's reference phone phone. Absolute millisecond frame times reflect CPU software rasterisation and are not phone-representative; they are reported only for relative before/after comparison.
 
 | Metric / Check | Before (v66 default) | After (scratch default) | After (`?gfx=off`) | Status |
 |---|---:|---:|---:|---|
@@ -72,5 +72,5 @@
 ---
 
 ## 5. Risks & Unverified Items
-- **Not tested on physical Samsung A07 phone:** Headless SwiftShader verified GLSL compilation, visual output, and draw-call/program parity, but real Mali GPU frame times and touch feel remain to be verified on device.
+- **Not tested on physical reference phone phone:** Headless SwiftShader verified GLSL compilation, visual output, and draw-call/program parity, but real Mali GPU frame times and touch feel remain to be verified on device.
 - **One secondary debug panel string:** `renderPanel()` (~line 29226, the developer District Manager panel) still contains `Beach SHINGLE_FLINT` as an internal/debug readout; only the player-facing `renderChip()` at line 29195 was changed per spec.

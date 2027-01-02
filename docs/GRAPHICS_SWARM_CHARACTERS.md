@@ -5,7 +5,7 @@ Breakwater = suit/flat cap/long coat (his reference pictures, style only,
 original character, no likeness); Street Medic = modern healer;
 Scrapper = jeans/t-shirt modern hooligan; Boffin = goggles/gadget gear.
 Style direction: Style 1 gritty cinematic world, Style 2 readable
-proportions. Phone target Samsung A07 / Mali-G57, stable 30fps floor.
+proportions. Phone target reference phone / Mali-G57, stable 30fps floor.
 
 ## 1. Core decision: one body + overlays (not 4–8 models)
 
@@ -138,7 +138,7 @@ mechanics timings: melee 0.32–0.38s, silence cast 0.9s telegraph).
 3. Overlay kits ×4 + weapons + class-select swap (1 session).
 4. Enemy/NPC clips + shambler/official/Dot overlays (1 session).
 5. Polish: coat sway weights, hit-stop/flash, grade check vs
-   Style 1 refs, perf pass on A07 (1 session).
+   Style 1 refs, perf pass on reference phone (1 session).
 
 Fallback if Mixamo blocked: Quaternius Universal Animation Library
 (CC0) + procedural upper-body gestures; quality drops, schedule holds.
@@ -149,4 +149,4 @@ Screenshot test at 740×360: can Neil name each class by silhouette
 alone, hero readable in grey street, coat/cap/vest/bat/goggles clear?
 If not, fix silhouette/palette before adding detail. Do not label
 AAA/hyperrealistic — label "mocap-animated, cinematic grade,
-high-end mobile" until Neil's phone verdict earns more.
+high-end mobile" until earns more.
