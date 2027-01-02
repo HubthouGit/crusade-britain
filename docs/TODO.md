@@ -32,6 +32,11 @@ stays open. Older sections are kept where they still describe unfinished work.
       PASS, J9 PASS, live-smoke 8/8 on hosted `index.html`. v99 untouched
       in `game/`. Next: land `fix/qa-ci-harness` + QA CI rerun on v100
       (Nox/integrator), then Wave 2 CP28.
+- [x] **v101 Fault Reporter (BUILT locally, not hosted):** CB88 in-game
+      bug reporting, Option A GitHub prefill (BUG_REPORT_SYSTEM.md).
+      Headless flow PASS + J7 14/14 + J8-startup + live-smoke 8/8.
+      **AWAITING NEIL:** phone playtest of dictation; hosting approval
+      for v101 (automatic push when approved).
 - [x] **Samsung phone-verdict clause removed (Neil, 2027-01-02):**
       headless QA pass is sufficient test evidence everywhere; hosting
       still needs Neil's explicit per-build approval. See RULES.md.

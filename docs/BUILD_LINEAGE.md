@@ -39,6 +39,7 @@ approval.** (STATE.md is the source of truth.)
 | v72 | `game/Crusade_Britain_v72_PhoneHUD.html` | Phone-only content launchers including Kent and Dot, hidden Build dock button, inherited HTML boundary repaired | No — Nox review and v72 |
 | v99 | `game/Crusade_Britain_v99_ParkScopeFix.html` | J7 `park()` scope fix (late spawns during Talk/boss intro); byte-identical live `index.html` | **YES - was live** (commit `1e8cc44`; superseded by v100) |
 | v100 | `game/Crusade_Britain_v100_PhShadowFix.html` | `ph`->`swPh` freeze fix + J8/J9 batch (CB75 potato-gated behind CB28; CB28 inside 40-call/60k-tri budget at all tested poses; PP postfx potato bypass; culling ownership + per-frame); byte-identical live `index.html` | **YES - live** (Neil approved 2027-01-02) |
+| v101 | `game/Crusade_Britain_v101_FaultReporter.html` | CB88 in-game fault reporter: Beacon Phone tile, Web Speech API dictation + typed fallback, prefilled GitHub issue (Option A), auto-attached context | No - local only, needs Neil per-build hosting approval |
 
 ## Retired lines (reference only — do not extend)
 

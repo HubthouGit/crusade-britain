@@ -28,7 +28,10 @@ the next AI — human or machine — can carry on without guessing.
    see WORK_ALLOCATION.md § "OPEN ADJUSTABLE POOL" for floors/caps.
 8. `LICENCES.md` — what may ship, what is poison, credits owed.
 9. `CHANGELOG.md` + `SESSION_LOG.md` — what changed, who did it, what's next.
-10. Only then the topic doc for your task (index in `AI_HANDOFF.md`).
+10. Open GitHub issues labelled `from-game` (in-game fault reports via
+   CB88) — triage into TODO.md as BUG items before starting new feature
+   work (see `BUG_REPORT_SYSTEM.md`).
+11. Only then the topic doc for your task (index in `AI_HANDOFF.md`).
 
 If two docs disagree: **Neil's latest instruction > STATE.md > RULES/CANON >
 topic docs > PROJECT.md** (PROJECT.md is the long diary; its early sections are

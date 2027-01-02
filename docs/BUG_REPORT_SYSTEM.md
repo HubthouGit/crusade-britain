@@ -1,7 +1,8 @@
 # BUG_REPORT_SYSTEM.md — in-game bug reporting with speech-to-text
 
-Researched 2027-01-02 at Neil's request. Status: **OPTIONS — awaiting
-Neil's pick.** No build minted yet.
+Researched 2027-01-02 at Neil's request. Status: **Option A CHOSEN by
+Neil 2027-01-02; built as CB88 in v101** (local, unhosted — hosting
+needs Neil's per-build approval). Options below kept as research record.
 
 Requirements (Neil): report bugs/things to fix from inside the game,
 by speech-to-text; the log must sit where **all pool AIs can access

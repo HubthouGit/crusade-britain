@@ -996,3 +996,23 @@ hosting route from this sandbox (revoke anytime in repo settings);
 the `crusade-britain-v100-hosting.bundle` fallback is no longer needed.
 Next in queue: agent L lands `fix/qa-ci-harness` + QA CI rerun on v100;
 agent G starts CP28.
+
+## v101 Fault Reporter built — 2027-01-02 (Neil chose Option A)
+
+Neil picked Option A (GitHub Issue prefill) from the BUG_REPORT_SYSTEM
+research. CB88 shipped in v101 (local, unhosted): Beacon Phone tile
+"Report fault" (injected into #bpGrid; grid builds lazily on first
+phone open, so the tile hooks #dPhone clicks + 2s interval), modal
+with Web Speech API dictation (en-GB, interim→editable transcript,
+mic hidden where unsupported, iOS continuous-mode avoided via
+continuous=false) or typing, category chips (Bug/Feels wrong/Idea/
+Wording → labels bug/feedback/enhancement/wording + from-game), and
+auto-context (build/tier/class/level/kills/calls/tris/hero pos/
+viewport/UA/time/errors ring buffer). Send opens prefilled
+issues/new URL in a new tab; Copy fallback covers logged-out/blocked
+popups; draft persists across reopen. Headless evidence: full CB88
+flow asserts PASS (only sandbox mic path exercised = permission-
+blocked handling; real dictation needs Neil's phone), J7 14/14,
+J8-startup PASS, live-smoke 8/8 on v101. Docs updated incl. AGENTS.md
+read-order triage step (from-game issues before new feature work).
+Live remains v100; v101 hosting awaits Neil's per-build approval.
